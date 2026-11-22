@@ -1,0 +1,74 @@
+# Macro CP interativo
+
+Site estático de estudo de Macroeconomia de Curto Prazo (Insper, prof. Vitor Fancio), baseado em Carlin e Soskice (2006, com remissões à edição de 2024). Cada choque ou política vem com diagrama, etapas encadeadas (causa, efeito, sentido de cada variável e condição que justifica o passo) e resultado em cada horizonte. Um único modelo numérico, em `js/modelo.js`, alimenta todas as telas e é conferido por testes automáticos.
+
+O site é feito em HTML, CSS e JavaScript (módulos ES), com SVG para os gráficos e KaTeX (por CDN, versão fixa) para as fórmulas. Não há framework nem etapa de build. Todos os caminhos são relativos, para funcionar num subcaminho como `usuario.github.io/<repositorio>/macrocp/`.
+
+## Como rodar localmente
+
+Os navegadores bloqueiam a leitura dos arquivos de dados quando a página é aberta direto do disco, então é preciso um servidor local. A partir da raiz do repositório:
+
+```sh
+python3 -m http.server 8000
+```
+
+Depois abra `http://localhost:8000/macrocp/` no navegador.
+
+## Testes
+
+Os testes usam o executor nativo do Node (versão 18 ou mais nova) e não têm dependências. A partir da pasta `macrocp/`:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+- `tests/modelo.test.mjs`: propriedades do modelo AD-BT-ERU (inclinações, regimes, regra do salário real, convergência para o médio prazo).
+- `tests/choques.test.mjs`: para cada choque do AD-BT-ERU, sinal e regime, confere se os resultados escritos nos arquivos de dados batem com o que o modelo calcula e se todas as etapas têm texto.
+- `tests/mf.test.mjs`: resultados clássicos do Mundell-Fleming (eficácia das políticas nos dois regimes, overshooting, curva J, parada súbita, esterilização) e, para cada choque, sinal, regime e opção de expectativas e de Marshall-Lerner, a coerência entre os dados e o modelo.
+- `tests/calculadora.test.mjs`: a calculadora resolve exemplos numéricos com resultados conhecidos.
+- `tests/fechada.test.mjs`: economia fechada (regra de juros, ancoragem, choques do livro, razão de sacrifício, armadilha da deflação, viés, banco central que não percebe o novo equilíbrio, IS-LM e armadilha da liquidez) e, para cada choque, a coerência entre os dados e o modelo.
+- `tests/estudo.test.mjs`: material de estudo. Confere a estrutura das questões, do verdadeiro ou falso, dos resumos e do mapa; se todo link citado nos dados leva a um choque, regime, etapa, resumo ou questão que existe; se as contas das questões de cálculo batem com o modelo; e a classificação das zonas entre BT e ERU.
+
+## Como publicar no GitHub Pages
+
+1. Envie o repositório para o GitHub com a pasta `macrocp/` na raiz.
+2. No repositório, abra Settings, depois Pages.
+3. Em "Build and deployment", escolha "Deploy from a branch", a branch `main` e a pasta `/ (root)`.
+4. Depois da publicação, o site fica em `https://usuario.github.io/<repositorio>/macrocp/`.
+
+Como não há build, qualquer alteração enviada para a branch publicada aparece no site depois da atualização do Pages.
+
+## Estrutura
+
+- `index.html`: página única; as telas são trocadas pelo hash da URL (`#/passo`, `#/laboratorio` etc.).
+- `css/estilo.css`: estilos, com tokens de cor para os temas claro e escuro.
+- `js/modelo.js`: todas as equações e a simulação período a período. Nenhuma tela faz conta econômica por conta própria.
+- `js/diagramas.js`, `js/figuras.js` (AD-BT-ERU), `js/figuras-mf.js` (ISXM-LM e PDJ), `js/figuras-fechada.js` (IS sobre PC-MR, WS-PS, IS-LM, mercado monetário e cruz keynesiana) e `js/figuras-estudo.js` (zonas entre BT e ERU e elipses de perda): desenho dos diagramas em SVG a partir dos valores do modelo.
+- `js/telas/`: uma tela por aba (início, passo a passo, laboratório, calculadora, treino, resumos, mapa, glossário, fontes). O passo a passo de cada modelo fica em `passo.js` (AD-BT-ERU), `passo-mf.js`, `passo-3eq.js` e `passo-islm.js`; o laboratório do modelo de 3 equações, em `lab-3eq.js`; as figuras interativas das páginas explicativas, em `interativos.js`.
+- `js/estudo.js`: funções puras do material de estudo (conferência das rotas citadas nos dados, referências cruzadas entre exercícios, questões e resumos, correção das respostas numéricas).
+- `js/texto.js`: subconjunto de Markdown com fórmulas KaTeX, usado nos textos dos dados.
+- `dados/`: textos próprios em JSON (choques, regras de leitura, glossário, fontes, material de estudo). O material de estudo fica em `dados/estudo/` (questões e verdadeiro ou falso) e `dados/resumos/` (um arquivo por capítulo ou página explicativa, com `indice.json`). Os choques ficam em `dados/choques/aberta/` (AD-BT-ERU), `dados/choques/mf/` (Mundell-Fleming), `dados/choques/fechada/` (3 equações) e `dados/choques/islm/` (IS-LM), um arquivo por choque, com os dois sentidos; cada pasta tem um índice em `dados/choques/indice*.json`.
+- `docs/`: notas sobre o modelo e as escolhas que vão além do texto do livro.
+- `tests/`: testes em Node.
+
+## Como acrescentar um choque
+
+1. Crie `dados/choques/aberta/<id>.json` seguindo um arquivo existente: `modelo` traz a variação de parâmetros no sentido positivo; `sinais` traz, para `+` e `-`, o nome, o gatilho, as oito etapas (com textos separados por regime quando o caminho difere) e o resultado declarado.
+2. Inclua o `id` num grupo de `dados/choques/indice.json`.
+3. Rode os testes: se o resultado declarado divergir do modelo, o teste aponta a etapa e a variável.
+
+Para um choque do Mundell-Fleming, o caminho é o mesmo com `dados/choques/mf/<id>.json` e `dados/choques/indice-mf.json`. As etapas são sete (partida, diagnóstico, impacto, câmbio, ajuste, equilíbrio, política) e o resultado é declarado por regime. Os textos podem usar a marcação `[[fixo|...]]`, `[[flexivel|...]]`, `[[graduais|...]]`, `[[racionais|...]]`, `[[curva-j|...]]`, `[[ml-falha|...]]`, `[[colapso|...]]` e semelhantes, e os casos de expectativas racionais que o arquivo não escrever são gerados a partir do modelo.
+
+No modelo de 3 equações, as etapas são sete (partida, choque, resposta, período 1, ajuste, equilíbrio, política) e o resultado é declarado por fase (`impacto`, `seguinte`, `final`). Os textos são escritos para o caso padrão (β = 1, expectativas adaptativas, com defasagem, banco central com MR); os casos sem defasagem, com juro real fixo e com o banco central que não percebe o novo $y_e$ são gerados a partir do modelo quando o arquivo não traz a marcação própria (`[[sem-defasagem|...]]`, `[[juro-fixo|...]]`, `[[nao-percebe|...]]`). No IS-LM, as etapas são seis e os textos podem variar por regime (`moeda` ou `juro`).
+
+## Como acrescentar material de estudo
+
+- **Questão** (`dados/estudo/questoes.json`): `tema` (um código de `temas`, no mesmo arquivo), `tipo` (`discursiva`, `calculo` ou `identificacao`), a pergunta escrita do zero, a `resposta` (situação inicial, mecanismo em passos, conta, resultado, o que não muda, intuição, ressalvas), os `criterios` de correção e os `diagramas` (rotas do site). Questões de cálculo trazem `campos` com o valor esperado e uma `verificacao` que diz qual função de `js/modelo.js` refaz cada conta; o teste falha se os números não baterem.
+- **Verdadeiro ou falso** (`dados/estudo/vf.json`): afirmação própria, `veredito`, justificativa em 2 a 4 passos e diagramas.
+- **Resumo** (`dados/resumos/<id>.json` e `indice.json`): cabeçalho com as páginas das duas edições, seções com páginas, texto próprio e links do site. Uma seção pode trazer `interativo` (`zonas` ou `perda`).
+
+Nas fórmulas, a vírgula decimal vai como `0{,}5`: escrita como `0,5`, o KaTeX põe um espaço depois da vírgula.
+
+## Regras de conteúdo
+
+As explicações são próprias. O texto do livro fica fora do repositório; o site cita Carlin e Soskice por referência (edição, capítulo, seção, página e figura). As escolhas que vão além do livro ficam registradas em `docs/divergencias.md`.
