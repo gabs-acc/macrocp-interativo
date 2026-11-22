@@ -1,0 +1,100 @@
+{
+  "id": "armadilha-liquidez",
+  "titulo": "Política monetária na armadilha da liquidez",
+  "regimes": [
+    "moeda"
+  ],
+  "modelo": {
+    "parametros": {
+      "ibar": 0,
+      "folgaM": 10
+    },
+    "moeda": {
+      "variacoes": {
+        "M": 15
+      }
+    }
+  },
+  "aviso": "Neste caso o banco central fixa a moeda e o juro já está em zero. Com o juro fixado, o caso é o mesmo: o juro não pode cair abaixo de zero.",
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, com juro zero: a moeda ofertada é maior que a demandada a juro zero, e o público fica indiferente entre moeda e títulos. A LM é horizontal em $i = 0$ até a renda em que a moeda extra acaba, e só então volta a subir (C&S 2006, Fig. 2.6).\nCondição: $i = 0$ e $M/P \\ge l_y Y$.",
+      "politica": "Na armadilha da liquidez, a política monetária convencional perde força para baixo, e a política fiscal ganha força, porque o juro não sobe para provocar crowding out. É a versão IS-LM do piso do juro do modelo de 3 equações (veja a armadilha da deflação).\nCondição: LM horizontal em $i = 0$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expansão monetária com juro zero",
+      "gatilho": "o banco central compra títulos e aumenta a moeda, com o juro já em zero.",
+      "etapas": {
+        "diagnostico": "A LM se desloca para a direita, mas o trecho horizontal em $i = 0$ só fica mais longo: na renda de A, o juro continua em zero.\nCondição: $i = \\max(0, (l_y Y - M)/l_i)$.",
+        "impacto": {
+          "moeda": "O juro não pode cair abaixo de zero: B coincide com A.\nCondição: piso do juro nominal."
+        },
+        "ajuste": {
+          "moeda": "Sem queda do juro, o investimento fica igual, e o produto também. A moeda nova fica parada nas carteiras.\nCondição: IS e juro parados."
+        },
+        "equilibrio": {
+          "moeda": "Z coincide com A: mais moeda e nada mais. A política monetária é ineficaz.\nCondição: LM horizontal em $i = 0$ na renda de A."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "=",
+          "i": "=",
+          "M": "↑",
+          "C": "=",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "O produto, o juro e o investimento."
+      ],
+      "intuicao": "Com juro zero, o público aceita guardar qualquer quantidade extra de moeda: ela não vira gasto.",
+      "ressalvas": [
+        "Expectativas de inflação maiores baixariam o juro real mesmo com o nominal em zero (veja a armadilha da deflação)."
+      ],
+      "pegadinhas": [
+        "Mais moeda sem efeito algum sobre o produto: é a armadilha da liquidez."
+      ]
+    },
+    "-": {
+      "nome": "Contração monetária saindo do juro zero",
+      "gatilho": "o banco central vende títulos e reduz bastante a moeda.",
+      "etapas": {
+        "diagnostico": "A LM se desloca para a esquerda o bastante para que, na renda de A, a moeda fique abaixo da demanda a juro zero.\nCondição: LM' com o trecho crescente à esquerda de $Y_0$.",
+        "impacto": {
+          "moeda": "Com o produto parado, o juro sobe acima de zero até B.\nCondição: B sobre a LM' com $Y = Y_0$."
+        },
+        "ajuste": {
+          "moeda": "O juro maior reduz o investimento e o produto cai ao longo da LM'.\nCondição: ajuste ao longo da LM'."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto é menor e o juro positivo.\nCondição: cruzamento da IS com o trecho crescente da LM'."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↑",
+          "M": "↓",
+          "C": "↓",
+          "I": "↓"
+        }
+      },
+      "naoMuda": [
+        "A IS."
+      ],
+      "intuicao": "Para cima o juro pode subir: a contração tira a economia do piso e funciona.",
+      "ressalvas": [],
+      "pegadinhas": [
+        "Os dois sentidos têm efeitos diferentes: a expansão fica sem efeito, a contração derruba o produto."
+      ]
+    }
+  },
+  "espelho": "Os sentidos são assimétricos: no piso, a expansão monetária não move o juro; a contração tira a economia do piso."
+}

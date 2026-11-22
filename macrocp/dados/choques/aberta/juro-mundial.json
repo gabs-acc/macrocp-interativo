@@ -1,0 +1,95 @@
+{
+  "id": "juro-mundial",
+  "familia": "mundo",
+  "titulo": "Juro mundial (i*, r*)",
+  "modelo": { "variacoes": { "rstar": 0.01 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 2, p. 391 e nota 5 (no flexível, o curto prazo fica sobre a nova AD); cap. 9, Fig. 9.6 (p. 311, PDJ com queda do juro mundial) e seção 5; cap. 4, seção 2.2 (p. 109, juro real como fator de custo na PS)",
+    "cs2024": "seção 11.2.1, Fig. 11.4 (p. 502, PDJ com queda do juro mundial)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 9, problema C (queda do juro mundial no Mundell-Fleming, fixo e flexível) e cap. 10, problema C (o mesmo no médio prazo)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. O juro real doméstico é igual ao mundial, r = r*, porque há mobilidade perfeita de capital e o câmbio esperado está estável.\nCondição: PDJ: $i = i^* + \\Delta e^E/e$, com $\\Delta e^E = 0$ em A."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta do juro mundial",
+      "gatilho": "os bancos centrais das grandes economias elevam os juros, e o juro real mundial r* sobe.",
+      "etapas": {
+        "diagnostico": "A AD é desenhada com r = r*. Com r* maior, o investimento cai para cada θ e a AD se desloca para a esquerda (C&S 2006, p. 391). A BT fica parada, porque o saldo comercial num dado par (y, θ) independe do juro. A ERU também fica parada no caso básico; o livro registra que um juro real maior pode baixar a PS (p. 109), canal que o laboratório permite ligar.\nCondição: r* entra na AD pelo investimento I(r*); a BT depende de θ, y e y*.",
+        "curto": {
+          "fixo": "No câmbio fixo, o banco central acompanha o juro mundial para manter a paridade: i sobe junto com i*. O investimento cai e o produto cai ao longo da horizontal, com θ parado.\n- i* ↑ -> banco central eleva i para evitar saída de capital\n- investimento ↓ -> y ↓ e emprego ↓\n- demanda por moeda ↓ (renda menor, juro maior) -> reservas ↓\nA economia vai de A para C, sobre AD'.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No câmbio flexível com moeda dada, o juro doméstico também acaba igual ao novo i*, mas o caminho é outro. Com i* maior, o capital sai e o câmbio se deprecia; o juro mais alto reduz a demanda por moeda e, com M dado, o mercado monetário só fica em equilíbrio com produto maior. O câmbio se ajusta até pôr esse produto sobre a nova AD (C&S 2006, nota 5, p. 391).\n- i* ↑ -> saída de capital -> e ↑ -> θ ↑\n- i maior -> demanda por moeda ↓ -> com M dado, y ↑\n- importados mais caros -> salário real ↓\nA economia vai de A para D, sobre AD', acima e à direita de A.\nCondição: LM: M/P = L(y, i) com M dado e i = i* maior exige y maior; a PDJ manda o câmbio subir até esse y estar sobre AD'."
+        },
+        "pressao": {
+          "fixo": "C está abaixo da ERU: o emprego caiu com o mesmo salário real. Os salários crescem menos que o esperado e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "D está acima da ERU: o emprego subiu e a depreciação cortou o salário real. Os salários sobem mais que o esperado e a inflação doméstica passa da mundial.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial e e fixo, θ sobe, as exportações líquidas aumentam e a economia sobe pela AD' até B.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\n- θ ↑ -> w ↓\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da mundial e e parado, θ cai e a economia desce pela AD' até B, devolvendo o ganho de produto do impacto e mais um pouco.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> w ↑, ficando abaixo de w_0\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego menores, θ maior (depreciação real), salário real menor e superávit comercial, como num choque negativo de demanda (C&S 2006, p. 391).\nCondição: B resolve AD' = ERU; a PS ficou parada, então w se lê na PS (regra 3); B fica acima da BT (regra 4).",
+        "longo": "O superávit em B eleva a riqueza externa e empurra a AD de volta para a direita, até A (regra 5). Como ERU e BT ficaram paradas no caso básico, Z = A. Se o canal do juro real na PS estiver ligado, a ERU também se desloca para a esquerda e Z muda.\nCondição: regra 5.",
+        "politica": "Para compensar a alta do juro mundial, o governo pode usar política fiscal expansionista, que traz a AD de volta. [[flexivel|Aqui o próprio câmbio já protege o produto no curto prazo, à custa de inflação transitória.]][[fixo|No câmbio fixo, sem o amortecedor do câmbio, a recessão de curto prazo é maior.]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "=" }, "flexivel": { "y": "↑", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "acima" }
+      },
+      "naoMuda": ["A BT e, no caso básico, a ERU.", "O equilíbrio de longo prazo Z no caso básico.", "A inflação de médio prazo."],
+      "intuicao": "[[fixo|No câmbio fixo, o juro doméstico acompanha o mundial e o investimento cai: recessão no curto prazo, e depois a inflação abaixo da mundial devolve parte do produto.]][[flexivel|No câmbio flexível, o juro mais alto também reduz a demanda por moeda; com a moeda dada, só um produto maior equilibra o mercado monetário, e o câmbio deprecia o suficiente para que a demanda por bens acompanhe. Por isso o produto pode subir no impacto mesmo com a AD indo para a esquerda.]]",
+      "ressalvas": [
+        "[[flexivel|O produto maior no impacto depende da moeda dada (regra LM). Com um banco central que segue meta de inflação, o resultado de curto prazo é outro.]][[fixo|O banco central precisa acompanhar o juro mundial para defender a paridade; se não acompanhar, perde reservas.]]",
+        "Com o canal do juro real na PS (C&S 2006, p. 109), juro maior reduz a produtividade efetiva e o mark-up sobe: a ERU se desloca para a esquerda e o médio e o longo prazo pioram."
+      ],
+      "pegadinhas": [
+        "[[flexivel|A alta do juro mundial leva a um ponto de curto prazo com produto maior, sobre a nova AD; a AD em si foi para a esquerda.]][[fixo|O produto cai já no curto prazo, com θ parado; a depreciação real só vem depois.]]",
+        "No médio prazo, o câmbio [[fixo|flexível]][[flexivel|fixo]] levaria ao mesmo B, como em qualquer choque que desloca só a AD."
+      ]
+    },
+    "-": {
+      "nome": "Queda do juro mundial",
+      "gatilho": "os bancos centrais das grandes economias cortam os juros, e o juro real mundial r* cai.",
+      "etapas": {
+        "diagnostico": "Com r* menor, o investimento sobe para cada θ e a AD se desloca para a direita. A BT fica parada; no caso básico, a ERU também (o juro real menor pode elevar a PS, canal opcional no laboratório).\nCondição: r* entra na AD pelo investimento I(r*).",
+        "curto": {
+          "fixo": "No fixo, o banco central acompanha a queda do juro mundial. O investimento sobe e o produto sobe com θ parado (o caso fixo do problema C do cap. 9).\n- i* ↓ -> banco central reduz i\n- investimento ↑ -> y ↑\n- demanda por moeda ↑ -> reservas ↑\nA economia vai de A para C, sobre AD'.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível com moeda dada, o capital entra e o câmbio se aprecia (C&S 2006, Fig. 9.6). O juro menor eleva a demanda por moeda e, com M dado, o mercado monetário exige produto menor. A apreciação reduz as exportações líquidas o bastante para levar o produto a esse nível sobre a nova AD.\n- i* ↓ -> entrada de capital -> e ↓ -> θ ↓\n- i menor -> demanda por moeda ↑ -> com M dado, y ↓\n- importados mais baratos -> salário real ↑\nA economia vai de A para D, sobre AD', abaixo e à esquerda de A: no flexível, a queda do juro mundial é contracionista no curto prazo.\nCondição: LM com M dado e i = i* menor exige y menor."
+        },
+        "pressao": {
+          "fixo": "C está acima da ERU: mais emprego com o mesmo salário real. A inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "D está abaixo da ERU: menos emprego e salário real maior. A inflação doméstica fica abaixo da mundial.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial e e fixo, θ cai e a economia desce pela AD' até B.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> w ↑\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da mundial e e parado, θ sobe e a economia sobe pela AD' até B.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\n- θ ↑ -> w ↓, ficando acima de w_0\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego maiores, θ menor, salário real maior e déficit comercial, como num choque positivo de demanda.\nCondição: B resolve AD' = ERU (regras 3 e 4).",
+        "longo": "O déficit em B reduz a riqueza externa e a AD volta para a esquerda, até A (regra 5). Com o canal do juro real ligado, a ERU vai para a direita e Z muda.\nCondição: regra 5.",
+        "politica": "[[fixo|A queda do juro mundial aquece a economia e pede, se houver preocupação com o déficit externo, uma política fiscal mais apertada.]][[flexivel|O produto cai no impacto; uma expansão monetária pode compensar no curto prazo.]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "=" }, "flexivel": { "y": "↓", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "acima", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A BT e, no caso básico, a ERU.", "O equilíbrio de longo prazo Z no caso básico."],
+      "intuicao": "Queda do juro mundial é boa notícia para a demanda doméstica (investimento) e por isso desloca a AD para a direita. [[flexivel|No câmbio flexível, porém, ela também derruba o juro doméstico e eleva a demanda por moeda; com a moeda dada, o produto de curto prazo cai e o câmbio aprecia.]][[fixo|No câmbio fixo, o juro doméstico acompanha a queda e o investimento sobe já no curto prazo.]]",
+      "ressalvas": [
+        "[[flexivel|O resultado contracionista de curto prazo depende da regra de moeda dada; com meta de inflação, o banco central pode cortar o juro e evitar a apreciação.]][[fixo|A expansão de curto prazo vem com déficit comercial, que persiste no médio prazo.]]",
+        "O saldo comercial piora no médio prazo, qualquer que seja o regime."
+      ],
+      "pegadinhas": ["[[flexivel|A queda do juro mundial reduz o produto no curto prazo, embora a AD vá para a direita.]][[fixo|O produto sobe já no curto prazo, porque o juro doméstico acompanha o mundial.]]"]
+    }
+  },
+  "espelho": "No modelo, a queda é o espelho exato da alta. [[flexivel|Atenção: no câmbio flexível, a direção do produto no curto prazo é oposta à do deslocamento da AD, nos dois sentidos.]][[fixo|No câmbio fixo, o produto de curto prazo anda no mesmo sentido do deslocamento da AD, nos dois sentidos.]]"
+}

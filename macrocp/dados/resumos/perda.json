@@ -1,0 +1,61 @@
+{
+  "id": "perda",
+  "tipo": "explicador",
+  "rotulo": "Função perda",
+  "titulo": "Elipses de perda e a MR",
+  "paginas2006": "cap. 5, seção 3, pp. 140-151 (Figs. 5.1 a 5.6)",
+  "cs2024": "seção 3.2.1 (pp. 128-134); seção 6.3.2 (pp. 266-271)",
+  "ideia": "O banco central não controla a inflação diretamente: escolhe o produto (pelo juro) e a inflação vem pela curva de Phillips. Entre os pontos da curva que vai enfrentar, ele escolhe o de menor perda. Desenhar a perda como círculos ou elipses em torno do ponto de felicidade mostra de onde vem a MR e por que a sua inclinação depende de β e de α.",
+  "secoes": [
+    {
+      "id": "funcao",
+      "titulo": "A função perda",
+      "p2006": "seção 3.1, pp. 141-143 (Fig. 5.1)",
+      "p2024": "seção 3.2.1 (pp. 128-131)",
+      "texto": "A perda é $L = (y - y_e)^2 + \\beta(\\pi - \\pi^T)^2$. Ela é simétrica (inflação 1 ponto acima pesa o mesmo que 1 ponto abaixo) e cresce com o quadrado do desvio (desvios grandes pesam desproporcionalmente). Cada curva de nível é um conjunto de pontos com a mesma perda; o centro, ($y_e$, $\\pi^T$), é o ponto de felicidade, com perda zero.\n\n- $\\beta = 1$: círculos. Desvio de 1 ponto no produto pesa o mesmo que 1 ponto na inflação.\n- $\\beta > 1$ (banco central avesso à inflação): elipses deitadas, mais largas no produto. Ele aceita um desvio maior de produto para cada ponto de inflação.\n- $\\beta < 1$: elipses em pé, mais altas na inflação."
+    },
+    {
+      "id": "tangencia",
+      "titulo": "A curva de Phillips como restrição e a tangência",
+      "p2006": "seções 3.2 e 3.3, pp. 143-146 (Figs. 5.2 e 5.3)",
+      "p2024": "seção 3.2.1 (pp. 131-134)",
+      "texto": "No período seguinte, a inflação esperada já está dada, então o banco central só pode escolher pontos de uma curva de Phillips: PC($\\pi^E$). O melhor ponto é onde essa reta toca a menor elipse possível (ponto C). Mova os controles: com β maior, a elipse deitada toca a PC mais à esquerda, com recessão maior e inflação mais perto da meta.",
+      "interativo": "perda"
+    },
+    {
+      "id": "mr",
+      "titulo": "Da tangência à MR",
+      "p2006": "seção 3.3, pp. 144-148 (Figs. 5.3 a 5.6)",
+      "p2024": "seção 3.2.1 (p. 133)",
+      "texto": "Repetindo a escolha para cada curva de Phillips possível, os pontos de tangência ficam numa reta que passa pelo ponto de felicidade: a MR, $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$. A inclinação no plano (y, π) é $-1/(\\alpha\\beta)$. Com β maior (mais aversão à inflação) ou α maior (curva de Phillips mais inclinada, cada ponto de recessão rende mais desinflação), a MR fica mais plana e o banco central reage com mais força (Figs. 5.4 a 5.6).",
+      "site": [
+        {
+          "rotulo": "Choque inflacionário com β menor",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&b=0.5"
+        },
+        {
+          "rotulo": "com β maior",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&b=2"
+        },
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        }
+      ]
+    }
+  ],
+  "perda": {
+    "igual": "Com β = 1 as curvas de perda são círculos, e a MR tem inclinação -1/α: o banco central divide o ajuste entre produto e inflação na proporção da curva de Phillips.",
+    "maior": "Com β > 1, as elipses são deitadas: o banco central aceita um hiato de produto maior para reduzir a inflação. A tangência fica mais longe de y_e, e a MR fica mais plana.",
+    "menor": "Com β < 1, as elipses ficam em pé: o banco central pesa mais o produto. A tangência fica perto de y_e, com inflação mais longe da meta, e a MR fica mais inclinada."
+  },
+  "figuras": [
+    "Fig. 5.1 (p. 143): círculos e elipses de perda.",
+    "Fig. 5.2 (p. 144): elipses e curvas de Phillips.",
+    "Fig. 5.3 (p. 145): derivação da MR."
+  ],
+  "pegadinhas": [
+    "A MR passa pelo ponto de felicidade, e não pelo ponto de partida do choque.",
+    "Se só a inflação importa ($\\beta \\to \\infty$), as elipses viram uma reta horizontal na meta e a MR fica horizontal: a inflação volta à meta num só período, com a recessão que for preciso."
+  ]
+}

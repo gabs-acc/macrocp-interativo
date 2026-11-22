@@ -1,0 +1,65 @@
+{
+  "id": "vies",
+  "titulo": "Meta de produto acima do equilíbrio (viés inflacionário)",
+  "modelo": { "variacoes": { "desvioMeta": 2 }, "inicio": { "-": { "desvioMeta": 2 } } },
+  "refs": {
+    "cs2024": "seção 4.3.1 (pp. 174-176, crítica de Lucas); seção 4.3.2 (pp. 176-179, Fig. 4.6: meta de produto e viés inflacionário); seção 4.3.3 (pp. 179-182, como reduzir o viés: regras, delegação, reputação); seção 4.4.3 (pp. 190-194, crítica de Lucas e ancoragem)",
+    "cs2006": "cap. 5, seção 6 (pp. 160-168, Figs. 5.12 a 5.14: credibilidade, viés, inconsistência temporal e soluções)"
+  },
+  "comum": {
+    "etapas": {
+      "politica": "O viés vem de um problema de inconsistência temporal: anunciar $\\pi^T$ e depois explorar a curva de Phillips é tentador, mas o público antecipa a tentação, e a inflação de equilíbrio fica acima da meta sem ganho de produto. As soluções do livro são três (C&S 2006, seção 5.6.4; C&S 2024, seção 4.3.3): regra com compromisso; delegação a um banco central independente, com meta de produto igual a $y_e$ ou mais avesso à inflação (β maior); e reputação construída ao longo do tempo. A crítica de Lucas entra aqui: a forma como o público forma expectativas muda com a política, então um governo que tentasse explorar expectativas ancoradas acabaria por desancorá-las (C&S 2024, seções 4.3.1 e 4.4.3).\nCondição: $\\pi^{eq} - \\pi^T = (y^T - y_e)/(\\alpha\\beta)$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Governo com meta de produto acima do equilíbrio",
+      "gatilho": "o banco central, sob influência do governo, passa a perseguir um produto acima de $y_e$, por exemplo para reduzir o desemprego antes de uma eleição.",
+      "etapas": {
+        "partida": "A economia está em A: produto em $y_e$, inflação na meta e juro em $r_S$. O banco central minimiza $L = (y - y^T)^2 + \\beta(\\pi - \\pi^T)^2$ com $y^T = y_e$, e a MR passa por ($y_e$, $\\pi^T$).\nCondição: em A valem IS, PC e MR.",
+        "choque": "A meta de produto sobe para $y^T > y_e$, e a MR se desloca para a direita: ela passa a cortar a meta de inflação em $y^T$. No período 0, a economia ainda está em A: B coincide com A, mas agora A está à esquerda da MR.\n- y^T ↑ -> MR para a direita\nCondição: MR, $y - y^T = -\\alpha\\beta(\\pi - \\pi^T)$.",
+        "resposta": "Na PC($\\pi^E_1 = \\pi^T$), o melhor ponto para o banco central fica na nova MR, à direita de $y_e$: ele reduz o juro para buscar mais produto, aceitando inflação acima da meta.\n- MR à direita -> C com y_1 > y_e -> r_0 < r_S\nCondição: tangência da PC com a perda centrada em ($y^T$, $\\pi^T$).",
+        "periodo1": "No período 1, o produto sobe acima de $y_e$ e a inflação sobe: a economia chega a C. Os reajustes seguintes incorporam a inflação maior, a curva de Phillips sobe, e o banco central escolhe D, ainda à direita de $y_e$, mas com inflação mais alta.\n- y_1 > y_e -> π_1 > π^T -> PC sobe\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A curva de Phillips continua a subir enquanto o produto estiver acima de $y_e$. O ganho de produto encolhe e a inflação aumenta, até a economia chegar ao único ponto da nova MR sobre a curva de Phillips vertical de longo prazo, em $y_e$.\nCondição: no equilíbrio, $\\pi_t = \\pi_{t-1}$, logo $y = y_e$.",
+        "equilibrio": "Em Z, o produto voltou a $y_e$, o juro real a $r_S$, e a inflação ficou acima da meta: é o viés inflacionário. O governo termina com a mesma produção e mais inflação.\nCondição: $\\pi = \\pi^T + (y^T - y_e)/(\\alpha\\beta)$ (C&S 2024, Fig. 4.6)."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "=", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↑", "r": "↓" },
+        "final": { "y": "=", "pi": "↑", "r": "=" }
+      },
+      "naoMuda": ["O produto de equilíbrio e o juro real de equilíbrio.", "A meta de inflação anunciada, que deixa de ser cumprida."],
+      "intuicao": "Querer produto acima do equilíbrio é querer desemprego abaixo do que o mercado de trabalho sustenta sem acelerar a inflação. O ganho é passageiro; a inflação maior fica.",
+      "ressalvas": [
+        "Com expectativas racionais, o público antecipa o viés e a economia vai direto ao equilíbrio com inflação alta, sem o ganho temporário de produto (C&S 2006, seção 5.6.3).",
+        "Com expectativas totalmente ancoradas na meta (χ = 1), o governo conseguiria manter o produto acima de $y_e$; a crítica de Lucas diz que a ancoragem não sobreviveria a essa política."
+      ],
+      "pegadinhas": [
+        "O viés aumenta com $y^T - y_e$ e diminui com α e com β.",
+        "No equilíbrio com viés, o produto é $y_e$: o banco central não consegue o produto que deseja."
+      ]
+    },
+    "-": {
+      "nome": "Delegação a um banco central independente (fim do viés)",
+      "gatilho": "a política monetária passa a um banco central independente, com meta de produto igual a $y_e$, partindo do equilíbrio com viés.",
+      "etapas": {
+        "partida": "A economia está em A, o equilíbrio com viés: produto em $y_e$, juro em $r_S$ e inflação acima da meta, porque o banco central persegue $y^T > y_e$. É o ponto Z do sentido oposto deste choque.\nCondição: $\\pi = \\pi^T + (y^T - y_e)/(\\alpha\\beta)$ com $y = y_e$.",
+        "choque": "O ponto de partida é o equilíbrio com viés: produto em $y_e$ e inflação acima da meta. Com a delegação, a meta de produto passa a $y_e$ e a MR se desloca para a esquerda, passando por ($y_e$, $\\pi^T$). No período 0, a economia continua no ponto de partida: B coincide com A.\n- y^T = y_e -> MR para a esquerda\nCondição: MR, $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$.",
+        "resposta": "Na PC que passa pela inflação alta, o melhor ponto da nova MR tem produto abaixo de $y_e$: o banco central independente sobe o juro.\nCondição: tangência da PC com a perda centrada em ($y_e$, $\\pi^T$).",
+        "periodo1": "No período 1, o produto cai abaixo de $y_e$ e a inflação começa a cair: a economia chega a C.\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia desce pela nova MR até a meta.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Em Z, a inflação está na meta e o produto em $y_e$. Com expectativas adaptativas, a credibilidade nova não evita a recessão do caminho; com expectativas ancoradas, a desinflação sai mais barata.\nCondição: MR com $y^T = y_e$."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "=", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↓", "r": "↑" },
+        "final": { "y": "=", "pi": "↓", "r": "=" }
+      },
+      "naoMuda": ["O produto de equilíbrio e o juro real de equilíbrio."],
+      "intuicao": "Tirar a política monetária das mãos de quem quer produto acima do equilíbrio elimina o viés: a inflação de longo prazo volta à meta, sem perda permanente de produto.",
+      "ressalvas": ["Um banco central conservador, com β maior, também reduz o viés, mas não o elimina enquanto $y^T > y_e$ (C&S 2006, Fig. 5.14)."],
+      "pegadinhas": ["A independência resolve o viés, não a inércia: com expectativas adaptativas, a desinflação ainda custa produto."]
+    }
+  },
+  "espelho": "Os dois sentidos não são espelhos: o primeiro cria o viés a partir da meta; o segundo parte do equilíbrio com viés e o elimina por delegação."
+}

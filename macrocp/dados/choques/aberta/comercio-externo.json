@@ -1,0 +1,99 @@
+{
+  "id": "comercio-externo",
+  "familia": "mundo",
+  "titulo": "Choque externo de comércio (y*, σ, m_y)",
+  "modelo": { "variacoes": { "sy": 3 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "A'" }, "medio": "B", "longo": "Z'" },
+  "refs": {
+    "cs2006": "cap. 11, seção 4.1, pp. 394-396, Fig. 11.12 (choque negativo); cap. 11, checklist 3",
+    "cs2024": "seção 12.2.3, pp. 573-574, Fig. 12.10 (choque positivo; lá o ponto com comércio equilibrado na vertical de A se chama C) e Tabela 12.2"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 3 (diferença entre choque externo de comércio e choque de demanda) e checklist 6 (guerra no exterior)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU: comércio equilibrado e inflação constante.\nCondição: em A, $\\sigma(\\theta)y^* = \\theta m(\\theta)y$ e AD = ERU."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque externo de comércio positivo",
+      "gatilho": "o comércio mundial cresce (boom numa região importante, y* maior), o país ganha participação nas exportações mundiais (preferências que mudam a seu favor ou qualidade melhor dos seus produtos, σ maior), ou os residentes passam a importar menos para cada renda (m_y menor).",
+      "etapas": {
+        "diagnostico": "Para cada θ, as exportações líquidas ficam maiores. Isso desloca duas curvas para a direita (C&S 2006, p. 395; C&S 2024, p. 573):\n- a AD, porque a demanda pelos bens domésticos aumenta;\n- a BT, porque o comércio fica equilibrado com mais produto (mais importações) para cada θ.\nA BT se desloca mais que a AD, pelo mesmo motivo que a BT é mais plana: na altura de A, as duas novas curvas se cruzam na vertical de A, num ponto com θ menor. A ERU fica parada.\nCondição: σ, y* e m_y aparecem na AD e na BT; a ERU depende de WS e PS.",
+        "curto": {
+          "fixo": "No fixo, o produto sobe com θ parado, até C sobre a AD'. O comércio, que estava equilibrado, passa a ter superávit, porque a BT andou mais que a AD.\n- exportações líquidas ↑ -> y ↑ e emprego ↑\n- demanda por moeda ↑ -> reservas ↑\n- θ e salário real parados\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, a demanda maior aprecia o câmbio até o produto voltar a y_0 (A'). Como a apreciação anula exatamente o ganho de exportações líquidas, A' tem comércio equilibrado: AD' e BT' se cruzam ali (C&S 2006, p. 395).\n- exportações líquidas ↑ -> pressão sobre i -> e ↓ -> θ ↓\n- y fica em y_0; importados mais baratos -> salário real ↑\nCondição: LM com M dado e i = i* fixa y = y_0; com produto igual, o saldo também volta a zero."
+        },
+        "pressao": {
+          "fixo": "C está acima da ERU: mais emprego com o mesmo salário real. A inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "A' está abaixo da ERU: mesmo emprego e salário real maior. A inflação doméstica fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial e e fixo, θ cai e a economia desce pela AD' até B.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da mundial e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego maiores, θ menor (apreciação real), salário real maior e superávit comercial, porque B fica acima da BT' (C&S 2024, p. 574).\nComparado com um choque de demanda doméstico do mesmo tamanho, o B é o mesmo, mas o saldo tem sinal oposto: aqui a BT andou, e mais que a AD.\nCondição: B resolve AD' = ERU; a PS só mudou por θ (regra 3); B acima da BT' (regra 4).",
+        "longo": "O superávit eleva a riqueza externa e desloca a AD para a direita, até Z', a interseção da ERU com a BT'. Como a BT mudou, o equilíbrio de longo prazo mudou de verdade: produto maior e θ menor que em A (regra 5).\nCondição: regra 5; Z' = ERU e BT'.",
+        "politica": "O choque é favorável. Se o governo quiser evitar o acúmulo de superávit, pode expandir a demanda doméstica; ao contrário do choque de demanda doméstico, aqui a expansão fiscal leva a economia para mais perto do equilíbrio externo."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "=", "saldo": "superávit" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑", "saldo": "zero" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A ERU.", "A inflação de médio prazo."],
+      "intuicao": "Para cada θ, o mundo compra mais do país. Isso eleva a demanda, como um choque de demanda, e também melhora a posição externa, porque o equilíbrio comercial agora comporta mais produto. Por isso o novo médio prazo tem superávit, e o longo prazo também melhora.",
+      "ressalvas": [
+        "[[flexivel|A' tem comércio equilibrado exatamente porque a apreciação anula o ganho de exportações líquidas com o produto parado (C&S 2006, p. 395).]][[fixo|Em C o saldo já fica superavitário, porque a BT andou mais que a AD e θ ficou parado.]]",
+        "Se o choque vier de preços de matérias-primas, a ERU também se desloca: veja o choque do petróleo."
+      ],
+      "pegadinhas": [
+        "AD e BT andam no mesmo sentido, e a BT anda mais.",
+        "Mesmo B de um choque de demanda, saldo oposto: aqui superávit, lá déficit.",
+        "Só o choque externo muda Z; o choque de demanda doméstico deixa Z no lugar."
+      ]
+    },
+    "-": {
+      "nome": "Choque externo de comércio negativo",
+      "gatilho": "o comércio mundial encolhe (recessão numa região importante, y* menor), o país perde participação nas exportações mundiais (preferências que mudam contra seus produtos ou qualidade pior, σ menor), ou os residentes passam a importar mais para cada renda (m_y maior).",
+      "etapas": {
+        "diagnostico": "Para cada θ, as exportações líquidas ficam menores. Isso desloca AD e BT para a esquerda, a BT mais que a AD: AD' e BT' se cruzam na vertical de A, num ponto com θ maior, A' (C&S 2006, p. 395, Fig. 11.12). A ERU fica parada.\nCondição: σ, y* e m_y aparecem na AD e na BT.",
+        "curto": {
+          "fixo": "No fixo, produto e emprego caem com θ parado, até C sobre a AD'. O comércio passa a ter déficit (C&S 2006, p. 396).\n- exportações líquidas ↓ -> y ↓ e emprego ↓\n- demanda por moeda ↓ -> reservas ↓\n- θ e salário real parados\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, o câmbio se deprecia até o produto voltar a y_0, em A'. A depreciação anula a queda das exportações líquidas, então A' tem comércio equilibrado.\n- exportações líquidas ↓ -> i tende a cair -> e ↑ -> θ ↑\n- y fica em y_0; importados mais caros -> salário real ↓\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C está abaixo da ERU: menos emprego com o mesmo salário real. A inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "A' está acima da ERU: a depreciação cortou o salário real com o mesmo emprego. Os salários sobem mais que o esperado e a inflação doméstica passa da meta: a flexibilidade do câmbio reduz a perda de produto, ao custo de uma rodada de inflação (C&S 2006, p. 396).\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial e e fixo, θ sobe e a economia sobe pela AD' até B.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: desemprego maior, salário real menor, custo real dos importados maior (θ maior) e déficit comercial (C&S 2006, p. 396). A intuição do livro: o choque deprime a atividade pela demanda; com desemprego maior, a WS comporta salário real menor, a PS precisa acompanhar, e isso corresponde a importados mais caros.\nCondição: B resolve AD' = ERU; B abaixo da BT' (regra 4).",
+        "longo": "O déficit reduz a riqueza externa e desloca a AD para a esquerda, até Z', a interseção da ERU com a BT': produto ainda menor e θ ainda maior. O equilíbrio de longo prazo mudou (C&S 2006, p. 396; regra 5).\nCondição: regra 5; Z' = ERU e BT'.",
+        "politica": "Expandir a demanda leva o produto para mais perto do inicial, mas aprofunda o déficit, porque a BT andou. A resposta adequada é outra: ajuste de oferta que desloque a ERU para a direita, com depreciação como transição. Esse é o contraste com o choque de demanda puro, em que a expansão fiscal reduziria o superávit."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "=", "saldo": "déficit" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓", "saldo": "zero" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "acima" }
+      },
+      "naoMuda": ["A ERU.", "O produto mundial y*, quando o choque é de participação (σ): o país é pequeno.", "A inflação de médio prazo."],
+      "intuicao": "Para cada θ, o mundo compra menos do país. A demanda cai, como num choque de demanda, e a posição externa piora, porque o equilíbrio comercial agora exige menos produto ou mais competitividade. Daí o déficit em B e o longo prazo pior.",
+      "ressalvas": [
+        "Uma perda de participação no comércio mundial (σ menor) com y* parado (país pequeno) é este choque: produto doméstico menor no médio prazo e saldo comercial pior em B.",
+        "Se o choque vier de preços de matérias-primas, a ERU também se desloca: veja o choque do petróleo."
+      ],
+      "pegadinhas": [
+        "Pontos C e B têm superávit num choque de demanda puro e déficit num choque externo de comércio (C&S 2006, p. 396).",
+        "Expansão fiscal contra um choque externo de comércio piora o déficit."
+      ]
+    }
+  },
+  "espelho": "No modelo, o choque negativo é o espelho exato do positivo. O livro usa o negativo como exemplo (Fig. 11.12); a C&S 2024 usa o positivo (Fig. 12.10)."
+}

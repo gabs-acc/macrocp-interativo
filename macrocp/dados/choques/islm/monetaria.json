@@ -1,0 +1,117 @@
+{
+  "id": "monetaria",
+  "titulo": "Política monetária",
+  "modelo": {
+    "moeda": {
+      "variacoes": {
+        "M": 5
+      }
+    },
+    "juro": {
+      "variacoes": {
+        "ibar": -1
+      }
+    }
+  },
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, no cruzamento da IS com a [[moeda|LM: o mercado de bens e o mercado monetário estão em equilíbrio com a quantidade de moeda fixada pelo banco central]][[juro|reta do juro fixado pelo banco central: ele oferta a moeda que o público demandar nesse juro]]. Os preços estão dados e a inflação esperada é zero, então o juro real é igual ao nominal.\nCondição: IS, $Y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r)$, e [[moeda|LM, $M/P = l_y Y - l_i i$]][[juro|$i = \\bar i$]].",
+      "politica": "Com o banco central fixando a moeda, choques de demanda mexem no juro e são amortecidos pelo crowding out, e choques monetários mexem no produto. Com o banco central fixando o juro, os choques de demanda passam inteiros para o produto, pelo multiplicador, e os choques de demanda por moeda somem: a moeda se ajusta. É por isso que os bancos centrais modernos fixam o juro e o ajustam conforme a economia (C&S 2006, cap. 3, seção 3.1; C&S 2024, cap. 3).\nCondição: compare os dois regimes na tabela acima."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expansão monetária",
+      "gatilho": "[[moeda|o banco central compra títulos e aumenta a oferta de moeda.]][[juro|o banco central reduz o juro que fixa.]]",
+      "etapas": {
+        "diagnostico": "[[moeda|A LM se desloca para a direita (para baixo): para cada renda, o mercado monetário equilibra com juro menor.]][[juro|A reta do juro desce.]] A IS fica parada.\nCondição: [[moeda|$M/P = l_y Y - l_i i$ com M maior.]][[juro|$i = \\bar i$ menor.]]",
+        "impacto": {
+          "moeda": "O mercado monetário se ajusta na hora: com o produto ainda parado, o juro cai até B, onde a nova LM corta a renda antiga. É o movimento rápido da Fig. 2.5 de 2006.\n- M ↑ -> excesso de oferta de moeda -> compra de títulos -> i ↓\nCondição: B sobre a LM' com $Y = Y_0$.",
+          "juro": "O juro cai na hora para o novo valor fixado: B fica na nova reta, com o produto antigo.\nCondição: $i = \\bar i'$."
+        },
+        "ajuste": {
+          "moeda": "O juro menor estimula o investimento, e o produto sobe pelo multiplicador ao longo da LM'. Com mais renda, a demanda por moeda sobe, e o juro se recupera em parte.\n- i ↓ -> investimento ↑ -> Y ↑ -> i sobe um pouco ao longo da LM'\nCondição: ajuste ao longo da LM'.",
+          "juro": "O juro menor estimula o investimento, e o produto sobe pelo multiplicador; a moeda sobe para atender a demanda maior.\n- i ↓ -> investimento ↑ -> Y ↑ -> M ↑\nCondição: $\\Delta Y = k\\,a\\,|\\Delta i|$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto é maior e o juro menor que em A, embora acima de B.\nCondição: cruzamento da IS com a LM'.",
+          "juro": "Em Z, o produto é maior, o juro é o novo juro fixado e a moeda subiu.\nCondição: cruzamento da IS com $i = \\bar i'$."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "↓",
+          "M": "↑",
+          "C": "↑",
+          "I": "↑"
+        },
+        "juro": {
+          "Y": "↑",
+          "i": "↓",
+          "M": "↑",
+          "C": "↑",
+          "I": "↑"
+        }
+      },
+      "naoMuda": [
+        "A IS."
+      ],
+      "intuicao": "A política monetária age pelo investimento: juro menor, mais investimento, mais produto.",
+      "ressalvas": [
+        "Com o juro em zero, a expansão da moeda deixa de baixar o juro: veja a armadilha da liquidez."
+      ],
+      "pegadinhas": [
+        "[[moeda|O juro cai mais no impacto (B) do que no fim (Z): o produto maior devolve parte da queda.]][[juro|Com o juro fixado, a moeda é consequência da política, e não o instrumento.]]"
+      ]
+    },
+    "-": {
+      "nome": "Contração monetária",
+      "gatilho": "[[moeda|o banco central vende títulos e reduz a oferta de moeda.]][[juro|o banco central eleva o juro que fixa.]]",
+      "etapas": {
+        "diagnostico": "[[moeda|A LM se desloca para a esquerda (para cima).]][[juro|A reta do juro sobe.]] A IS fica parada.\nCondição: [[moeda|M menor.]][[juro|$\\bar i$ maior.]]",
+        "impacto": {
+          "moeda": "Com o produto parado, o juro sobe na hora até B, sobre a nova LM.\nCondição: B sobre a LM' com $Y = Y_0$.",
+          "juro": "O juro sobe na hora para o novo valor.\nCondição: $i = \\bar i'$."
+        },
+        "ajuste": {
+          "moeda": "O juro maior reduz o investimento e o produto cai ao longo da LM'; o juro recua em parte.\nCondição: ajuste ao longo da LM'.",
+          "juro": "O juro maior reduz o investimento e o produto cai pelo multiplicador; a moeda cai.\nCondição: $\\Delta Y = -k\\,a\\,\\Delta i$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto é menor e o juro maior que em A.\nCondição: cruzamento da IS com a LM'.",
+          "juro": "Em Z, o produto é menor, o juro é o novo juro fixado e a moeda caiu.\nCondição: cruzamento da IS com $i = \\bar i'$."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↑",
+          "M": "↓",
+          "C": "↓",
+          "I": "↓"
+        },
+        "juro": {
+          "Y": "↓",
+          "i": "↑",
+          "M": "↓",
+          "C": "↓",
+          "I": "↓"
+        }
+      },
+      "naoMuda": [
+        "A IS."
+      ],
+      "intuicao": "Juro maior, menos investimento, menos produto.",
+      "ressalvas": [],
+      "pegadinhas": [
+        "[[moeda|O juro sobe mais no impacto do que no fim.]][[juro|A moeda cai como consequência da alta do juro.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

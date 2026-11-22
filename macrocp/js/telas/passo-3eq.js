@@ -1,0 +1,348 @@
+// Passo a passo do modelo de 3 equações (IS-PC-MR) da economia fechada, com banco central que segue meta de inflação.
+
+import { md, escapar } from '../texto.js';
+import { resolver3eq, coeficienteRegra } from '../modelo.js';
+import { figuraISPCMR, figuraSerie3eq, figuraWSPSfechada, visibilidade3eq, horizonte3eq } from '../figuras-fechada.js';
+import { adaptar } from './passo.js';
+import { gravarRota } from '../rota.js';
+
+export const ETAPAS_3EQ = [
+  { id: 'partida', titulo: 'Ponto de partida' },
+  { id: 'choque', titulo: 'Choque (período 0)' },
+  { id: 'resposta', titulo: 'Resposta do banco central' },
+  { id: 'periodo1', titulo: 'Período 1' },
+  { id: 'ajuste', titulo: 'Ajuste ao longo da MR' },
+  { id: 'equilibrio', titulo: 'Novo equilíbrio' },
+  { id: 'politica', titulo: 'Política e variações' },
+];
+
+const ROT = ['B', 'C', 'D', 'E', 'F'];
+const perto = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
+/** Número no formato do site, sem casas quando é inteiro. */
+const f = (x, casas = 2) => {
+  let s = (Math.round(x * 10 ** casas) / 10 ** casas).toFixed(casas);
+  if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  if (s === '-0') s = '0';
+  return s.replace('.', ',');
+};
+/** Número para dentro de $...$. */
+const N = (x, casas) => f(x, casas).replace(/,/g, '{,}');
+const seta = (s) => (s === '↑' ? '↑' : s === '↓' ? '↓' : '=');
+
+/** Opções que os textos podem testar com [[...|...]]. */
+export function condicoes3eq(c) {
+  const s = new Set();
+  if (!c) return s;
+  s.add(c.opcoes.defasagem ? 'com-defasagem' : 'sem-defasagem');
+  s.add(c.opcoes.politica === 'juro-fixo' ? 'juro-fixo' : 'mr');
+  s.add(c.p1.chi >= 1 ? 'ancoradas' : c.p1.chi > 0 ? 'parciais' : 'adaptativas');
+  s.add(c.p1.beta > 1 ? 'beta-alto' : c.p1.beta < 1 ? 'beta-baixo' : 'beta-1');
+  s.add(c.armadilha ? 'armadilha' : 'sem-armadilha');
+  s.add(c.opcoes.resgateFiscal ? 'resgate' : 'sem-resgate');
+  s.add(c.opcoes.zlb ? 'com-piso' : 'sem-piso');
+  s.add(c.opcoes.percepcao === 'nao-percebe' ? 'nao-percebe' : 'percebe');
+  return s;
+}
+
+/** Texto de uma etapa. Os casos sem defasagem e sem banco central estabilizador são gerados a partir do modelo quando o arquivo de dados não traz texto próprio. */
+export function textoEtapa3eq(def, sinal, etapa, cond, c) {
+  const v = def.sinais?.[sinal]?.etapas?.[etapa] ?? def.comum?.etapas?.[etapa];
+  let t = typeof v === 'string' ? v : '';
+  const meio = ['choque', 'resposta', 'periodo1', 'ajuste'].includes(etapa);
+  if (cond.has('nao-percebe') && ['resposta', 'periodo1', 'ajuste', 'equilibrio'].includes(etapa) && !t.includes('[[nao-percebe') && !cond.has('juro-fixo')) t = textoNaoPercebe(etapa, c);
+  else if (meio && cond.has('juro-fixo') && !t.includes('[[juro-fixo')) t = textoJuroFixo(etapa, c);
+  else if (meio && cond.has('sem-defasagem') && !t.includes('[[sem-defasagem')) t = textoSemDefasagem(etapa, c);
+  return adaptar(t, cond);
+}
+
+function textoJuroFixo(etapa, c) {
+  const { B, C } = c;
+  if (etapa === 'choque') return `No período 0, o choque leva a economia de A para B: $y_0 = ${N(B.y)}$ e $\\pi_0 = ${N(B.pi)}$.\nCondição: IS e PC do período 0.`;
+  if (etapa === 'resposta') return `Sem um banco central que estabilize a economia, o juro real fica em $r_S = ${N(c.p0.rS)}$, o valor anterior ao choque. Nada empurra a economia para a MR (C&S 2024, seção 2.3.1).\nCondição: $r_t = r_S$ em todos os períodos.`;
+  if (etapa === 'periodo1') return `No período 1, a economia está em C: $y_1 = ${N(C.y)}$ e $\\pi_1 = ${N(C.pi)}$. ${Math.abs(C.y - c.p1.ye) > 1e-6 ? `Como o produto continua ${C.y > c.p1.ye ? 'acima' : 'abaixo'} de $y_e$, os salários são reajustados ${C.y > c.p1.ye ? 'acima' : 'abaixo'} da inflação passada e a inflação ${C.y > c.p1.ye ? 'sobe' : 'cai'} de novo.` : 'O produto voltou a $y_e$, e a inflação fica parada no nível em que estiver: com expectativas adaptativas, ela só volta à meta se alguém a trouxer de volta.'}\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.`;
+  return `${c.converge ? 'A economia volta ao equilíbrio sem ação do banco central, porque o choque se desfaz sozinho.' : 'A inflação não para de mudar: a cada período, o hiato de barganha soma mais um degrau à inflação herdada. Este é o motivo para delegar a estabilização a um banco central com meta de inflação.'}\nCondição: sem regra monetária, o juro não reage à inflação.`;
+}
+
+function textoNaoPercebe(etapa, c) {
+  const { p0, p1, C, Z } = c;
+  const subiu = p1.ye > p0.ye;
+  if (etapa === 'resposta') return `O banco central não percebe que $y_e$ mudou: continua usando a MR do equilíbrio antigo e prevê a curva de Phillips como se ela ainda cortasse a inflação esperada em $y_e = ${N(p0.ye)}$. Nessa conta errada, escolhe o ponto C da MR antiga e fixa o juro.\nCondição: MR e previsão com o $y_e$ antigo (C&S 2006, seção 11.7.1).`;
+  if (etapa === 'periodo1') return `No período 1, a economia chega a C: $y_1 = ${N(C.y)}$, $\\pi_1 = ${N(C.pi)}$. A inflação sai ${subiu ? 'abaixo' : 'acima'} da prevista, porque a curva de Phillips verdadeira corta a inflação esperada em $y_e' = ${N(p1.ye)}$, e não em $y_e$.\nCondição: erro de previsão $= \\alpha(y_e' - y_e) = ${N(p1.alpha * (p1.ye - p0.ye))}$ por período.`;
+  if (etapa === 'ajuste') return `A cada período, o banco central volta a errar a previsão no mesmo sentido. O produto converge para o novo $y_e'$, que é o que o mercado de trabalho sustenta com inflação estável, mas a inflação converge para um valor ${subiu ? 'abaixo' : 'acima'} da meta.\nCondição: com o $y_e$ errado, a MR do banco central passa pelo ponto errado.`;
+  return `Em Z, o produto é $y_e' = ${N(Z.y)}$, mas a inflação fica em ${f(Z.pi)}%, ${subiu ? 'abaixo' : 'acima'} da meta de ${f(p1.piT)}%: o banco central persegue o equilíbrio antigo. Os dados mostram o erro: no período 0, com o produto ainda em $y_e$, a inflação ${subiu ? 'caiu' : 'subiu'} em relação à anterior, e a distância entre as duas curvas de Phillips revela o novo $y_e$. O livro conclui que, sem erros de medida, o banco central consegue inferir $y_e'$ e se comportar como se conhecesse o modelo (C&S 2006, seção 11.7.1).\nCondição: $y_e' - y_e = -(\\pi_0 - \\pi_{-1})/\\alpha$ quando $y_0 = y_e$.`;
+}
+
+function textoSemDefasagem(etapa, c) {
+  const { B, C } = c;
+  if (etapa === 'choque') return `Sem defasagem, o juro de hoje afeta o produto de hoje. O banco central vê o choque e reage no mesmo período: escolhe o ponto da MR sobre a curva de Phillips do período 0 e fixa $r_0 = ${N(B.r)}$. A economia vai de A para B: $y_0 = ${N(B.y)}$ e $\\pi_0 = ${N(B.pi)}$.\nCondição: IS sem defasagem, $y_t = A - a\\,r_t$ (C&S 2024, seção 3.3.2).`;
+  if (etapa === 'resposta') return perto(B.y, c.p1.ye) && perto(B.pi, c.Z.pi) ? 'O banco central compensou o choque por inteiro já no período 0: ele não precisa de uma trajetória de ajuste.\nCondição: com a IS deslocada e sem defasagem, basta mudar o juro para o novo $r_S$.' : `B já está sobre a MR. Daí em diante, a cada período o banco central escolhe o ponto da MR sobre a curva de Phillips do período e ajusta o juro na hora.\nCondição: MR, $y_t - y_e = -\\alpha\\beta(\\pi_t - \\pi^T)$.`;
+  if (etapa === 'periodo1') return `No período 1, a curva de Phillips é a da inflação de B, e a economia vai a C, também sobre a MR: $y_1 = ${N(C.y)}$, $\\pi_1 = ${N(C.pi)}$.\nCondição: PC($\\pi^E_1 = \\pi_0$) e MR.`;
+  return 'A economia desce pela MR até Z, sem o período de espera que a defasagem impõe.\nCondição: sem defasagem, o banco central chega à MR um período antes.';
+}
+
+function fatos3eq(etapa, c) {
+  const L = [];
+  const { p0, p1, A, B, C, Z } = c;
+  const pts = c.caminho;
+  const k = coeficienteRegra(p1);
+  if (etapa === 'partida') {
+    if (perto(A.pi, p0.piT)) L.push(`A: $y = y_e = ${N(A.y)}$, $\\pi = \\pi^T = ${N(A.pi)}$, $r = r_S = ${N(A.r)}$ e $i = r_S + \\pi^T = ${N(A.r + p0.piT)}$.`);
+    else L.push(`A: $y = y_e = ${N(A.y)}$, $r = r_S = ${N(A.r)}$ e $\\pi = ${N(A.pi)}$, acima da meta $\\pi^T = ${N(p0.piT)}$ (equilíbrio com viés).`);
+    L.push(`IS: $y = A - a\\,r$, com $A = ${N(p0.A)}$ e $a = ${N(p0.a)}$, logo $r_S = (A - y_e)/a = (${N(p0.A)} - ${N(p0.ye)})/${N(p0.a)} = ${N(p0.rS)}$.`);
+    L.push(`MR: $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$, com $\\alpha = ${N(p1.alpha)}$ e $\\beta = ${N(p1.beta)}$. Expectativas: $\\pi^E_t = \\chi\\pi^T + (1 - \\chi)\\pi_{t-1}$, com $\\chi = ${N(p1.chi)}$.`);
+  } else if (etapa === 'choque') {
+    if (!perto(p0.A, p1.A)) L.push(`A IS se desloca para a ${p1.A > p0.A ? 'direita' : 'esquerda'}: $A$ passa de ${f(p0.A)} para ${f(p1.A)}${c.opcoes.temporario ? ', só no período 0' : ', de forma permanente'}.`);
+    if (pts[0] && Math.abs(pts[0].eps) > 1e-9) L.push(`A curva de Phillips do período 0 sobe ${f(pts[0].eps)} ponto${Math.abs(pts[0].eps) === 1 ? '' : 's'}: $\\varepsilon_0 = ${N(pts[0].eps)}$.`);
+    if (!perto(p0.ye, p1.ye)) L.push(`O equilíbrio do mercado de trabalho muda: $y_e$ passa de ${f(p0.ye)} para ${f(p1.ye)}, e a PC e a MR passam a cortar o eixo do produto em $y_e' = ${N(p1.ye)}$.`);
+    if (!perto(p0.piT, p1.piT)) L.push(`A meta passa de ${f(p0.piT)}% para ${f(p1.piT)}%: a MR se desloca ${p1.piT < p0.piT ? 'para baixo' : 'para cima'}.`);
+    if (!perto(p0.yT, p1.yT)) L.push(`A meta de produto passa a ser $y^T = ${N(p1.yT)}$, acima de $y_e = ${N(p1.ye)}$: a MR se desloca para a direita.`);
+    if (c.opcoes.defasagem) L.push(`B (período 0): $y_0 = A - a\\,r_S = ${N(pts[0].A)} - ${N(p1.a)} \\times ${N(pts[0].rAnterior)} = ${N(B.y)}$ e $\\pi_0 = \\pi^E_0 + \\alpha(y_0 - y_e)${Math.abs(pts[0].eps) > 1e-9 ? ' + \\varepsilon_0' : ''} = ${N(B.pi)}$.`);
+    else L.push(`B (período 0): $r_0 = ${N(B.r)}$, $y_0 = ${N(B.y)}$, $\\pi_0 = ${N(B.pi)}$.`);
+  } else if (etapa === 'resposta') {
+    const q = pts[0];
+    const piE1 = pts[1]?.piE;
+    if (c.opcoes.politica === 'juro-fixo') L.push(`Juro real mantido em $r_S = ${N(p0.rS)}$.`);
+    else if (c.opcoes.defasagem) {
+      L.push(`Curva de Phillips que o banco central espera para o período 1: $\\pi^E_1 = \\chi\\pi^T + (1 - \\chi)\\pi_0 = ${N(piE1)}$.`);
+      L.push(`Ponto C escolhido na MR: $y_1 - y_e = -\\dfrac{\\alpha\\beta(\\pi^E_1 - \\pi^T)}{1 + \\alpha^2\\beta}${perto(p1.yT, p1.ye) ? '' : ' + \\dfrac{y^T - y_e}{1 + \\alpha^2\\beta}'} = ${N(C.y - p1.ye)}$, logo $y_1 = ${N(C.y)}$ e $\\pi_1 = ${N(C.pi)}$.`);
+      L.push(`Juro pela IS do período 1: $r_0 = (A_1 - y_1)/a = (${N(pts[1].A - (pts[1].fiscal ?? 0))}${pts[1].fiscal ? ` + ${N(pts[1].fiscal)}` : ''} - ${N(C.y)})/${N(p1.a)} = ${N(q.r)}$; juro nominal $i_0 = r_0 + \\pi^E_1 = ${N(q.i)}$.`);
+      if (q.noPiso) L.push(`O juro nominal bateria abaixo de zero: o banco central para no piso, $r_0 = -\\pi^E_1 = ${N(q.r)}$, e não alcança a MR.`);
+      if (pts[1]?.fiscal > 1e-9) L.push(`A política fiscal desloca a IS do período 1 em ${f(pts[1].fiscal)}, o que permite chegar à MR com o juro no piso.`);
+      if (!c.opcoes.temporario && perto(p0.A, p1.A) && perto(p0.ye, p1.ye) && perto(p0.yT, p1.yT) && !q.noPiso && perto(p0.piT, p1.piT)) L.push(`Regra de juros: $r_0 - r_S = \\dfrac{\\alpha\\beta(1 - \\chi)}{a(1 + \\alpha^2\\beta)}(\\pi_0 - \\pi^T) = ${N(k, 3)} \\times ${N(B.pi - p1.piT)} = ${N(q.r - p1.rS)}$.`);
+    } else L.push(`Sem defasagem, o juro já reagiu no período 0: $r_0 = ${N(q.r)}$.`);
+  } else if (etapa === 'periodo1') {
+    L.push(`C (período 1): $y_1 = A - a\\,r_0 = ${N(C.y)}$, $\\pi_1 = ${N(C.pi)}$; ${c.opcoes.politica === 'juro-fixo' ? `o juro continua em ${f(C.r)}.` : `o banco central fixa $r_1 = ${N(C.r)}$ para chegar a D.`}`);
+    if (pts[2]) L.push(`D (período 2): $y_2 = ${N(pts[2].y)}$, $\\pi_2 = ${N(pts[2].pi)}$.`);
+  } else if (etapa === 'ajuste') {
+    if (c.converge) {
+      const h = horizonte3eq(c);
+      const fator = (1 - p1.chi) / (1 + p1.alpha * p1.alpha * p1.beta);
+      L.push(`A distância da inflação à meta cai pela fração $\\dfrac{1 - \\chi}{1 + \\alpha^2\\beta} = ${N(fator, 3)}$ a cada período; a economia fica perto de Z em cerca de ${h} períodos.`);
+    } else if (c.armadilha) L.push(`Inflação nos primeiros períodos: ${pts.slice(0, 5).map((q) => f(q.pi)).join('; ')}. O juro real mínimo, $-\\pi^E$, sobe a cada período: a deflação aumenta e o produto cai.`);
+    else L.push(`Inflação nos primeiros períodos: ${pts.slice(0, 5).map((q) => f(q.pi)).join('; ')}.`);
+  } else if (etapa === 'equilibrio') {
+    const T = c.tabela.final;
+    if (c.converge) L.push(`Z: $y = ${N(Z.y)}$ (${seta(T.y)}), $\\pi = ${N(Z.pi)}$ (${seta(T.pi)}), $r = ${N(Z.r)}$ (${seta(T.r)}), $i = ${N(Z.i)}$.`);
+    else L.push('A economia não chega a um novo equilíbrio com essas opções.');
+    if (!perto(p0.ye, p1.ye)) L.push(`Mercado de trabalho: emprego de equilíbrio ${seta(T.N)} (${f(c.trabalho.antes.N, 1)} para ${f(c.trabalho.depois.N, 1)}) e salário real ${seta(T.w)} (${f(c.trabalho.antes.wPS, 3)} para ${f(c.trabalho.depois.wPS, 3)}), lido na PS.`);
+    if (c.sacrificio) L.push(`Razão de sacrifício: perda acumulada de produto ${f(c.sacrificio.perda)} dividida pela queda de ${f(p0.piT - p1.piT)} ponto${Math.abs(p0.piT - p1.piT) === 1 ? '' : 's'} na inflação = ${f(c.sacrificio.razao)}. Com a PC linear, vale $1/\\alpha$, qualquer que seja β.`);
+    if (!perto(p1.yT, p1.ye)) L.push(`Viés inflacionário: $\\pi = \\pi^T + \\dfrac{y^T - y_e}{\\alpha\\beta} = ${N(p1.piT)} + \\dfrac{${N(p1.yT - p1.ye)}}{${N(p1.alpha)} \\times ${N(p1.beta)}} = ${N(Z.pi)}$.`);
+  }
+  return L;
+}
+
+const LINHAS = [
+  ['y', 'Produto (y)'],
+  ['pi', 'Inflação (π)'],
+  ['r', 'Juro real (r)'],
+];
+
+export function tabela3eq(c) {
+  const T = c.tabela;
+  const linhas = LINHAS.map(([k, nome]) => `<tr><th scope="row">${escapar(nome)}</th><td class="seta">${T.impacto[k]}</td><td class="seta">${T.seguinte[k]}</td><td class="seta">${c.converge ? T.final[k] : 'n/a'}</td></tr>`);
+  if (!perto(c.p0.ye, c.p1.ye)) {
+    linhas.push(`<tr><th scope="row">Emprego de equilíbrio (N_e)</th><td class="seta">=</td><td class="seta">=</td><td class="seta">${T.final.N}</td></tr>`);
+    linhas.push(`<tr><th scope="row">Salário real (na PS)</th><td class="seta">=</td><td class="seta">=</td><td class="seta">${T.final.w}</td></tr>`);
+  }
+  return `<div class="tabela-rolagem"><table>
+    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Período 0: B contra A; período 1: C contra A; novo equilíbrio: Z contra A. O juro real de cada período é o que o banco central fixa nele. Os sinais vêm do modelo.</caption>
+    <thead><tr><th>Variável</th><th>Período 0 (B)</th><th>Período 1 (C)</th><th>Novo equilíbrio (Z)</th></tr></thead>
+    <tbody>${linhas.join('')}</tbody></table></div>`;
+}
+
+/** Tabela de variações: preferências do banco central, ancoragem e defasagem. */
+function variacoes(def, sinal, base) {
+  const casos = [
+    ['Caso escolhido', {}],
+    ['Banco central menos avesso à inflação (β = 0,5)', { beta: 0.5 }],
+    ['Banco central mais avesso à inflação (β = 2)', { beta: 2 }],
+    ['Expectativas parcialmente ancoradas (χ = 0,5)', { chi: 0.5 }],
+    ['Expectativas ancoradas na meta (χ = 1)', { chi: 1 }],
+    ['Sem defasagem do juro', { defasagem: false }],
+  ];
+  const linhas = casos.map(([nome, o]) => {
+    const c = resolver3eq(def, sinal, { ...base, ...o });
+    const q0 = c.caminho[0];
+    const q1 = c.caminho[1];
+    return `<tr><th scope="row">${escapar(nome)}</th><td>${f(q0.r)}</td><td>${f(q1.y)}</td><td>${f(q1.pi)}</td><td>${c.converge ? horizonte3eq(c) : 'não converge'}</td></tr>`;
+  });
+  return `<div class="tabela-rolagem"><table>
+    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Calculado pelo modelo. β: peso da inflação na perda (C&S 2006, seção 5.3.3). χ: ancoragem (C&S 2024, seção 4.4.1). Defasagem: C&S 2024, seção 3.3.2.</caption>
+    <thead><tr><th>Variação</th><th>r_0</th><th>y_1</th><th>π_1</th><th>Períodos até Z</th></tr></thead>
+    <tbody>${linhas.join('')}</tbody></table></div>`;
+}
+
+function lista(itens) {
+  if (!itens || !itens.length) return '';
+  return `<ul class="lista-compacta">${itens.map((i) => `<li>${md(i).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
+}
+
+function opcoesSelect(dados) {
+  return dados.indice3eq.grupos
+    .map((g) => `<optgroup label="${escapar(g.nome)}">${g.choques
+      .flatMap((id) => {
+        const d = dados.choques3eq.get(id);
+        return d ? ['+', '-'].filter((s) => d.sinais?.[s]).map((s) => `<option value="${id}|${s}">${escapar(d.sinais[s].nome)}</option>`) : [];
+      })
+      .join('')}</optgroup>`)
+    .join('');
+}
+
+const segmento = (nome, rotuloGrupo, opcoes) => `<div class="controle"><span class="rotulo" id="rot-${nome}">${escapar(rotuloGrupo)}</span><div class="segmentado" role="group" aria-labelledby="rot-${nome}">${opcoes.map(([v, t]) => `<button type="button" data-${nome}="${v}">${escapar(t)}</button>`).join('')}</div></div>`;
+
+export async function render(main, params, dados, cabecalho) {
+  const primeiro = dados.indice3eq.grupos[0].choques[0];
+  const lerNum = (k, padrao, validos) => (validos.includes(params.get(k)) ? parseFloat(params.get(k)) : padrao);
+  const estado = {
+    id: dados.choques3eq.has(params.get('c')) ? params.get('c') : primeiro,
+    sinal: params.get('s') === 'neg' ? '-' : '+',
+    etapa: Math.min(Math.max(parseInt(params.get('e') ?? '0', 10) || 0, 0), ETAPAS_3EQ.length - 1),
+    beta: lerNum('b', 1, ['0.5', '1', '2']),
+    chi: lerNum('x', 0, ['0', '0.5', '1']),
+    defasagem: params.get('d') !== '0',
+    politica: params.get('p') === 'juro-fixo' ? 'juro-fixo' : 'mr',
+    resgate: params.get('f') === '1',
+    zlb: params.get('z') !== '0',
+    percepcao: params.get('v') === 'n' ? 'nao-percebe' : 'percebe',
+  };
+  main.innerHTML = `
+    ${cabecalho}
+    <div class="controles">
+      <div class="controle"><label for="sel-choque">Choque ou política</label><select id="sel-choque">${opcoesSelect(dados)}</select></div>
+      ${segmento('beta', 'Banco central (β)', [['0.5', 'Menos avesso à inflação'], ['1', 'β = 1'], ['2', 'Mais avesso à inflação']])}
+      ${segmento('chi', 'Expectativas (χ)', [['0', 'Adaptativas'], ['0.5', 'Parciais'], ['1', 'Ancoradas']])}
+      ${segmento('defasagem', 'Efeito do juro', [['1', 'Com defasagem'], ['0', 'Sem defasagem']])}
+      ${segmento('politica', 'Política', [['mr', 'Banco central com MR'], ['juro-fixo', 'Juro real fixo']])}
+      <div class="controle" id="controles-extra"></div>
+    </div>
+    <div id="aviso-choque"></div>
+    <ol class="etapas" id="etapas" aria-label="Etapas"></ol>
+    <div class="passo-grade">
+      <div class="coluna-figura">
+        <figure class="figura" id="fig-principal"></figure>
+        <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
+      </div>
+      <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+    </div>
+    <div class="figuras-menores" id="figs-menores"></div>
+    <div class="blocos-resultado" id="resultado"></div>`;
+  const sel = main.querySelector('#sel-choque');
+  sel.value = `${estado.id}|${estado.sinal}`;
+  const atualizar = () => desenhar(main, dados, estado);
+  sel.addEventListener('change', () => {
+    const [id, s] = sel.value.split('|');
+    Object.assign(estado, { id, sinal: s, etapa: 0 });
+    atualizar();
+  });
+  const liga = (nome, fn) => main.querySelectorAll(`[data-${nome}]`).forEach((b) => b.addEventListener('click', () => { fn(b.dataset[nome]); atualizar(); }));
+  liga('beta', (v) => (estado.beta = parseFloat(v)));
+  liga('chi', (v) => (estado.chi = parseFloat(v)));
+  liga('defasagem', (v) => (estado.defasagem = v === '1'));
+  liga('politica', (v) => (estado.politica = v));
+  main.addEventListener('keydown', (ev) => {
+    if (ev.target.closest('select, input, textarea')) return;
+    if (ev.key === 'ArrowRight' && estado.etapa < ETAPAS_3EQ.length - 1) {
+      estado.etapa++;
+      atualizar();
+    } else if (ev.key === 'ArrowLeft' && estado.etapa > 0) {
+      estado.etapa--;
+      atualizar();
+    }
+  });
+  atualizar();
+}
+
+function marcar(main, nome, valor) {
+  main.querySelectorAll(`[data-${nome}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[nome] === valor)));
+}
+
+function desenhar(main, dados, estado) {
+  const def = dados.choques3eq.get(estado.id);
+  marcar(main, 'beta', String(estado.beta));
+  marcar(main, 'chi', String(estado.chi));
+  marcar(main, 'defasagem', estado.defasagem ? '1' : '0');
+  marcar(main, 'politica', estado.politica);
+
+  // controles próprios do choque: piso do juro e resgate fiscal na armadilha da deflação
+  const extra = main.querySelector('#controles-extra');
+  const temPiso = (def.controles ?? []).includes('piso');
+  const temPercepcao = (def.controles ?? []).includes('percepcao');
+  extra.innerHTML = temPercepcao ? `<span class="rotulo" id="rot-percepcao">O banco central</span><div class="segmentado" role="group" aria-labelledby="rot-percepcao"><button type="button" data-percepcao="percebe" aria-pressed="${estado.percepcao !== 'nao-percebe'}">Percebe o novo y_e</button><button type="button" data-percepcao="nao-percebe" aria-pressed="${estado.percepcao === 'nao-percebe'}">Não percebe</button></div>` : temPiso ? `<span class="rotulo">Opções do choque</span><label class="caixa-marcar"><input type="checkbox" id="ctl-zlb" ${estado.zlb ? 'checked' : ''}/> Juro nominal não pode ser negativo</label><label class="caixa-marcar"><input type="checkbox" id="ctl-fiscal" ${estado.resgate ? 'checked' : ''}/> Política fiscal desloca a IS</label>` : '';
+  extra.querySelector('#ctl-zlb')?.addEventListener('change', (ev) => { estado.zlb = ev.target.checked; desenhar(main, dados, estado); });
+  extra.querySelector('#ctl-fiscal')?.addEventListener('change', (ev) => { estado.resgate = ev.target.checked; desenhar(main, dados, estado); });
+  extra.querySelectorAll('[data-percepcao]').forEach((b) => b.addEventListener('click', () => { estado.percepcao = b.dataset.percepcao; desenhar(main, dados, estado); }));
+
+  const opcoes = { beta: estado.beta, chi: estado.chi, defasagem: estado.defasagem, politica: estado.politica, zlb: temPiso ? estado.zlb : true, resgateFiscal: temPiso && estado.resgate, percepcao: temPercepcao ? estado.percepcao : 'percebe' };
+  const c = resolver3eq(def, estado.sinal, opcoes);
+  const cond = condicoes3eq(c);
+  const ad = (t) => adaptar(t, cond);
+  const adLista = (itens) => (itens ?? []).map(ad).filter((t) => t && t.trim());
+  main.querySelector('#aviso-choque').innerHTML = def.aviso ? `<div class="aviso-caixa">${md(ad(def.aviso))}</div>` : '';
+
+  const etapa = ETAPAS_3EQ[estado.etapa];
+  const vis = visibilidade3eq(etapa.id);
+  gravarRota('passo', {
+    m: '3eq', c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', e: String(estado.etapa),
+    ...(estado.beta !== 1 ? { b: String(estado.beta) } : {}), ...(estado.chi !== 0 ? { x: String(estado.chi) } : {}),
+    ...(estado.defasagem ? {} : { d: '0' }), ...(estado.politica === 'mr' ? {} : { p: estado.politica }),
+    ...(temPiso && estado.resgate ? { f: '1' } : {}), ...(temPiso && !estado.zlb ? { z: '0' } : {}), ...(temPercepcao && estado.percepcao === 'nao-percebe' ? { v: 'n' } : {}),
+  });
+
+  const ol = main.querySelector('#etapas');
+  ol.innerHTML = ETAPAS_3EQ.map((e, k) => `<li><button type="button" data-k="${k}" ${k === estado.etapa ? 'aria-current="step"' : ''} class="${k < estado.etapa ? 'feita' : ''}">${k + 1}. ${escapar(e.titulo)}</button></li>`).join('');
+  ol.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    estado.etapa = parseInt(b.dataset.k, 10);
+    desenhar(main, dados, estado);
+    main.querySelector('#cartao').focus?.();
+  }));
+
+  const sinal = def.sinais[estado.sinal];
+  const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');
+  main.querySelector('#fig-principal').innerHTML = `${figuraISPCMR(c, vis)}<figcaption>${legenda('Em cima, a IS no plano (y, r); embaixo, as curvas de Phillips e a MR no plano (y, π), com o mesmo eixo de produto. Os pontos B, C, D, ... são os períodos 0, 1, 2, ... Curvas tracejadas: posição anterior.')}</figcaption>`;
+
+  const texto = textoEtapa3eq(def, estado.sinal, etapa.id, cond, c);
+  const conf = fatos3eq(etapa.id, c);
+  const cartao = main.querySelector('#cartao');
+  cartao.setAttribute('tabindex', '-1');
+  cartao.innerHTML = `
+    <h2>${estado.etapa + 1}. ${escapar(etapa.titulo)} <span class="texto-suave pequeno">(${escapar(sinal.nome)})</span></h2>
+    ${estado.etapa === 0 && sinal.gatilho ? `<p><strong>Gatilho:</strong> ${md(ad(sinal.gatilho)).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+    <div>${md(texto)}</div>
+    ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, opcoes)}` : ''}
+    ${conf.length ? `<div class="calculado"><h3>Conferência pelo modelo</h3><ul>${conf.map((x) => `<li>${md(x).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul></div>` : ''}`;
+
+  const nav = main.querySelector('#nav-etapas');
+  nav.innerHTML = `
+    <button type="button" class="botao" data-nav="-1" ${estado.etapa === 0 ? 'disabled' : ''}>Etapa anterior</button>
+    <span class="etapa-indicador" aria-live="polite">Etapa ${estado.etapa + 1} de ${ETAPAS_3EQ.length}: ${escapar(etapa.titulo)}</span>
+    <button type="button" class="botao primario" data-nav="1" ${estado.etapa === ETAPAS_3EQ.length - 1 ? 'disabled' : ''}>Próxima etapa</button>
+    <p class="texto-suave pequeno etapa-dica">Também dá para usar as setas esquerda e direita do teclado.</p>`;
+  nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
+    estado.etapa += parseInt(b.dataset.nav, 10);
+    desenhar(main, dados, estado);
+    const alvo = nav.querySelector(`[data-nav="${b.dataset.nav}"]`);
+    (alvo && !alvo.disabled ? alvo : nav.querySelector('[data-nav]:not([disabled])'))?.focus();
+  }));
+
+  const oferta = !perto(c.p0.ye, c.p1.ye);
+  main.querySelector('#figs-menores').innerHTML = `
+    <figure class="figura">${figuraSerie3eq(c, 'pi', vis)}<figcaption>Inflação ao longo do tempo; tracejado: a meta. O período -1 é o ponto A.</figcaption></figure>
+    <figure class="figura">${figuraSerie3eq(c, 'y', vis)}<figcaption>Produto ao longo do tempo; tracejado: o produto de equilíbrio.</figcaption></figure>
+    <figure class="figura">${figuraSerie3eq(c, 'r', vis)}<figcaption>Juro real fixado pelo banco central em cada período; tracejado: $r_S$ inicial.</figcaption></figure>
+    ${oferta ? `<figure class="figura">${figuraWSPSfechada(c, vis)}<figcaption>Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).</figcaption></figure>` : `<figure class="figura">${figuraSerie3eq(c, 'i', vis)}<figcaption>Juro nominal, $i = r + \\pi^E$.</figcaption></figure>`}`;
+  main.querySelectorAll('#figs-menores figcaption').forEach((fc) => (fc.innerHTML = legenda(fc.innerHTML)));
+
+  const nao = adLista(sinal.naoMuda);
+  const ressalvas = adLista(sinal.ressalvas);
+  const pegadinhas = adLista(sinal.pegadinhas);
+  const refs = def.refs ?? {};
+  main.querySelector('#resultado').innerHTML = `
+    <section class="cartao largo"><h2>Resultado</h2>${tabela3eq(c)}</section>
+    ${nao.length ? `<section class="cartao"><h2>O que não muda</h2>${lista(nao)}</section>` : ''}
+    ${sinal.intuicao ? `<section class="cartao"><h2>Intuição</h2>${md(ad(sinal.intuicao))}</section>` : ''}
+    ${ressalvas.length ? `<section class="cartao"><h2>Ressalvas</h2>${lista(ressalvas)}</section>` : ''}
+    ${pegadinhas.length ? `<section class="cartao"><h2>Pegadinhas</h2>${lista(pegadinhas)}</section>` : ''}
+    ${def.espelho ? `<section class="cartao"><h2>O outro sentido</h2>${md(ad(def.espelho))}</section>` : ''}
+    <section class="cartao"><h2>Referências</h2>${lista([refs.cs2024 && `C&S 2024: ${refs.cs2024}`, refs.cs2006 && `C&S 2006: ${refs.cs2006}`].filter(Boolean))}
+      ${def.questoes?.length ? `<h3>Exercícios do livro</h3>${lista(def.questoes)}` : ''}</section>`;
+}

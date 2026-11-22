@@ -1,0 +1,59 @@
+{
+  "id": "oferta-ps",
+  "titulo": "Choque de oferta permanente: PS",
+  "modelo": { "variacoes": { "mu": -0.008 } },
+  "controles": ["percepcao"],
+  "refs": {
+    "cs2024": "seção 2.2.1 (pp. 80-88, Fig. 2.7: deslocamentos da PS); seção 2.3.2 (pp. 100-102, Fig. 2.19: margens e concorrência); seção 3.3.4 (pp. 145-148, Fig. 3.14)",
+    "cs2006": "cap. 4, seção 2.2 (p. 108, fatores que empurram preços); cap. 2, seção 6.2 (pp. 48-50, PS)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta e juro em $r_S$. No mercado de trabalho, a PS horizontal fixa o salário real que as firmas pagam, $w^{PS} = \\lambda(1 - \\mu)$, e o cruzamento com a WS define $N_e$ e $y_e$.\nCondição: $w^{WS}(N_e) = \\lambda(1 - \\mu)$ e $y_e = \\lambda N_e$.",
+      "politica": "Políticas de concorrência mudam a margem das firmas e, com ela, o salário real e o emprego de equilíbrio. A política monetária não escolhe o destino; ela escolhe o caminho até o novo $y_e$.\nCondição: a MR passa por ($y_e'$, $\\pi^T$)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "PS sobe (mais concorrência entre as firmas)",
+      "gatilho": "as firmas passam a ter margem menor de forma duradoura: uma reforma que reduz barreiras à entrada, mais concorrência externa, regras de defesa da concorrência mais firmes.",
+      "etapas": {
+        "choque": "Com margem menor, as firmas pagam salário real maior para cada nível de emprego: a PS sobe. No novo cruzamento com a WS, o emprego é maior e $y_e$ sobe para $y_e'$. Com o produto ainda em $y_e$, o hiato de barganha fica negativo e a inflação cai abaixo da meta; a MR se desloca para passar por ($y_e'$, $\\pi^T$). A economia vai de A para B.\n- μ ↓ -> PS ↑ -> N_e ↑ -> y_e ↑\n- y_0 = y_e < y_e' -> π_0 < π^T\nCondição: $\\pi_0 = \\pi^T + \\alpha(y_e - y_e')$.",
+        "resposta": "O banco central prevê PC($\\pi^E_1 = \\pi_0$, $y_e'$), escolhe o ponto C da nova MR, com produto acima de $y_e'$, e reduz o juro.\n- π_0 < π^T -> C acima de y_e' -> r_0 < r_S\nCondição: MR' e IS com defasagem.",
+        "periodo1": "No período 1, o juro baixo eleva o produto acima de $y_e'$: a economia chega a C e a inflação sobe em direção à meta. O banco central escolhe D e sobe um pouco o juro.\nCondição: PC($\\pi^E_2 = \\pi_1$, $y_e'$) e MR'.",
+        "ajuste": "A economia sobe pela MR' até o novo equilíbrio, com o juro convergindo para $r_S' < r_S$.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Em Z, o produto é $y_e' > y_e$, a inflação está na meta e o juro real é $r_S' < r_S$. No mercado de trabalho, o salário real e o emprego de equilíbrio são maiores: a parcela dos salários na renda sobe.\nCondição: $w^{WS}(N_e') = \\lambda(1 - \\mu')$."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "↓", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↓", "r": "↓" },
+        "final": { "y": "↑", "pi": "=", "r": "↓", "N": "↑", "w": "↑" }
+      },
+      "naoMuda": ["A IS e a meta de inflação.", "A WS."],
+      "intuicao": "Margens menores deixam mais da produção para os salários. Com salário real maior, os trabalhadores aceitam mais emprego sem pressão sobre a inflação, e o produto de equilíbrio sobe.",
+      "ressalvas": ["Aumento de produtividade também sobe a PS; aqui o choque é só na margem."],
+      "pegadinhas": ["Com a PS horizontal, só choques na PS mudam o salário real de equilíbrio; choques na WS mudam só o emprego."]
+    },
+    "-": {
+      "nome": "PS desce (menos concorrência entre as firmas)",
+      "gatilho": "as firmas passam a ter margem maior de forma duradoura: concentração de mercado, barreiras à entrada, regras de concorrência mais frouxas.",
+      "etapas": {
+        "choque": "Com margem maior, a PS desce. No novo cruzamento com a WS, o emprego é menor e $y_e$ cai para $y_e'$. Com o produto ainda em $y_e > y_e'$, a inflação sobe acima da meta; a MR se desloca para passar por ($y_e'$, $\\pi^T$). A economia vai de A para B.\n- μ ↑ -> PS ↓ -> N_e ↓ -> y_e ↓ -> π_0 > π^T\nCondição: $\\pi_0 = \\pi^T + \\alpha(y_e - y_e')$.",
+        "resposta": "O banco central escolhe o ponto C da nova MR, com produto abaixo de $y_e'$, e sobe o juro.\nCondição: MR' e IS com defasagem.",
+        "periodo1": "No período 1, o juro alto derruba o produto abaixo de $y_e'$: a economia chega a C e a inflação começa a cair.\nCondição: PC($\\pi^E_2 = \\pi_1$, $y_e'$) e MR'.",
+        "ajuste": "A economia desce pela MR' até o novo equilíbrio, com o juro convergindo para $r_S' > r_S$.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Em Z, o produto é $y_e' < y_e$, a inflação está na meta e o juro real é $r_S' > r_S$. O salário real e o emprego de equilíbrio são menores (C&S 2024, Fig. 2.19).\nCondição: $w^{WS}(N_e') = \\lambda(1 - \\mu')$."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "↑", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↑", "r": "↑" },
+        "final": { "y": "↓", "pi": "=", "r": "↑", "N": "↓", "w": "↓" }
+      },
+      "naoMuda": ["A IS e a meta de inflação.", "A WS."],
+      "intuicao": "Margens maiores deixam menos para os salários: o salário real cai, e só com menos emprego os trabalhadores aceitam esse salário sem pressionar a inflação.",
+      "ressalvas": ["Margens maiores também mudam a distribuição de renda entre salários e lucros (C&S 2024, seção 2.3.2)."],
+      "pegadinhas": ["A inflação sobe primeiro, mas o problema é de oferta: o banco central aceita o produto menor e só corrige a inflação."]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos, enquanto o juro nominal fica acima de zero."
+}

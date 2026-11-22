@@ -1,0 +1,98 @@
+{
+  "id": "premio-risco",
+  "familia": "financeiro",
+  "titulo": "Prêmio de risco",
+  "modelo": { "variacoes": { "rho": 0.02 } },
+  "refs": {
+    "cs2006": "cap. 9, seções 6.4 e 6.5 (pp. 334-335, Fig. 9.17, com os pontos Z_FIX e Z_FLEX); seção 2.1 (pp. 306-308), PDJ",
+    "cs2024": "seção 11.2.1 (p. 499), PDJ; seção 14.5 (risco soberano e a crise da zona do euro)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. Os investidores exigem um prêmio ρ para manter títulos domésticos, então a PDJ é $i = i^* + \\rho + (e^E - e)/e$. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "[[fixo|No câmbio fixo, defender a paridade diante de um prêmio maior exige juro maior, e o custo é recessão e perda de reservas. Se o prêmio subir demais, as reservas podem acabar: veja a extensão sobre sudden stop.]][[flexivel|No câmbio flexível, a depreciação amortece o choque e o produto até sobe no modelo. O livro pede ceticismo com esse resultado (C&S 2006, pp. 335-336): a dúvida sobre o governo pode aumentar a demanda por moeda e deslocar a LM para a esquerda, revertendo a depreciação e levando à recessão; e a especulação com novas depreciações pode deslocar a PDJ outra vez e provocar uma crise cambial, que obrigaria a subir o juro.]]\nCondição: resultado com preços dados e expectativas que se ajustam à nova realidade."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento do prêmio de risco",
+      "gatilho": "os investidores passam a ver os títulos domésticos como mais arriscados (por exemplo, depois de uma eleição que aumenta a incerteza fiscal) e exigem um retorno maior para mantê-los.",
+      "etapas": {
+        "diagnostico": "O choque desloca a PDJ para cima: para cada câmbio, o juro doméstico exigido sobe ρ. No diagrama ISXM-LM, a reta $i = i^* + \\rho$ sobe. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: PDJ com risco, $i = i^* + \\rho + (e^E - e)/e$.",
+        "impacto": {
+          "fixo": "No primeiro momento, o juro doméstico continua em $i^* + \\rho_0$, abaixo do novo retorno exigido. Os títulos domésticos ficam pouco atraentes e o capital começa a sair.\n- ρ ↑ -> retorno exigido ↑ -> i < i* + ρ' -> saída de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "O juro doméstico ainda é o inicial, abaixo do novo retorno exigido: o capital sai e, com a expectativa presa ao câmbio inicial, o câmbio salta para cima até a PDJ nova valer com o juro antigo (ponto B no diagrama da PDJ; no ISXM-LM, B coincide com A).\n- ρ ↑ -> i < i* + ρ' -> saída de capital -> e ↑\nCondição: $e_B = e^E/(1 + i_A - i^* - \\rho')$, com $e^E = e_0$."
+        },
+        "cambio": {
+          "fixo": "A saída de capital pressiona o câmbio para cima. O banco central vende reservas e recolhe moeda: a LM se desloca para a esquerda, e o juro sobe até $i^* + \\rho'$.\n- banco central vende reservas -> M ↓ -> LM para a esquerda -> i ↑\nCondição: com $e = \\bar e$ crível, a PDJ exige $i = i^* + \\rho'$.",
+          "flexivel": "A depreciação torna os bens domésticos mais baratos: com Marshall-Lerner, as exportações líquidas sobem e a ISXM se desloca para a direita.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> ISXM para a direita\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "Com o juro maior, o investimento cai e o produto cai ao longo da ISXM, que não se moveu, até a interseção com a reta $i = i^* + \\rho'$.\n- i ↑ -> investimento ↓ -> y ↓\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$.",
+          "flexivel": "Com a ISXM à direita, o produto e a demanda por moeda sobem, e o juro sobe ao longo da LM. Enquanto o juro estiver abaixo de $i^* + \\rho'$, o câmbio continua a subir e a ISXM continua a andar.\n- y ↑ -> demanda por moeda ↑ -> i ↑ ao longo da LM\nCondição: o processo para quando o juro chega a $i^* + \\rho'$, sobre a LM inicial."
+        },
+        "equilibrio": {
+          "fixo": "Em Z ($Z_{FIX}$ na Fig. 9.17), o juro subiu exatamente o aumento do prêmio, o produto caiu e o câmbio está na paridade. As reservas e a oferta de moeda caíram. Com o produto menor e $y_{BT}$ parada, o saldo comercial fica em superávit.\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$.",
+          "flexivel": "Em Z ($Z_{FLEX}$ na Fig. 9.17), o juro subiu o aumento do prêmio, o câmbio depreciou e o produto subiu: como a LM não se moveu, juro maior exige produto maior para manter a demanda por moeda igual à oferta. A depreciação desloca $y_{BT}$ para a direita mais do que o produto, e o saldo comercial fica em superávit.\nCondição: em Z valem ISXM($e_Z$), LM e $i = i^* + \\rho'$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "↑", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "=" },
+        "flexivel": { "y": "↑", "i": "↑", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais: o choque atinge o mercado de câmbio.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "O juro doméstico tem de subir o prêmio nos dois regimes. [[fixo|No fixo, o banco central entrega o juro maior perdendo reservas, e o juro maior derruba o investimento.]][[flexivel|No flexível, o que leva o juro para cima é a depreciação: ela aumenta as exportações líquidas e o produto, e o produto maior eleva a demanda por moeda e o juro ao longo da LM. O resultado contraintuitivo (risco maior, produto maior) depende de a LM ficar parada e de as expectativas ficarem ancoradas.]]",
+      "ressalvas": [
+        "Os dois alertas do livro para o caso flexível podem ser vistos separadamente nos choques de demanda por moeda e de expectativa cambial (C&S 2006, pp. 335-336).",
+        "Com um banco central que segue meta de inflação, o juro seria decidido pela regra monetária, e a análise muda (C&S 2024, cap. 11).",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[fixo|As reservas caem, e o juro sobe o mesmo valor do prêmio.]][[flexivel|No flexível, o produto sobe com o prêmio de risco: a LM fica parada, e juro maior sobre a LM significa produto maior.]]",
+        "O choque começa no diagrama da PDJ: no ISXM-LM, a primeira coisa que se move é a reta $i = i^* + \\rho$."
+      ]
+    },
+    "-": {
+      "nome": "Queda do prêmio de risco",
+      "gatilho": "os investidores passam a ver os títulos domésticos como mais seguros (por exemplo, depois de uma melhora da classificação de risco) e aceitam um retorno menor.",
+      "etapas": {
+        "diagnostico": "O choque desloca a PDJ para baixo: para cada câmbio, o juro exigido cai. No diagrama ISXM-LM, a reta $i = i^* + \\rho$ desce. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: PDJ com risco, $i = i^* + \\rho + (e^E - e)/e$.",
+        "impacto": {
+          "fixo": "No primeiro momento, o juro doméstico continua em $i^* + \\rho_0$, acima do novo retorno exigido: entra capital.\n- ρ ↓ -> i > i* + ρ' -> entrada de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "O juro doméstico ainda é o inicial, acima do novo retorno exigido: entra capital e o câmbio cai até a PDJ nova valer com o juro antigo.\n- ρ ↓ -> i > i* + ρ' -> entrada de capital -> e ↓\nCondição: $e_B = e^E/(1 + i_A - i^* - \\rho')$, com $e^E = e_0$."
+        },
+        "cambio": {
+          "fixo": "A entrada de capital pressiona o câmbio para baixo. O banco central compra divisas e emite moeda: a LM se desloca para a direita e o juro cai até $i^* + \\rho'$.\n- reservas ↑ -> M ↑ -> LM para a direita -> i ↓\nCondição: com $e = \\bar e$ crível, $i = i^* + \\rho'$.",
+          "flexivel": "A apreciação reduz as exportações líquidas e a ISXM se desloca para a esquerda.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> ISXM para a esquerda\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "Com o juro menor, o investimento sobe e o produto sobe ao longo da ISXM.\n- i ↓ -> investimento ↑ -> y ↑\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$.",
+          "flexivel": "Com a ISXM à esquerda, o produto e a demanda por moeda caem, e o juro cai ao longo da LM; o câmbio continua a cair enquanto o juro estiver acima de $i^* + \\rho'$.\nCondição: o processo para quando o juro chega a $i^* + \\rho'$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro caiu o valor da queda do prêmio, o produto subiu e o câmbio está na paridade. As reservas e a moeda subiram. Com o produto maior e $y_{BT}$ parada, o saldo comercial fica em déficit.\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$.",
+          "flexivel": "Em Z, o juro caiu, o câmbio apreciou e o produto caiu: juro menor sobre a LM parada exige produto menor. A apreciação desloca $y_{BT}$ para a esquerda e o saldo comercial fica em déficit.\nCondição: em Z valem ISXM($e_Z$), LM e $i = i^* + \\rho'$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "↓", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" },
+        "flexivel": { "y": "↓", "i": "↓", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "O juro doméstico cai o valor da queda do prêmio nos dois regimes. [[fixo|No fixo, o juro menor estimula o investimento e o banco central acumula reservas.]][[flexivel|No flexível, a apreciação corta as exportações líquidas, e o produto cai até a demanda por moeda caber no juro menor.]]",
+      "ressalvas": [
+                "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[flexivel|No flexível, a boa notícia financeira reduz o produto neste modelo de curto prazo.]][[fixo|No fixo, a boa notícia financeira aumenta o produto pelo juro menor.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos. Os alertas do livro valem para o aumento do prêmio, que pode vir junto com mais demanda por moeda ou com expectativas de depreciação."
+}

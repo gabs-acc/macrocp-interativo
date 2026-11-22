@@ -1,0 +1,94 @@
+{
+  "id": "imposto-renda",
+  "familia": "demanda-oferta",
+  "titulo": "Imposto de renda sem compensação (desloca AD e ERU)",
+  "modelo": { "variacoes": { "t": -0.02 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z" },
+  "aviso": "Neste choque duas curvas se deslocam no mesmo sentido: a AD (renda disponível) e a ERU (cunha fiscal). Produto e emprego de médio prazo andam no mesmo sentido do corte, mas o sentido de θ e do saldo comercial depende do tamanho relativo dos dois deslocamentos. Com os números do diagrama, o efeito sobre a ERU domina; no laboratório dá para mudar a inclinação da WS e ver o caso oposto.",
+  "refs": {
+    "cs2006": "cap. 11, p. 393 (impostos têm efeito de oferta: aumento de imposto desloca a ERU para a esquerda); cap. 11, checklist 12 (corte de imposto de renda no câmbio fixo); cap. 4, seção 2.1 (pp. 107-108, cunha fiscal)",
+    "cs2024": "seção 2.5.4 (PS com cunha fiscal); cap. 7 (política fiscal)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 12 (corte de imposto de renda com câmbio fixo: produto e saldo comercial) e problema F (redução da dívida pública por gasto ou por imposto)",
+    "C&S 2006, cap. 9, problema A (orçamento equilibrado na economia aberta, com imposto fixo)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. O imposto de renda aparece em dois lugares: na renda disponível, que define o consumo (AD), e na cunha entre o custo do trabalho para a firma e o salário líquido do trabalhador (PS e, portanto, ERU).\nCondição: AD com consumo $c(1-t)y$; PS com $w = \\lambda(1-\\mu)(1-t)/[1+\\phi(\\theta-1)]$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Corte do imposto de renda (sem cortar gasto)",
+      "gatilho": "o governo reduz a alíquota do imposto de renda e mantém o gasto, aumentando o déficit público.",
+      "etapas": {
+        "diagnostico": "O corte mexe nas duas pontas do modelo:\n- demanda: a renda disponível sobe, o consumo sobe e a AD se desloca para a direita;\n- oferta: o salário líquido sobe para o mesmo custo do trabalho, a PS sobe para θ dado e a ERU se desloca para a direita (C&S 2006, pp. 108 e 393).\nA BT fica parada.\nCondição: t entra na AD (renda disponível) e na PS (cunha fiscal).",
+        "curto": {
+          "fixo": "No fixo, a AD maior eleva o produto com θ parado, como numa expansão fiscal, e o salário real líquido sobe já no impacto, porque a PS subiu.\n- t ↓ -> renda disponível ↑ -> consumo ↑ -> y ↑\n- t ↓ -> salário líquido ↑ com P parado -> w ↑\n- demanda por moeda ↑ -> reservas ↑\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*; o salário efetivo é o da PS.",
+          "flexivel": "No flexível, a demanda maior aprecia o câmbio até o produto voltar a y_0. O salário real sobe por dois motivos: a apreciação barateia os importados e o imposto menor eleva o salário líquido.\n- t ↓ -> pressão sobre i -> e ↓ -> θ ↓; y fica em y_0\n- w ↑ (apreciação e cunha menor)\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "Comparar C com a nova ERU: o emprego subiu (o que eleva o salário exigido), mas o salário líquido subiu mais. Com os números do diagrama, C fica abaixo da nova ERU, e a inflação doméstica fica abaixo da mundial. Com uma WS mais inclinada, o efeito do emprego pode dominar e C ficar acima da ERU.\nCondição: regra 1, comparando $b(E_C)$ com o salário líquido sobre a nova PS.",
+          "flexivel": "D está abaixo da nova ERU: mesmo emprego, salário real vigente bem acima do exigido (apreciação mais cunha menor). A inflação doméstica fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da mundial e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU', seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]. Como AD e ERU foram para a direita, produto e emprego de médio prazo sobem sem ambiguidade. O salário real líquido também sobe: a PS se deslocou, e sobre a WS parada emprego maior significa salário maior (regra 3).\nO sentido de θ depende de qual curva andou mais: se a ERU andou mais, θ sobe; se a AD andou mais, θ cai. O saldo comercial também fica ambíguo. Com os números do diagrama, θ sobe e B tem déficit: o produto subiu tanto que as importações cresceram mais que as exportações (regra 4).\nCondição: B resolve AD' = ERU'.",
+        "longo": "O sinal do saldo em B decide o longo prazo (regra 5). Com os números do diagrama, o déficit reduz a riqueza e a AD volta para a esquerda até Z, a interseção da nova ERU com a BT, que tem produto maior que A: o ganho de oferta fica, o estímulo de demanda some.\nCondição: regra 5; Z = ERU' e BT.",
+        "politica": "O corte de imposto sem cortar gasto aumenta o déficit público; a dívida maior pode limitar a política fiscal futura (C&S 2006, cap. 6). Para isolar o efeito de oferta, o livro supõe o corte acompanhado de corte de gasto que deixa a AD parada: veja 'Corte de IR com corte de gasto'. Um orçamento equilibrado (gasto e imposto sobem juntos) desloca a AD para a direita e a ERU para a esquerda, e o efeito sobre o emprego de médio prazo fica ambíguo; por isso o governo pode ser cauteloso ao usar impostos para estabilizar (p. 393)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "w": "↑", "theta": "↑", "saldo": "déficit" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A BT.", "O juro nominal (i = i*)."],
+      "intuicao": "Imposto de renda é ao mesmo tempo instrumento de demanda e de oferta. O corte eleva o consumo e reduz a cunha fiscal; os dois efeitos elevam o emprego de médio prazo. Para θ e para o saldo, os efeitos se opõem: a demanda maior aprecia o câmbio, a oferta maior deprecia.",
+      "ressalvas": [
+        "O resultado para θ e para o saldo depende das magnitudes; o que é seguro é o sentido de produto, emprego e salário real.",
+        "Se o corte for temporário ou financiado por dívida que as famílias esperam pagar depois, o efeito sobre o consumo pode ser menor (equivalência ricardiana; C&S 2024, cap. 7)."
+      ],
+      "pegadinhas": [
+        "Não trate corte de imposto como choque de demanda puro: ele também desloca a ERU.",
+        "[[fixo|O curto prazo tem produto maior e salário real maior ao mesmo tempo; na expansão de gasto, o salário real fica parado no impacto.]][[flexivel|No impacto, o salário real sobe por dois motivos (apreciação e cunha menor); na expansão de gasto, só pela apreciação.]]"
+      ]
+    },
+    "-": {
+      "nome": "Aumento do imposto de renda (sem mudar gasto)",
+      "gatilho": "o governo eleva a alíquota do imposto de renda para reduzir o déficit público, mantendo o gasto (consolidação fiscal pelo lado da receita).",
+      "etapas": {
+        "diagnostico": "O aumento mexe nas duas pontas:\n- demanda: a renda disponível cai, o consumo cai e a AD se desloca para a esquerda;\n- oferta: a cunha fiscal aumenta, a PS desce para θ dado e a ERU se desloca para a esquerda (C&S 2006, p. 393).\nA BT fica parada.\nCondição: t entra na AD e na PS.",
+        "curto": {
+          "fixo": "No fixo, o produto cai com θ parado, e o salário real líquido cai no impacto, porque a PS desceu.\n- t ↑ -> consumo ↓ -> y ↓\n- t ↑ -> salário líquido ↓ -> w ↓\n- demanda por moeda ↓ -> reservas ↓\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, a demanda menor deprecia o câmbio até o produto voltar a y_0. O salário real cai por dois motivos: importados mais caros e imposto maior.\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "Com os números do diagrama, C fica acima da nova ERU: o salário líquido caiu mais do que o salário exigido com o emprego menor, e a inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "D está acima da nova ERU: mesmo emprego e salário real vigente bem abaixo do exigido. A inflação doméstica passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial, θ cai e a economia desce pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]. Produto, emprego e salário real líquido caem sem ambiguidade (regra 3: a PS se deslocou, w se lê na WS). O sentido de θ e do saldo depende de qual curva andou mais; com os números do diagrama, θ cai e B tem superávit.\nCondição: B resolve AD' = ERU'.",
+        "longo": "Com superávit em B, a riqueza externa sobe e a AD volta para a direita, até Z, a interseção da nova ERU com a BT, com produto menor que A: a perda de oferta fica (regra 5).\nCondição: regra 5.",
+        "politica": "Consolidar as contas pelo imposto tem custo de oferta: a ERU vai para a esquerda e o emprego de equilíbrio cai. O livro compara com o corte de gasto, que desloca só a AD e deixa a ERU no lugar (C&S 2006, cap. 11, problema F). [[fixo|Combinar o ajuste com acordo salarial e desvalorização foi a receita de vários países europeus nos anos 1980 (p. 403).]][[flexivel|Com câmbio flexível, a depreciação que acompanha o ajuste ajuda a sustentar o produto; com câmbio fixo, vários países europeus combinaram o ajuste com acordo salarial e desvalorização nos anos 1980 (p. 403).]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "w": "↓", "theta": "↓", "saldo": "superávit" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A BT.", "O juro nominal (i = i*)."],
+      "intuicao": "O aumento do imposto reduz a demanda e encarece o trabalho para a mesma remuneração líquida. Os dois efeitos reduzem o emprego de médio prazo; para θ e o saldo, eles se opõem.",
+      "ressalvas": ["O resultado para θ e para o saldo depende das magnitudes."],
+      "pegadinhas": ["Consolidação pelo imposto e consolidação pelo gasto diferem no médio prazo: só a primeira reduz o emprego de equilíbrio pela oferta."]
+    }
+  },
+  "espelho": "No modelo, o aumento é o espelho exato do corte. Repare que o sentido de θ e do saldo depende das magnitudes nos dois sentidos."
+}

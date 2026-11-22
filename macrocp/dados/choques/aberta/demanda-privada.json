@@ -1,0 +1,98 @@
+{
+  "id": "demanda-privada",
+  "familia": "demanda",
+  "titulo": "Demanda privada autônoma (consumo ou investimento)",
+  "modelo": { "variacoes": { "c0": 3 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 2, pp. 391-393, Fig. 11.10 (choque negativo e respostas de política); cap. 10, checklist 4",
+    "cs2024": "seção 11.3.1 (pp. 515-519); Fig. 12.9b e Tabela 12.2 (pp. 572-574, aumento do consumo autônomo)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, checklist 4 (consumo mais alto por expectativas otimistas); cap. 11, checklist 1 e 3"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU: equilíbrio de longo prazo, com inflação constante e saldo comercial zero.\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta da demanda privada (consumo ou investimento)",
+      "gatilho": "as famílias passam a consumir mais com a mesma renda (por exemplo, por otimismo ou crédito mais fácil para imóveis) ou as empresas investem mais com o mesmo juro (por exemplo, por expectativas de lucro melhores).",
+      "etapas": {
+        "diagnostico": "Para cada θ, a demanda por bens fica maior: a AD se desloca para a direita (C&S 2006, p. 391). BT e ERU ficam paradas, porque o saldo num dado par (y, θ) e o equilíbrio entre WS e PS independem do consumo ou do investimento autônomos. A análise é a mesma da expansão fiscal; muda só a origem do choque.\nCondição: c_0 e I_0 aparecem só na equação da AD.",
+        "curto": {
+          "fixo": "Com câmbio fixo, o banco central acomoda a demanda por moeda maior para manter i = i*, e o multiplicador age por inteiro: o produto sobe com θ parado.\n- demanda autônoma ↑ -> y ↑ e emprego ↑\n- demanda por moeda ↑ -> banco central compra divisas -> reservas ↑\n- e e P parados -> θ e salário real parados\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "Com câmbio flexível e moeda dada, a pressão sobre o juro atrai capital e aprecia o câmbio. A apreciação reduz as exportações líquidas até compensar a alta da demanda: o produto fica em y_0.\n- demanda autônoma ↑ -> pressão sobre i -> e ↓\n- θ ↓ -> exportações líquidas ↓; y fica em y_0\n- importados mais baratos -> salário real ↑\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C está acima da ERU: com mais emprego e o mesmo salário real, os trabalhadores exigem mais. Os salários nominais sobem mais que o esperado e a inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "D está abaixo da ERU: com o mesmo emprego e salário real maior (importados mais baratos), o salário vigente supera o exigido. Os salários crescem menos que o esperado e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial e e fixo, θ cai, as exportações líquidas diminuem e a economia desce pela AD' até B.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> w ↑\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da mundial e e parado no novo nível, θ sobe, as exportações líquidas aumentam e a economia sobe pela AD' até B.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\n- θ ↑ -> w ↓, ficando acima de w_0\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego maiores, θ menor (apreciação real), salário real maior e déficit comercial. A C&S 2024 (Tabela 12.2) resume: aumento do consumo autônomo leva a desemprego de equilíbrio menor, apreciação real, saldo pior e salário real maior.\nCondição: B resolve AD' = ERU; a PS só mudou por θ, então w se lê na PS (regra 3); B fica abaixo da BT (regra 4).",
+        "longo": "O déficit em B reduz a riqueza externa e empurra a AD de volta para a esquerda, até A (regra 5). Se a alta vier de investimento produtivo, o déficit pode ser temporário e ser pago com exportações futuras, como no caso da Noruega com o petróleo (C&S 2006, p. 368); se vier de consumo, o financiamento externo pode secar antes.\nCondição: regra 5; ERU e BT ficaram paradas, então Z = A.",
+        "politica": "Se o governo quiser evitar o déficit, pode compensar com política fiscal contracionista, que traz a AD de volta. Política monetária ou mudança da paridade mudam só o caminho: a economia vai a outro ponto de AD' e a inflação seguinte a traz de volta a B."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "acima", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["As curvas BT e ERU.", "O equilíbrio de longo prazo Z.", "A inflação no médio prazo."],
+      "intuicao": "O choque de demanda tem a mesma geometria da expansão fiscal. Na economia aberta, a ERU decrescente faz com que um choque de demanda mude o emprego de equilíbrio de médio prazo, o que não acontece na economia fechada (C&S 2024, p. 572).",
+      "ressalvas": [
+        "Um choque de demanda vindo do exterior (y* ou σ) também desloca a BT e é outro choque: veja choque externo de comércio.",
+        "Se o investimento maior elevar a produtividade no futuro, a PS também sobe e a ERU se desloca; aqui o efeito sobre a oferta fica de fora."
+      ],
+      "pegadinhas": [
+        "O ponto B é o mesmo da expansão fiscal de mesmo tamanho; a origem do choque muda a resposta de política adequada, e a geometria fica a mesma.",
+        "[[flexivel|O produto parado no curto prazo vale para qualquer choque que desloque só a AD.]][[fixo|O multiplicador pleno com θ parado no curto prazo vale para qualquer choque que desloque só a AD.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda da demanda privada (consumo ou investimento)",
+      "gatilho": "as famílias passam a consumir menos com a mesma renda (por exemplo, por incerteza) ou as empresas cortam investimento com o mesmo juro (por exemplo, por expectativas de lucro piores). É o exemplo do livro (C&S 2006, Fig. 11.10).",
+      "etapas": {
+        "diagnostico": "Para cada θ, a demanda por bens fica menor: a AD se desloca para a esquerda, de AD para AD'. BT e ERU ficam paradas.\nCondição: c_0 e I_0 aparecem só na equação da AD.",
+        "curto": {
+          "fixo": "Com câmbio fixo, o produto cai por inteiro, com θ parado (C&S 2006, p. 391): o banco central vende divisas para atender à queda da demanda por moeda e mantém i = i*.\n- demanda autônoma ↓ -> y ↓ e emprego ↓\n- demanda por moeda ↓ -> banco central vende divisas -> reservas ↓\n- θ e salário real parados\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "Com câmbio flexível, a queda do juro faz o capital sair e o câmbio se depreciar. A depreciação eleva as exportações líquidas e compensa a queda da demanda: o produto fica em y_0 (C&S 2006, p. 391).\n- demanda autônoma ↓ -> i tende a cair -> e ↑\n- θ ↑ -> exportações líquidas ↑; y fica em y_0\n- importados mais caros -> salário real ↓\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C está abaixo da ERU: com desemprego maior, o salário exigido cai, e o salário vigente fica acima dele. Os salários crescem menos que o esperado e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "D está acima da ERU: a depreciação cortou o salário real abaixo do exigido no emprego inicial. Os salários sobem mais que o esperado e a inflação doméstica passa da mundial.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial e e fixo, θ sobe, as exportações líquidas aumentam e a economia sobe pela AD' até B, recuperando parte do produto.\n- π < π* -> θ ↑ -> y ↑ ao longo de AD'\n- θ ↑ -> w ↓\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da mundial e e parado, θ cai, devolvendo parte da competitividade, e a economia desce pela AD' até B.\n- π > π* -> θ ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> w ↑, ficando abaixo de w_0\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]] (C&S 2006, p. 392): produto e emprego menores, θ maior, salário real menor e superávit comercial. A inflação volta ao nível inicial.\nNa economia fechada, a questão depois de um choque de demanda é a velocidade com que a economia volta à única taxa de desemprego de equilíbrio. Na aberta, a ERU decrescente faz de B um equilíbrio de inflação constante: o médio prazo para em B, e só a riqueza (longo prazo) ou a política trazem a economia de volta.\nCondição: B resolve AD' = ERU (regras 3 e 4).",
+        "longo": "O superávit em B eleva a riqueza externa e empurra a AD de volta para a direita, até A (regra 5). O mecanismo é lento, e por isso o governo pode querer agir antes.\nCondição: regra 5; Z = A.",
+        "politica": "O livro discute as opções (C&S 2006, pp. 392-393):\n- política fiscal expansionista traz a AD de volta e leva a economia a A [[fixo|pelo ponto F da Fig. 11.10]][[flexivel|pelo ponto E da Fig. 11.10]]; esbarra na dívida pública, na dificuldade de reverter cortes de impostos e no fato de que aumentar impostos para financiar gasto desloca a ERU para a esquerda;\n- política monetária expansionista (ou desvalorização) leva a economia de B a um ponto de curto prazo com produto y_0 sobre AD', que fica fora da ERU; a inflação seguinte a traz de volta a B: a solução é temporária."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "acima" }
+      },
+      "naoMuda": ["As curvas BT e ERU.", "O equilíbrio de longo prazo Z.", "A inflação no médio prazo."],
+      "intuicao": "Com menos emprego, a WS comporta salário real menor; para a PS acompanhar, os importados precisam encarecer, isto é, θ precisa subir. A depreciação real recupera parte da demanda pelas exportações, mas o médio prazo fica com produto menor que em A.",
+      "ressalvas": [
+        "[[fixo|Com salários rígidos para baixo e inflação mundial baixa, o ajuste (que exige inflação abaixo da mundial) pode ser muito lento.]][[flexivel|Aqui o ajuste começa pela depreciação e depois exige inflação acima da mundial, o que dispensa queda de salários nominais.]]",
+        "Se a queda vier de exportações (comércio mundial menor), a BT também se desloca e o choque é outro: o B tem déficit em vez de superávit."
+      ],
+      "pegadinhas": [
+        "Choque de demanda negativo e choque externo de comércio negativo levam ao mesmo B, mas com saldos opostos: superávit aqui, déficit no choque de comércio (C&S 2006, p. 396).",
+        "A política monetária leva a economia a um produto maior só no curto prazo; o médio prazo continua em B."
+      ]
+    }
+  },
+  "espelho": "No modelo, a queda é o espelho exato da alta. O livro usa a queda como exemplo porque é o caso que pede resposta de política; na alta, a preocupação passa a ser o déficit externo em B."
+}

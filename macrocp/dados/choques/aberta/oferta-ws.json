@@ -1,0 +1,101 @@
+{
+  "id": "oferta-ws",
+  "familia": "oferta",
+  "titulo": "Oferta: deslocamento da WS",
+  "modelo": { "variacoes": { "zw": -0.01 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "A" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seções 1.4.1 e 1.4.3, pp. 386-390, Figs. 11.7 e 11.8 (acordo salarial); seção 3, pp. 393-394, Fig. 11.11 (colapso do acordo); cap. 4, seção 2.3 (pp. 109-111, fatores que deslocam a WS)",
+    "cs2024": "Fig. 12.9a e Tabela 12.2 (pp. 572-574, queda do poder de barganha sindical)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, checklist 6 (militância sindical, fechada contra aberta com câmbio fixo); cap. 11, checklist 2 (acordo salarial com desvalorização)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. No mercado de trabalho, A está na interseção da WS com a PS(θ_0): o salário que os trabalhadores exigem é o que as firmas pagam depois de fixar o mark-up.\nCondição: em A, $b(E_0, z_w) = \\lambda(1-\\mu)/[1+\\phi(\\theta_0-1)]$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "WS desce (menos seguro-desemprego, sindicatos mais fracos, acordo salarial)",
+      "gatilho": "cai o seguro-desemprego (ou a taxa de reposição), os sindicatos perdem proteção legal ou filiados, os trabalhadores passam a temer mais o desemprego, programas de treinamento ampliam a oferta de trabalhadores qualificados, ou o governo negocia um acordo de moderação salarial.",
+      "etapas": {
+        "diagnostico": "Para cada nível de emprego, os trabalhadores passam a aceitar salário real menor: a WS desce (C&S 2006, p. 387). Com θ dado, WS e PS passam a se cruzar num emprego maior, então a ERU se desloca para a direita. AD e BT ficam paradas, porque o choque é só do lado da oferta.\nCondição: o choque muda z_w na WS; a ERU é o lugar dos pares (y, θ) com WS = PS(θ), então se desloca.",
+        "curto": {
+          "fixo": "Nada acontece no curto prazo (C&S 2006, p. 389): salários e preços estão dados e a AD ficou parada, então a economia continua em A, com o mesmo produto, θ e salário real.\nCondição: no curto prazo W e P estão dados.",
+          "flexivel": "Nada acontece no curto prazo: salários e preços estão dados, a AD ficou parada e o mercado monetário continua em equilíbrio no mesmo produto, então o câmbio também fica parado. A economia continua em A.\nCondição: no curto prazo W e P estão dados; com y igual, a LM e a PDJ ficam como estavam."
+        },
+        "pressao": {
+          "fixo": "Agora A está abaixo da nova ERU: o salário real vigente, w_0, fica acima do que a nova WS exige no emprego E_0. No reajuste seguinte, os trabalhadores aceitam salários nominais menores que os preços esperados; as firmas reduzem preços na mesma proporção, e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1, com a nova WS abaixo de w_0 em E_0.",
+          "flexivel": "Agora A está abaixo da nova ERU: o salário real vigente fica acima do que a nova WS exige. Os salários nominais crescem menos que os preços esperados, as firmas reduzem preços e a inflação doméstica fica abaixo da meta (igual à mundial).\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Os preços domésticos caem em relação aos mundiais e θ sobe. Como os importados ficam com o mesmo preço, o índice ao consumidor cai menos que o preço dos bens domésticos, e o salário real cai (a PS desce ao longo do ajuste, porque θ sobe). A competitividade maior eleva as exportações líquidas e a economia sobe pela AD até B, no nordeste de A (C&S 2006, p. 389).\n- π < π* -> θ ↑ -> exportações líquidas ↑ -> y ↑ ao longo da AD\n- θ ↑ -> PS(θ) desce -> salário real ↓\nCondição: regra 2.",
+          "flexivel": "Com o câmbio nominal parado e inflação abaixo da mundial, θ sobe pelo mesmo mecanismo: os bens domésticos barateiam, as exportações líquidas aumentam e a economia sobe pela AD até B. O salário real cai ao longo do caminho.\n- π < π* -> θ ↑ -> y ↑ ao longo da AD\n- θ ↑ -> salário real ↓\nCondição: regra 2."
+        },
+        "medio": "B, interseção da AD com a nova ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego maiores, θ maior (depreciação real), salário real menor e superávit comercial (C&S 2006, p. 389; C&S 2024, Tabela 12.2).\nO salário real cai porque a PS só mudou por causa de θ: θ maior encarece os importados (regra 3). Na economia aberta, o emprego só sobe de forma duradoura se o salário real de consumo cair; na fechada com PS horizontal, um deslocamento da WS reduz o desemprego com o mesmo salário real.\nCondição: B resolve AD = ERU'; B fica acima da BT (regra 4).",
+        "longo": "O superávit em B eleva a riqueza externa e desloca a AD para a direita, até Z, a interseção da nova ERU com a BT. Como a ERU mudou, Z mudou: no longo prazo o produto é ainda maior que em B e θ um pouco menor (C&S 2006, Fig. 11.7).\nCondição: regra 5; Z = ERU' e BT.",
+        "politica": "A política de oferta é a única que muda o emprego de equilíbrio de forma duradoura. Como o ajuste por inflação abaixo da mundial pode ser lento, o livro mostra que [[fixo|combinar o acordo salarial com uma desvalorização]][[flexivel|combinar o acordo salarial com uma expansão monetária (no fixo, com uma desvalorização)]] leva a economia rapidamente a B, o que ajuda a obter apoio para o acordo (C&S 2006, p. 403). Dentro de uma união monetária essa combinação fica indisponível."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "=", "w": "=" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["AD e BT.", "Produto, câmbio e salário real no curto prazo.", "A inflação de médio prazo."],
+      "intuicao": "Os trabalhadores aceitam salário real menor para cada emprego. Para que o emprego maior seja compatível com a PS, os importados precisam encarecer (θ maior), o que reduz o salário real de consumo. A competitividade maior gera a demanda adicional pelas exportações.",
+      "ressalvas": [
+        "Se o choque vier de mais concorrência no mercado de produtos, a PS também sobe e o salário real pode subir: veja deslocamento da PS.",
+        "Com salários rígidos para baixo e inflação mundial baixa, a fase com inflação abaixo da mundial pode ser lenta; daí o interesse em combinar o acordo com [[fixo|uma desvalorização]][[flexivel|uma depreciação induzida pela política monetária]]."
+      ],
+      "pegadinhas": [
+        "Nada acontece no curto prazo: a economia só se move quando os salários são renegociados.",
+        "No médio prazo o salário real cai, porque θ sobe e a PS ficou parada. Já num choque de PS, como mais produtividade, o salário real sobe.",
+        "O choque de oferta muda Z; choques que deslocam só a AD deixam Z onde estava."
+      ]
+    },
+    "-": {
+      "nome": "WS sobe (mais seguro-desemprego, sindicatos mais fortes, fim de acordo salarial)",
+      "gatilho": "sobe o seguro-desemprego, os sindicatos ganham força ou proteção legal, ou um acordo de moderação salarial colapsa inesperadamente (o exemplo de choque doméstico de oferta do livro).",
+      "etapas": {
+        "diagnostico": "Para cada nível de emprego, os trabalhadores passam a exigir salário real maior: a WS sobe. Com θ dado, WS e PS se cruzam num emprego menor, e a ERU se desloca para a esquerda (C&S 2006, p. 393). AD e BT ficam paradas.\nCondição: o choque muda z_w na WS.",
+        "curto": {
+          "fixo": "Nada acontece no curto prazo: salários e preços estão dados e a AD ficou parada. A economia continua em A.\nCondição: no curto prazo W e P estão dados.",
+          "flexivel": "Nada acontece no curto prazo: salários, preços e o mercado monetário ficam como estavam, e o câmbio também. A economia continua em A.\nCondição: no curto prazo W e P estão dados."
+        },
+        "pressao": {
+          "fixo": "Agora A está acima da nova ERU: os trabalhadores exigem um salário real maior que w_0 no emprego E_0. No reajuste seguinte, os salários nominais sobem mais que os preços esperados, as firmas repassam e a inflação doméstica passa da mundial: uma rodada de inflação de custos.\nCondição: regra 1.",
+          "flexivel": "Agora A está acima da nova ERU: os salários nominais sobem mais que os preços esperados e a inflação doméstica passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Os preços domésticos sobem em relação aos mundiais e θ cai. A competitividade menor reduz as exportações líquidas e a economia desce pela AD até B. O salário real sobe ao longo do caminho, porque os importados barateiam em termos relativos.\n- π > π* -> θ ↓ -> exportações líquidas ↓ -> y ↓ ao longo da AD\n- θ ↓ -> salário real ↑\nCondição: regra 2.",
+          "flexivel": "Com o câmbio nominal parado e inflação acima da mundial, θ cai e a economia desce pela AD até B; o salário real sobe ao longo do caminho.\n- π > π* -> θ ↓ -> y ↓\n- θ ↓ -> salário real ↑\nCondição: regra 2."
+        },
+        "medio": "B, interseção da AD com a nova ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego menores, desemprego maior, θ menor (apreciação real), salário real maior e déficit comercial (C&S 2006, p. 393, Fig. 11.11).\nCondição: B resolve AD = ERU'; a PS ficou parada, então w se lê na PS: θ menor, w maior (regra 3); B fica abaixo da BT (regra 4).",
+        "longo": "O déficit em B reduz a riqueza externa e desloca a AD para a esquerda, até Z, a interseção da nova ERU com a BT: produto ainda menor que em B (regra 5).\nCondição: regra 5; Z = ERU' e BT.",
+        "politica": "Só uma melhora de oferta, que traga a ERU de volta para a direita, restaura o equilíbrio inicial (C&S 2006, p. 393). As outras respostas são parciais ou temporárias:\n- política fiscal expansionista eleva o emprego, mas aprofunda o déficit comercial;\n- relaxar a moeda ou desvalorizar devolve produto e competitividade por algum tempo, mas deixa a economia acima da nova ERU, e a inflação seguinte leva de volta a B (p. 394)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "=", "w": "=" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["AD e BT.", "Produto, câmbio e salário real no curto prazo.", "A inflação de médio prazo."],
+      "intuicao": "Os trabalhadores exigem salário real maior para cada emprego. A rodada de inflação de custos aprecia o câmbio real; os importados mais baratos elevam o salário real de consumo, e a perda de competitividade reduz a demanda e o emprego até que o salário exigido caia ao que a PS comporta.",
+      "ressalvas": [
+        "Na economia fechada com PS horizontal, a mesma alta da WS reduz o emprego sem mudar o salário real; na aberta o salário real sobe, porque θ cai (C&S 2006, cap. 11, seção 5).",
+        "Uma desvalorização que restaure A dá alívio temporário: como A fica acima da nova ERU, os salários sobem até corroer o ganho de competitividade."
+      ],
+      "pegadinhas": [
+        "A inflação sobe acima [[fixo|da mundial]][[flexivel|da meta]] só durante o ajuste; no médio prazo volta [[fixo|à mundial]][[flexivel|à meta]].",
+        "O salário real sobe no médio prazo mesmo com emprego menor: a PS só se move por causa de θ, e θ caiu."
+      ]
+    }
+  },
+  "espelho": "No modelo, a subida da WS é o espelho exato da descida. Na prática, a descida (que pede inflação abaixo da mundial) tende a ser mais lenta que a subida, por causa da rigidez dos salários nominais para baixo."
+}

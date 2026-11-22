@@ -1,0 +1,86 @@
+{
+  "id": "2006-cap04",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 4",
+  "titulo": "Mercado de trabalho e políticas de oferta",
+  "paginas2006": "pp. 103-130",
+  "cs2024": "cap. 2, seções 2.2.1, 2.2.2 e 2.3 (pp. 80-105) e apêndice 2.5.4 (p. 110)",
+  "ideia": "O desemprego de equilíbrio depende da estrutura do lado da oferta. O que empurra a WS para cima (seguro-desemprego, sindicatos, proteção do emprego) ou a PS para baixo (margens maiores, impostos, produtividade menor) aumenta o desemprego de equilíbrio. Choques de oferta mudam o próprio equilíbrio, e a política de demanda só escolhe o caminho até ele. O capítulo também discute por que o desemprego pode ficar alto depois de uma recessão (histerese) e outra forma de olhar o desemprego, a curva de Beveridge.",
+  "secoes": [
+    {
+      "id": "choques-oferta",
+      "titulo": "Choques de oferta mudam o equilíbrio",
+      "p2006": "seção 1, pp. 104-106 (Figs. 4.1 a 4.3)",
+      "p2024": "seção 3.3.4 (pp. 145-148, Fig. 3.14)",
+      "texto": "Um choque de oferta desloca WS ou PS e muda o emprego e o produto de equilíbrio. Se a WS sobe (trabalhadores exigem mais em cada nível de emprego), o novo equilíbrio tem menos emprego e o mesmo salário real, porque a PS horizontal fixa o salário. Se a PS desce, o salário real e o emprego caem juntos. No modelo de 3 equações, o banco central percebe o novo $y_e$ e leva a economia até ele com a inflação na meta; insistir no produto antigo só traria inflação crescente.",
+      "site": [
+        {
+          "rotulo": "3 equações: WS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
+        },
+        {
+          "rotulo": "3 equações: PS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
+        }
+      ]
+    },
+    {
+      "id": "cunha",
+      "titulo": "Cunha fiscal: o que se mede em W e em P",
+      "p2006": "seção 2.1, pp. 107-108",
+      "p2024": "apêndice 2.5.4 (p. 110)",
+      "texto": "O salário que importa para a firma é o custo total do trabalho, com contribuições sobre a folha; o que importa para o trabalhador é o salário líquido de imposto de renda, deflacionado pelos preços ao consumidor, que incluem impostos indiretos. A diferença entre os dois é a cunha fiscal. Um aumento de impostos sobre o trabalho, se não é repassado aos trabalhadores, reduz o salário real líquido que as firmas podem pagar: a PS (medida em salário líquido) desce e o desemprego de equilíbrio sobe. Na economia aberta, o preço das importações entra na cunha (cap. 10).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: corte do imposto de renda",
+          "rota": "#/passo?c=imposto-renda&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "deslocadores",
+      "titulo": "O que desloca a PS e a WS",
+      "p2006": "seções 2.2 e 2.3, pp. 108-113",
+      "p2024": "seção 2.2.1 (pp. 80-88)",
+      "texto": "**Fatores de preço** (deslocam a PS): o grau de concorrência no mercado de bens e, com ele, a margem; a produtividade do trabalho; impostos sobre o trabalho e indiretos; e, na versão mais completa, o juro real como custo do capital.\n\n**Fatores de salário** (deslocam a WS): seguro-desemprego (valor e duração), poder dos sindicatos e cobertura da negociação coletiva, proteção ao emprego, e acordos salariais ou políticas de renda que moderam os pedidos. Mudanças na legislação trabalhista e na organização das negociações entram aqui.",
+      "site": [
+        {
+          "rotulo": "3 equações: WS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        },
+        {
+          "rotulo": "3 equações: PS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
+        }
+      ]
+    },
+    {
+      "id": "sindicatos",
+      "titulo": "Sindicatos e arranjos de negociação",
+      "p2006": "seção 3, pp. 113-117 (Figs. 4.4 a 4.7)",
+      "p2024": "seção 2.3.3 (pp. 103-105)",
+      "texto": "O desemprego de equilíbrio depende de como a negociação está organizada, e não só da força dos sindicatos. Com negociação por empresa, o sindicato sabe que um aumento grande faz a firma perder clientes para as concorrentes, e modera o pedido. Com negociação centralizada, o sindicato percebe que o aumento de salário vira aumento do nível geral de preços e não melhora o salário real, e também modera. No meio, com negociação por setor, nenhuma das duas forças pesa o bastante e a WS fica mais alta. Daí a relação em forma de corcova entre centralização e desemprego de equilíbrio (Fig. 4.7), que ajuda a explicar o desemprego baixo de países muito sindicalizados e coordenados."
+    },
+    {
+      "id": "histerese",
+      "titulo": "Histerese: o desemprego passado afeta o de equilíbrio",
+      "p2006": "seção 4, pp. 117-121 (Figs. 4.8 a 4.10)",
+      "p2024": "seção 4.4.2 (pp. 186-190)",
+      "texto": "Pelo modelo básico, choques de demanda afetam o desemprego só no curto prazo. A histerese é a ideia de que um desemprego alto por muito tempo prejudica o próprio lado da oferta, e o desemprego de equilíbrio passa a depender da história. Três mecanismos: os empregados (insiders) negociam pensando em si, e os desempregados (outsiders) pesam pouco na barganha; o desempregado de longo prazo perde contato com o mercado e deixa de pressionar os salários; nos dois casos a WS efetiva sobe. O terceiro age pela PS: na recessão, empresas fecham e capacidade é sucateada, e a produtividade ou a concorrência menores rebaixam a PS."
+    },
+    {
+      "id": "beveridge",
+      "titulo": "Curva de Beveridge",
+      "p2006": "seção 5, pp. 121-124",
+      "texto": "A curva de Beveridge relaciona vagas e desemprego. Movimentos ao longo dela refletem o ciclo de demanda (mais vagas, menos desemprego). Deslocamentos para fora indicam pior casamento entre vagas e desempregados: mais desemprego para o mesmo número de vagas, sinal de problema estrutural."
+    }
+  ],
+  "figuras": [
+    "Figs. 4.1 a 4.3 (pp. 104-106): choques de oferta no mercado de trabalho.",
+    "Tabela de fatores de preço e de salário (seções 2.2 e 2.3)."
+  ],
+  "pegadinhas": [
+    "Com a PS horizontal, choques na WS mudam o emprego e deixam o salário real igual; só choques na PS mudam o salário real.",
+    "Imposto sobre a folha e imposto indireto deslocam a PS (medida em salário líquido), e não a WS."
+  ]
+}

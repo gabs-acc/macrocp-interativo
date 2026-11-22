@@ -1,0 +1,87 @@
+{
+  "id": "acordo-desvalorizacao",
+  "familia": "combinacao",
+  "titulo": "Acordo salarial com desvalorização",
+  "modelo": { "tipo": "acordo-desvalorizacao", "inicio": { "variacoes": { "g": 1.5 } } },
+  "rotulos": { "curto": { "fixo": "Z'", "flexivel": "Z'" }, "medio": "Z'", "longo": "Z'" },
+  "aviso": "A economia parte de um equilíbrio de médio prazo com desequilíbrio externo. O modelo dimensiona o acordo salarial para que a nova ERU passe pelo ponto da AD com comércio equilibrado, e dimensiona [[fixo|a desvalorização]][[flexivel|a expansão monetária]] para levar a economia direto a esse ponto.",
+  "refs": {
+    "cs2006": "cap. 11, seção 6, pp. 402-403 (o câmbio como instrumento: leva mais rápido ao novo médio prazo; acordos com desvalorização na Europa dos anos 1980); cap. 11, checklist 2, itens a a d; seções 1.4.3 e 1.3",
+    "cs2024": "seção 14.4.1 (desvalorização interna quando o câmbio fica indisponível)"
+  },
+  "questoes": ["C&S 2006, cap. 11, checklist 2 (acordo salarial e desvalorização para restaurar o equilíbrio comercial; o que acontece sem a desvalorização; sem o acordo; e sem os dois) e checklist 9"],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre a AD e a ERU, com inflação constante e fora da BT: equilíbrio de médio prazo, e não de longo. Para equilibrar o comércio sem recessão, a economia precisaria ir ao ponto da AD que fica sobre a BT; mas esse ponto, com a ERU atual, não é de inflação constante.\nCondição: A resolve AD = ERU com $BT \\neq 0$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "A partir de um déficit: acordo salarial com desvalorização",
+      "gatilho": "a economia está num médio prazo com déficit comercial; o governo negocia com sindicatos e empregadores um acordo de moderação salarial e, ao mesmo tempo, [[fixo|desvaloriza a paridade]][[flexivel|expande a moeda, o que deprecia o câmbio]].",
+      "etapas": {
+        "diagnostico": "Duas políticas, cada uma com um papel (C&S 2006, p. 403):\n- o acordo desce a WS e desloca a ERU para a direita, até que ela passe pelo ponto da AD com comércio equilibrado;\n- a desvalorização move a economia ao longo da AD até esse ponto, que passa a ser o novo Z'.\nA AD e a BT ficam paradas.\nCondição: o acordo muda z_w na WS; a desvalorização muda e, e com P e P* parados, também θ.",
+        "curto": {
+          "fixo": "No fixo, com P e P* parados, a desvalorização eleva θ e as exportações líquidas, e o produto sobe ao longo da AD até o ponto com comércio equilibrado, Z'. O salário real cai, porque os importados encarecem; o acordo faz os trabalhadores aceitarem esse salário real menor nesse emprego maior.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> y ↑ ao longo da AD\n- θ ↑ -> salário real ↓\n- comércio volta a ficar equilibrado em Z'\nCondição: tamanho da desvalorização: θ_Z'/θ_A - 1.",
+          "flexivel": "No flexível, a expansão monetária deprecia o câmbio e leva a economia ao longo da AD até Z', com o acordo descendo a WS ao mesmo tempo.\n- M ↑ -> e ↑ -> θ ↑ -> y ↑ ao longo da AD\n- salário real ↓, aceito pelo acordo\nCondição: a LM com a nova oferta de moeda fixa o produto em y_Z'."
+        },
+        "pressao": {
+          "fixo": "Z' está sobre a nova ERU: o salário real menor é o que a nova WS (com o acordo) exige no emprego maior. Sem pressão, a inflação fica igual à mundial.\nCondição: regra 1, com a ERU deslocada.",
+          "flexivel": "Z' está sobre a nova ERU: sem pressão, inflação na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar: a desvalorização fez em um passo o que, sem ela, exigiria uma longa fase de inflação abaixo da mundial (C&S 2006, p. 403).\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar: a economia está em Z'.\nCondição: regra 2."
+        },
+        "medio": "Z' é equilíbrio de médio e de longo prazo: produto e emprego maiores que em A, θ maior, salário real menor e comércio equilibrado. As alternativas do checklist 2 mostram o papel de cada peça:\n- só o acordo, sem desvalorizar: a ERU vai para a direita e a economia chega a Z' pelo caminho lento, com inflação abaixo da mundial e θ subindo aos poucos;\n- só a desvalorização, sem acordo (ou com o acordo colapsando): a economia vai a um ponto acima da ERU, a inflação sobe e devolve θ, e ela volta a A, com o déficit;\n- nem acordo nem desvalorização (por exemplo, dentro de uma união monetária e com sindicatos pouco cooperativos): resta a contração fiscal, que leva a Z pela recessão, com produto menor.\nCondição: Z' = ERU' e BT; a PS só mudou por θ, então w cai (regra 3).",
+        "longo": "Com comércio equilibrado, a riqueza externa fica constante: Z' é o novo longo prazo (regra 5). Como a ERU mudou, Z' tem produto maior que o antigo Z.\nCondição: regra 5.",
+        "politica": "A combinação ajuda a obter apoio para o acordo, porque entrega resultados de emprego logo (C&S 2006, p. 403). Vários países europeus usaram acordo salarial e desvalorização para acompanhar a consolidação fiscal nos anos 1980. Dentro de uma união monetária essa combinação fica indisponível: sobra a desvalorização interna, pelo ajuste lento de salários e preços."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "↑", "w": "↓", "saldo": "zero" }, "flexivel": { "y": "↑", "theta": "↑", "w": "↓", "saldo": "zero" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↓", "saldo": "zero" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" },
+        "posicaoCurto": { "fixo": "sobre", "flexivel": "sobre" }
+      },
+      "naoMuda": ["AD e BT.", "A inflação durante todo o caminho."],
+      "intuicao": "Para equilibrar o comércio sem recessão, o país precisa de competitividade maior, o que exige salário real de consumo menor. O acordo faz os trabalhadores aceitarem esse salário menor; a desvalorização entrega a competitividade na hora, sem esperar a inflação baixa corroer os preços.",
+      "ressalvas": ["Se o acordo não for cumprido, a desvalorização sozinha só adia o problema: a economia fica acima da ERU antiga e a inflação desfaz o ganho."],
+      "pegadinhas": ["O salário real cai e o emprego sobe: é o preço do equilíbrio externo com mais emprego na economia aberta."]
+    },
+    "-": {
+      "nome": "A partir de um superávit: aumento salarial com revalorização",
+      "gatilho": "a economia está num médio prazo com superávit comercial; os salários sobem (por exemplo, por negociação coordenada ou fim de uma moderação salarial) e o banco central [[fixo|revaloriza a paridade]][[flexivel|contrai a moeda, o que aprecia o câmbio]].",
+      "etapas": {
+        "diagnostico": "Duas mudanças, cada uma com um papel:\n- a WS sobe e desloca a ERU para a esquerda, até que ela passe pelo ponto da AD com comércio equilibrado;\n- a revalorização move a economia ao longo da AD até esse ponto, que vira o novo Z'.\nA AD e a BT ficam paradas.\nCondição: a WS muda por z_w; a revalorização reduz e e θ.",
+        "curto": {
+          "fixo": "No fixo, a revalorização reduz θ e as exportações líquidas, e o produto cai ao longo da AD até Z', onde o comércio fica equilibrado. O salário real sobe, porque os importados barateiam; é o salário que a nova WS exige no emprego menor.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> y ↓\n- salário real ↑\nCondição: tamanho da revalorização: θ_Z'/θ_A - 1.",
+          "flexivel": "No flexível, a contração monetária aprecia o câmbio e leva a economia ao longo da AD até Z'.\n- M ↓ -> e ↓ -> θ ↓ -> y ↓\nCondição: a LM com a nova oferta de moeda fixa o produto em y_Z'."
+        },
+        "pressao": {
+          "fixo": "Z' está sobre a nova ERU: sem pressão, inflação igual à mundial.\nCondição: regra 1.",
+          "flexivel": "Z' está sobre a nova ERU: sem pressão, inflação na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar: a economia chegou a Z' sem fase de inflação acima da mundial.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar.\nCondição: regra 2."
+        },
+        "medio": "Z' é equilíbrio de médio e de longo prazo: produto e emprego menores que em A, θ menor, salário real maior e comércio equilibrado. É o ajuste de um país superavitário que passa a dividir com os trabalhadores o ganho de competitividade.\nCondição: Z' = ERU' e BT (regras 3 e 4).",
+        "longo": "Com comércio equilibrado, Z' é o novo longo prazo (regra 5).\nCondição: regra 5.",
+        "politica": "Sem a revalorização, a alta salarial levaria à mesma posição pelo caminho da inflação acima da mundial. Sem a alta salarial, a revalorização sozinha levaria a um ponto abaixo da ERU, e a inflação baixa devolveria a competitividade."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "↓", "w": "↑", "saldo": "zero" }, "flexivel": { "y": "↓", "theta": "↓", "w": "↑", "saldo": "zero" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↑", "saldo": "zero" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" },
+        "posicaoCurto": { "fixo": "sobre", "flexivel": "sobre" }
+      },
+      "naoMuda": ["AD e BT.", "A inflação durante todo o caminho."],
+      "intuicao": "O superávit indica competitividade acima da necessária para o comércio equilibrado. Salário real maior e câmbio mais apreciado devolvem essa folga aos trabalhadores, à custa de algum emprego.",
+      "ressalvas": ["A pressão para esse ajuste costuma ser fraca nos países superavitários (C&S 2006, p. 368)."],
+      "pegadinhas": ["O emprego cai mesmo com o salário real subindo: no modelo aberto, salário real maior e emprego maior só andam juntos quando a PS se desloca."]
+    }
+  },
+  "espelho": "Os dois sentidos são simétricos no modelo. O caso do livro é o do déficit; o do superávit é o espelho, com pressões políticas bem mais fracas para acontecer."
+}

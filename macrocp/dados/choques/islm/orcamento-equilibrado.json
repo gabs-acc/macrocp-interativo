@@ -1,0 +1,112 @@
+{
+  "id": "orcamento-equilibrado",
+  "titulo": "Gasto financiado por imposto (orçamento equilibrado)",
+  "modelo": {
+    "variacoes": {
+      "G": 5,
+      "T": 5
+    }
+  },
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, no cruzamento da IS com a [[moeda|LM: o mercado de bens e o mercado monetário estão em equilíbrio com a quantidade de moeda fixada pelo banco central]][[juro|reta do juro fixado pelo banco central: ele oferta a moeda que o público demandar nesse juro]]. Os preços estão dados e a inflação esperada é zero, então o juro real é igual ao nominal.\nCondição: IS, $Y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r)$, e [[moeda|LM, $M/P = l_y Y - l_i i$]][[juro|$i = \\bar i$]].",
+      "politica": "Com o banco central fixando a moeda, choques de demanda mexem no juro e são amortecidos pelo crowding out, e choques monetários mexem no produto. Com o banco central fixando o juro, os choques de demanda passam inteiros para o produto, pelo multiplicador, e os choques de demanda por moeda somem: a moeda se ajusta. É por isso que os bancos centrais modernos fixam o juro e o ajustam conforme a economia (C&S 2006, cap. 3, seção 3.1; C&S 2024, cap. 3).\nCondição: compare os dois regimes na tabela acima."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento do gasto financiado por imposto",
+      "gatilho": "o governo aumenta o gasto e o imposto no mesmo valor ($\\Delta G = \\Delta T$).",
+      "etapas": {
+        "diagnostico": "A IS se desloca para a direita, menos do que com gasto financiado por dívida: o gasto entra inteiro na demanda, e o imposto tira do consumo só $c_1$ vezes o seu valor.\n- ΔG = ΔT -> impulso líquido = (1 - c_1)ΔG > 0\nCondição: $\\Delta Y = k\\,(1 - c_1)\\,\\Delta G = \\Delta G$ para cada juro.",
+        "impacto": {
+          "moeda": "Com o produto ainda parado, B coincide com A.\nCondição: demanda por moeda parada.",
+          "juro": "B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto sobe, a demanda por moeda sobe e o juro sobe ao longo da LM: o crowding out reduz o efeito abaixo de $\\Delta G$.\nCondição: $\\Delta Y < \\Delta G$.",
+          "juro": "Com o juro fixo, o produto sobe exatamente $\\Delta G$: o multiplicador do orçamento equilibrado é 1. A moeda sobe com a renda.\nCondição: $\\Delta Y = k\\,(\\Delta G - c_1\\,\\Delta T) = \\Delta G$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto e juro são maiores; o consumo cai, porque a renda disponível cai, e o investimento cai com o juro.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto subiu $\\Delta G$, a renda disponível ficou igual, e com ela o consumo; o investimento ficou parado e a moeda subiu.\nCondição: $Y - T$ igual ao inicial."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "↑",
+          "M": "=",
+          "C": "↓",
+          "I": "↓"
+        },
+        "juro": {
+          "Y": "↑",
+          "i": "=",
+          "M": "↑",
+          "C": "=",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "O saldo do governo: gasto e imposto sobem juntos.",
+        "[[moeda|A moeda.]][[juro|O juro e a renda disponível.]]"
+      ],
+      "intuicao": "As famílias pagam o imposto em parte com poupança: a demanda privada cai menos do que a pública sobe, e sobra um impulso igual ao próprio gasto.",
+      "ressalvas": [
+        "Na economia aberta, parte do impulso vaza para importações e o multiplicador fica abaixo de 1 (veja o Mundell-Fleming)."
+      ],
+      "pegadinhas": [
+        "Orçamento equilibrado não quer dizer efeito nulo: com juro fixo e imposto fixo, o produto sobe exatamente o gasto."
+      ]
+    },
+    "-": {
+      "nome": "Corte do gasto com redução de imposto",
+      "gatilho": "o governo corta o gasto e o imposto no mesmo valor.",
+      "etapas": {
+        "diagnostico": "A IS se desloca para a esquerda: o corte de gasto pesa mais que o alívio no consumo.\nCondição: impulso líquido $= (1 - c_1)\\,\\Delta G < 0$.",
+        "impacto": {
+          "moeda": "B coincide com A.\nCondição: demanda por moeda parada.",
+          "juro": "B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto cai e o juro cai ao longo da LM, amortecendo a queda.\nCondição: $|\\Delta Y| < |\\Delta G|$.",
+          "juro": "O produto cai exatamente $|\\Delta G|$; a moeda cai com a renda.\nCondição: multiplicador do orçamento equilibrado igual a 1."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto e juro são menores; consumo e investimento sobem.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto caiu $|\\Delta G|$ com juro e renda disponível iguais.\nCondição: $Y - T$ igual ao inicial."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↓",
+          "M": "=",
+          "C": "↑",
+          "I": "↑"
+        },
+        "juro": {
+          "Y": "↓",
+          "i": "=",
+          "M": "↓",
+          "C": "=",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "O saldo do governo."
+      ],
+      "intuicao": "Devolver o imposto às famílias não compensa o corte do gasto, porque parte vira poupança.",
+      "ressalvas": [],
+      "pegadinhas": [
+        "O consumo pode subir com o produto caindo, porque a renda disponível sobe com o imposto menor."
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

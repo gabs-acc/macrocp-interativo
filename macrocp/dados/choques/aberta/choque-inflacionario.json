@@ -1,0 +1,155 @@
+{
+  "id": "choque-inflacionario",
+  "familia": "oferta",
+  "titulo": "Choque inflacionário temporário (de custos)",
+  "modelo": {
+    "tipo": "inflacao",
+    "eps": 0.03
+  },
+  "rotulos": {
+    "curto": {
+      "fixo": "A",
+      "flexivel": "A"
+    },
+    "medio": "A",
+    "longo": "Z"
+  },
+  "aviso": "O choque dura uma rodada de reajustes: nenhuma curva se desloca de forma permanente. No diagrama, a economia sai de A ao longo da AD e volta a A. O curto prazo do modelo (antes do reajuste) coincide com A; o choque aparece na rodada seguinte de salários e preços.",
+  "refs": {
+    "cs2006": "cap. 11, apêndice (pp. 411-414, inflação e curvas de Phillips na economia aberta); cap. 11, seção 7 (pp. 403-407, regra monetária na economia aberta)",
+    "cs2024": "seção 11.1.3 e Figs. 11.7 e 11.8 (pp. 495-498 e 507-510, choque inflacionário com câmbio flexível e meta de inflação); seção 14.3.3 e Fig. 14.8 (pp. 661-666, câmbio fixo: canal do câmbio real e canal do juro real)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com inflação igual à de referência.\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque inflacionário positivo (temporário)",
+      "gatilho": "numa rodada de reajustes, salários ou preços sobem mais que o habitual por um motivo passageiro: um surto de militância sindical, uma seca que encarece alimentos, um choque de expectativas.",
+      "etapas": {
+        "diagnostico": "O choque desloca a curva de Phillips por um período e deixa as curvas de médio prazo no lugar: AD, BT e ERU ficam paradas, porque WS e PS voltam ao normal depois da rodada. É o mesmo que um choque de oferta temporário negativo.\nCondição: $\\pi_t = \\pi^E_t + \\kappa\\,(\\text{hiato}) + \\varepsilon_t$, com $\\varepsilon > 0$ só na rodada do choque.",
+        "curto": {
+          "fixo": "Antes do reajuste, nada muda: a economia está em A. Na rodada do choque, os preços domésticos sobem mais que os mundiais; com e fixo, θ cai na hora (os bens domésticos ficam mais caros), as exportações líquidas diminuem e a economia desce pela AD para um ponto abaixo e à esquerda de A.\n- ε > 0 -> π > π* -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓\nCondição: com Δe = 0, $\\Delta\\theta/\\theta \\approx \\pi^* - \\pi < 0$.",
+          "flexivel": "Antes do reajuste, nada muda. Na rodada do choque, com o câmbio nominal parado, os preços domésticos sobem mais que os mundiais, θ cai e a economia desce pela AD.\n- ε > 0 -> π acima da meta -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓\nCondição: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi < 0$ com Δe/e = π^T - π*."
+        },
+        "pressao": {
+          "fixo": "Depois do choque, a economia está abaixo da ERU: produto menor e salário real maior (a apreciação real barateou os importados). Nas rodadas seguintes, os salários crescem menos que os preços esperados e a inflação doméstica fica abaixo da mundial. O próprio câmbio real faz o papel de estabilizador: é o canal do câmbio real (C&S 2024, Fig. 14.8a).\nCondição: regra 1.",
+          "flexivel": "Depois do choque, a economia está abaixo da ERU, com inflação abaixo da meta nas rodadas seguintes.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial, θ volta a subir e a economia sobe pela AD de volta a A. Os preços domésticos em relação aos mundiais voltam ao nível inicial: a alta do choque é compensada por uma fase de inflação menor.\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da meta e o câmbio nominal parado, θ volta a subir e a economia retorna a A.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A: nenhuma curva se deslocou de forma permanente. Produto, θ, salário real e saldo comercial voltam aos valores iniciais.[[fixo| O nível de preços doméstico relativo ao mundial também volta ao inicial, porque θ volta com e parado.]]\nCondição: AD e ERU ficaram paradas.",
+        "longo": "O saldo em A é zero e Z continua em A (regra 5). Durante o ajuste há déficit e depois superávit, que se compensam.\nCondição: regra 5.",
+        "politica": "[[fixo|No câmbio fixo, o ajuste depende só do câmbio real: a perda de competitividade derruba a demanda até a inflação ceder. Numa união monetária, o livro de 2024 aponta um segundo canal, no sentido contrário: com o juro nominal comum fixo, inflação maior reduz o juro real e estimula a demanda (canal do juro real, desestabilizador).]][[flexivel|Com moeda dada, como aqui, o ajuste vem do câmbio real, como no fixo. Com meta de inflação, o banco central elevaria o juro, o câmbio se apreciaria na hora e a desinflação viria mais rápido, com overshooting do câmbio (C&S 2024, Figs. 11.7 e 11.8).]]"
+      },
+      "resultado": {
+        "curto": {
+          "fixo": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          },
+          "flexivel": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          }
+        },
+        "medio": {
+          "y": "=",
+          "theta": "=",
+          "w": "=",
+          "saldo": "zero"
+        },
+        "longo": {
+          "y": "=",
+          "theta": "="
+        },
+        "inflacao": {
+          "fixo": "acima",
+          "flexivel": "acima"
+        }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio de médio e de longo prazo.",
+        "[[fixo|O câmbio nominal, por definição.]][[flexivel|O câmbio nominal, neste modelo com moeda dada.]]"
+      ],
+      "intuicao": "Um choque passageiro de custos tira a economia de A por meio do câmbio real: os preços domésticos sobem, a competitividade cai e a demanda encolhe. A recessão que vem depois é o que faz a inflação ceder e devolver a competitividade.",
+      "ressalvas": [
+        "[[flexivel|Com um banco central que segue meta de inflação, a resposta é diferente: o juro sobe e o câmbio se aprecia já no impacto (C&S 2024, cap. 11). O modelo aqui mantém a moeda dada, como nos caps. 10 e 11 de 2006.]][[fixo|Numa união monetária, o canal do juro real tornaria o ajuste mais lento e oscilante (C&S 2024, Fig. 14.8b).]]",
+        "Se o choque fosse permanente, seria um deslocamento da WS ou da PS: veja os choques de oferta."
+      ],
+      "pegadinhas": [
+        "Choque inflacionário temporário e choque de oferta permanente começam iguais (inflação acima da referência); diferem no destino: aqui a economia volta a A.",
+        "O curto prazo (antes do reajuste) não se move; o choque aparece na rodada seguinte."
+      ]
+    },
+    "-": {
+      "nome": "Choque inflacionário negativo (temporário)",
+      "gatilho": "numa rodada de reajustes, salários ou preços sobem menos que o habitual por um motivo passageiro: uma safra excepcional, um acordo pontual de moderação, uma queda temporária de custos.",
+      "etapas": {
+        "diagnostico": "O choque desloca a curva de Phillips para baixo por um período; AD, BT e ERU ficam paradas.\nCondição: $\\varepsilon < 0$ só na rodada do choque.",
+        "curto": {
+          "fixo": "Antes do reajuste, nada muda. Na rodada do choque, os preços domésticos sobem menos que os mundiais; com e fixo, θ sobe, as exportações líquidas aumentam e a economia sobe pela AD para um ponto acima e à direita de A.\n- ε < 0 -> π < π* -> θ ↑ -> y ↑\nCondição: com Δe = 0, $\\Delta\\theta/\\theta \\approx \\pi^* - \\pi > 0$.",
+          "flexivel": "Antes do reajuste, nada muda. Na rodada do choque, com o câmbio nominal parado, θ sobe e a economia sobe pela AD.\nCondição: regra 2."
+        },
+        "pressao": {
+          "fixo": "Depois do choque, a economia está acima da ERU: mais emprego e salário real menor. Nas rodadas seguintes, os salários sobem mais que o esperado e a inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "A economia está acima da ERU e a inflação passa da meta nas rodadas seguintes.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial, θ volta a cair e a economia desce pela AD de volta a A.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da meta e o câmbio nominal parado, θ cai e a economia volta a A.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A. Produto, θ, salário real e saldo voltam aos valores iniciais.\nCondição: AD e ERU ficaram paradas.",
+        "longo": "Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "O choque favorável dá um ganho temporário de competitividade e de produto, que a inflação seguinte desfaz.[[flexivel| Com meta de inflação, o banco central reduziria o juro e anteciparia a volta.]][[fixo| No câmbio fixo, a única correção vem da inflação acima da mundial.]]"
+      },
+      "resultado": {
+        "curto": {
+          "fixo": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          },
+          "flexivel": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          }
+        },
+        "medio": {
+          "y": "=",
+          "theta": "=",
+          "w": "=",
+          "saldo": "zero"
+        },
+        "longo": {
+          "y": "=",
+          "theta": "="
+        },
+        "inflacao": {
+          "fixo": "abaixo",
+          "flexivel": "abaixo"
+        }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio de médio e de longo prazo."
+      ],
+      "intuicao": "Um choque passageiro que barateia a produção doméstica dá competitividade e produto por algum tempo; a inflação maior que vem depois devolve tudo.",
+      "ressalvas": [
+        "Se o choque fosse permanente, seria um deslocamento da WS ou da PS."
+      ],
+      "pegadinhas": [
+        "O destino é A nos dois sentidos."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

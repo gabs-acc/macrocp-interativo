@@ -1,0 +1,91 @@
+{
+  "id": "uniao-monetaria",
+  "familia": "regime",
+  "titulo": "Choque de demanda específico de um país numa união monetária",
+  "regimes": ["uniao", "flexivel"],
+  "modelo": { "variacoes": { "c0": 3 } },
+  "rotulos": { "curto": { "uniao": "C", "flexivel": "D" }, "medio": "B", "longo": "Z" },
+  "aviso": "[[uniao|Você está vendo o regime de união monetária; compare com o 'Flexível' (moeda própria).]][[flexivel|Você está vendo o caso com moeda própria e câmbio flexível; compare com o regime 'União monetária'.]] Na união, o câmbio com os parceiros é fixo por construção e o juro nominal é o do banco central da união, que reage à união como um todo e ignora o choque de um país pequeno. O modelo inclui o canal do juro real da C&S 2024 (seção 14.3.3): inflação doméstica acima da média da união reduz o juro real do país.",
+  "refs": {
+    "cs2006": "cap. 11, seção 6, pp. 401-403 e Fig. 11.17 (custos e benefícios de perder o câmbio); cap. 11, checklist 1 e 8 e problema C; cap. 12, seção 4 (EMU)",
+    "cs2024": "cap. 14, seção 14.3 (pp. 657-672): choques comuns e específicos, canal do câmbio real e canal do juro real (Fig. 14.8), política fiscal como estabilizador (Figs. 14.10 a 14.12)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 1 (respostas a uma queda inesperada da demanda dentro e fora de uma união monetária), checklist 8 e problema C (área monetária comum)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "O país é um membro pequeno de uma união monetária e está em A, sobre AD, BT e ERU. A inflação de médio prazo é a da união (no modelo, π*), e o juro nominal é o do banco central da união.\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Boom de demanda específico do país",
+      "gatilho": "a demanda doméstica do país sobe sem que o resto da união acompanhe (por exemplo, crédito imobiliário barato, como na Irlanda e na Espanha nos anos 2000).",
+      "etapas": {
+        "diagnostico": "Só a AD do país se desloca para a direita. BT e ERU ficam paradas. Como o choque é específico de um país pequeno, o banco central da união mantém o juro: a política monetária fica indisponível para o país.\nCondição: c_0 entra só na AD; o juro nominal é dado pela união.",
+        "curto": {
+          "uniao": "Na união, o câmbio com os parceiros é fixo e o juro é o da união: o produto sobe com θ parado, como no câmbio fixo.\n- demanda autônoma ↑ -> y ↑ e emprego ↑\n- θ e salário real parados\nA economia vai de A para C.\nCondição: câmbio fixo por construção e juro nominal da união.",
+          "flexivel": "Com moeda própria e câmbio flexível, a pressão sobre o juro aprecia o câmbio até o produto voltar a y_0: a moeda própria absorve o choque no curto prazo.\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "uniao": "C está acima da ERU: a inflação doméstica passa da média da união. Aqui entra o canal do juro real: com o juro nominal comum fixo, inflação maior reduz o juro real do país, estimula ainda mais a demanda e amplia o boom (C&S 2024, Fig. 14.8b).\nCondição: regra 1; juro real r = i_união - π.",
+          "flexivel": "D está abaixo da ERU: com o câmbio apreciado, a inflação fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "uniao": "Dois canais puxam em sentidos opostos: o canal do câmbio real (inflação acima da média aprecia θ e reduz as exportações líquidas) estabiliza; o canal do juro real desestabiliza. O primeiro acaba dominando, porque se acumula ao longo do tempo, e a economia desce pela AD' até B, com oscilações maiores que no câmbio fixo simples.\nCondição: regra 2, com Δe = 0 e juro real variando com a inflação.",
+          "flexivel": "Com inflação abaixo da meta e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU, seria o mesmo [[uniao|com moeda própria]][[flexivel|dentro da união]]: produto maior, θ menor, salário real maior e déficit. Em B a inflação volta à da união e o juro real volta ao normal. O que muda entre os regimes é o caminho: [[uniao|aqui, o boom passa do ponto e a inflação fica acima da média por um bom tempo, o que acumula perda de competitividade]][[flexivel|com moeda própria, a apreciação absorve o choque no impacto; dentro da união, o boom passaria do ponto, com inflação acima da média por um bom tempo]].\nCondição: B resolve AD' = ERU (regras 3 e 4).",
+        "longo": "O déficit reduz a riqueza e a AD volta para a esquerda, até A (regra 5). Numa união, o financiamento do déficit pode secar de repente, e o ajuste vira uma desvalorização interna dolorosa, como na crise do euro (C&S 2024, seção 14.4).\nCondição: regra 5.",
+        "politica": "Sem câmbio nem juro próprios, sobra a política fiscal: conter o boom com aperto fiscal, compensando o canal do juro real (C&S 2024, seção 14.3.4). As regras fiscais da união limitam essa resposta. O livro de 2006 conclui que perder o câmbio custa mais quando há rigidez nominal e a WS é inclinada, e menos quando a economia é muito aberta ou os salários se ajustam rápido (p. 403)."
+      },
+      "resultado": {
+        "curto": { "uniao": { "y": "↑", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "uniao": "acima", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["BT e ERU.", "O juro nominal do país, que é o da união.", "O ponto B, que seria o mesmo [[uniao|com moeda própria]][[flexivel|dentro da união]]."],
+      "intuicao": "Dentro de uma união, o país perde o câmbio e o juro como amortecedores. Um boom local esquenta a inflação local, e o juro real cai justamente quando deveria subir. Só a perda lenta de competitividade, ou a política fiscal, traz a economia de volta.",
+      "ressalvas": [
+        "Se o choque for comum a toda a união, o banco central da união reage, e o país se comporta como uma economia com câmbio flexível e meta de inflação (C&S 2024, seção 14.3.1).",
+        "A intensidade do canal do juro real depende de quanto o investimento reage ao juro."
+      ],
+      "pegadinhas": ["[[uniao|O médio prazo é o mesmo do câmbio fixo, mas o caminho tem um canal a mais (o do juro real), que amplia o choque antes de o câmbio real corrigi-lo.]][[flexivel|Com moeda própria, o produto fica parado no impacto; dentro da união, o choque passaria por inteiro ao produto e seria ampliado pelo canal do juro real.]]"]
+    },
+    "-": {
+      "nome": "Queda de demanda específica do país",
+      "gatilho": "a demanda doméstica do país cai sem que o resto da união acompanhe (por exemplo, o estouro de uma bolha imobiliária local).",
+      "etapas": {
+        "diagnostico": "Só a AD do país se desloca para a esquerda. BT e ERU ficam paradas. O banco central da união mantém o juro, porque o choque é de um país pequeno.\nCondição: c_0 entra só na AD; o juro nominal é dado pela união.",
+        "curto": {
+          "uniao": "Na união, o produto cai com θ parado, como no câmbio fixo.\n- demanda autônoma ↓ -> y ↓ e emprego ↓\nA economia vai de A para C.\nCondição: câmbio fixo por construção e juro nominal da união.",
+          "flexivel": "Com moeda própria, o câmbio se deprecia até o produto voltar a y_0.\nA economia vai de A para D.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "uniao": "C está abaixo da ERU: a inflação doméstica fica abaixo da média da união. Com o juro nominal comum fixo, o juro real do país sobe, deprime mais a demanda e aprofunda a recessão (canal do juro real).\nCondição: regra 1; juro real r = i_união - π.",
+          "flexivel": "D está acima da ERU: a depreciação cortou o salário real e a inflação passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "uniao": "O canal do câmbio real (inflação abaixo da média deprecia θ e eleva as exportações líquidas) acaba dominando o canal do juro real, e a economia sobe pela AD' até B. É a desvalorização interna: lenta e com desemprego alto no caminho.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da meta e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo [[uniao|com moeda própria]][[flexivel|dentro da união]]: produto menor, θ maior, salário real menor e superávit. O que muda é o custo do caminho: na união, a recessão é mais funda e mais longa.\nCondição: B resolve AD' = ERU (regras 3 e 4).",
+        "longo": "O superávit eleva a riqueza e a AD volta para a direita, até A (regra 5).\nCondição: regra 5.",
+        "politica": "Sem câmbio nem juro próprios, a resposta é fiscal: expandir para compensar a queda de demanda e o canal do juro real (C&S 2024, Fig. 14.11). É a situação do checklist 1 do cap. 11 de 2006: fora da união, o país poderia depreciar ou cortar o juro; dentro dela, depende da política fiscal e da flexibilidade de salários e preços."
+      },
+      "resultado": {
+        "curto": { "uniao": { "y": "↓", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "uniao": "abaixo", "flexivel": "acima" }
+      },
+      "naoMuda": ["BT e ERU.", "O juro nominal do país, que é o da união.", "O ponto B, que seria o mesmo [[uniao|com moeda própria]][[flexivel|dentro da união]]."],
+      "intuicao": "Numa recessão local dentro de uma união, o juro real sobe justamente quando deveria cair. O ajuste vem pela desvalorização interna, que exige inflação abaixo da média por muito tempo.",
+      "ressalvas": ["Com salários rígidos para baixo e inflação baixa na união, a desvalorização interna pode exigir deflação, e ser ainda mais lenta."],
+      "pegadinhas": ["Fora da união, a depreciação protege o produto no impacto; dentro, o produto cai por inteiro e o juro real ainda piora a recessão."]
+    }
+  },
+  "espelho": "No modelo, a queda é o espelho do boom. Na prática, a queda dentro de uma união costuma ser mais longa, por causa da rigidez dos salários para baixo e das regras fiscais."
+}

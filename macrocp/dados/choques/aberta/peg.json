@@ -1,0 +1,96 @@
+{
+  "id": "peg",
+  "familia": "monetario",
+  "titulo": "Mudança da paridade no câmbio fixo",
+  "regimes": ["fixo"],
+  "modelo": { "tipo": "peg", "desvalorizacao": 0.08 },
+  "rotulos": { "curto": { "fixo": "B" }, "medio": "A", "longo": "Z" },
+  "indisponivel": { "flexivel": "No câmbio flexível não existe paridade a mudar. O análogo da desvalorização é a expansão monetária (escolha **Expansão monetária** no menu)." },
+  "refs": {
+    "cs2006": "cap. 11, seção 1.3, pp. 383-386, Fig. 11.4 (mesmo resultado da política monetária no flexível); cap. 9, seção 5.1.5 (p. 326), mudanças discretas da paridade",
+    "cs2024": "cap. 14, seção 14.3 (câmbio fixo e união monetária)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, problema B (devo desvalorizar numa recessão com déficit?); cap. 11, checklist 2 (acordo salarial com desvalorização)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com câmbio fixo crível, inflação igual à mundial e saldo comercial zero.\nCondição: em A valem AD, ERU e BT ao mesmo tempo, com $e = \\bar{e}$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Desvalorização da paridade",
+      "gatilho": "o banco central passa a fixar o câmbio num nível mais alto (por exemplo, de 2 para 3 unidades de moeda doméstica por dólar), mantendo o regime de câmbio fixo.",
+      "etapas": {
+        "diagnostico": "Mudar a paridade é o análogo da política monetária no câmbio fixo (C&S 2006, p. 383). Nenhuma curva se desloca: a desvalorização leva a economia a outro ponto da mesma AD. WS, PS, ERU e BT ficam como estavam.\nCondição: o câmbio nominal aparece em θ = eP*/P, que é um dos eixos do diagrama; mudar e move a economia ao longo das curvas.",
+        "curto": {
+          "fixo": "Com P e P* parados, a desvalorização nominal é também real: θ sobe na mesma proporção. Os bens domésticos ficam mais competitivos, as exportações líquidas aumentam (Marshall-Lerner) e o produto sobe ao longo da AD. O produto maior eleva a demanda por moeda e pressiona o juro para cima; para segurar a nova paridade, o banco central compra divisas e emite moeda, e a LM se desloca até o juro voltar a i*.\n- e ↑ com P parado -> θ ↑ -> exportações líquidas ↑ -> y ↑\n- demanda por moeda ↑ -> banco central compra divisas -> reservas ↑ e oferta de moeda ↑\n- importados mais caros -> salário real ↓\nA economia vai de A para B, sobre a AD, acima e à direita de A.\nCondição: θ = eP*/P com P e P* dados; PDJ com a nova paridade crível: i = i*."
+        },
+        "pressao": {
+          "fixo": "B está acima da ERU, com duas fontes de pressão salarial: emprego maior, que eleva o salário exigido pela WS, e salário real menor, porque os importados ficaram mais caros (C&S 2006, p. 384). No reajuste seguinte, os salários nominais sobem mais que os preços esperados e a inflação doméstica passa da mundial.\nCondição: regra 1; a desvalorização eleva $P_c = (1-\\phi)P + \\phi P^* e$ e reduz $W/P_c$."
+        },
+        "ajuste": {
+          "fixo": "Com a nova paridade fixa e inflação doméstica acima da mundial, os bens domésticos encarecem e θ cai, corroendo o ganho de competitividade. O salário real se recupera. A economia desce pela AD de volta a A.\n- π > π* e Δe = 0 -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓\n- θ ↓ -> w ↑ até o valor inicial\nCondição: regra 2: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi$."
+        },
+        "medio": "O médio prazo volta a A: produto, emprego, θ, salário real e saldo comercial retornam aos valores iniciais, porque AD e ERU ficaram paradas. O que fica diferente é nominal: o câmbio nominal está mais alto, e o nível de preços doméstico subiu na mesma proporção em relação ao externo. Inflação de volta à mundial.\nCondição: o médio prazo é a interseção de AD e ERU, que ficaram paradas (regras 3 e 4).",
+        "longo": "Em A o saldo é zero, a riqueza externa fica constante e Z continua em A (regra 5). A desvalorização muda o caminho, e o equilíbrio de longo prazo fica o mesmo.\nCondição: regra 5.",
+        "politica": "A desvalorização compra produto e competitividade por algum tempo, à custa de uma rodada de inflação acima da mundial. Ela é útil quando acompanha uma mudança de oferta: por exemplo, um acordo salarial desloca a ERU para a direita, e a desvalorização leva a economia rapidamente ao novo médio prazo, que de outro modo exigiria uma longa fase de inflação abaixo da mundial (C&S 2006, p. 403; cap. 11, checklist 2). Sem mudança de oferta, o efeito real se desfaz."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "↑", "w": "↓", "reservas": "↑", "moeda": "↑" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero", "e": "↑", "PrelPstar": "↑" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "acima" }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio de médio e de longo prazo (A).",
+        "O juro nominal, que continua igual a i* com a nova paridade crível."
+      ],
+      "intuicao": "A desvalorização funciona como a expansão monetária no flexível: ganha competitividade cortando o salário real. Como o mercado de trabalho só fica em equilíbrio no emprego inicial com o salário real inicial, salários e preços sobem até devolver θ ao valor de A.",
+      "ressalvas": [
+        "Com curva J, o saldo comercial piora logo após a desvalorização, porque os preços dos importados sobem antes de as quantidades reagirem; o produto pode demorar a responder.",
+        "Se a condição de Marshall-Lerner falhar, a desvalorização reduz as exportações líquidas e o produto.",
+        "Uma desvalorização que o mercado não espera ser a última pode gerar expectativa de novas desvalorizações, exigindo juro acima de i* para segurar a paridade (C&S 2006, p. 311, mudança de expectativas na PDJ)."
+      ],
+      "pegadinhas": [
+        "As reservas sobem, e não caem: o produto maior aumenta a demanda por moeda e o banco central compra divisas para defender a nova paridade.",
+        "A desvalorização deixa a AD parada; quem anda é a economia, ao longo dela."
+      ]
+    },
+    "-": {
+      "nome": "Revalorização da paridade",
+      "gatilho": "o banco central passa a fixar o câmbio num nível mais baixo, mantendo o regime de câmbio fixo.",
+      "etapas": {
+        "diagnostico": "A revalorização é o análogo da contração monetária no câmbio fixo. Nenhuma curva se desloca: a economia vai para outro ponto da mesma AD.\nCondição: o câmbio nominal entra em θ = eP*/P, um dos eixos do diagrama.",
+        "curto": {
+          "fixo": "Com P e P* parados, a revalorização nominal é também real: θ cai na mesma proporção. Os bens domésticos perdem competitividade, as exportações líquidas diminuem e o produto cai ao longo da AD. O produto menor reduz a demanda por moeda e pressiona o juro para baixo; para segurar a nova paridade, o banco central vende divisas e recolhe moeda.\n- e ↓ com P parado -> θ ↓ -> exportações líquidas ↓ -> y ↓\n- demanda por moeda ↓ -> banco central vende divisas -> reservas ↓ e oferta de moeda ↓\n- importados mais baratos -> salário real ↑\nA economia vai de A para B, sobre a AD, abaixo e à esquerda de A.\nCondição: θ = eP*/P com P e P* dados; PDJ com a nova paridade crível: i = i*."
+        },
+        "pressao": {
+          "fixo": "B está abaixo da ERU: o emprego caiu, reduzindo o salário exigido pela WS, e o salário real vigente subiu com os importados mais baratos. No reajuste seguinte, os salários nominais crescem menos que os preços esperados e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação doméstica abaixo da mundial e a paridade fixa, os bens domésticos barateiam e θ sobe, recuperando a competitividade. O salário real recua. A economia sobe pela AD de volta a A.\n- π < π* e Δe = 0 -> θ ↑\n- θ ↑ -> exportações líquidas ↑ -> y ↑\n- θ ↑ -> w ↓ até o valor inicial\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A. Produto, emprego, θ, salário real e saldo retornam aos valores iniciais. O câmbio nominal fica mais baixo e o nível de preços doméstico cai na mesma proporção em relação ao externo.\nCondição: AD e ERU ficaram paradas (regras 3 e 4).",
+        "longo": "Em A o saldo é zero e Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "A revalorização desinfla à custa de produto e emprego por algum tempo. Pode servir para conter uma inflação acima da mundial depois de um choque, ou para conter o superávit de um país que acumula reservas. Sem mudança de oferta, o efeito real se desfaz."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "↓", "w": "↑", "reservas": "↓", "moeda": "↓" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero", "e": "↓", "PrelPstar": "↓" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "abaixo" }
+      },
+      "naoMuda": ["As curvas AD, BT e ERU.", "O equilíbrio de médio e de longo prazo (A)."],
+      "intuicao": "A revalorização aprecia o câmbio real, eleva o salário real e reduz o emprego. Com o salário real acima do que a WS exige nesse emprego, os salários crescem menos que os preços externos até que θ volte ao valor de A.",
+      "ressalvas": [
+        "Com salários rígidos para baixo, a fase com inflação abaixo da mundial pode ser lenta e a economia passa mais tempo perto de B.",
+        "Com curva J invertida, o saldo melhora logo após a revalorização e só depois piora."
+      ],
+      "pegadinhas": ["As reservas caem no curto prazo: com produto menor, a demanda por moeda cai e o banco central vende divisas para defender a nova paridade."]
+    }
+  },
+  "espelho": "No modelo, a revalorização é o espelho exato da desvalorização. Duas assimetrias práticas: a perda de reservas na defesa de uma paridade tem limite (as reservas acabam), e o acúmulo de reservas tem custo de esterilização, mas sem limite técnico imediato."
+}

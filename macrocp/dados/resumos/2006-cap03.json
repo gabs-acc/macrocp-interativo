@@ -1,0 +1,149 @@
+{
+  "id": "2006-cap03",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 3",
+  "titulo": "Inflação, desemprego e regras monetárias",
+  "paginas2006": "pp. 67-102",
+  "cs2024": "cap. 2, seção 2.2.3 (pp. 90-97: curva de Phillips); cap. 3 (pp. 115-158: modelo de 3 equações)",
+  "ideia": "A curva de Phillips liga o hiato do produto à variação da inflação: com expectativas adaptativas, produto acima do equilíbrio faz a inflação subir período após período. O banco central escolhe o produto que minimiza a sua perda, dada a curva de Phillips que vai enfrentar: essa escolha é a MR. Com a IS, que diz que juro leva a esse produto, o modelo de 3 equações (IS, PC e MR) explica como a economia reage a choques de inflação, de demanda e de oferta e quanto custa reduzir a inflação.",
+  "secoes": [
+    {
+      "id": "phillips",
+      "titulo": "Curvas de Phillips e inércia da inflação",
+      "p2006": "seções 1.1 a 1.4, pp. 68-76 (Figs. 3.1 a 3.4)",
+      "p2024": "seção 2.2.3 (pp. 90-97, Figs. 2.15 a 2.18)",
+      "texto": "Fora do equilíbrio, quem fixa salários quer um salário real diferente do que a PS entrega: é o hiato de barganha. Com expectativas adaptativas ($\\pi^E_t = \\pi_{t-1}$), os salários nominais sobem a inflação passada mais um ajuste proporcional ao hiato, e as firmas repassam aos preços. Daí $\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)$: no equilíbrio a inflação fica constante, acima dele acelera, abaixo desacelera. Cada curva de Phillips é desenhada para uma inflação esperada e passa por ($y_e$, $\\pi^E$); quando a inflação muda, a curva se desloca no período seguinte.\n\nA curva de Phillips original (inflação contra desemprego, sem expectativas) pode aparecer nos dados enquanto a inflação esperada fica parada, mas não pode ser explorada: tentar manter o desemprego baixo faz as expectativas subirem e a curva se desloca.",
+      "site": [
+        {
+          "rotulo": "3 equações sem banco central (juro real fixo)",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&p=juro-fixo"
+        }
+      ]
+    },
+    {
+      "id": "desinflacao",
+      "titulo": "Desinflação custa produto, a menos que as expectativas mudem",
+      "p2006": "seções 1.5 a 1.7, pp. 76-80 (Figs. 3.5 e 3.6)",
+      "p2024": "seções 4.2.2 e 4.2.3 (pp. 169-174)",
+      "texto": "Com expectativas adaptativas, reduzir a inflação exige manter o produto abaixo do equilíbrio por um tempo: é a única forma de fazer a inflação cair, e com ela a inflação esperada. O banco central escolhe o caminho conforme suas preferências: um mais avesso à inflação aceita recessão mais funda e curta. Se as expectativas fossem racionais e o anúncio de uma meta menor fosse crível, a curva de Phillips desceria de imediato e a desinflação sairia sem custo (seção 1.7). Na prática a credibilidade é parcial, e o custo fica entre esses extremos.",
+      "site": [
+        {
+          "rotulo": "3 equações: redução da meta",
+          "rota": "#/passo?m=3eq&c=meta&s=pos"
+        },
+        {
+          "rotulo": "com expectativas ancoradas",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&x=1"
+        }
+      ]
+    },
+    {
+      "id": "tres-equacoes",
+      "titulo": "O modelo de 3 equações",
+      "p2006": "seção 2.1, pp. 81-84 (Fig. 3.7)",
+      "p2024": "seção 3.2.1 (pp. 128-134)",
+      "texto": "As três equações são:\n\n- **IS**: $y_t = A - a r_{t-1}$. O juro afeta o produto com um período de defasagem.\n- **PC**: $\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)$. A inflação depende da inflação passada e do hiato.\n- **MR**: $y_t - y_e = -\\alpha\\beta(\\pi_t - \\pi^T)$. É o conjunto de pontos que o banco central escolhe: para cada curva de Phillips, o ponto de tangência com a menor elipse de perda.\n\nO raciocínio do banco central em cada período: ele vê a inflação de hoje, prevê a curva de Phillips de amanhã (que passa pela inflação de hoje), escolhe nela o ponto da MR e lê na IS o juro que leva o produto até lá. Por causa da defasagem, o juro fixado hoje só age no período seguinte.",
+      "site": [
+        {
+          "rotulo": "Passo a passo das 3 equações",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+        },
+        {
+          "rotulo": "Laboratório das 3 equações",
+          "rota": "#/laboratorio?m=3eq"
+        },
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda"
+        }
+      ]
+    },
+    {
+      "id": "choques",
+      "titulo": "Choque inflacionário e choques de demanda",
+      "p2006": "seções 2.2 a 2.5, pp. 84-88 (Figs. 3.8 a 3.10)",
+      "p2024": "seções 3.2.2 e 3.3.1 (pp. 134-139, Figs. 3.8 a 3.10)",
+      "texto": "**Choque inflacionário** (Fig. 3.8): a inflação sobe acima da meta com o produto em $y_e$. O banco central sobe o juro, abre uma recessão e desce pela MR até a meta; o produto volta a $y_e$ e o juro a $r_S$.\n\n**Demanda temporária** (Fig. 3.9): a IS se desloca por um período. O produto sobe antes que o juro possa reagir, a inflação sobe, e daí em diante o ajuste é igual ao de um choque inflacionário, com a IS já de volta à posição original.\n\n**Demanda permanente** (Fig. 3.10): a IS se desloca de vez. O banco central precisa de um juro de estabilização novo, $r_S'$; no fim, o produto volta a $y_e$, a inflação à meta, e o juro fica no novo $r_S'$. O juro nominal de médio prazo é $r_S' + \\pi^T$.",
+      "site": [
+        {
+          "rotulo": "Choque inflacionário",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+        },
+        {
+          "rotulo": "Demanda temporária",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
+        },
+        {
+          "rotulo": "Demanda permanente",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos"
+        }
+      ]
+    },
+    {
+      "id": "sacrificio",
+      "titulo": "Razão de sacrifício e estratégias de desinflação",
+      "p2006": "seção 2.6, pp. 88-90 (Figs. 3.11 e 3.12)",
+      "p2024": "seção 4.2.3 (pp. 171-174)",
+      "texto": "A razão de sacrifício é a perda acumulada de produto dividida pela queda permanente da inflação. Com curva de Phillips linear e expectativas adaptativas, cada ponto de inflação a menos exige uma soma fixa de hiatos negativos, $1/\\alpha$, qualquer que seja o caminho: o banco central mais avesso à inflação concentra a perda no início (tratamento de choque), o menos avesso a distribui no tempo (gradualismo), mas a soma é a mesma. O resultado depende da curva de Phillips linear. Se ela for convexa, com a inflação reagindo menos ao desemprego quando ele já está alto, a recessão funda do tratamento de choque rende pouca desinflação por ponto de desemprego, e a razão de sacrifício fica maior para o banco central mais avesso à inflação (Fig. 3.12). Credibilidade, que muda as expectativas, reduz a razão de sacrifício.",
+      "site": [
+        {
+          "rotulo": "Redução da meta com β menor",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&b=0.5"
+        },
+        {
+          "rotulo": "com β maior",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&b=2"
+        }
+      ]
+    },
+    {
+      "id": "mr-lm",
+      "titulo": "MR contra LM e inflação no IS-LM",
+      "p2006": "seções 3 e 4, pp. 91-94",
+      "p2024": "seção 6.2 (pp. 260-264: âncora nominal com meta de moeda ou de inflação)",
+      "texto": "Um banco central que fixa o juro pela MR estabiliza a inflação diretamente: escolhe o produto e põe o juro na IS. Um banco central que fixa a quantidade de moeda deixa o juro responder à demanda por moeda; choques de demanda passam pelo mercado monetário e o ajuste à inflação é mais lento e indireto. Com a moeda crescendo a uma taxa constante, a inflação de médio prazo é igual a essa taxa, e a LM se desloca conforme a moeda real muda.",
+      "site": [
+        {
+          "rotulo": "IS-LM: moeda fixa ou juro fixo",
+          "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
+        },
+        {
+          "rotulo": "Regra monetária na economia aberta",
+          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
+        }
+      ]
+    }
+  ],
+  "equacoes": [
+    {
+      "nome": "Curva de Phillips com expectativas adaptativas",
+      "tex": "\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)"
+    },
+    {
+      "nome": "IS com defasagem",
+      "tex": "y_t = A - a\\,r_{t-1}"
+    },
+    {
+      "nome": "Função perda do banco central",
+      "tex": "L = (y_t - y_e)^2 + \\beta(\\pi_t - \\pi^T)^2"
+    },
+    {
+      "nome": "MR",
+      "tex": "y_t - y_e = -\\alpha\\beta(\\pi_t - \\pi^T)"
+    },
+    {
+      "nome": "Razão de sacrifício (curva linear, adaptativas)",
+      "tex": "\\frac{\\sum_t (y_e - y_t)}{\\Delta \\pi} = \\frac{1}{\\alpha}"
+    }
+  ],
+  "figuras": [
+    "Fig. 3.7 (p. 83): IS sobre PC-MR, o diagrama do modelo de 3 equações.",
+    "Figs. 3.8 a 3.10 (pp. 84-87): choque inflacionário, demanda temporária e demanda permanente.",
+    "Figs. 3.11 e 3.12 (pp. 88-90): razão de sacrifício e estratégias de desinflação."
+  ],
+  "pegadinhas": [
+    "Cada curva de Phillips tem a sua inflação esperada: rotule PC($\\pi^E = \\dots$). A MR não se desloca quando a curva de Phillips se desloca.",
+    "Num choque de demanda temporário, o banco central não reage no período do choque: o juro só age um período depois.",
+    "A razão de sacrifício não depende de β com curva linear; β só muda o caminho."
+  ]
+}

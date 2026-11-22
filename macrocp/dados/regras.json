@@ -1,0 +1,30 @@
+{
+  "fonte": "C&S 2006, cap. 10, seções 2.2.3, 4 e 5; cap. 11, seção 1.1 e seção 1.4 (pp. 386-391); C&S 2024, Tabela 12.2 (p. 574).",
+  "regras": [
+    {
+      "titulo": "A posição em relação à ERU dá a inflação",
+      "texto": "Um ponto acima da ERU (θ alto demais para aquele produto, ou produto alto demais para aquele θ) tem salário real vigente abaixo do que a WS exige naquele nível de emprego. Os salários nominais sobem mais que o esperado e a inflação doméstica fica acima da de referência (π* no câmbio fixo, a meta no flexível). Abaixo da ERU ocorre o contrário: inflação abaixo da referência. Sobre a ERU, a inflação é constante. O que é constante ao longo da ERU é a inflação, e não o desemprego: como a ERU é decrescente, o emprego de equilíbrio muda conforme θ."
+    },
+    {
+      "titulo": "A inflação dá o sentido de θ",
+      "texto": "Como θ = eP*/P, vale aproximadamente $\\Delta\\theta/\\theta = \\pi^* + \\Delta e/e - \\pi$. No câmbio fixo, Δe = 0; no flexível, depois do salto inicial o câmbio nominal fica no novo nível. Logo, inflação acima da referência faz θ cair (perda de competitividade) e inflação abaixo faz θ subir. Enquanto preços e salários se ajustam, a economia continua sobre a AD vigente: acima da ERU ela desce pela AD; abaixo da ERU, sobe pela AD."
+    },
+    {
+      "titulo": "O salário real de médio prazo se lê na curva que não se deslocou",
+      "texto": "No médio prazo o salário real de consumo está ao mesmo tempo sobre a WS e sobre a PS. Se a PS só muda por causa de θ (choques de demanda, de WS e de comércio), leia w na PS: $w^{PS} = \\lambda(1-\\mu)/[1+\\phi(\\theta-1)]$ cai quando θ sobe, então w anda em sentido contrário a θ. Se a PS se desloca por outro motivo (produtividade, mark-up, impostos, preço do petróleo), leia w na WS, que ficou parada: w sobe se o emprego sobe e cai se o emprego cai. Por isso um corte de imposto (C&S 2006, p. 390) ou um ganho de produtividade (C&S 2024, Tabela 12.2) elevam o salário real mesmo com depreciação real. No curto prazo, com W e P dados, o salário real só muda pelo câmbio nominal ou por um choque na PS."
+    },
+    {
+      "titulo": "A posição em relação à BT dá o saldo comercial",
+      "texto": "Um ponto abaixo da BT (θ baixo demais para aquele produto) tem déficit comercial. Um ponto acima da BT tem superávit. Sobre a BT, o saldo é zero."
+    },
+    {
+      "titulo": "O saldo dá o longo prazo",
+      "texto": "Déficits acumulam dívida externa, reduzem a riqueza e deslocam a AD para a esquerda; superávits fazem o contrário. O processo termina quando a AD passa por Z, a interseção de ERU e BT. Só ERU e BT mudam Z: choques que deslocam apenas a AD deixam Z onde estava. As pressões sobre países deficitários costumam ser mais fortes que sobre superavitários (C&S 2006, p. 368)."
+    }
+  ],
+  "horizontes": [
+    { "nome": "Curto prazo", "texto": "Salários e preços estão dados. Mudam o juro nominal, o câmbio nominal, o produto e o emprego. A economia termina sobre a AD (C&S 2006, cap. 11, seção 1.1)." },
+    { "nome": "Médio prazo", "texto": "Salários e preços reagem ao nível de atividade e ao salário real criado pelo câmbio. A economia anda pela AD até a interseção com a ERU, onde a inflação volta a ser constante." },
+    { "nome": "Longo prazo", "texto": "Saldos em conta corrente mudam a riqueza externa, a política fiscal reage a pressões de mercado ou políticas e as expectativas cambiais podem passar a depender da balança comercial. A economia vai para Z = ERU e BT." }
+  ]
+}

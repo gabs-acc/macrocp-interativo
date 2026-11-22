@@ -1,0 +1,84 @@
+{
+  "id": "demanda-moeda",
+  "familia": "monetario",
+  "titulo": "Choque de demanda por moeda",
+  "modelo": { "variacoes": { "md": 2 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "B" }, "medio": "A", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, nota 6 (p. 391: choque na demanda por moeda é movimento ao longo da AD); cap. 9, checklist 11 (aumento da demanda por moeda e a PDJ)",
+    "cs2024": "cap. 5 (moeda e bancos)"
+  },
+  "questoes": ["C&S 2006, cap. 9, checklist 11"],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. O mercado monetário está em equilíbrio com i = i*.\nCondição: $M/P = L(y, i)$ com $i = i^*$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta da demanda por moeda",
+      "gatilho": "as pessoas passam a querer reter mais moeda para cada renda e juro (por exemplo, por incerteza ou por uma mudança nos meios de pagamento que reduz a velocidade da moeda).",
+      "etapas": {
+        "diagnostico": "Nenhuma curva do diagrama AD-BT-ERU se desloca: a demanda por moeda fica fora das equações da AD, da BT e da ERU. O choque desloca a LM para a esquerda e, como a política monetária, leva a economia a outro ponto da AD (C&S 2006, nota 6, p. 391).\nCondição: o choque entra só em L(y, i).",
+        "curto": {
+          "fixo": "No fixo, a demanda maior pressiona o juro para cima; o capital entra e o banco central compra divisas e emite moeda para segurar a paridade. A oferta de moeda acompanha a demanda e a economia continua em A.\n- demanda por moeda ↑ -> i tende a subir -> entrada de capital\n- banco central compra divisas -> reservas ↑ e oferta de moeda ↑\nCondição: com e = paridade crível, a oferta de moeda é endógena.",
+          "flexivel": "No flexível com moeda dada, a demanda maior eleva o juro acima de i*, o capital entra e o câmbio se aprecia. Com P parado, θ cai, as exportações líquidas diminuem e o produto cai ao longo da AD até o mercado monetário fechar com i = i* (C&S 2006, cap. 9, checklist 11).\n- demanda por moeda ↑ -> i > i* -> e ↓ -> θ ↓\n- exportações líquidas ↓ -> y ↓\n- importados mais baratos -> salário real ↑\nA economia vai de A para B, sobre a AD.\nCondição: LM com demanda maior e i = i* exige y menor."
+        },
+        "pressao": {
+          "fixo": "A economia ficou em A; a inflação continua igual à mundial.\nCondição: regra 1.",
+          "flexivel": "B está abaixo da ERU: menos emprego e salário real maior. A inflação doméstica fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar no lado real; o banco central ganhou reservas.\nCondição: oferta de moeda = crédito doméstico + reservas.",
+          "flexivel": "Com inflação abaixo da meta e o câmbio nominal parado, θ sobe e a economia volta pela AD a A.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A, porque AD e ERU ficaram paradas.[[flexivel| O câmbio nominal e o nível de preços terminam mais baixos.]][[fixo| Sobra o ganho de reservas.]]\nCondição: médio prazo = AD e ERU.",
+        "longo": "Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "[[flexivel|O banco central pode acomodar o choque aumentando a oferta de moeda, o que evita a apreciação e a recessão transitória.]][[fixo|No câmbio fixo, a acomodação é automática: o banco central fornece a moeda ao defender a paridade.]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=", "reservas": "↑" }, "flexivel": { "y": "↓", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["As curvas AD, BT e ERU.", "O equilíbrio de médio e de longo prazo."],
+      "intuicao": "[[flexivel|A alta da demanda por moeda equivale a uma contração monetária: aprecia o câmbio e reduz o produto por algum tempo.]][[fixo|No câmbio fixo, o banco central fornece a moeda pedida ao defender a paridade, e o lado real fica intacto.]]",
+      "ressalvas": ["Num aumento do prêmio de risco, a desconfiança no governo pode elevar a demanda por moeda e desfazer o efeito expansivo do prêmio de risco no câmbio flexível (C&S 2006, p. 335)."],
+      "pegadinhas": ["[[fixo|O choque de demanda por moeda muda só as reservas, como a política monetária.]][[flexivel|O choque age como uma política monetária: muda o produto só no curto prazo.]]"]
+    },
+    "-": {
+      "nome": "Queda da demanda por moeda",
+      "gatilho": "as pessoas passam a reter menos moeda para cada renda e juro (por exemplo, com inovações financeiras como cartões e pagamentos digitais, que elevam a velocidade da moeda).",
+      "etapas": {
+        "diagnostico": "Nenhuma curva do diagrama AD-BT-ERU se desloca; a LM vai para a direita e a economia anda ao longo da AD.\nCondição: o choque entra só em L(y, i).",
+        "curto": {
+          "fixo": "No fixo, o excesso de moeda pressiona o juro para baixo; o capital sai e o banco central vende divisas para segurar a paridade, recolhendo a moeda em excesso. A economia continua em A.\n- reservas ↓ e oferta de moeda ↓\nCondição: oferta de moeda endógena no fixo.",
+          "flexivel": "No flexível, o excesso de moeda derruba o juro abaixo de i*, o capital sai e o câmbio se deprecia. θ sobe, as exportações líquidas aumentam e o produto sobe ao longo da AD.\n- demanda por moeda ↓ -> i < i* -> e ↑ -> θ ↑ -> y ↑\n- importados mais caros -> salário real ↓\nCondição: LM com demanda menor e i = i* exige y maior."
+        },
+        "pressao": {
+          "fixo": "A economia ficou em A; a inflação continua igual à mundial.\nCondição: regra 1.",
+          "flexivel": "B está acima da ERU: mais emprego e salário real menor. A inflação doméstica passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar no lado real; o banco central perdeu reservas.\nCondição: oferta de moeda = crédito doméstico + reservas.",
+          "flexivel": "Com inflação acima da meta e o câmbio nominal parado, θ cai e a economia volta pela AD a A.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A.[[flexivel| Câmbio nominal e nível de preços terminam mais altos.]][[fixo| Sobra a perda de reservas.]]\nCondição: médio prazo = AD e ERU.",
+        "longo": "Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "[[flexivel|O banco central pode reduzir a oferta de moeda para neutralizar o choque.]][[fixo|No câmbio fixo, a neutralização é automática: o banco central recolhe a moeda em excesso ao defender a paridade.]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=", "reservas": "↓" }, "flexivel": { "y": "↑", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "acima" }
+      },
+      "naoMuda": ["As curvas AD, BT e ERU.", "O equilíbrio de médio e de longo prazo."],
+      "intuicao": "[[flexivel|Menos demanda por moeda equivale a uma expansão monetária.]][[fixo|No câmbio fixo, o banco central recolhe a moeda em excesso vendendo reservas, e o lado real fica intacto.]]",
+      "ressalvas": ["Inovações financeiras que elevam a velocidade da moeda são um exemplo de queda da demanda por moeda (na economia fechada, deslocam a LM para baixo)."],
+      "pegadinhas": ["[[fixo|Só as reservas mudam.]][[flexivel|O choque age como uma expansão monetária: muda o produto só no curto prazo.]]"]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

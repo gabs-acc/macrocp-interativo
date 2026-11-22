@@ -1,0 +1,109 @@
+{
+  "id": "monetaria",
+  "familia": "monetario",
+  "titulo": "Política monetária",
+  "modelo": { "variacoes": { "dM": 2 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "B" }, "medio": "A", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 1.3, pp. 383-386, Figs. 11.4 a 11.6 e Tabela 11.1; cap. 9, seção 5.1 (pp. 320-326), Mundell-Fleming",
+    "cs2024": "seção 11.3.2 (pp. 519-524, overshooting); a edição de 2024 trata a política monetária com regra de juros, sem a LM"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, checklist 7 e problema A; cap. 11, checklist 11"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com inflação constante e saldo comercial zero. [[flexivel|No câmbio flexível, o banco central controla a oferta de moeda e o câmbio nominal é livre.]][[fixo|No câmbio fixo, o banco central se compromete com a paridade, e a oferta de moeda passa a ser endógena.]]\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "indisponivel": {},
+  "sinais": {
+    "+": {
+      "nome": "Expansão monetária",
+      "gatilho": "o banco central aumenta a oferta de moeda, por exemplo comprando títulos, o que reduz o juro doméstico abaixo do mundial.",
+      "etapas": {
+        "diagnostico": "A política monetária atua pelo câmbio, e por isso nenhuma das três curvas se desloca. A AD é desenhada com r = r* e já incorpora a resposta do câmbio: a expansão leva a economia a outro ponto da mesma AD. WS e PS ficam iguais, e a ERU também; a BT também fica parada (C&S 2006, p. 379).\nCondição: a moeda aparece na LM e na PDJ, e fica fora das equações da AD, da BT e da ERU.",
+        "curto": {
+          "fixo": "Com câmbio fixo, a expansão é desfeita antes de surtir efeito. A moeda nova derruba o juro abaixo de i*; pela PDJ, o capital sai e pressiona o câmbio para cima. Para manter a paridade, o banco central vende divisas e recompra a própria moeda, e a oferta de moeda volta ao nível anterior.\n- crédito doméstico ↑ -> i tende a cair -> saída de capital\n- banco central vende reservas -> reservas ↓ -> oferta de moeda volta ao nível inicial\n- y, θ e salário real ficam como em A\nA economia continua em A: com câmbio fixo e mobilidade perfeita, a política monetária é ineficaz até no curto prazo (C&S 2006, p. 383). O análogo da política monetária no fixo é mudar a paridade: veja a desvalorização.\nCondição: com $e = \\bar{e}$ crível, a PDJ exige i = i*, e a oferta de moeda se ajusta à demanda.",
+          "flexivel": "Com câmbio flexível, a moeda nova derruba o juro doméstico abaixo do mundial. Pela PDJ, o capital sai e o câmbio nominal se deprecia. Com P parado, a depreciação nominal é também real: θ sobe, as exportações líquidas aumentam e o produto sobe ao longo da AD.\n- M ↑ -> i < i* -> saída de capital -> e ↑\n- e ↑ com P parado -> θ ↑ -> exportações líquidas ↑ -> y ↑\n- importados mais caros -> salário real ↓\nA economia vai de A para B, sobre a mesma AD, acima e à direita de A.\nCondição: LM com M maior e i = i* exige y maior; o câmbio sobe até pôr esse produto sobre a AD."
+        },
+        "pressao": {
+          "fixo": "Como a economia ficou em A, a pressão sobre salários é nula: o salário vigente é o exigido e a inflação continua igual à mundial.\nCondição: A está sobre a ERU (regra 1).",
+          "flexivel": "B está acima da ERU, e há duas fontes de pressão salarial ao mesmo tempo (C&S 2006, p. 384): o emprego subiu, o que eleva o salário que a WS exige, e a depreciação cortou o salário real, porque os importados ficaram mais caros. No reajuste seguinte, os salários nominais sobem mais que os preços esperados e a inflação doméstica passa da mundial.\nCondição: regra 1; a depreciação eleva $P_c = (1-\\phi)P + \\phi P^* e$ e reduz $W/P_c$."
+        },
+        "ajuste": {
+          "fixo": "Nada se ajusta, porque a economia continua em A. A única marca da operação é a perda de reservas, igual ao crédito doméstico criado.\nCondição: oferta de moeda = crédito doméstico + reservas.",
+          "flexivel": "Depois da depreciação inicial, o câmbio nominal fica parado. Com inflação doméstica acima da mundial, os bens domésticos encarecem e θ cai, devolvendo o ganho de competitividade. O índice de preços ao consumidor sobe menos que os salários, porque os importados ficam com preço estável, e o salário real se recupera. A economia desce pela AD de volta a A.\n- π > π* e Δe = 0 -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓ ao longo da AD\n- θ ↓ -> w ↑ até o valor inicial\nCondição: regra 2: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi$."
+        },
+        "medio": "O médio prazo volta a A, porque nem a AD nem a ERU se deslocaram (C&S 2006, p. 384). Produto, emprego, θ, salário real e saldo comercial voltam aos valores iniciais. [[flexivel|O que fica diferente são as variáveis nominais: o câmbio nominal e o nível de preços ficam mais altos, na mesma proporção.]][[fixo|Sobra apenas a perda de reservas.]]\nCondição: o médio prazo é a interseção de AD e ERU, que ficaram paradas; com θ e y iguais, w e o saldo também voltam (regras 3 e 4).",
+        "longo": "Como o saldo comercial é zero em A, a riqueza externa fica constante e Z continua em A. A política monetária muda o caminho, e o equilíbrio de longo prazo fica o mesmo (regra 5).\nCondição: regra 5.",
+        "politica": "[[flexivel|A expansão monetária dá um ganho de produto e emprego só enquanto a depreciação real dura; ele é corroído por uma rodada de inflação acima da mundial.]][[fixo|No câmbio fixo, a expansão monetária sequer tira a economia de A; o instrumento equivalente é a mudança da paridade, que dá um ganho apenas temporário.]] Para um ganho permanente de emprego é preciso deslocar a ERU (política de oferta), ou deslocar a AD com política fiscal, aceitando o déficit externo. A expansão monetária pode servir para acelerar a transição depois de um choque, levando a economia mais rápido a um ponto de curto prazo melhor, sem mudar o destino de médio prazo."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=", "reservas": "↓" }, "flexivel": { "y": "↑", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero", "e": { "fixo": "=", "flexivel": "↑" } },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "acima" }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU: a política monetária move a economia ao longo da AD.",
+        "O equilíbrio de médio prazo e o de longo prazo: os dois continuam em A.",
+        "[[fixo|Produto, câmbio e salário real, até no curto prazo; só as reservas mudam.]][[flexivel|O câmbio real, no médio prazo: o câmbio nominal muda, mas os preços acompanham na mesma proporção.]]"
+      ],
+      "intuicao": "A expansão monetária eleva o produto porque deprecia o câmbio real e aumenta as exportações líquidas. A mesma depreciação real corta o salário real, já que os trabalhadores consomem importados. O mercado de trabalho só fica em equilíbrio no emprego inicial com o salário real inicial; por isso a inflação acima da mundial acaba desfazendo a depreciação real e a economia volta a A (C&S 2006, p. 385). A fiscal desloca a AD e muda o médio prazo; a monetária anda sobre a AD e o médio prazo fica o mesmo.",
+      "ressalvas": [
+        "Com expectativas racionais e rigidez no mercado de bens, o câmbio salta além do novo valor de equilíbrio e depois volta (overshooting; C&S 2006, cap. 9, seção 5.1.3). O médio prazo é o mesmo.",
+        "Se a condição de Marshall-Lerner falhar, a depreciação reduz as exportações líquidas e a expansão contrai o produto no curto prazo; com curva J, o saldo piora antes de melhorar.",
+        "Com um banco central que segue meta de inflação (MR) em vez de meta monetária (LM), o ajuste do câmbio é diferente (C&S 2006, cap. 11, seção 7)."
+      ],
+      "pegadinhas": [
+        "[[fixo|A política monetária é ineficaz já no curto prazo: o produto fica parado e só as reservas caem.]][[flexivel|O ganho de produto é temporário: a inflação acima da mundial desfaz a depreciação real.]]",
+        "[[flexivel|O salário real cai no impacto (depreciação) e volta ao valor inicial no médio prazo; na expansão fiscal ele sobe no impacto e termina mais alto.]][[fixo|Para estimular a economia no câmbio fixo, o análogo da política monetária é desvalorizar a paridade.]]",
+        "O câmbio nominal termina mais depreciado que em A, mas o câmbio real volta ao valor inicial."
+      ]
+    },
+    "-": {
+      "nome": "Contração monetária",
+      "gatilho": "o banco central reduz a oferta de moeda, por exemplo vendendo títulos, o que eleva o juro doméstico acima do mundial.",
+      "etapas": {
+        "diagnostico": "Nenhuma das três curvas se desloca: a contração leva a economia a outro ponto da mesma AD. WS, PS, ERU e BT ficam como estavam.\nCondição: a moeda aparece na LM e na PDJ, e fica fora das equações da AD, da BT e da ERU.",
+        "curto": {
+          "fixo": "Com câmbio fixo, a contração é desfeita antes de surtir efeito. A falta de moeda eleva o juro acima de i*; pela PDJ, o capital entra e pressiona o câmbio para baixo. Para manter a paridade, o banco central compra divisas e emite moeda, e a oferta de moeda volta ao nível anterior.\n- crédito doméstico ↓ -> i tende a subir -> entrada de capital\n- banco central compra divisas -> reservas ↑ -> oferta de moeda volta ao nível inicial\n- y, θ e salário real ficam como em A\nA economia continua em A. O análogo da contração monetária no fixo é a revalorização da paridade.\nCondição: com $e = \\bar{e}$ crível, a PDJ exige i = i*.",
+          "flexivel": "Com câmbio flexível, a contração eleva o juro doméstico acima do mundial. Pela PDJ, o capital entra e o câmbio nominal se aprecia. Com P parado, a apreciação nominal é também real: θ cai, as exportações líquidas diminuem e o produto cai ao longo da AD.\n- M ↓ -> i > i* -> entrada de capital -> e ↓\n- e ↓ com P parado -> θ ↓ -> exportações líquidas ↓ -> y ↓\n- importados mais baratos -> salário real ↑\nA economia vai de A para B, sobre a mesma AD, abaixo e à esquerda de A.\nCondição: LM com M menor e i = i* exige y menor; o câmbio cai até pôr esse produto sobre a AD."
+        },
+        "pressao": {
+          "fixo": "A economia ficou em A, então o salário vigente é o exigido e a inflação continua igual à mundial.\nCondição: A está sobre a ERU (regra 1).",
+          "flexivel": "B está abaixo da ERU, com duas forças no mesmo sentido: o emprego caiu, o que reduz o salário exigido pela WS, e a apreciação elevou o salário real vigente, porque os importados ficaram mais baratos. No reajuste seguinte, os salários nominais crescem menos que os preços esperados e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1; a apreciação reduz $P_c$ e eleva $W/P_c$."
+        },
+        "ajuste": {
+          "fixo": "A economia continua em A. A única marca da operação é o ganho de reservas, igual ao crédito doméstico retirado.\nCondição: oferta de moeda = crédito doméstico + reservas.",
+          "flexivel": "Com o câmbio nominal parado depois da apreciação inicial e inflação doméstica abaixo da mundial, os bens domésticos barateiam e θ sobe, recuperando a competitividade. O salário real recua até o valor inicial. A economia sobe pela AD de volta a A.\n- π < π* e Δe = 0 -> θ ↑\n- θ ↑ -> exportações líquidas ↑ -> y ↑ ao longo da AD\n- θ ↑ -> w ↓ até o valor inicial\nCondição: regra 2."
+        },
+        "medio": "O médio prazo volta a A. Produto, emprego, θ, salário real e saldo comercial voltam aos valores iniciais. [[flexivel|Câmbio nominal e nível de preços terminam mais baixos, na mesma proporção.]][[fixo|Sobra o ganho de reservas.]]\nCondição: AD e ERU ficaram paradas (regras 3 e 4).",
+        "longo": "O saldo comercial é zero em A, a riqueza externa fica constante e Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "[[flexivel|A contração monetária custa produto e emprego enquanto a apreciação real dura, e produz uma fase de inflação abaixo da mundial.]][[fixo|No câmbio fixo, a contração monetária deixa a economia em A; o instrumento equivalente é a revalorização da paridade.]] Ela pode servir para conter uma alta de inflação depois de um choque, como no segundo choque do petróleo, em que vários países apertaram a moeda para evitar a depreciação (C&S 2006, p. 398)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=", "reservas": "↑" }, "flexivel": { "y": "↓", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero", "e": { "fixo": "=", "flexivel": "↓" } },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "abaixo" }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio de médio prazo e o de longo prazo: os dois continuam em A.",
+        "[[fixo|Produto, câmbio e salário real, até no curto prazo; só as reservas mudam.]][[flexivel|O câmbio real, no médio prazo: o câmbio nominal muda, mas os preços acompanham na mesma proporção.]]"
+      ],
+      "intuicao": "A contração aprecia o câmbio real, reduz as exportações líquidas e o produto, e ao mesmo tempo eleva o salário real, porque os importados ficam mais baratos. Com emprego menor e salário real maior, os salários crescem menos que os preços esperados até que a inflação abaixo da mundial devolva a competitividade e a economia volte a A.",
+      "ressalvas": [
+        "Com expectativas racionais e rigidez no mercado de bens, o câmbio aprecia além do novo valor de equilíbrio e depois deprecia aos poucos (overshooting; C&S 2006, p. 323).",
+        "Com salários rígidos para baixo, a fase com inflação abaixo da mundial pode ser lenta, e a economia passa mais tempo perto de B."
+      ],
+      "pegadinhas": [
+        "[[fixo|A contração monetária também é ineficaz: só as reservas sobem.]][[flexivel|A perda de produto é temporária: a inflação abaixo da mundial devolve a competitividade.]]",
+        "[[flexivel|O salário real sobe no impacto e volta ao inicial no médio prazo.]][[fixo|O análogo da contração monetária no câmbio fixo é revalorizar a paridade.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo, a contração é o espelho exato da expansão. Na prática, a diferença está no ajuste: com salários rígidos para baixo, a fase com inflação abaixo da mundial depois de uma contração tende a ser mais lenta que a fase com inflação acima da mundial depois de uma expansão."
+}

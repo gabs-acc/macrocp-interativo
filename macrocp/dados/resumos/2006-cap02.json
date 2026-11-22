@@ -1,0 +1,158 @@
+{
+  "id": "2006-cap02",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 2",
+  "titulo": "Demanda agregada, oferta agregada e ciclos",
+  "paginas2006": "pp. 27-66",
+  "cs2024": "cap. 1 (pp. 13-62: mercado de bens, multiplicador e IS); cap. 2, seções 2.1 e 2.2.1 (pp. 63-88: WS, PS e desemprego de equilíbrio). A edição de 2024 troca a LM pela regra de juros do banco central.",
+  "ideia": "O capítulo monta as duas metades do modelo. Do lado da demanda, o mercado de bens (IS) e o mercado monetário (LM) determinam produto e juro no curto prazo, com preços dados. Do lado da oferta, a curva de fixação de salários (WS) e a de fixação de preços (PS) determinam o emprego e o salário real de equilíbrio. Juntando as duas, a economia pode estar fora do equilíbrio de oferta no curto prazo, e é a distância entre o produto de demanda e o de equilíbrio que vai mover a inflação no cap. 3.",
+  "secoes": [
+    {
+      "id": "is",
+      "titulo": "Mercado de bens, multiplicador e curva IS",
+      "p2006": "seção 2, pp. 29-33 (Figs. 2.1 e 2.2)",
+      "p2024": "seções 1.2.1 a 1.2.3 (pp. 24-32)",
+      "texto": "A demanda planejada soma consumo, investimento e gasto do governo. O consumo depende da renda disponível pela propensão marginal a consumir $c_1$; o investimento cai com o juro real. O mercado de bens está em equilíbrio quando a produção é igual à demanda planejada (a cruz keynesiana, com a reta de 45 graus). Um aumento da demanda autônoma eleva o produto mais que o próprio aumento, porque cada rodada de renda gera mais consumo: o multiplicador é $k = 1/(1 - c_1)$, ou $1/(1 - c_1(1 - t))$ com alíquota $t$.\n\nA IS reúne os pares (juro real, produto) que equilibram o mercado de bens. Ela é negativamente inclinada: juro menor, mais investimento, mais produto. Fica mais plana quando o multiplicador é maior ou o investimento é mais sensível ao juro; uma alíquota maior reduz o multiplicador e deixa a IS mais inclinada. Mudanças na demanda autônoma (gasto, impostos, confiança das famílias, expectativas das empresas) deslocam a IS; mudanças no juro são movimentos ao longo dela.\n\nNo equilíbrio, poupança privada mais poupança do governo é igual ao investimento planejado. Fora do equilíbrio, a diferença aparece como variação não planejada de estoques: se a demanda é menor que a produção, os estoques se acumulam e as firmas cortam a produção.",
+      "site": [
+        {
+          "rotulo": "Calculadora: mercado de bens",
+          "rota": "#/calculadora?f=fechada"
+        },
+        {
+          "rotulo": "IS-LM: aumento do gasto",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=moeda"
+        }
+      ]
+    },
+    {
+      "id": "parcimonia",
+      "titulo": "Poupança, investimento e o paradoxo da parcimônia",
+      "p2006": "seção 2 (pp. 29-33), aplicação do multiplicador",
+      "p2024": "seção 1.2.2 (pp. 28-29: o paradoxo da parcimônia); seção 3.3.2 (p. 141: a resposta da política monetária)",
+      "texto": "Se as famílias decidem poupar mais (queda do consumo autônomo), a demanda cai e o multiplicador reduz o produto. Com investimento e gasto exógenos, a condição de equilíbrio exige que a poupança total volte a ser igual ao mesmo investimento: a renda cai até a poupança planejada voltar ao nível anterior. A tentativa de poupar mais termina com renda menor e a mesma poupança total. Se o investimento também depende da renda, a poupança total até cai. Com um banco central que segue meta de inflação, o resultado muda: ele corta o juro, o investimento sobe e compensa a queda do consumo, e o produto volta ao equilíbrio com mais poupança e mais investimento (C&S 2024, seção 3.3.2, p. 141).",
+      "site": [
+        {
+          "rotulo": "IS-LM: famílias poupam mais",
+          "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
+        },
+        {
+          "rotulo": "Calculadora: mercado de bens",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ]
+    },
+    {
+      "id": "lm",
+      "titulo": "Mercado monetário e curva LM",
+      "p2006": "seção 3, pp. 33-40 (Figs. 2.3 e 2.4); cap. 3, seção 3.1 (p. 91)",
+      "p2024": "a edição de 2024 não usa a LM; veja a seção 6.5 (pp. 294-298) para moeda e juros",
+      "texto": "As pessoas guardam riqueza em moeda (que não rende juro, mas serve para transações) ou em títulos (que rendem juro). A demanda por moeda sobe com a renda e cai com o juro nominal, que é o custo de oportunidade de reter moeda. Com a oferta de moeda fixada pelo banco central, o equilíbrio do mercado monetário define a LM: renda maior pede juro maior para que a demanda por moeda caiba na mesma oferta. Mais moeda desloca a LM para baixo; uma alta da demanda por moeda a desloca para cima.\n\nSe o banco central fixa o juro em vez da moeda, a LM fica horizontal nesse juro e a oferta de moeda passa a ser endógena: ela se ajusta ao que a economia demanda naquele juro (C&S 2006, cap. 3, seção 3.1).",
+      "site": [
+        {
+          "rotulo": "IS-LM: expansão monetária",
+          "rota": "#/passo?m=islm&c=monetaria&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "IS-LM com juro fixado",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=juro"
+        }
+      ]
+    },
+    {
+      "id": "islm",
+      "titulo": "IS-LM, juro real e nominal e armadilha da liquidez",
+      "p2006": "seção 4, pp. 40-44 (Figs. 2.5 e 2.6)",
+      "p2024": "apêndice 1.5.1 (p. 54: juro real, nominal e equação de Fisher)",
+      "texto": "O equilíbrio de curto prazo está no cruzamento de IS e LM. Na IS o juro relevante é o real (investimento); na LM é o nominal (custo de reter moeda); com expectativa de inflação $\\pi^E$, vale $i = r + \\pi^E$. O livro supõe que o mercado monetário se ajusta rápido e o de bens devagar: depois de um choque, a economia vai primeiro para a LM nova e depois anda por ela até a IS (Fig. 2.5).\n\nCom o juro nominal no piso de zero, a LM fica horizontal: mais moeda não reduz o juro e a política monetária perde efeito, enquanto a política fiscal age com o multiplicador inteiro, sem a alta do juro que normalmente a limita.",
+      "site": [
+        {
+          "rotulo": "IS-LM: armadilha da liquidez",
+          "rota": "#/passo?m=islm&c=armadilha-liquidez&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "IS-LM: gasto com juro zero",
+          "rota": "#/passo?m=islm&c=fiscal-armadilha&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "Calculadora: IS-LM com juro fixo",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ]
+    },
+    {
+      "id": "ws-ps",
+      "titulo": "Lado da oferta: WS, PS e desemprego de equilíbrio",
+      "p2006": "seções 5 e 6, pp. 44-53 (Figs. 2.7 a 2.11)",
+      "p2024": "seções 2.2.1 (pp. 80-88, Figs. 2.7, 2.12 e 2.13) e 2.5.2 (p. 108)",
+      "texto": "A **WS** dá o salário real que quem fixa salários consegue impor para cada nível de emprego. Ela sobe com o emprego: com menos desempregados, perder o emprego custa menos, e sindicatos ou empresas (por salário de eficiência) fixam salários maiores. Fatores como seguro-desemprego mais generoso ou sindicatos mais fortes a deslocam para cima.\n\nA **PS** dá o salário real que sobra depois que as firmas fixam o preço com margem sobre o custo. Com produtividade constante $\\lambda$ e margem constante, ela é horizontal: as firmas fixam $P = W/(\\lambda(1 - \\mu))$, então $W/P = \\lambda(1 - \\mu)$. A produção por trabalhador se divide em lucro por trabalhador, $\\mu\\lambda$, e salário real, $\\lambda(1 - \\mu)$.\n\nO equilíbrio do mercado de trabalho é o cruzamento de WS e PS: o emprego $N_e$ e o produto $y_e$ em que os dois lados aceitam o salário real. Como as firmas reajustam preços logo depois de cada reajuste de salários, a economia está sempre sobre a PS; fora do equilíbrio, quem fica insatisfeito é quem fixa salários, e é isso que move a inflação.",
+      "site": [
+        {
+          "rotulo": "3 equações: WS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        },
+        {
+          "rotulo": "3 equações: PS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
+        },
+        {
+          "rotulo": "Resumo do cap. 4: o que desloca WS e PS",
+          "rota": "#/resumos?cap=2006-cap04&s=deslocadores"
+        }
+      ]
+    },
+    {
+      "id": "markup",
+      "titulo": "Derivação da PS e distribuição da renda",
+      "p2006": "seção 6.2, pp. 48-50 (Figs. 2.9 e 2.10)",
+      "p2024": "seção 2.2.1 (pp. 83-85, equações 2.1 e 2.2); seção 2.3.2 (pp. 100-102, margens e desigualdade)",
+      "texto": "Com concorrência perfeita, a firma iguala preço ao custo marginal, e o salário real é o produto marginal do trabalho. Com poder de mercado e elasticidade da demanda $\\varepsilon$ constante, o preço é $P = \\frac{\\varepsilon}{\\varepsilon - 1} CMg$ e o salário real fica numa fração $(\\varepsilon - 1)/\\varepsilon$ do produto marginal (Fig. 2.9): a PS fica abaixo da demanda de trabalho competitiva, e a diferença é o lucro extraordinário por trabalhador. Quanto maior a concorrência (maior $\\varepsilon$), menor a margem.\n\nPara a PS ser horizontal, o livro supõe produto marginal constante (igual a $\\lambda$) e margem constante. Escrevendo a regra de preço como $P = (1 + \\hat\\mu)W/\\lambda$ e definindo $\\mu = \\hat\\mu/(1 + \\hat\\mu)$, chega-se a $W/P = \\lambda(1 - \\mu)$. A parcela dos salários na renda é $\\frac{W N}{P y} = \\frac{W/P}{\\lambda} = 1 - \\mu$, e a dos lucros é $\\mu$: margem maior desloca a PS para baixo e transfere renda dos salários para os lucros, além de reduzir o emprego de equilíbrio.",
+      "site": [
+        {
+          "rotulo": "3 equações: PS desce (margem maior)",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
+        }
+      ]
+    },
+    {
+      "id": "ad-as",
+      "titulo": "AD-AS e as duas visões do ciclo",
+      "p2006": "seção 7, pp. 53-59 (Figs. 2.13 a 2.15)",
+      "p2024": "seção 2.1.4 (pp. 75-79)",
+      "texto": "A AD reúne, para cada nível de preços, o produto do IS-LM: preços menores aumentam a moeda real, reduzem o juro e elevam o produto. A AS vem do mercado de trabalho: no modelo com WS e PS, ela é vertical no produto de equilíbrio. O livro contrasta duas explicações do ciclo: na do ciclo real, os choques de oferta (produtividade) movem o próprio equilíbrio e o desemprego oscila de forma voluntária; na neokeynesiana, que o curso adota, choques de demanda tiram a economia do equilíbrio porque salários e preços são rígidos no curto prazo."
+    }
+  ],
+  "equacoes": [
+    {
+      "nome": "Mercado de bens (IS)",
+      "tex": "y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r), \\quad k = \\frac{1}{1 - c_1}"
+    },
+    {
+      "nome": "Mercado monetário (LM)",
+      "tex": "\\frac{M}{P} = L(y, i), \\quad i = r + \\pi^E"
+    },
+    {
+      "nome": "Fixação de salários (WS)",
+      "tex": "w^{WS} = b(N, z_w), \\quad \\text{crescente em } N"
+    },
+    {
+      "nome": "Fixação de preços (PS)",
+      "tex": "P = \\frac{1}{1 - \\mu}\\frac{W}{\\lambda} \\;\\Rightarrow\\; w^{PS} = \\lambda(1 - \\mu)"
+    },
+    {
+      "nome": "Divisão do produto por trabalhador",
+      "tex": "\\lambda = \\mu\\lambda + \\frac{W}{P}"
+    }
+  ],
+  "figuras": [
+    "Fig. 2.1 (p. 31): derivação da IS pela cruz keynesiana.",
+    "Fig. 2.5 (p. 42): estática comparativa no IS-LM, com o mercado de bens lento.",
+    "Fig. 2.6 (p. 44): armadilha da liquidez.",
+    "Figs. 2.9 e 2.10 (pp. 49-50): PS com monopólio e PS horizontal.",
+    "Fig. 2.11 (p. 51): equilíbrio WS-PS e desemprego involuntário; Fig. 2.12 (p. 52): conceitos de desemprego."
+  ],
+  "pegadinhas": [
+    "Juro real na IS, juro nominal na LM: confundir os dois muda a resposta quando a inflação esperada muda.",
+    "A economia está sempre na PS, e não na WS: é a WS que fica insatisfeita fora do equilíbrio.",
+    "Com juro fixado pelo banco central, a oferta de moeda é endógena e um choque fiscal tem o multiplicador inteiro."
+  ]
+}

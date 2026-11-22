@@ -1,0 +1,169 @@
+{
+  "id": "inflacao-mundial",
+  "familia": "mundo",
+  "titulo": "Inflação mundial (π*)",
+  "modelo": {
+    "variacoes": {
+      "piStar": 0.02
+    },
+    "expectativas": "parciais"
+  },
+  "rotulos": {
+    "curto": {
+      "fixo": "A",
+      "flexivel": "A"
+    },
+    "medio": "A",
+    "longo": "Z"
+  },
+  "aviso": "Este choque é nominal: nenhuma curva se desloca. [[fixo|No câmbio fixo, o que muda é a inflação de referência. Para mostrar a transição, as expectativas de inflação aqui ficam a meio caminho entre a nova inflação mundial e a inflação passada.]][[flexivel|No câmbio flexível, o que muda é o ritmo de variação do câmbio nominal; o lado real fica intacto.]]",
+  "refs": {
+    "cs2006": "cap. 10, seção 4.1, pp. 364-366 (inflação de médio prazo nos regimes fixo e flexível); cap. 10, checklist 5 (alta da inflação mundial nos dois regimes)",
+    "cs2024": "seção 11.2.2 (equilíbrio de médio prazo na economia aberta); cap. 14 (inflação numa área monetária)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, checklist 5"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com θ constante. No médio prazo, θ = eP*/P constante exige $\\pi = \\pi^* + \\Delta e/e$ (C&S 2006, p. 364). [[fixo|No câmbio fixo (Δe = 0), a inflação doméstica é a mundial e a moeda cresce à taxa π*.]][[flexivel|No câmbio flexível, a inflação doméstica é a meta (ou o crescimento da moeda), e o câmbio nominal varia à taxa $\\Delta e/e = \\pi - \\pi^*$.]]\nCondição: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi = 0$ em A."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta da inflação mundial",
+      "gatilho": "a inflação nos parceiros comerciais sobe de forma duradoura, por exemplo de 2% para 4% ao ano.",
+      "etapas": {
+        "diagnostico": "π* é uma variável nominal: ela fica fora das equações de AD, BT e ERU, que são escritas em termos reais. Nenhuma curva se desloca. O que muda é a regra de inflação de médio prazo: [[fixo|a referência da inflação doméstica passa a ser o novo π*, mais alto]][[flexivel|a meta doméstica continua a mesma e o câmbio nominal passa a se apreciar continuamente]].\nCondição: no médio prazo, $\\pi = \\pi^* + \\Delta e/e$.",
+        "curto": {
+          "fixo": "No impacto, nada real muda: produto, θ e salário real ficam em A. Mas a inflação doméstica ainda está no ritmo antigo, abaixo da nova mundial. Com e fixo, isso faz θ começar a subir no período seguinte: os bens domésticos ficam mais baratos que os estrangeiros. O juro nominal mundial também sobe com π*, o que reduz um pouco a demanda por moeda.\nCondição: com Δe = 0, $\\Delta\\theta/\\theta \\approx \\pi^* - \\pi > 0$ enquanto π < π*.",
+          "flexivel": "No flexível, a economia fica em A e o câmbio nominal passa a se apreciar à taxa π* - π^T a cada período, compensando a inflação mundial maior. θ fica constante e nada real muda (C&S 2006, p. 365).\nCondição: $\\Delta e/e = \\pi^T - \\pi^* < 0$ mantém θ constante."
+        },
+        "pressao": {
+          "fixo": "Com θ subindo, a economia anda pela AD acima da ERU: o emprego sobe e a depreciação real corta o salário real. Os salários nominais aceleram e a inflação doméstica sobe em direção à nova mundial, podendo passar dela por um tempo.\nCondição: regra 1.",
+          "flexivel": "Sem mudança real, a economia continua sobre a ERU: a inflação doméstica fica na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Enquanto π < π*, θ sobe; quando a inflação doméstica passa da mundial, θ volta a cair. A economia oscila ao longo da AD em torno de A até a inflação doméstica se fixar no novo π* e θ voltar ao valor de A.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar no lado real: θ, y e w ficam em A. O câmbio nominal segue se apreciando a cada período.\nCondição: $\\Delta e/e = \\pi - \\pi^*$."
+        },
+        "medio": "O equilíbrio real de médio prazo continua em A: produto, emprego, θ, salário real e saldo comercial voltam aos valores iniciais (AD e ERU ficaram paradas).\nO que muda é nominal: [[fixo|a inflação doméstica fica igual ao novo π*, e a oferta de moeda passa a crescer à mesma taxa, de forma endógena (C&S 2006, p. 365).]][[flexivel|a inflação doméstica fica na meta, que não mudou, e o câmbio nominal passa a se apreciar à taxa π* - π^T.]]\nCondição: $\\Delta M/M = \\pi$, com [[fixo|π = π*]][[flexivel|π = π^T]].",
+        "longo": "Com saldo comercial zero, a riqueza externa fica constante e Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "[[fixo|No câmbio fixo, o país importa a inflação mundial: o regime amarra a inflação doméstica à dos parceiros. Para manter a própria inflação, o país precisaria de câmbio flexível (ou de revalorizar a paridade); é uma das razões para adotar câmbio flexível com meta de inflação.]][[flexivel|O câmbio flexível isola a inflação doméstica da mundial: basta deixar o câmbio nominal apreciar no ritmo da diferença. É uma das razões para adotar câmbio flexível com meta de inflação.]]"
+      },
+      "resultado": {
+        "curto": {
+          "fixo": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          },
+          "flexivel": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          }
+        },
+        "medio": {
+          "y": "=",
+          "theta": "=",
+          "w": "=",
+          "saldo": "zero",
+          "e": {
+            "fixo": "=",
+            "flexivel": "↓"
+          }
+        },
+        "longo": {
+          "y": "=",
+          "theta": "="
+        },
+        "inflacao": {
+          "fixo": "abaixo",
+          "flexivel": "igual"
+        }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio real de médio e de longo prazo.",
+        "[[flexivel|A inflação doméstica, que fica na meta.]][[fixo|O câmbio nominal, por definição.]]"
+      ],
+      "intuicao": "[[fixo|No câmbio fixo, a competitividade só fica constante se os preços domésticos subirem no mesmo ritmo dos estrangeiros; por isso a inflação doméstica é puxada para a mundial.]][[flexivel|No câmbio flexível, o câmbio nominal mantém a competitividade constante: aprecia no ritmo da diferença de inflação, e a inflação doméstica fica livre para seguir a meta.]]",
+      "ressalvas": [
+        "[[fixo|A oscilação depende de como as expectativas reagem: com expectativas totalmente ancoradas no novo π*, a inflação doméstica salta para π* e nada real acontece; com expectativas adaptativas puras, a oscilação demora muito a amortecer. No laboratório dá para mudar esse peso.]][[flexivel|O resultado supõe que o banco central mantém a meta; se ele acomodar a inflação mundial, a inflação doméstica sobe junto.]]",
+        "O crescimento da moeda acompanha a inflação doméstica, e não a mundial[[flexivel|: no flexível, a moeda doméstica não precisa crescer à taxa da inflação mundial]][[fixo|; no câmbio fixo, as duas coincidem no médio prazo]]."
+      ],
+      "pegadinhas": [
+        "[[fixo|No câmbio fixo, a inflação de médio prazo é π*; no flexível, seria a meta doméstica.]][[flexivel|No câmbio flexível, a inflação de médio prazo é a meta doméstica; no fixo, seria π*.]]",
+        "A alta da inflação mundial deixa as curvas no lugar: é um choque nominal."
+      ]
+    },
+    "-": {
+      "nome": "Queda da inflação mundial",
+      "gatilho": "a inflação nos parceiros comerciais cai de forma duradoura, por exemplo de 2% para zero.",
+      "etapas": {
+        "diagnostico": "Nenhuma curva se desloca. [[fixo|A referência da inflação doméstica passa a ser o novo π*, mais baixo.]][[flexivel|A meta doméstica continua, e o câmbio nominal passa a se depreciar continuamente.]]\nCondição: no médio prazo, $\\pi = \\pi^* + \\Delta e/e$.",
+        "curto": {
+          "fixo": "No impacto, nada real muda. A inflação doméstica ainda está no ritmo antigo, acima da nova mundial; com e fixo, θ começa a cair no período seguinte: os bens domésticos encarecem em relação aos estrangeiros.\nCondição: com Δe = 0, $\\Delta\\theta/\\theta \\approx \\pi^* - \\pi < 0$ enquanto π > π*.",
+          "flexivel": "No flexível, a economia fica em A e o câmbio nominal passa a se depreciar à taxa π^T - π*, compensando a inflação mundial menor. θ fica constante.\nCondição: $\\Delta e/e = \\pi^T - \\pi^* > 0$."
+        },
+        "pressao": {
+          "fixo": "Com θ caindo, a economia anda pela AD abaixo da ERU: o emprego cai e o salário real sobe. Os salários nominais desaceleram e a inflação doméstica cai em direção à nova mundial.\nCondição: regra 1.",
+          "flexivel": "A economia continua sobre a ERU e a inflação doméstica fica na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Enquanto π > π*, θ cai; quando a inflação doméstica fica abaixo da mundial, θ volta a subir. A economia oscila em torno de A até a inflação doméstica se fixar no novo π*.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar no lado real; o câmbio nominal segue se depreciando a cada período.\nCondição: $\\Delta e/e = \\pi - \\pi^*$."
+        },
+        "medio": "O equilíbrio real de médio prazo continua em A. [[fixo|A inflação doméstica cai para o novo π*, e a moeda passa a crescer mais devagar.]][[flexivel|A inflação doméstica fica na meta, e o câmbio nominal se deprecia à taxa π^T - π*.]]\nCondição: $\\Delta M/M = \\pi$.",
+        "longo": "Com saldo zero, Z continua em A (regra 5).\nCondição: regra 5.",
+        "politica": "[[fixo|No câmbio fixo, o país importa a desinflação mundial, à custa de uma recessão transitória enquanto os salários se ajustam. Com salários rígidos para baixo e π* perto de zero, esse ajuste pode ser lento.]][[flexivel|O câmbio flexível poupa o país da desinflação importada: a depreciação nominal contínua compensa a queda da inflação mundial, sem recessão.]]"
+      },
+      "resultado": {
+        "curto": {
+          "fixo": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          },
+          "flexivel": {
+            "y": "=",
+            "theta": "=",
+            "w": "="
+          }
+        },
+        "medio": {
+          "y": "=",
+          "theta": "=",
+          "w": "=",
+          "saldo": "zero",
+          "e": {
+            "fixo": "=",
+            "flexivel": "↑"
+          }
+        },
+        "longo": {
+          "y": "=",
+          "theta": "="
+        },
+        "inflacao": {
+          "fixo": "acima",
+          "flexivel": "igual"
+        }
+      },
+      "naoMuda": [
+        "As curvas AD, BT e ERU.",
+        "O equilíbrio real de médio e de longo prazo.",
+        "[[flexivel|A inflação doméstica, que fica na meta.]][[fixo|O câmbio nominal, por definição.]]"
+      ],
+      "intuicao": "[[fixo|A desinflação mundial chega à economia doméstica pela perda de competitividade, enquanto os preços domésticos ainda sobem no ritmo antigo.]][[flexivel|O câmbio nominal se deprecia no ritmo da diferença de inflação e mantém a competitividade constante; a desinflação mundial fica do lado de fora.]]",
+      "ressalvas": [
+        "[[fixo|Com salários rígidos para baixo e inflação mundial perto de zero, a fase de recessão transitória pode ser longa.]][[flexivel|O resultado supõe que o banco central mantém a meta mesmo com a inflação mundial mais baixa.]]"
+      ],
+      "pegadinhas": [
+        "[[flexivel|A queda da inflação mundial leva a depreciação nominal contínua, sem mudança real.]][[fixo|A queda da inflação mundial passa para a inflação doméstica, com uma recessão transitória no caminho.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos.[[fixo| A queda esbarra mais na rigidez dos salários para baixo.]]"
+}

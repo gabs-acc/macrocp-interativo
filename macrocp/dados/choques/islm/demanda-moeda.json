@@ -1,0 +1,111 @@
+{
+  "id": "demanda-moeda",
+  "titulo": "Demanda por moeda",
+  "modelo": {
+    "variacoes": {
+      "md": 5
+    }
+  },
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "questoes": [],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, no cruzamento da IS com a [[moeda|LM: o mercado de bens e o mercado monetário estão em equilíbrio com a quantidade de moeda fixada pelo banco central]][[juro|reta do juro fixado pelo banco central: ele oferta a moeda que o público demandar nesse juro]]. Os preços estão dados e a inflação esperada é zero, então o juro real é igual ao nominal.\nCondição: IS, $Y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r)$, e [[moeda|LM, $M/P = l_y Y - l_i i$]][[juro|$i = \\bar i$]].",
+      "politica": "Com o banco central fixando a moeda, choques de demanda mexem no juro e são amortecidos pelo crowding out, e choques monetários mexem no produto. Com o banco central fixando o juro, os choques de demanda passam inteiros para o produto, pelo multiplicador, e os choques de demanda por moeda somem: a moeda se ajusta. É por isso que os bancos centrais modernos fixam o juro e o ajustam conforme a economia (C&S 2006, cap. 3, seção 3.1; C&S 2024, cap. 3).\nCondição: compare os dois regimes na tabela acima."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento da demanda por moeda",
+      "gatilho": "o público passa a querer mais moeda para cada renda e juro, por exemplo por insegurança financeira.",
+      "etapas": {
+        "diagnostico": "[[moeda|A LM se desloca para a esquerda (para cima): com a mesma moeda, o mercado monetário só equilibra com juro maior.]][[juro|A reta do juro fica parada: o banco central oferta a moeda extra.]] A IS fica parada.\nCondição: demanda por moeda maior para cada (Y, i).",
+        "impacto": {
+          "moeda": "Com o produto parado, o juro sobe na hora até B.\n- demanda por moeda ↑ -> venda de títulos -> i ↑\nCondição: B sobre a LM' com $Y = Y_0$.",
+          "juro": "O banco central fornece a moeda extra no juro fixado: B coincide com A, só com mais moeda.\nCondição: $i = \\bar i$, moeda endógena."
+        },
+        "ajuste": {
+          "moeda": "O juro maior reduz o investimento e o produto cai ao longo da LM'.\nCondição: ajuste ao longo da LM'.",
+          "juro": "Nada mais se move: o produto fica igual.\nCondição: IS e juro parados."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto menor e juro maior: o choque funciona como uma contração monetária feita pelo público.\nCondição: cruzamento da IS com a LM'.",
+          "juro": "Z coincide com A, com mais moeda em circulação.\nCondição: a moeda se ajusta à demanda."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↑",
+          "M": "=",
+          "C": "↓",
+          "I": "↓"
+        },
+        "juro": {
+          "Y": "=",
+          "i": "=",
+          "M": "↑",
+          "C": "=",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "A IS."
+      ],
+      "intuicao": "[[moeda|Com a moeda fixa, a corrida para a moeda encarece o crédito e derruba o produto.]][[juro|Com o juro fixo, o banco central absorve o choque e a economia real nem percebe.]]",
+      "ressalvas": [
+        "Este é um argumento a favor de fixar o juro: choques de demanda por moeda deixam de afetar o produto (C&S 2006, cap. 3, seção 3.1)."
+      ],
+      "pegadinhas": [
+        "[[juro|Com o juro fixo, a única variável que muda é a quantidade de moeda.]][[moeda|O produto cai sem que alguém tenha gastado menos de início.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda da demanda por moeda",
+      "gatilho": "o público passa a querer menos moeda para cada renda e juro, por exemplo por novos meios de pagamento.",
+      "etapas": {
+        "diagnostico": "[[moeda|A LM se desloca para a direita (para baixo).]][[juro|A reta do juro fica parada: a moeda que sobra volta ao banco central.]] A IS fica parada.\nCondição: demanda por moeda menor.",
+        "impacto": {
+          "moeda": "Com o produto parado, o juro cai na hora até B.\nCondição: B sobre a LM' com $Y = Y_0$.",
+          "juro": "B coincide com A, com menos moeda.\nCondição: moeda endógena."
+        },
+        "ajuste": {
+          "moeda": "O juro menor estimula o investimento e o produto sobe ao longo da LM'.\nCondição: ajuste ao longo da LM'.",
+          "juro": "Nada mais se move.\nCondição: IS e juro parados."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto maior e juro menor.\nCondição: cruzamento da IS com a LM'.",
+          "juro": "Z coincide com A, com menos moeda.\nCondição: a moeda se ajusta à demanda."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "↓",
+          "M": "=",
+          "C": "↑",
+          "I": "↑"
+        },
+        "juro": {
+          "Y": "=",
+          "i": "=",
+          "M": "↓",
+          "C": "=",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "A IS."
+      ],
+      "intuicao": "[[moeda|A moeda que sobra baixa o juro e aquece a economia.]][[juro|O banco central recolhe a moeda que sobra.]]",
+      "ressalvas": [],
+      "pegadinhas": [
+        "Com o juro fixo, o choque monetário só muda a quantidade de moeda."
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

@@ -1,0 +1,148 @@
+{
+  "id": "2006-cap10",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 10",
+  "titulo": "Inflação e desemprego na economia aberta",
+  "paginas2006": "pp. 343-376",
+  "cs2024": "cap. 11, seção 11.2.2 (pp. 502-507); cap. 12, seções 12.2.2 e 12.2.3 (pp. 564-578) e apêndice 12.5.2 (p. 585)",
+  "ideia": "No médio prazo da economia aberta, salários e preços reagem, mas o salário real de consumo depende também do câmbio real, porque parte da cesta é importada. Por isso não há um único desemprego de equilíbrio: cada câmbio real tem o seu, e a ERU reúne esses pontos. Junto com a AD (equilíbrio de bens e financeiro) e a BT (comércio equilibrado), o diagrama AD-BT-ERU mostra o curto prazo (sobre a AD), o médio prazo (AD e ERU) e o longo prazo (ERU e BT, o ponto Z).",
+  "secoes": [
+    {
+      "id": "exemplos",
+      "titulo": "Por que a economia aberta tem vários equilíbrios",
+      "p2006": "seção 1, pp. 344-350 (Figs. 10.1 e 10.2, Tabelas 10.1 e 10.2)",
+      "p2024": "seção 12.2.3 (pp. 569-573)",
+      "texto": "Numa expansão fiscal com câmbio fixo, o emprego sobe, os salários sobem, e os preços domésticos sobem mais que os mundiais. O câmbio real aprecia, o que barateia os importados e eleva o salário real de consumo, até que os trabalhadores fiquem satisfeitos num emprego maior. A inflação volta à mundial num nível de emprego mais alto, com apreciação real e déficit comercial (Tabela 10.1). Com câmbio flexível, a apreciação vem de uma vez pelo câmbio nominal e, no curto prazo, anula o estímulo: o produto fica igual e o salário real salta (ponto D). Com o salário real acima do que a WS pede, a inflação cai abaixo da mundial, θ volta a subir em parte e o produto cresce até o mesmo médio prazo do câmbio fixo (Tabela 10.2). A lição é que a economia aberta tem uma faixa de níveis de emprego com inflação constante.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal no fixo",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?c=fiscal&s=pos&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "eru",
+      "titulo": "Salários, preços e a curva ERU",
+      "p2006": "seção 2, pp. 350-358 (Figs. 10.3 a 10.5) e apêndice, pp. 374-376 (Figs. 10.14 a 10.16)",
+      "p2024": "seção 12.2.2 (pp. 564-569, Fig. 12.6)",
+      "texto": "O trabalhador se importa com o salário em termos da cesta de consumo, que inclui importados. Quando θ sobe (depreciação real), os importados ficam mais caros e o salário real de consumo que as firmas podem pagar cai: a PS desce. Com peso φ dos importados na cesta, $w^{PS} = \\lambda(1 - \\mu)/(1 + \\varphi(\\theta - 1))$, aproximadamente. Como a WS não depende de θ, cada câmbio real tem o seu emprego de equilíbrio: θ maior, emprego menor. A ERU é negativamente inclinada no plano (y, θ) e reúne os pontos com inflação constante (Figs. 10.3 e 10.4).\n\nA ERU é mais plana quando a economia é mais aberta (φ maior: θ mexe mais no salário real) e quando a WS é pouco inclinada; numa economia fechada ela fica vertical (Figs. 10.14 a 10.16). Fora da ERU, a inflação doméstica se afasta da mundial: à direita (acima), π > π* e θ cai; à esquerda, π < π* e θ sobe (Fig. 10.5). Ao longo da ERU, constante é a inflação, e não o desemprego.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: inclinação da ERU",
+          "rota": "#/passo?c=estrutura-eru&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "WS desce",
+          "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "ad-bt",
+      "titulo": "A AD e a BT",
+      "p2006": "seção 3, pp. 358-361 (Fig. 10.6)",
+      "p2024": "seção 12.2.1 (pp. 553-564) e apêndice 12.5.2 (p. 585)",
+      "texto": "A AD reúne os pares (y, θ) em que o mercado de bens está em equilíbrio com o juro igual ao mundial: θ maior aumenta as exportações líquidas e o produto, então a AD é positivamente inclinada. Gasto, consumo e investimento autônomos, impostos, juro mundial e demanda externa a deslocam. A BT reúne os pares com comércio equilibrado; também é positivamente inclinada (produto maior aumenta as importações, e θ maior é preciso para compensar). Acima da BT há superávit, abaixo há déficit. Choques externos de comércio deslocam AD e BT no mesmo sentido, a BT mais (Fig. 10.6).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: choque externo de comércio",
+          "rota": "#/passo?c=comercio-externo&s=neg&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "modelo",
+      "titulo": "O modelo AD-BT-ERU: curto, médio e longo prazo",
+      "p2006": "seção 4, pp. 361-363 (Figs. 10.7 a 10.9)",
+      "p2024": "seção 12.2.3 (pp. 569-578, Fig. 12.12)",
+      "texto": "No curto prazo, a economia está sobre a AD vigente. No médio prazo, a inflação para de se mover só sobre a ERU, então o equilíbrio é AD e ERU (ponto B depois de um choque). No longo prazo, um saldo comercial diferente de zero muda a riqueza externa; se essa mudança desloca a demanda, a economia vai para Z, o cruzamento de ERU e BT (Fig. 10.8). Com dois instrumentos (fiscal e câmbio), o governo poderia mirar produto e saldo ao mesmo tempo, mas o ponto escolhido precisa estar sobre a ERU: há três restrições, e um ponto com produto desejado e comércio equilibrado fora da ERU não é equilíbrio (Figs. 10.7 e 10.9).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: fiscal e câmbio para chegar a Z",
+          "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "Início: as cinco regras de leitura",
+          "rota": "#/inicio?secao=regras"
+        }
+      ]
+    },
+    {
+      "id": "inflacao",
+      "titulo": "Inflação de médio prazo nos dois regimes",
+      "p2006": "seção 4.1, pp. 364-366",
+      "p2024": "seção 11.2.2 (pp. 502-507)",
+      "texto": "No câmbio fixo crível, a inflação de médio prazo é a mundial: se a doméstica ficasse acima, o câmbio real apreciaria sem parar. No flexível, ela é a que o banco central escolhe (crescimento da moeda ou meta), e o câmbio nominal deprecia na diferença: $\\Delta e/e = \\pi - \\pi^*$, mantendo θ constante. Seja qual for o choque, depois do ajuste a inflação volta à taxa de médio prazo do regime; ela só muda com a inflação mundial (no fixo) ou com a meta (no flexível).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: alta da inflação mundial",
+          "rota": "#/passo?c=inflacao-mundial&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?c=inflacao-mundial&s=pos&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "longo-prazo",
+      "titulo": "Longo prazo: riqueza, mercado e política",
+      "p2006": "seção 5.1, pp. 366-368 (Fig. 10.10)",
+      "p2024": "seção 13.4.1 (pp. 614-620)",
+      "texto": "Um país sobre a ERU com superávit acumula ativos externos e recebe juros; um com déficit acumula dívida e paga juros, e o déficit em conta corrente piora mesmo com o saldo comercial parado. Três forças podem levá-lo a Z: o efeito riqueza (famílias do país deficitário cortam o consumo prevendo o ajuste futuro), a pressão do mercado (o financiamento seca se o déficit vier de consumo ou investimento ruim, e o gasto privado cai ou o governo aperta a política) e a pressão política. A pressão é assimétrica: pesa mais sobre quem tem déficit. Essas forças são fracas, e as economias podem ficar muito tempo fora de Z.",
+      "site": [
+        {
+          "rotulo": "Página explicativa: zonas entre BT e ERU",
+          "rota": "#/resumos?cap=zonas"
+        },
+        {
+          "rotulo": "AD-BT-ERU: o longo prazo depois de uma expansão fiscal",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo&e=6"
+        }
+      ]
+    },
+    {
+      "id": "zonas",
+      "titulo": "Expectativas cambiais orientadas pela BT e zonas",
+      "p2006": "seção 5.2, pp. 368-371 (Figs. 10.11 a 10.13)",
+      "texto": "Se o mercado de câmbio espera que o câmbio se ajuste até equilibrar o comércio, um país com déficit passa a esperar depreciação, e a posição de médio prazo com déficit deixa de ser estável. A depreciação empurra a economia para a BT; a inflação de salários e preços, que surge acima da ERU, a puxa de volta. Entre as duas curvas formam-se quatro zonas, e só Z, o cruzamento de BT e ERU, é estável. A página explicativa traz o diagrama interativo.",
+      "site": [
+        {
+          "rotulo": "Página explicativa: zonas entre BT e ERU",
+          "rota": "#/resumos?cap=zonas"
+        }
+      ]
+    }
+  ],
+  "equacoes": [
+    {
+      "nome": "PS na economia aberta",
+      "tex": "w^{PS} = \\frac{\\lambda(1 - \\mu)}{1 + \\varphi(\\theta - 1)}"
+    },
+    {
+      "nome": "Variação do câmbio real",
+      "tex": "\\frac{\\Delta\\theta}{\\theta} \\approx \\pi^* + \\frac{\\Delta e}{e} - \\pi"
+    },
+    {
+      "nome": "Inflação de médio prazo no flexível",
+      "tex": "\\frac{\\Delta e}{e} = \\pi^T - \\pi^*"
+    }
+  ],
+  "figuras": [
+    "Fig. 10.4 (p. 354): a curva ERU.",
+    "Fig. 10.5 (p. 357): fora da ERU.",
+    "Fig. 10.6 (p. 359): AD e BT.",
+    "Fig. 10.8 (p. 362): curto, médio e longo prazo.",
+    "Fig. 10.13 (p. 371): zonas entre BT e ERU.",
+    "Figs. 10.14 a 10.16 (pp. 375-376): ERU e abertura."
+  ],
+  "pegadinhas": [
+    "Ao longo da ERU, a inflação é constante; o desemprego muda de um ponto para outro, e não o contrário.",
+    "A ERU não é vertical: política de demanda muda o produto de médio prazo na economia aberta, pagando com câmbio real e saldo.",
+    "Só ERU e BT definem Z; a AD só decide onde fica o médio prazo."
+  ]
+}

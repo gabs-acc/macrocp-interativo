@@ -1,0 +1,1228 @@
+{
+  "introducao": "Afirmações escritas para o treino. Julgue, compare com a justificativa e abra o diagrama quando houver.",
+  "itens": [
+    {
+      "id": "f1-estoques",
+      "tema": "F1",
+      "afirmacao": "Quando a produção supera a demanda planejada, o investimento efetivo fica acima do investimento planejado.",
+      "veredito": true,
+      "justificativa": [
+        "O investimento efetivo inclui a variação de estoques. A produção que não foi vendida fica nas prateleiras como acúmulo de estoques que ninguém planejou.",
+        "Então investimento efetivo = investimento planejado + variação não planejada de estoques, e essa parcela é positiva quando a produção passa da demanda.",
+        "Por isso $S = I$ vale sempre para o investimento efetivo; o equilíbrio do mercado de bens exige que a variação não planejada seja zero, e as firmas cortam a produção até chegar lá."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: mercado de bens",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 2 (pp. 29-33, Fig. 2.2)",
+        "cs2024": "seção 1.2.1 (pp. 24-25)"
+      }
+    },
+    {
+      "id": "f1-parcimonia",
+      "tema": "F1",
+      "afirmacao": "Como a poupança é sempre igual ao investimento, se as famílias decidem poupar mais, o investimento da economia aumenta na mesma medida.",
+      "veredito": false,
+      "justificativa": [
+        "A igualdade vale no equilíbrio, mas é a renda que se ajusta para produzi-la. Com investimento planejado dado, poupar mais é consumir menos, e a demanda cai.",
+        "O multiplicador reduz a renda até a poupança planejada voltar ao nível do mesmo investimento: o produto cai e a poupança total fica igual (paradoxo da parcimônia).",
+        "Só com um mecanismo que eleve o investimento, como um banco central que corta o juro, a vontade de poupar mais vira investimento maior."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM: famílias poupam mais",
+          "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
+        },
+        {
+          "rotulo": "Resumo do cap. 2: paradoxo da parcimônia",
+          "rota": "#/resumos?cap=2006-cap02&s=parcimonia"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 1.2.2 (pp. 28-29) e seção 3.3.2 (p. 141)"
+      }
+    },
+    {
+      "id": "f1-aliquota",
+      "tema": "F1",
+      "afirmacao": "Uma alíquota de imposto de renda maior deixa a IS mais inclinada no plano (y, r).",
+      "veredito": true,
+      "justificativa": [
+        "Com alíquota $t$, o multiplicador é $1/(1 - c_1(1 - t))$: alíquota maior, multiplicador menor.",
+        "Uma queda do juro aumenta o investimento, e o produto sobe o aumento do investimento vezes o multiplicador. Com multiplicador menor, o produto reage menos ao juro.",
+        "Reagir menos ao juro é ter a IS mais inclinada (mais vertical) com o juro no eixo vertical."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: mercado de bens",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 2 (pp. 29-33)",
+        "cs2024": "seção 1.2.3 (pp. 30-32)"
+      }
+    },
+    {
+      "id": "f1-orcamento",
+      "tema": "F1",
+      "afirmacao": "Com o juro fixo, um aumento do gasto do governo financiado por um aumento igual de impostos fixos deixa o produto inalterado.",
+      "veredito": false,
+      "justificativa": [
+        "O gasto entra inteiro na demanda; o imposto reduz a renda disponível, e o consumo cai só $c_1$ vezes o imposto.",
+        "O efeito líquido sobre a demanda autônoma é $\\Delta G - c_1\\Delta T = (1 - c_1)\\Delta G$, que o multiplicador $1/(1 - c_1)$ transforma em $\\Delta Y = \\Delta G$.",
+        "O multiplicador do orçamento equilibrado é 1: o produto sobe o mesmo que o gasto."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM com juro fixado: gasto financiado por imposto",
+          "rota": "#/passo?m=islm&c=orcamento-equilibrado&s=pos&r=juro"
+        },
+        {
+          "rotulo": "Calculadora",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 2"
+      }
+    },
+    {
+      "id": "f2-juro-fixo",
+      "tema": "F2",
+      "afirmacao": "Uma expansão fiscal eleva mais o produto quando o banco central fixa o juro do que quando ele fixa a oferta de moeda.",
+      "veredito": true,
+      "justificativa": [
+        "Com a moeda fixa, o produto maior aumenta a demanda por moeda e o juro sobe ao longo da LM, o que reduz o investimento e devolve parte do estímulo.",
+        "Com o juro fixo, o banco central fornece a moeda que a economia pede naquele juro (moeda endógena), e o investimento fica onde estava.",
+        "Sem a alta do juro, o multiplicador age inteiro."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM com moeda fixa",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "IS-LM com juro fixo",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=juro"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 4; cap. 3, seção 3.1 (p. 91)"
+      }
+    },
+    {
+      "id": "f2-armadilha",
+      "tema": "F2",
+      "afirmacao": "Na armadilha da liquidez, uma expansão monetária reduz o juro e eleva o produto, só que menos que o normal.",
+      "veredito": false,
+      "justificativa": [
+        "Com o juro nominal em zero, ninguém prefere títulos a moeda, e a moeda extra fica parada nas carteiras: a LM é horizontal nesse trecho.",
+        "O juro não cai, e sem queda do juro o investimento e o produto não mudam: a expansão monetária fica sem efeito.",
+        "A política fiscal, ao contrário, age com o multiplicador inteiro, porque não há alta de juro."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM: expansão monetária com juro zero",
+          "rota": "#/passo?m=islm&c=armadilha-liquidez&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "gasto com juro zero",
+          "rota": "#/passo?m=islm&c=fiscal-armadilha&s=pos&r=moeda"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 4 (Fig. 2.6, p. 44)"
+      }
+    },
+    {
+      "id": "f2-demanda-moeda",
+      "tema": "F2",
+      "afirmacao": "Com a oferta de moeda fixa, um aumento da demanda por moeda eleva o juro e reduz o produto.",
+      "veredito": true,
+      "justificativa": [
+        "Para cada renda, as pessoas querem mais moeda; com a mesma oferta, só um juro maior reequilibra o mercado: a LM se desloca para cima.",
+        "O juro maior reduz o investimento e o produto, ao longo da IS.",
+        "Se o banco central fixasse o juro, ele acomodaria o choque com mais moeda e o produto ficaria igual."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM: aumento da demanda por moeda",
+          "rota": "#/passo?m=islm&c=demanda-moeda&s=pos&r=moeda"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 3"
+      }
+    },
+    {
+      "id": "f3-ws-salario",
+      "tema": "F3",
+      "afirmacao": "Na economia fechada com PS horizontal, um seguro-desemprego menor aumenta o emprego de equilíbrio e reduz o salário real.",
+      "veredito": false,
+      "justificativa": [
+        "O seguro menor torna o desemprego mais custoso para o trabalhador e a WS desce: para cada emprego, o salário exigido é menor.",
+        "O novo cruzamento com a PS fica num emprego maior. Mas a PS horizontal fixa o salário real em $\\lambda(1 - \\mu)$, que não muda.",
+        "O emprego sobe com o mesmo salário real. Na economia aberta é diferente: o novo equilíbrio traz depreciação real e salário real menor (Cap. 11, seção 5)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: WS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        },
+        {
+          "rotulo": "AD-BT-ERU: WS desce",
+          "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 4, seção 2.3; cap. 11, seção 5 (pp. 398-401)",
+        "cs2024": "seção 2.2.1"
+      }
+    },
+    {
+      "id": "f3-markup",
+      "tema": "F3",
+      "afirmacao": "Uma margem maior das firmas reduz o salário real e o emprego de equilíbrio e aumenta a parcela dos lucros na renda.",
+      "veredito": true,
+      "justificativa": [
+        "A PS é $w^{PS} = \\lambda(1 - \\mu)$: margem maior, PS mais baixa, e o cruzamento com a WS fica num emprego menor.",
+        "O salário real de equilíbrio cai junto, porque a economia está sobre a PS.",
+        "A parcela dos salários na renda é $1 - \\mu$ e a dos lucros é $\\mu$: a distribuição se desloca para os lucros."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: PS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
+        },
+        {
+          "rotulo": "Resumo do cap. 2: derivação da PS",
+          "rota": "#/resumos?cap=2006-cap02&s=markup"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 6.2 (pp. 48-50)",
+        "cs2024": "seção 2.2.1 (pp. 83-85) e seção 2.3.2"
+      }
+    },
+    {
+      "id": "f3-sempre-ps",
+      "tema": "F3",
+      "afirmacao": "Fora do equilíbrio, a economia fica sobre a WS, e quem pressiona a inflação são as firmas, que querem recompor a margem.",
+      "veredito": false,
+      "justificativa": [
+        "Os salários são reajustados de tempos em tempos; as firmas fixam os preços logo depois, aplicando a margem sobre o custo.",
+        "Então o salário real vigente é sempre o da PS, e a economia está sobre a PS.",
+        "Quem fica insatisfeito fora do equilíbrio é quem fixa salários: o hiato entre a WS e a PS no emprego vigente é o que move a inflação."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Resumo do cap. 2: WS e PS",
+          "rota": "#/resumos?cap=2006-cap02&s=ws-ps"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 6.3; cap. 3, seção 1.2",
+        "cs2024": "seção 2.2.3 (pp. 90-97)"
+      }
+    },
+    {
+      "id": "f3-produtividade",
+      "tema": "F3",
+      "afirmacao": "Uma alta da produtividade que desloque só a PS aumenta o salário real e o emprego de equilíbrio.",
+      "veredito": true,
+      "justificativa": [
+        "Com $\\lambda$ maior, a PS $\\lambda(1 - \\mu)$ sobe.",
+        "Se a WS não se move, o novo cruzamento tem emprego maior e salário real maior.",
+        "A ressalva é a palavra \"só\": se os trabalhadores passarem a exigir salários que acompanham a produtividade, a WS também sobe e o efeito sobre o emprego diminui (C&S 2006, cap. 4, p. 110)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: PS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 4, seção 2.2"
+      }
+    },
+    {
+      "id": "f4-hiato",
+      "tema": "F4",
+      "afirmacao": "Com expectativas adaptativas, se o produto for mantido acima do equilíbrio, a inflação sobe uma vez e se estabiliza num nível maior.",
+      "veredito": false,
+      "justificativa": [
+        "A curva de Phillips é $\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)$: enquanto o hiato for positivo, a inflação de cada período passa da anterior.",
+        "Cada aumento entra nas expectativas do período seguinte, e a curva de Phillips se desloca para cima.",
+        "Manter o produto acima do equilíbrio exige inflação crescente sem fim; ela só se estabiliza quando o produto volta a $y_e$."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações com juro real fixo",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&p=juro-fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seções 1.2 a 1.4",
+        "cs2024": "seção 2.2.3"
+      }
+    },
+    {
+      "id": "f4-sem-bc",
+      "tema": "F4",
+      "afirmacao": "Sem banco central estabilizador (juro real fixo), depois de uma queda permanente da demanda a economia volta sozinha ao equilíbrio com a inflação constante.",
+      "veredito": false,
+      "justificativa": [
+        "Com o juro real parado, a IS mais baixa mantém o produto abaixo de $y_e$ em todos os períodos.",
+        "Com hiato negativo, a inflação cai período após período: a economia entra em deflação crescente.",
+        "Falta o mecanismo que levaria o produto de volta: alguém precisa reduzir o juro real (ou deslocar a IS) até a demanda voltar a $y_e$."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações sem banco central: queda permanente da demanda",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg&p=juro-fixo"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 2.3.1 (pp. 97-100)"
+      }
+    },
+    {
+      "id": "f5-beta",
+      "tema": "F5",
+      "afirmacao": "Um banco central mais avesso à inflação (β maior) tem MR mais inclinada no plano (y, π) e responde a um choque inflacionário com recessão menor.",
+      "veredito": false,
+      "justificativa": [
+        "A inclinação da MR é $-1/(\\alpha\\beta)$: com β maior ela fica mais plana, e não mais inclinada.",
+        "Com a MR mais plana, o ponto escolhido na curva de Phillips fica mais à esquerda: recessão maior no primeiro período.",
+        "Em troca, a inflação volta à meta mais depressa."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Choque inflacionário com β maior",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&b=2"
+        },
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 3.3 (Figs. 5.4 a 5.6)"
+      }
+    },
+    {
+      "id": "f5-alpha",
+      "tema": "F5",
+      "afirmacao": "Quanto mais inclinada a curva de Phillips (α maior), mais plana é a MR.",
+      "veredito": true,
+      "justificativa": [
+        "A MR é $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$, com inclinação $-1/(\\alpha\\beta)$ no plano (y, π).",
+        "Com α maior, cada ponto de recessão reduz mais a inflação: desinflar fica mais barato em produto.",
+        "O banco central aproveita e reage com mais força para cada desvio da inflação: a MR fica mais plana."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 3.3 (Fig. 5.5, p. 147)"
+      }
+    },
+    {
+      "id": "f5-ancoragem",
+      "tema": "F5",
+      "afirmacao": "Quanto mais ancoradas na meta estão as expectativas de inflação, menos o juro precisa reagir a um desvio da inflação.",
+      "veredito": true,
+      "justificativa": [
+        "Com $\\pi^E = \\chi\\pi^T + (1 - \\chi)\\pi_{t-1}$, uma inflação alta hoje se propaga menos para a curva de Phillips de amanhã.",
+        "O ponto escolhido na MR fica mais perto do equilíbrio, e a recessão necessária é menor.",
+        "Na regra, o coeficiente fica $k = \\alpha\\beta(1 - \\chi)/[a(1 + \\alpha^2\\beta)]$, que cai com χ e é zero com ancoragem total."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        },
+        {
+          "rotulo": "Choque inflacionário com expectativas ancoradas",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&x=1"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 4.4.1 (pp. 182-186)"
+      }
+    },
+    {
+      "id": "f5-circulos",
+      "tema": "F5",
+      "afirmacao": "Com β = 1, o banco central escolhe o ponto da curva de Phillips em que ela tangencia o menor círculo de perda centrado em ($y_e$, $\\pi^T$), e esse ponto está sobre a MR.",
+      "veredito": true,
+      "justificativa": [
+        "Com β = 1, a perda $(y - y_e)^2 + (\\pi - \\pi^T)^2$ é a distância ao quadrado até o ponto de felicidade: as curvas de nível são círculos.",
+        "O melhor ponto da reta (a curva de Phillips) é o mais próximo do centro: a tangência com o menor círculo.",
+        "Repetindo para cada curva de Phillips, esses pontos formam a MR."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda&s=tangencia"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seções 3.1 a 3.3 (Figs. 5.1 a 5.3)"
+      }
+    },
+    {
+      "id": "f6-temporario-bc",
+      "tema": "F6",
+      "afirmacao": "Num choque positivo de demanda temporário, o banco central sobe o juro no próprio período do choque e impede que a inflação suba.",
+      "veredito": false,
+      "justificativa": [
+        "O juro afeta o produto com um período de defasagem: no período do choque, o produto já sobe acima de $y_e$, e com ele a inflação.",
+        "O banco central reage no fim do período: prevê a curva de Phillips do período seguinte, que passa pela inflação maior, e escolhe um ponto da MR com produto abaixo de $y_e$.",
+        "A inflação sobe no período do choque e só depois é trazida de volta."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: demanda temporária",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
+        },
+        {
+          "rotulo": "sem defasagem",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos&d=0"
+        }
+      ],
+      "refs": {
+        "cs2024": "seções 3.3.1 e 3.3.2 (pp. 138-141)"
+      }
+    },
+    {
+      "id": "f6-temporario-sinal",
+      "tema": "F6",
+      "afirmacao": "Depois de um choque negativo de demanda temporário, o produto passa um período acima do de equilíbrio antes de voltar a ele.",
+      "veredito": true,
+      "justificativa": [
+        "No período do choque, o produto fica abaixo de $y_e$ e a inflação cai abaixo da meta.",
+        "O banco central quer trazer a inflação de volta, então escolhe na MR um ponto com produto acima de $y_e$ e corta o juro.",
+        "No período seguinte, a IS já voltou ao normal e o juro está baixo: o produto fica acima de $y_e$. O hiato troca de sinal antes de fechar."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: demanda temporária negativa",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.3 (Fig. 3.9)"
+      }
+    },
+    {
+      "id": "f6-permanente-juro",
+      "tema": "F6",
+      "afirmacao": "Depois de um choque positivo de demanda permanente, o juro real volta ao valor inicial quando a economia chega ao novo equilíbrio.",
+      "veredito": false,
+      "justificativa": [
+        "A IS se deslocou de vez: com o juro antigo, o produto ficaria acima de $y_e$ para sempre.",
+        "No novo equilíbrio, o produto está em $y_e$ e a inflação na meta, o que exige o juro de estabilização da IS nova, $r_S' > r_S$.",
+        "O juro nominal de médio prazo também fica maior: $i = r_S' + \\pi^T$."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: demanda permanente",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.4 (Fig. 3.10)"
+      }
+    },
+    {
+      "id": "f6-oferta",
+      "tema": "F6",
+      "afirmacao": "Depois de um choque de oferta negativo e permanente, o banco central leva o produto de volta ao nível anterior ao choque para acabar com a inflação.",
+      "veredito": false,
+      "justificativa": [
+        "O choque reduz o produto de equilíbrio para $y_e'$: no produto antigo, o hiato de barganha fica positivo e a inflação sobe.",
+        "O banco central passa a usar uma MR que corta a meta em $y_e'$ e leva a economia para lá, com recessão no caminho.",
+        "Insistir no produto antigo manteria a inflação subindo; o novo destino tem produto menor e juro real maior."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: PS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
+        },
+        {
+          "rotulo": "WS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 3.3.4 (pp. 145-148)"
+      }
+    },
+    {
+      "id": "f6-inflacionario",
+      "tema": "F6",
+      "afirmacao": "Um choque inflacionário aumenta o desemprego por alguns períodos, mesmo sem mudança na demanda privada.",
+      "veredito": true,
+      "justificativa": [
+        "O choque sobe a inflação com o produto em $y_e$; com expectativas adaptativas, a inflação alta passaria para os períodos seguintes.",
+        "Para desfazê-la, o banco central precisa de hiato negativo: sobe o juro, e o produto cai abaixo de $y_e$.",
+        "O desemprego sobe enquanto a economia desce pela MR até a meta."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: choque inflacionário",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.2 (Fig. 3.8)"
+      }
+    },
+    {
+      "id": "f6-sem-defasagem",
+      "tema": "F6",
+      "afirmacao": "Se o juro afetasse o produto no mesmo período e o banco central visse o choque na hora, um choque de demanda seria neutralizado sem mudar a inflação.",
+      "veredito": true,
+      "justificativa": [
+        "O choque desloca a IS; sem defasagem, o banco central ajusta o juro já no período do choque.",
+        "Ele escolhe o juro que põe a IS nova em $y_e$: o produto fica no equilíbrio e o hiato é zero.",
+        "Com hiato zero, a curva de Phillips não se move e a inflação fica na meta. A defasagem é o que obriga o banco central a lidar com a inflação depois."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações sem defasagem",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&d=0"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 3.3.2 (pp. 139-141)"
+      }
+    },
+    {
+      "id": "f7-sacrificio",
+      "tema": "F7",
+      "afirmacao": "Com curva de Phillips linear e expectativas adaptativas, um banco central mais avesso à inflação reduz a meta com perda acumulada de produto menor.",
+      "veredito": false,
+      "justificativa": [
+        "Para a inflação cair 1 ponto, a soma dos hiatos negativos precisa ser $1/\\alpha$, porque cada ponto de hiato reduz a inflação em α.",
+        "O banco central mais avesso concentra a recessão no início, e o menos avesso a espalha, mas a soma é a mesma.",
+        "A razão de sacrifício não depende de β; só o perfil no tempo muda."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Redução da meta com β menor",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&b=0.5"
+        },
+        {
+          "rotulo": "com β maior",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&b=2"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.6 (Fig. 3.11)"
+      }
+    },
+    {
+      "id": "f7-convexa",
+      "tema": "F7",
+      "afirmacao": "Se a inflação reage menos ao desemprego quando o desemprego já está alto, o tratamento de choque fica mais caro que o gradualismo.",
+      "veredito": true,
+      "justificativa": [
+        "Essa é uma curva de Phillips convexa: cada ponto extra de desemprego rende menos desinflação quando o desemprego é alto.",
+        "O tratamento de choque leva o desemprego justamente para essa região e gasta mais desemprego por ponto de inflação.",
+        "A razão de sacrifício fica maior para o banco central mais avesso à inflação (Fig. 3.12)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Resumo do cap. 3: razão de sacrifício",
+          "rota": "#/resumos?cap=2006-cap03&s=sacrificio"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.6 (p. 90)"
+      }
+    },
+    {
+      "id": "f7-meta-zero",
+      "tema": "F7",
+      "afirmacao": "Uma meta de inflação de zero é melhor que uma de 2% porque elimina os custos da inflação sem desvantagem.",
+      "veredito": false,
+      "justificativa": [
+        "Com meta zero, choques negativos levam mais facilmente à deflação, que aumenta o peso real das dívidas.",
+        "Como o juro nominal não fica muito abaixo de zero, o menor juro real possível é $-\\pi^E$: com inflação esperada zero, sobra menos espaço para estimular a economia.",
+        "Por isso os bancos centrais escolhem metas baixas, mas positivas."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: armadilha da deflação",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 1 (pp. 132-138)",
+        "cs2024": "seção 3.1.2 (pp. 121-124)"
+      }
+    },
+    {
+      "id": "f7-credivel",
+      "tema": "F7",
+      "afirmacao": "Com expectativas racionais e um anúncio crível, a meta de inflação pode ser reduzida sem recessão.",
+      "veredito": true,
+      "justificativa": [
+        "Se todos acreditam no anúncio, a inflação esperada cai junto com a meta.",
+        "A curva de Phillips desce de imediato para a nova meta, e o produto pode ficar em $y_e$.",
+        "O custo da desinflação vem da inércia das expectativas; sem inércia, ele some. Com credibilidade parcial, fica entre os dois extremos."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Redução da meta com expectativas ancoradas",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&x=1"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 1.7 (pp. 79-80)"
+      }
+    },
+    {
+      "id": "f8-vies",
+      "tema": "F8",
+      "afirmacao": "Um governo com meta de produto acima do de equilíbrio consegue, no equilíbrio, produto maior em troca de inflação maior.",
+      "veredito": false,
+      "justificativa": [
+        "Com as expectativas dadas, o governo tem incentivo a surpreender com inflação para elevar o produto.",
+        "Os agentes antecipam esse incentivo; o equilíbrio só ocorre quando a inflação é alta o bastante para o governo não querer mais surpreender, com o produto de volta a $y_e$.",
+        "Resultado: inflação $\\pi^T + (y^T - y_e)/(\\alpha\\beta)$ acima da meta e o mesmo produto. É o viés inflacionário."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rota": "#/passo?m=3eq&c=vies&s=pos"
+        },
+        {
+          "rotulo": "Calculadora: viés inflacionário",
+          "rota": "#/calculadora?f=vies"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 6.2 e 6.3 (Fig. 5.13)",
+        "cs2024": "seção 4.3.2 (pp. 176-179)"
+      }
+    },
+    {
+      "id": "f8-delegacao",
+      "tema": "F8",
+      "afirmacao": "Delegar a política monetária a um banco central independente com meta de produto igual a $y_e$ elimina o viés inflacionário sem custo de produto no médio prazo.",
+      "veredito": true,
+      "justificativa": [
+        "O viés vem da diferença entre a meta de produto e $y_e$; sem essa diferença, não há incentivo a surpreender.",
+        "A inflação de equilíbrio volta à meta.",
+        "O produto de médio prazo é $y_e$ nos dois casos, então a delegação reduz a inflação sem perder produto. O custo está na transição, se as expectativas demorarem a cair."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: delegação",
+          "rota": "#/passo?m=3eq&c=vies&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 6.4.2 (pp. 165-166)"
+      }
+    },
+    {
+      "id": "f8-lucas",
+      "tema": "F8",
+      "afirmacao": "Pela crítica de Lucas, uma relação estimada entre inflação e desemprego pode deixar de valer quando a política monetária muda de regra.",
+      "veredito": true,
+      "justificativa": [
+        "As expectativas dependem da política que os agentes acreditam estar em vigor.",
+        "Uma relação estimada num regime embute as expectativas daquele regime.",
+        "Se a regra muda, as expectativas mudam, e a relação estimada se desloca; usá-la para prever o efeito da nova política leva a erro."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Resumo do cap. 5: viés e inconsistência",
+          "rota": "#/resumos?cap=2006-cap05&s=vies"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 4.3.1 (pp. 174-176)"
+      }
+    },
+    {
+      "id": "f8-zlb",
+      "tema": "F8",
+      "afirmacao": "Numa armadilha da deflação, levar o juro nominal a zero sempre basta para tirar a economia da recessão.",
+      "veredito": false,
+      "justificativa": [
+        "O que move a demanda é o juro real, $r = i - \\pi^E$. Com $i = 0$, o menor juro real é $-\\pi^E$.",
+        "Com a inflação esperada caindo (ou negativa), esse piso do juro real sobe, a demanda cai mais e a inflação cai mais.",
+        "Sair da armadilha pede outra ferramenta: política fiscal que desloque a IS, compromisso com inflação futura maior ou medidas não convencionais."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: armadilha da deflação",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
+        },
+        {
+          "rotulo": "com resgate fiscal",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos&f=1"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 5.1 (Fig. 5.11)",
+        "cs2024": "seção 3.3.3 (pp. 141-145)"
+      }
+    },
+    {
+      "id": "a1-depreciacao",
+      "tema": "A1",
+      "afirmacao": "Uma depreciação real sempre melhora o saldo comercial no curto prazo.",
+      "veredito": false,
+      "justificativa": [
+        "A depreciação tem efeito volume (exporta-se mais, importa-se menos) e efeito preço (as importações ficam mais caras).",
+        "O saldo melhora só se as elasticidades forem altas o bastante (Marshall-Lerner, soma acima de 1, partindo de comércio equilibrado).",
+        "No curto prazo os volumes reagem devagar e o efeito preço domina: o saldo piora antes de melhorar (curva J)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: Marshall-Lerner",
+          "rota": "#/calculadora?f=ml"
+        },
+        {
+          "rotulo": "Mundell-Fleming: desvalorização com curva J",
+          "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo&ml=curvaJ"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 1.6 (pp. 300-304)"
+      }
+    },
+    {
+      "id": "a1-termos",
+      "tema": "A1",
+      "afirmacao": "Se as firmas fixam o preço das exportações pelo custo doméstico, uma depreciação real piora os termos de troca.",
+      "veredito": true,
+      "justificativa": [
+        "Os termos de troca são o preço das exportações dividido pelo preço das importações em moeda doméstica, $P/(P^* e) = 1/\\theta$.",
+        "Uma depreciação real é θ maior: as importações ficam mais caras em relação às exportações.",
+        "É preciso exportar mais para comprar a mesma quantidade de importados: os termos de troca pioram."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Resumo do cap. 9: câmbio e termos de troca",
+          "rota": "#/resumos?cap=2006-cap09&s=cambio"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 1.6 (p. 302)"
+      }
+    },
+    {
+      "id": "a2-gemeos",
+      "tema": "A2",
+      "afirmacao": "Uma contração fiscal pode levar, ao mesmo tempo, a superávit do governo e a superávit comercial.",
+      "veredito": true,
+      "justificativa": [
+        "Pela identidade $(S - I) + (T - G) = X - M$, o saldo externo soma o saldo privado e o do governo.",
+        "O corte de gasto melhora o saldo do governo e reduz o produto e as importações.",
+        "No AD-BT-ERU, a AD vai para a esquerda e o novo médio prazo tem depreciação real e superávit comercial, se a BT não se mexer."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: contração fiscal",
+          "rota": "#/passo?c=fiscal&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "Calculadora: ISXM e saldos",
+          "rota": "#/calculadora?f=aberta"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 1.2; cap. 11, seção 1.2"
+      }
+    },
+    {
+      "id": "a2-bp",
+      "tema": "A2",
+      "afirmacao": "Com câmbio flexível e sem intervenção do banco central, um déficit em conta corrente vem acompanhado de entrada líquida de capital do mesmo tamanho.",
+      "veredito": true,
+      "justificativa": [
+        "O balanço de pagamentos soma conta corrente, conta financeira e variação de reservas, e fecha em zero.",
+        "Sem intervenção, as reservas ficam paradas.",
+        "Então a conta financeira tem de cobrir exatamente o déficit em conta corrente: o país toma emprestado ou vende ativos ao exterior."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: balanço de pagamentos",
+          "rota": "#/calculadora?f=bp"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 4 (pp. 315-319)"
+      }
+    },
+    {
+      "id": "a2-exportacoes",
+      "tema": "A2",
+      "afirmacao": "Um aumento das exportações eleva o produto exatamente até o nível que equilibra a balança comercial.",
+      "veredito": false,
+      "justificativa": [
+        "O produto sobe o aumento das exportações vezes o multiplicador aberto, $1/(1 - c(1 - t) + m)$.",
+        "O produto de comércio equilibrado sobe $\\Delta X/m$, que é maior, porque o multiplicador inclui também os vazamentos por poupança e impostos.",
+        "O produto fica abaixo do novo $y_{BT}$, e sobra superávit."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: aumento da demanda externa",
+          "rota": "#/passo?m=mf&c=comercio-externo&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "Calculadora: ISXM",
+          "rota": "#/calculadora?f=aberta"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 1.1 (Fig. 9.2)"
+      }
+    },
+    {
+      "id": "a3-monetaria-fixo",
+      "tema": "A3",
+      "afirmacao": "Com câmbio fixo e mobilidade perfeita de capital, uma expansão monetária aumenta o produto no curto prazo.",
+      "veredito": false,
+      "justificativa": [
+        "A moeda extra reduz o juro abaixo de $i^* + \\rho$, e o capital sai.",
+        "Para manter a paridade, o banco central vende divisas e recolhe moeda: as reservas caem e a LM volta.",
+        "O juro e o produto voltam ao nível inicial. No câmbio fixo, a política monetária fica sem efeito."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: expansão monetária no fixo",
+          "rota": "#/passo?m=mf&c=monetaria&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 5.1.1 (Fig. 9.9)"
+      }
+    },
+    {
+      "id": "a3-fiscal-flex",
+      "tema": "A3",
+      "afirmacao": "Com câmbio flexível e mobilidade perfeita de capital, uma expansão fiscal aumenta o produto e piora o saldo comercial.",
+      "veredito": false,
+      "justificativa": [
+        "A pressão sobre o juro atrai capital e aprecia o câmbio.",
+        "A apreciação reduz as exportações líquidas até desfazer o estímulo: o produto volta ao nível que a LM permite com o juro mundial.",
+        "A segunda parte está certa (o saldo piora), mas a primeira não: o produto fica igual. Basta uma parte errada para a afirmação ser falsa."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: expansão fiscal no flexível",
+          "rota": "#/passo?m=mf&c=fiscal&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 5.2.2 (Fig. 9.14)"
+      }
+    },
+    {
+      "id": "a3-risco-fixo",
+      "tema": "A3",
+      "afirmacao": "No câmbio fixo, um aumento do prêmio de risco faz o banco central perder reservas e reduz o produto no curto prazo.",
+      "veredito": true,
+      "justificativa": [
+        "Com ρ maior, o mercado exige juro doméstico maior; ao juro antigo, o capital sai e pressiona o câmbio.",
+        "Para defender a paridade, o banco central vende reservas, e a moeda encolhe; o juro sobe até $i^* + \\rho'$.",
+        "O juro maior reduz o investimento e o produto."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: prêmio de risco no fixo",
+          "rota": "#/passo?m=mf&c=premio-risco&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seções 6.4 e 6.5 (Fig. 9.17)"
+      }
+    },
+    {
+      "id": "a3-risco-flex",
+      "tema": "A3",
+      "afirmacao": "No câmbio flexível, um aumento do prêmio de risco aprecia a moeda doméstica.",
+      "veredito": false,
+      "justificativa": [
+        "Pela PDJ com prêmio, $i = i^* + \\rho + (e^E - e)/e$: com o mesmo juro doméstico e a mesma expectativa, ρ maior exige $e$ maior hoje. A moeda deprecia.",
+        "A depreciação melhora a competitividade, a ISXM se desloca para a direita e o produto sobe; com mais produto, a demanda por moeda sobe e o juro doméstico chega a $i^* + \\rho'$ (Fig. 9.17).",
+        "O livro avisa que o resultado depende de o aumento do risco não vir junto com uma fuga da moeda doméstica (maior demanda por moeda estrangeira)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: prêmio de risco no flexível",
+          "rota": "#/passo?m=mf&c=premio-risco&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seções 6.4 e 6.5 (pp. 334-336)"
+      }
+    },
+    {
+      "id": "a3-overshooting",
+      "tema": "A3",
+      "afirmacao": "Numa contração monetária com expectativas racionais e preços rígidos, o câmbio aprecia no impacto mais do que no novo equilíbrio.",
+      "veredito": true,
+      "justificativa": [
+        "A contração eleva o juro doméstico acima do mundial enquanto os preços não se ajustam.",
+        "Pela PDJ, juro maior exige depreciação esperada: o câmbio precisa depreciar daqui para frente.",
+        "Para depreciar até o novo equilíbrio, ele tem de começar mais apreciado que esse equilíbrio: é o overshooting."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: contração monetária com expectativas racionais",
+          "rota": "#/passo?m=mf&c=monetaria&s=neg&r=flexivel&x=racionais"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 5.1.3 (Fig. 9.12)",
+        "cs2024": "seção 11.3.2"
+      }
+    },
+    {
+      "id": "a3-peg",
+      "tema": "A3",
+      "afirmacao": "Com Marshall-Lerner valendo, uma desvalorização da paridade aumenta as reservas e a oferta de moeda.",
+      "veredito": true,
+      "justificativa": [
+        "A desvalorização melhora a competitividade e desloca a ISXM para a direita: o produto sobe.",
+        "Com mais produto, a demanda por moeda sobe e o juro tenderia a passar de $i^* + \\rho$; entra capital.",
+        "Para manter a nova paridade, o banco central compra divisas: as reservas e a moeda aumentam."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: desvalorização",
+          "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 5.1.5 (p. 326)"
+      }
+    },
+    {
+      "id": "a4-eru",
+      "tema": "A4",
+      "afirmacao": "Ao longo da ERU, o desemprego é constante e a inflação varia.",
+      "veredito": false,
+      "justificativa": [
+        "A ERU reúne os pares (y, θ) em que o salário real da PS, que depende de θ, é igual ao da WS: os pontos com inflação constante.",
+        "Cada câmbio real tem o seu emprego de equilíbrio, então o desemprego muda ao longo da curva.",
+        "É o contrário: a inflação é constante, e o desemprego varia."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Resumo do cap. 10: ERU",
+          "rota": "#/resumos?cap=2006-cap10&s=eru"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 2.2 (pp. 353-358)"
+      }
+    },
+    {
+      "id": "a4-abertura",
+      "tema": "A4",
+      "afirmacao": "Quanto mais aberta a economia, mais plana é a ERU.",
+      "veredito": true,
+      "justificativa": [
+        "Com peso maior dos importados na cesta (φ), uma mudança de θ mexe mais no salário real de consumo da PS.",
+        "Para compensar uma mesma mudança de emprego na WS, basta uma mudança menor de θ.",
+        "A ERU fica mais plana; numa economia fechada (φ = 0) ela é vertical."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: inclinação da ERU",
+          "rota": "#/passo?c=estrutura-eru&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 2.2.2 e apêndice (Fig. 10.15)"
+      }
+    },
+    {
+      "id": "a5-fixo",
+      "tema": "A5",
+      "afirmacao": "Com câmbio fixo crível, a inflação de médio prazo é igual à mundial, qualquer que seja a política fiscal.",
+      "veredito": true,
+      "justificativa": [
+        "No médio prazo, o câmbio real tem de ficar constante.",
+        "Com o câmbio nominal fixo, θ constante exige inflação doméstica igual à mundial.",
+        "A política fiscal muda o nível de θ e de produto do médio prazo, mas não a taxa de inflação de médio prazo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: alta da inflação mundial",
+          "rota": "#/passo?c=inflacao-mundial&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 4.1 (pp. 364-366)"
+      }
+    },
+    {
+      "id": "a5-flex",
+      "tema": "A5",
+      "afirmacao": "Com câmbio flexível, a inflação de médio prazo também é igual à mundial.",
+      "veredito": false,
+      "justificativa": [
+        "No flexível, o banco central escolhe a inflação de médio prazo (pela meta ou pelo crescimento da moeda).",
+        "O câmbio nominal deprecia na diferença, $\\Delta e/e = \\pi - \\pi^*$, e o câmbio real fica constante.",
+        "Por isso inflação doméstica e mundial podem ser diferentes para sempre."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: alta da inflação mundial no flexível",
+          "rota": "#/passo?c=inflacao-mundial&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 4.1"
+      }
+    },
+    {
+      "id": "a5-z",
+      "tema": "A5",
+      "afirmacao": "Um choque de demanda doméstico muda o equilíbrio de longo prazo Z.",
+      "veredito": false,
+      "justificativa": [
+        "Z é o cruzamento de ERU e BT.",
+        "Um choque de demanda doméstico desloca só a AD: muda o médio prazo B, mas não ERU nem BT.",
+        "No longo prazo, a AD volta a passar por Z, que fica onde estava. Só choques que deslocam ERU ou BT mudam Z."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal, longo prazo",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo&e=6"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seções 4 e 5"
+      }
+    },
+    {
+      "id": "a6-comercio-demanda",
+      "tema": "A6",
+      "afirmacao": "Um choque externo de comércio positivo e um aumento do gasto do governo que desloquem a AD na mesma medida levam ao mesmo médio prazo e ao mesmo saldo comercial.",
+      "veredito": false,
+      "justificativa": [
+        "Os dois deslocam a AD igualmente, então o novo médio prazo B (AD' e ERU) é o mesmo.",
+        "Mas o choque de comércio também desloca a BT, e mais que a AD: B fica acima da nova BT, com superávit.",
+        "O aumento do gasto não mexe na BT, e B fica abaixo dela, com déficit. O saldo e o longo prazo são diferentes."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: choque externo de comércio positivo",
+          "rota": "#/passo?c=comercio-externo&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "expansão fiscal",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 4.1 (Fig. 11.12)",
+        "cs2024": "seção 12.2.3 (Fig. 12.10, Tabela 12.2)"
+      }
+    },
+    {
+      "id": "a6-petroleo",
+      "tema": "A6",
+      "afirmacao": "Uma alta do preço do petróleo importado desloca para a esquerda a AD, a BT e a ERU.",
+      "veredito": true,
+      "justificativa": [
+        "AD e BT: a conta de importação fica mais cara, o que reduz a demanda por bens domésticos e piora o saldo para cada (y, θ).",
+        "ERU: a matéria-prima mais cara aumenta o custo das firmas, e a PS desce para cada θ.",
+        "As três curvas vão para a esquerda; a inflação sobe já no impacto, porque o ponto inicial fica acima da nova ERU."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: alta do petróleo",
+          "rota": "#/passo?c=petroleo&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 4.2 (Figs. 11.13 e 11.14)"
+      }
+    },
+    {
+      "id": "a6-monetaria",
+      "tema": "A6",
+      "afirmacao": "No câmbio flexível, uma expansão monetária aumenta o produto de médio prazo.",
+      "veredito": false,
+      "justificativa": [
+        "A expansão deprecia o câmbio e move a economia ao longo da AD, com produto maior no curto prazo.",
+        "Esse ponto fica acima da ERU: a inflação passa da mundial e o câmbio real volta a apreciar.",
+        "A economia volta ao médio prazo inicial; a política monetária não muda o médio prazo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: expansão monetária no flexível",
+          "rota": "#/passo?c=monetaria&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 1.3 (Figs. 11.4 a 11.6)"
+      }
+    },
+    {
+      "id": "a6-ws-aberta",
+      "tema": "A6",
+      "afirmacao": "Na economia aberta, uma queda da WS com a AD parada aumenta o emprego de médio prazo e reduz o salário real.",
+      "veredito": true,
+      "justificativa": [
+        "A WS mais baixa desloca a ERU para a direita, e o novo médio prazo fica sobre a AD com produto maior.",
+        "Andar para cima na AD é ter θ maior: depreciação real.",
+        "A PS não se deslocou, então o salário real se lê nela, e com θ maior ele cai (diferente da economia fechada, em que fica igual)."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: WS desce",
+          "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seções 1.4.1 e 5 (Fig. 11.16)"
+      }
+    },
+    {
+      "id": "a6-sigma",
+      "tema": "A6",
+      "afirmacao": "Se o país perde participação no comércio mundial, o novo médio prazo tem produto menor, depreciação real e déficit comercial.",
+      "veredito": true,
+      "justificativa": [
+        "A perda de participação desloca a AD e a BT para a esquerda, a BT mais.",
+        "O novo médio prazo (AD' e ERU) tem produto menor e θ maior.",
+        "Como a BT andou mais que a AD, o novo médio prazo fica abaixo da BT': déficit."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: choque externo de comércio negativo",
+          "rota": "#/passo?c=comercio-externo&s=neg&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 4.1 (p. 396)"
+      }
+    },
+    {
+      "id": "a7-salario",
+      "tema": "A7",
+      "afirmacao": "No câmbio flexível, uma expansão fiscal eleva o salário real de médio prazo, e uma expansão monetária deixa o salário real de médio prazo como estava.",
+      "veredito": true,
+      "justificativa": [
+        "A expansão fiscal leva a um médio prazo com mais emprego e apreciação real; pela PS, θ menor é salário real maior.",
+        "A expansão monetária só move a economia ao longo da AD no curto prazo (o salário real cai por um tempo, com a depreciação).",
+        "No médio prazo, a economia volta ao ponto inicial e o salário real também."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal no flexível",
+          "rota": "#/passo?c=fiscal&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "expansão monetária",
+          "rota": "#/passo?c=monetaria&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seções 1.2 e 1.3"
+      }
+    },
+    {
+      "id": "a7-instrumentos",
+      "tema": "A7",
+      "afirmacao": "Com política fiscal e câmbio, o governo consegue tornar qualquer combinação de produto e saldo comercial um equilíbrio de médio prazo.",
+      "veredito": false,
+      "justificativa": [
+        "Dois instrumentos permitem escolher a posição da AD e o ponto sobre ela.",
+        "Mas o médio prazo também precisa estar sobre a ERU, senão a inflação se afasta da mundial e o câmbio real se move.",
+        "São três restrições para dois instrumentos: só os pontos da ERU são equilíbrios, e produto com comércio equilibrado só é sustentável em Z."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: fiscal e câmbio para chegar a Z",
+          "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 4 (Figs. 10.7 e 10.9, p. 363)"
+      }
+    },
+    {
+      "id": "a7-uniao",
+      "tema": "A7",
+      "afirmacao": "Numa união monetária, um país com inflação acima da média fica com juro real menor que os outros, o que reforça o boom que gerou a inflação.",
+      "veredito": true,
+      "justificativa": [
+        "O juro nominal é comum à união; o juro real de cada país é esse juro menos a sua inflação esperada.",
+        "Com inflação maior, o juro real do país fica menor e estimula ainda mais a demanda: o canal do juro real desestabiliza.",
+        "O canal do câmbio real age no sentido oposto (a inflação alta reduz a competitividade), mas mais devagar."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: choque específico numa união monetária",
+          "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 14.3.3 (pp. 661-666, Fig. 14.8)"
+      }
+    },
+    {
+      "id": "a7-zonas",
+      "tema": "A7",
+      "afirmacao": "Com expectativas cambiais orientadas pela balança comercial, um médio prazo sobre a ERU com déficit comercial é estável.",
+      "veredito": false,
+      "justificativa": [
+        "Com déficit, o mercado passa a esperar depreciação, e o câmbio deprecia: a economia sai da ERU em direção à BT.",
+        "Acima da ERU, a inflação sobe e puxa o câmbio real de volta: cabo de guerra, com inflação crescente.",
+        "O único ponto estável é Z, o cruzamento de BT e ERU."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Página explicativa: zonas entre BT e ERU",
+          "rota": "#/resumos?cap=zonas&s=quatro-zonas"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 5.2 (Fig. 10.13)"
+      }
+    },
+    {
+      "id": "a7-mr",
+      "tema": "A7",
+      "afirmacao": "Com câmbio flexível, meta de inflação e expectativas cambiais inerciais, depois de um choque de demanda positivo o banco central sobe o juro acima do mundial e o câmbio aprecia ao longo do ajuste.",
+      "veredito": true,
+      "justificativa": [
+        "O produto acima do novo equilíbrio prenuncia inflação acima da meta; o banco central antecipa e sobe o juro real acima do mundial.",
+        "Com juro doméstico maior e expectativas inerciais, a PDJ exige que o câmbio aprecie a cada período.",
+        "A apreciação e o juro alto levam a economia pela MR até o novo médio prazo, e o juro volta ao mundial."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU com meta de inflação",
+          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 7 (Fig. 11.18)"
+      }
+    }
+  ]
+}

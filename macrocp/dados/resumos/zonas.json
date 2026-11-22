@@ -1,0 +1,71 @@
+{
+  "id": "zonas",
+  "tipo": "explicador",
+  "rotulo": "Longo prazo",
+  "titulo": "Zonas entre BT e ERU",
+  "paginas2006": "cap. 10, seção 5, pp. 366-371 (Figs. 10.10 a 10.13)",
+  "cs2024": "seção 13.4.1 (pp. 614-620), sobre desequilíbrios externos persistentes",
+  "ideia": "No modelo básico, o mercado de câmbio espera que o câmbio fique onde está, e a economia pode passar muito tempo num médio prazo com déficit ou superávit. O livro mostra o que muda se a expectativa cambial se orientar pela balança comercial: com déficit, espera-se depreciação; com superávit, apreciação. Aí a BT vira condição de equilíbrio do mercado de câmbio, e a ERU continua sendo a condição de equilíbrio de salários e preços. Só no cruzamento das duas (Z) as duas expectativas se realizam; entre elas, a economia fica num cabo de guerra, com inflação crescente ou decrescente.",
+  "secoes": [
+    {
+      "id": "hipotese",
+      "titulo": "A hipótese: o câmbio esperado é o que equilibra o comércio",
+      "p2006": "seção 5.2, pp. 368-369",
+      "texto": "Suponha que o mercado espere que o câmbio vá para o nível que equilibra a balança comercial: o câmbio esperado só é igual ao atual quando a BT está equilibrada. Num ponto com déficit, espera-se depreciação; com superávit, apreciação. Pela PDJ, uma depreciação esperada exige juro doméstico acima do mundial, ou uma depreciação já hoje."
+    },
+    {
+      "id": "cabo-de-guerra",
+      "titulo": "De B para o cabo de guerra",
+      "p2006": "seção 5.2, pp. 369-370 (Figs. 10.11 e 10.12)",
+      "texto": "Parta de B, um médio prazo sobre a ERU com déficit (depois de uma expansão da demanda, por exemplo). Com a nova hipótese, espera-se depreciação, e o câmbio deprecia: a economia sobe pela AD para nordeste, em direção à BT (a rigor, um pouco à esquerda da AD, porque a depreciação real esperada põe o juro real doméstico acima do mundial). Mas acima da ERU surgem duas pressões sobre a inflação: o emprego maior eleva o salário real que os trabalhadores pedem, e a depreciação encarece os importados e corta o salário real de consumo. Os salários nominais sobem por esses dois motivos. A depreciação puxa a economia para a BT; a inflação de salários e preços, que aprecia o câmbio real, puxa de volta para a ERU. O resultado é inflação crescente.\n\n- déficit -> depreciação esperada -> e ↑ -> θ ↑ (rumo à BT)\n- acima da ERU -> π > π* -> θ ↓ (rumo à ERU)\n- as duas juntas -> inflação sobe período após período",
+      "interativo": "zonas"
+    },
+    {
+      "id": "condicoes",
+      "titulo": "As duas condições de equilíbrio",
+      "p2006": "seção 5.2, p. 370",
+      "texto": "Com expectativas de inflação adaptativas, sobre a BT o câmbio nominal precisa variar o suficiente para manter o câmbio real que equilibra o comércio, dada a inflação passada: $\\Delta e/e = \\pi_{t-1} - \\pi^*$. Sobre a ERU, a inflação doméstica precisa ser a que mantém o câmbio real compatível com salários e preços, dada a variação passada do câmbio: $\\pi_t = (\\Delta e/e)_{t-1} + \\pi^*$. No ponto Z as duas valem juntas com inflação constante. Fora dele, uma das duas falha: o câmbio corre atrás da inflação, a inflação corre atrás do câmbio, e as duas sobem (zona III) ou caem (zona IV)."
+    },
+    {
+      "id": "quatro-zonas",
+      "titulo": "As quatro zonas",
+      "p2006": "seção 5.2, pp. 370-371 (Fig. 10.13)",
+      "texto": "- **Zona I** (abaixo das duas curvas): déficit (o câmbio deprecia) e inflação abaixo da mundial (θ sobe). As duas pressões aumentam a competitividade.\n- **Zona II** (acima das duas): superávit (o câmbio aprecia) e inflação acima da mundial (θ cai). As duas pressões reduzem a competitividade.\n- **Zona III** (entre as curvas, à direita de Z): déficit e acima da ERU. O câmbio puxa θ para cima e a inflação puxa para baixo: inflação crescente.\n- **Zona IV** (entre as curvas, à esquerda de Z): superávit e abaixo da ERU. O câmbio puxa θ para baixo e a inflação para cima: inflação decrescente.\n\nSó em Z as expectativas cambiais (comércio equilibrado) e as de quem fixa salários e preços (inflação constante) se realizam ao mesmo tempo. Z define o desemprego de equilíbrio de longo prazo."
+    },
+    {
+      "id": "politica",
+      "titulo": "Implicação para a política",
+      "p2006": "seções 5.1 e 5.2, pp. 366-371; conclusões, pp. 371-372",
+      "texto": "Se o governo tentar manter o produto acima do de Z, vai precisar de moeda crescendo cada vez mais para alimentar a inflação crescente. Mais cedo ou mais tarde, a inflação força uma política fiscal restritiva que leva a AD até Z. Com expectativas cambiais estáveis, ao contrário, um médio prazo com déficit pode durar, e o caminho até Z depende das forças fracas da seção 5.1 (riqueza, mercado e política).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: contração fiscal com depreciação para chegar a Z",
+          "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "Resumo do cap. 10: longo prazo",
+          "rota": "#/resumos?cap=2006-cap10&s=longo-prazo"
+        }
+      ]
+    }
+  ],
+  "zonas": {
+    "I": "Na zona I, as duas pressões aumentam θ: o déficit faz o câmbio depreciar e a inflação abaixo da mundial também melhora a competitividade. A economia sobe em direção às curvas.",
+    "II": "Na zona II, as duas pressões reduzem θ: o superávit faz o câmbio apreciar e a inflação acima da mundial também piora a competitividade. A economia desce em direção às curvas.",
+    "III": "Na zona III, há cabo de guerra: o déficit faz o câmbio depreciar (θ ↑, rumo à BT) e o emprego acima da ERU faz a inflação passar da mundial (θ ↓, rumo à ERU). Cada lado corre atrás do outro e a inflação sobe período após período. Manter a economia aqui exige moeda crescendo cada vez mais.",
+    "IV": "Na zona IV, o cabo de guerra é o inverso: o superávit faz o câmbio apreciar (θ ↓, rumo à BT) e o emprego abaixo da ERU põe a inflação abaixo da mundial (θ ↑, rumo à ERU). A inflação cai período após período.",
+    "BT": "Sobre a BT, o comércio está equilibrado e o mercado de câmbio não espera mudança de câmbio real; a pressão que sobra é a de salários e preços, que leva θ em direção à ERU.",
+    "ERU": "Sobre a ERU, a inflação está na de referência; a pressão que sobra é a do câmbio, que leva θ em direção à BT. É o caso de B: médio prazo do modelo básico, que deixa de ser estável com essas expectativas.",
+    "Z": "Em Z, as duas expectativas se realizam: o comércio está equilibrado e quem fixa salários e preços está satisfeito. É o único ponto estável e define o desemprego de equilíbrio de longo prazo."
+  },
+  "figuras": [
+    "Fig. 10.10 (p. 366): longo prazo sobre BT e ERU.",
+    "Fig. 10.11 (p. 369): médio prazo com déficit perturbado pela depreciação.",
+    "Fig. 10.12 (p. 370): pressões do mercado de câmbio e do mercado de trabalho.",
+    "Fig. 10.13 (p. 371): as quatro zonas."
+  ],
+  "pegadinhas": [
+    "O cabo de guerra não leva a economia a um ponto entre as curvas com inflação constante: entre elas, a inflação cresce (III) ou cai (IV) sem parar.",
+    "Esse resultado depende da hipótese de expectativas orientadas pela BT; com expectativas cambiais estáveis, B continua sendo um médio prazo possível."
+  ]
+}

@@ -1,0 +1,1515 @@
+{
+  "introducao": "Questões discursivas escritas para o treino. Escreva a sua resposta, abra a resposta esperada e marque o que a sua resposta tem. As de cálculo e de identificação são corrigidas na hora.",
+  "temas": {
+    "F1": "Bens, IS e poupança",
+    "F2": "Moeda e IS-LM",
+    "F3": "Mercado de trabalho (WS-PS)",
+    "F4": "Curva de Phillips sem banco central",
+    "F5": "Função perda, MR e regra de juros",
+    "F6": "Modelo de 3 equações",
+    "F7": "Desinflação, meta e razão de sacrifício",
+    "F8": "Credibilidade, viés e Lucas",
+    "A1": "Câmbio real, Marshall-Lerner e curva J",
+    "A2": "ISXM, saldos setoriais e balanço de pagamentos",
+    "A3": "PDJ e Mundell-Fleming",
+    "A4": "Oferta na economia aberta e ERU",
+    "A5": "AD-BT-ERU: horizontes e inflação",
+    "A6": "Choques no AD-BT-ERU",
+    "A7": "Políticas, salário real e uniões monetárias"
+  },
+  "questoes": [
+    {
+      "id": "bens-numerico",
+      "tema": "F1",
+      "tipo": "calculo",
+      "titulo": "Mercado de bens fechado: produto, consumo e poupanças",
+      "pergunta": "Numa economia fechada, o consumo é $C = 20 + 0{,}8(Y - T)$, o imposto é fixo, $T = 50$, o investimento é $I = 40$ e o gasto do governo é $G = 50$. Calcule o produto de equilíbrio, o consumo e a poupança privada. Depois, o governo aumenta o gasto e o imposto em 10 cada um. Qual é o novo produto?",
+      "dica": "Comece pela demanda autônoma: tudo o que não depende de Y.",
+      "campos": [
+        {
+          "id": "Y",
+          "rotulo": "Produto de equilíbrio",
+          "valor": 350,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "C",
+          "rotulo": "Consumo",
+          "valor": 260,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "Sp",
+          "rotulo": "Poupança privada",
+          "valor": 40,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "Y2",
+          "rotulo": "Novo produto, com G e T maiores",
+          "valor": 360,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "bensFechada",
+          "args": {
+            "c0": 20,
+            "c1": 0.8,
+            "T": 50,
+            "h0": 40,
+            "g0": 50
+          },
+          "saidas": {
+            "Y": "Y",
+            "C": "C",
+            "Sp": "Sp"
+          }
+        },
+        {
+          "funcao": "bensFechada",
+          "args": {
+            "c0": 20,
+            "c1": 0.8,
+            "T": 60,
+            "h0": 40,
+            "g0": 60
+          },
+          "saidas": {
+            "Y2": "Y"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "Mercado de bens com preços dados: o produto se ajusta à demanda planejada $C + I + G$.",
+        "conta": "1. Demanda autônoma: $20 - 0{,}8 \\times 50 + 40 + 50 = 70$ (consumo autônomo, menos o efeito do imposto sobre o consumo, mais investimento e gasto).\n2. Multiplicador: $k = 1/(1 - 0{,}8) = 5$.\n3. Produto: $Y = 5 \\times 70 = 350$.\n4. Consumo: $C = 20 + 0{,}8(350 - 50) = 260$.\n5. Poupança privada: $S_p = Y - T - C = 350 - 50 - 260 = 40$; poupança do governo: $S_g = T - G = 0$.\n6. Conferência: $S_p + S_g = 40 = I$.\n7. Com $G = 60$ e $T = 60$: autônomo $= 20 - 48 + 40 + 60 = 72$, e $Y = 5 \\times 72 = 360$. O produto sobe 10, igual ao aumento do gasto.",
+        "resultado": "$Y = 350$, $C = 260$, $S_p = 40$; depois da mudança, $Y = 360$.",
+        "intuicao": "O gasto entra inteiro na demanda, e o imposto tira só $c_1 = 0{,}8$ de cada real do consumo. A diferença, $0{,}2 \\times 10 = 2$, vezes o multiplicador 5, dá 10: o multiplicador do orçamento equilibrado é 1."
+      },
+      "criterios": [
+        "Escreve a condição de equilíbrio (produto igual à demanda planejada).",
+        "Calcula o multiplicador e a demanda autônoma, com cada termo rotulado.",
+        "Confere que poupança privada mais poupança do governo é igual ao investimento.",
+        "Explica por que o multiplicador do orçamento equilibrado é 1."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: mercado de bens",
+          "rota": "#/calculadora?f=fechada"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 2 (pp. 29-33)",
+        "cs2024": "seções 1.2.1 e 1.2.2 (pp. 24-30)"
+      }
+    },
+    {
+      "id": "islm-juro-fixo",
+      "tema": "F2",
+      "tipo": "calculo",
+      "titulo": "IS-LM com o banco central fixando o juro",
+      "pergunta": "Numa economia fechada, $C = 10 + 0{,}75(Y - T)$ com $T = 40$, o investimento é $I = 30 - 2i$ (com $i$ em pontos percentuais), $G = 40$, e a demanda real por moeda é $L = 0{,}5Y - 10i$. O banco central fixa $i = 5$. Calcule o produto e a oferta de moeda que sustenta esse juro. Depois, ele quer levar o produto a 180: qual juro deve fixar?",
+      "campos": [
+        {
+          "id": "Y",
+          "rotulo": "Produto com i = 5",
+          "valor": 160,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "M",
+          "rotulo": "Oferta real de moeda",
+          "valor": 30,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "i",
+          "rotulo": "Juro para Y = 180",
+          "valor": 2.5,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "bensFechada",
+          "args": {
+            "c0": 10,
+            "c1": 0.75,
+            "T": 40,
+            "h0": 30,
+            "h2": 2,
+            "i": 5,
+            "g0": 40
+          },
+          "saidas": {
+            "Y": "Y"
+          }
+        },
+        {
+          "funcao": "moedaParaJuro",
+          "args": {
+            "ly": 0.5,
+            "li": 10,
+            "Y": 160,
+            "i": 5
+          },
+          "saidas": {
+            "M": "_"
+          }
+        },
+        {
+          "funcao": "juroParaProduto",
+          "args": [
+            {
+              "c0": 10,
+              "c1": 0.75,
+              "T": 40,
+              "h0": 30,
+              "h2": 2,
+              "g0": 40
+            },
+            180
+          ],
+          "saidas": {
+            "i": "_"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "Com o juro fixado, a LM é horizontal e a moeda é endógena: o banco central fornece a moeda que a economia pede nesse juro.",
+        "conta": "1. Demanda autônoma com $i = 5$: $10 - 0{,}75 \\times 40 + 30 - 2 \\times 5 + 40 = 40$.\n2. Multiplicador: $k = 1/(1 - 0{,}75) = 4$, então $Y = 4 \\times 40 = 160$.\n3. Moeda que equilibra o mercado monetário: $M/P = 0{,}5 \\times 160 - 10 \\times 5 = 30$.\n4. Para $Y = 180$: $180 = 4(50 - 2i)$, então $50 - 2i = 45$ e $i = 2{,}5$.",
+        "resultado": "$Y = 160$, $M/P = 30$; para $Y = 180$, o juro precisa cair para 2,5.",
+        "intuicao": "Cada ponto de juro a menos aumenta o investimento em 2, e o multiplicador 4 transforma isso em 8 de produto. Para subir 20, o juro cai 2,5 pontos; a moeda acompanha o que a nova renda e o novo juro pedem."
+      },
+      "criterios": [
+        "Usa o juro fixado na IS e encontra o produto.",
+        "Calcula a moeda na LM com o produto e o juro dados (moeda endógena).",
+        "Inverte a IS para achar o juro que leva ao produto desejado.",
+        "Explica que, com juro fixado, a moeda se ajusta à demanda."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: bens fechado e IS-LM",
+          "rota": "#/calculadora?f=fechada"
+        },
+        {
+          "rotulo": "IS-LM com juro fixado",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=juro"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seções 3 e 4; cap. 3, seção 3.1"
+      }
+    },
+    {
+      "id": "parcimonia-leigo",
+      "tema": "F1",
+      "tipo": "discursiva",
+      "titulo": "Poupar mais ajuda a sair da recessão?",
+      "pergunta": "Um colega diz que, numa recessão, o governo deveria incentivar as famílias a poupar mais, porque mais poupança vira mais investimento. Avalie o argumento no modelo do mercado de bens, primeiro sem banco central e depois com um banco central que segue meta de inflação.",
+      "resposta": {
+        "situacao": "Economia em recessão, com preços dados; investimento planejado dado (sem banco central) ou sensível ao juro que o banco central fixa.",
+        "mecanismo": [
+          "Mais vontade de poupar é queda do consumo autônomo: $c_0 \\downarrow$ e a demanda planejada cai.",
+          "Com estoques se acumulando, as firmas cortam a produção; o multiplicador faz a renda cair mais que a queda inicial.",
+          "No novo equilíbrio, a poupança planejada volta a ser igual ao mesmo investimento: a renda caiu, e a poupança total ficou igual (paradoxo da parcimônia). Se o investimento depender da renda, a poupança total até cai.",
+          "Com meta de inflação, a queda da demanda abre hiato negativo e a inflação cai abaixo da meta; o banco central corta o juro.",
+          "O juro menor aumenta o investimento, compensa o consumo menor e devolve o produto ao equilíbrio, agora com mais poupança e mais investimento."
+        ],
+        "resultado": "Sem banco central, o argumento falha: o produto cai e a poupança total não sobe. Com banco central, a poupança maior pode virar investimento maior, porque o juro cai.",
+        "intuicao": "A poupança só vira investimento se algo fizer o investimento subir. No modelo simples, falta esse mecanismo; com o banco central, ele é o corte de juro.",
+        "ressalvas": "No piso do juro, o banco central não consegue cortar o juro o bastante, e o paradoxo volta a valer."
+      },
+      "criterios": [
+        "Identifica o choque como queda do consumo autônomo (IS para a esquerda).",
+        "Explica o multiplicador e a queda da renda.",
+        "Mostra que a poupança total fica igual no equilíbrio com investimento dado.",
+        "Introduz o banco central cortando o juro e o investimento subindo.",
+        "Menciona o limite do piso do juro."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM: famílias poupam mais",
+          "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
+        },
+        {
+          "rotulo": "3 equações: demanda permanente negativa",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 1.2.2 (pp. 28-29) e seção 3.3.2 (p. 141)"
+      }
+    },
+    {
+      "id": "fiscal-dois-regimes-islm",
+      "tema": "F2",
+      "tipo": "discursiva",
+      "titulo": "Expansão fiscal com moeda fixa e com juro fixo",
+      "pergunta": "Compare os efeitos de um aumento do gasto do governo sobre produto, juro, investimento e oferta de moeda quando o banco central fixa a oferta de moeda e quando ele fixa o juro. Use o IS-LM, a cruz keynesiana e o mercado monetário.",
+      "resposta": {
+        "situacao": "Equilíbrio inicial no cruzamento de IS e LM, com preços dados.",
+        "mecanismo": [
+          "O gasto maior desloca a demanda planejada para cima na cruz keynesiana e a IS para a direita.",
+          "Com moeda fixa: a renda maior aumenta a demanda por moeda; no mercado monetário, com a oferta parada, o juro sobe. O juro maior reduz o investimento e a demanda planejada volta a cair um pouco: o novo equilíbrio fica no cruzamento da IS nova com a LM original.",
+          "Com juro fixo: a LM é horizontal no juro escolhido; o banco central aumenta a oferta de moeda para atender a demanda maior, e o investimento não cai.",
+          "O produto sobe o multiplicador inteiro com juro fixo e menos que isso com moeda fixa."
+        ],
+        "resultado": "Moeda fixa: Y ↑ (menos), i ↑, I ↓, M =. Juro fixo: Y ↑ (multiplicador inteiro), i =, I =, M ↑.",
+        "naoMuda": "A curva de demanda por moeda; no caso de juro fixo, o juro e o investimento.",
+        "intuicao": "A alta do juro é o que limita o efeito do gasto (efeito deslocamento). Quando o banco central impede essa alta, o gasto age inteiro."
+      },
+      "criterios": [
+        "Desloca a IS (e a demanda planejada) para a direita.",
+        "Mostra o mercado monetário com oferta fixa e o juro subindo.",
+        "Explica o deslocamento do investimento pelo juro.",
+        "Explica a moeda endógena com juro fixo.",
+        "Compara os dois produtos finais."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "IS-LM com moeda fixa",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=moeda"
+        },
+        {
+          "rotulo": "IS-LM com juro fixo",
+          "rota": "#/passo?m=islm&c=fiscal&s=pos&r=juro"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 4 (Fig. 2.5); cap. 3, seção 3.1"
+      }
+    },
+    {
+      "id": "ps-distribuicao",
+      "tema": "F3",
+      "tipo": "discursiva",
+      "titulo": "Margem, salário real e distribuição da renda",
+      "pergunta": "Mostre de onde vem a PS horizontal a partir da regra de preço das firmas e explique o que acontece com o emprego de equilíbrio, o salário real e a parcela dos salários na renda quando a concorrência entre as firmas aumenta.",
+      "resposta": {
+        "situacao": "Produtividade constante λ, margem constante μ, WS crescente no emprego.",
+        "mecanismo": [
+          "As firmas fixam o preço com margem sobre o custo do trabalho por unidade: $P = W/(\\lambda(1 - \\mu))$.",
+          "Dividindo por P: $W/P = \\lambda(1 - \\mu)$, que não depende do emprego: a PS é horizontal.",
+          "O produto por trabalhador se divide em lucro, $\\mu\\lambda$, e salário real, $\\lambda(1 - \\mu)$; a parcela dos salários é $1 - \\mu$.",
+          "Mais concorrência reduz a margem: μ ↓, a PS sobe.",
+          "No novo cruzamento com a WS, o emprego é maior e o salário real também."
+        ],
+        "resultado": "N ↑, y_e ↑, W/P ↑, parcela dos salários ↑ (de $1 - \\mu$ para $1 - \\mu'$), parcela dos lucros ↓.",
+        "naoMuda": "A WS e a produtividade.",
+        "intuicao": "Com margens menores, sobra mais da produção para os salários; com salário real maior, os trabalhadores aceitam mais emprego sem pressionar a inflação.",
+        "ressalvas": "Se a PS fosse negativamente inclinada (produto marginal decrescente), parte do ganho de salário seria devolvida com mais emprego."
+      },
+      "criterios": [
+        "Escreve a regra de preço e deriva $W/P = \\lambda(1 - \\mu)$.",
+        "Explica a divisão do produto em lucros e salários.",
+        "Desloca a PS para cima e acha o novo emprego na WS.",
+        "Conclui sobre a parcela dos salários."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: PS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
+        },
+        {
+          "rotulo": "Resumo do cap. 2: derivação da PS",
+          "rota": "#/resumos?cap=2006-cap02&s=markup"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 2, seção 6.2 (pp. 48-50)",
+        "cs2024": "seção 2.2.1 (pp. 83-85) e seção 2.3.2 (pp. 100-102)"
+      }
+    },
+    {
+      "id": "ws-fechada",
+      "tema": "F3",
+      "tipo": "discursiva",
+      "titulo": "Sindicatos mais fracos na economia fechada",
+      "pergunta": "O poder de barganha dos sindicatos cai de forma duradoura. Mostre o efeito no mercado de trabalho (emprego, salário real, produto de equilíbrio) e descreva o caminho de produto, inflação e juro no modelo de 3 equações.",
+      "resposta": {
+        "situacao": "Economia em A: $y = y_e$, inflação na meta, juro em $r_S$; WS e PS se cruzam em $N_e$.",
+        "mecanismo": [
+          "A WS desce: para cada emprego, os trabalhadores exigem salário real menor.",
+          "Com a PS horizontal, o novo cruzamento tem emprego maior e o mesmo salário real: $y_e$ sobe para $y_e'$.",
+          "No período do choque, o produto ainda é $y_e < y_e'$: o hiato de barganha é negativo e a inflação cai abaixo da meta (ponto B).",
+          "O banco central passa a usar a MR que corta a meta em $y_e'$, prevê a curva de Phillips do período seguinte e corta o juro para levar o produto acima de $y_e'$ (ponto C).",
+          "A inflação volta a subir e a economia anda pela MR até Z, com produto $y_e'$, inflação na meta e juro $r_S' < r_S$."
+        ],
+        "resultado": "N ↑, y_e ↑, W/P =; no impacto π ↓; no novo equilíbrio y ↑, π =, r ↓.",
+        "naoMuda": "A PS, o salário real de equilíbrio, a IS e a meta.",
+        "intuicao": "Os trabalhadores aceitam o mesmo salário real com mais emprego; o banco central só precisa acomodar a expansão.",
+        "ressalvas": "Na economia aberta, o mesmo choque traz depreciação real e salário real menor."
+      },
+      "criterios": [
+        "Desloca a WS e acha o novo emprego com a PS horizontal.",
+        "Diz que o salário real não muda.",
+        "Explica por que a inflação cai no impacto.",
+        "Descreve a resposta do banco central pela nova MR.",
+        "Indica o novo juro de estabilização."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: WS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 4, seção 1 (Figs. 4.1 a 4.3)",
+        "cs2024": "seção 3.3.4 (pp. 145-148)"
+      }
+    },
+    {
+      "id": "regra-numerica",
+      "tema": "F5",
+      "tipo": "calculo",
+      "titulo": "Regra de juros com outra calibração",
+      "pergunta": "No modelo de 3 equações com defasagem, $\\alpha = 0{,}5$, $\\beta = 2$, $a = 1$, expectativas adaptativas ($\\chi = 0$), meta de 2% e $r_S = 3\\%$. A inflação observada hoje é 5%. Calcule o coeficiente da regra de juros, o juro real que o banco central fixa hoje, o hiato do produto que ele escolhe para o próximo período e a inflação desse período.",
+      "campos": [
+        {
+          "id": "k",
+          "rotulo": "Coeficiente da regra",
+          "valor": 0.6667,
+          "tolerancia": 0.005
+        },
+        {
+          "id": "r0",
+          "rotulo": "Juro real fixado hoje (%)",
+          "valor": 5,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "hiato",
+          "rotulo": "Hiato do produto no período 1",
+          "valor": -2,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "pi1",
+          "rotulo": "Inflação no período 1 (%)",
+          "valor": 4,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "regraMonetaria",
+          "args": {
+            "alpha": 0.5,
+            "beta": 2,
+            "a": 1,
+            "chi": 0,
+            "pi0": 5,
+            "piT": 2,
+            "rS": 3
+          },
+          "saidas": {
+            "k": "k",
+            "r0": "r0",
+            "hiato": "hiato1",
+            "pi1": "pi1"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "O banco central vê a inflação de hoje, prevê PC($\\pi^E_1 = \\pi_0$) e escolhe o ponto da MR.",
+        "conta": "1. Coeficiente: $k = \\frac{\\alpha\\beta}{a(1 + \\alpha^2\\beta)} = \\frac{0{,}5 \\times 2}{1 \\times (1 + 0{,}25 \\times 2)} = \\frac{1}{1{,}5} \\approx 0{,}667$.\n2. Juro de hoje: $r_0 = r_S + k(\\pi_0 - \\pi^T) = 3 + 0{,}667 \\times 3 = 5$.\n3. Hiato escolhido: pela MR com a PC prevista, $y_1 - y_e = -\\frac{\\alpha\\beta(\\pi^E_1 - \\pi^T)}{1 + \\alpha^2\\beta} = -\\frac{1 \\times 3}{1{,}5} = -2$.\n4. Inflação do período 1: $\\pi_1 = \\pi^E_1 + \\alpha(y_1 - y_e) = 5 + 0{,}5 \\times (-2) = 4$.\n5. Conferência na IS: $y_1 - y_e = -a(r_0 - r_S) = -2$.",
+        "resultado": "$k \\approx 0{,}667$, $r_0 = 5\\%$, hiato de -2 e $\\pi_1 = 4\\%$.",
+        "intuicao": "Com α pequeno, cada ponto de recessão rende pouca desinflação; mesmo com β = 2 (avesso à inflação), a inflação só cai de 5 para 4 no primeiro período."
+      },
+      "criterios": [
+        "Escreve a fórmula do coeficiente e substitui os valores.",
+        "Calcula o juro pela regra.",
+        "Calcula o hiato pela MR com a curva de Phillips prevista.",
+        "Confere o hiato pela IS."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 4 (pp. 151-157)",
+        "cs2024": "apêndice 3.5.1 (pp. 149-152)"
+      }
+    },
+    {
+      "id": "mr-derivacao",
+      "tema": "F5",
+      "tipo": "discursiva",
+      "titulo": "Derive a MR e faça a estática comparativa",
+      "pergunta": "O banco central minimiza $L = (y_t - y_e)^2 + \\beta(\\pi_t - \\pi^T)^2$ sujeito a $\\pi_t = \\pi^E_t + \\alpha(y_t - y_e)$, com $\\pi^E_t = \\chi\\pi^T + (1 - \\chi)\\pi_{t-1}$. Derive a MR e explique como a inclinação muda com α e β e o que a ancoragem χ muda na regra de juros.",
+      "resposta": {
+        "situacao": "Num período, a inflação esperada está dada; o banco central escolhe y (pelo juro) e a inflação vem pela curva de Phillips.",
+        "mecanismo": [
+          "Substituindo a curva de Phillips na perda: $L = (y - y_e)^2 + \\beta(\\pi^E + \\alpha(y - y_e) - \\pi^T)^2$.",
+          "Condição de primeira ordem em y: $2(y - y_e) + 2\\alpha\\beta(\\pi^E + \\alpha(y - y_e) - \\pi^T) = 0$.",
+          "Como o termo entre parênteses é $\\pi - \\pi^T$: $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$, a MR.",
+          "Inclinação no plano (y, π): $-1/(\\alpha\\beta)$. β maior ou α maior deixam a MR mais plana: o banco central aceita mais hiato por ponto de inflação.",
+          "A ancoragem não muda a MR, mas muda a curva de Phillips que o banco central enfrenta: com χ maior, a inflação de hoje passa menos para a de amanhã, e o juro reage menos. Na regra, $k = \\alpha\\beta(1 - \\chi)/[a(1 + \\alpha^2\\beta)]$."
+        ],
+        "resultado": "MR: $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$; β maior ou α maior deixam a reta mais plana; χ ↑ reduz o coeficiente da regra de juros.",
+        "intuicao": "β é o quanto o banco central se importa com a inflação; α é quanto cada ponto de recessão compra de desinflação. As duas coisas o fazem agir com mais força."
+      },
+      "criterios": [
+        "Substitui a restrição na perda.",
+        "Deriva a condição de primeira ordem.",
+        "Chega à MR e à sua inclinação.",
+        "Discute α e β.",
+        "Explica o papel de χ na regra de juros."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda"
+        },
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 3.3 (pp. 144-148)",
+        "cs2024": "seção 3.2.1 e apêndice 3.5.1; seção 4.4.1"
+      }
+    },
+    {
+      "id": "circulos-perda",
+      "tema": "F5",
+      "tipo": "discursiva",
+      "titulo": "Círculos e elipses de perda",
+      "pergunta": "Desenhe as curvas de perda do banco central para β = 1, β > 1 e β < 1 e mostre, para cada caso, o ponto escolhido numa curva de Phillips acima da meta. O que muda na MR?",
+      "resposta": {
+        "situacao": "Ponto de felicidade em ($y_e$, $\\pi^T$); a curva de Phillips do período seguinte está acima dele.",
+        "mecanismo": [
+          "β = 1: desvios de produto e de inflação pesam igual; as curvas de perda são círculos em torno do ponto de felicidade.",
+          "β > 1: desvio de inflação pesa mais; as curvas são elipses deitadas (mais largas no produto).",
+          "β < 1: desvio de produto pesa mais; elipses em pé.",
+          "Em cada caso, o ponto escolhido é a tangência da curva de Phillips com a menor elipse. Com β > 1, ele fica mais à esquerda (mais recessão, menos inflação); com β < 1, mais perto de $y_e$.",
+          "Ligando as tangências para várias curvas de Phillips, sai a MR: mais plana com β > 1, mais inclinada com β < 1."
+        ],
+        "resultado": "Inclinação da MR: $-1/(\\alpha\\beta)$, mais plana quanto maior β.",
+        "intuicao": "A forma da elipse diz quanto de recessão o banco central aceita trocar por um ponto de inflação."
+      },
+      "criterios": [
+        "Desenha círculos para β = 1 centrados no ponto de felicidade.",
+        "Desenha elipses deitadas para β > 1 e em pé para β < 1.",
+        "Marca a tangência com a curva de Phillips.",
+        "Liga as tangências e conclui sobre a inclinação da MR."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda&s=tangencia"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 3 (Figs. 5.1 a 5.3)"
+      }
+    },
+    {
+      "id": "ident-inflacionario",
+      "tema": "F6",
+      "tipo": "identificacao",
+      "titulo": "Identifique o choque pelas trajetórias (1)",
+      "pergunta": "No modelo de 3 equações com expectativas adaptativas, observa-se: no período 0, a inflação sobe acima da meta e o produto fica no equilíbrio; nos períodos seguintes, o produto fica abaixo do equilíbrio e vai voltando, a inflação cai devagar até a meta, e o juro real, que subiu no período 0, volta ao valor inicial. Que choque é esse?",
+      "opcoes": [
+        "Choque de demanda temporário positivo",
+        "Choque inflacionário positivo",
+        "Choque de demanda permanente positivo",
+        "Choque de oferta negativo e permanente"
+      ],
+      "correta": 1,
+      "resposta": {
+        "situacao": "Economia em A antes do choque.",
+        "mecanismo": [
+          "Inflação sobe com o produto parado: o choque está na curva de Phillips, e não na IS.",
+          "Juro real volta ao valor inicial: a IS não mudou de posição, então $r_S$ é o mesmo.",
+          "Produto final igual ao inicial: o equilíbrio do mercado de trabalho não mudou.",
+          "Logo, é um choque inflacionário temporário (ε > 0 por um período)."
+        ],
+        "resultado": "Choque inflacionário positivo.",
+        "intuicao": "Um choque de demanda moveria o produto no período 0; um choque de oferta permanente mudaria o produto e o juro finais."
+      },
+      "criterios": [
+        "Usa o produto do período 0 para descartar choques de demanda.",
+        "Usa o juro final para descartar choques permanentes de demanda.",
+        "Usa o produto final para descartar choques de oferta permanentes."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: choque inflacionário",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+        },
+        {
+          "rotulo": "Laboratório das 3 equações",
+          "rota": "#/laboratorio?m=3eq&c=choque-inflacionario&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.2 (Fig. 3.8)",
+        "cs2024": "seção 3.2.2 (Fig. 3.9)"
+      }
+    },
+    {
+      "id": "ident-demanda-temporaria",
+      "tema": "F6",
+      "tipo": "identificacao",
+      "titulo": "Identifique o choque pelas trajetórias (2)",
+      "pergunta": "No modelo de 3 equações com defasagem, observa-se: no período 0, produto e inflação sobem; no período 1, o produto fica abaixo do equilíbrio enquanto a inflação começa a cair; depois tudo volta, e o juro real termina no valor inicial. Que choque é esse?",
+      "opcoes": [
+        "Choque inflacionário positivo",
+        "Choque de demanda permanente positivo",
+        "Choque de demanda temporário positivo",
+        "Choque de oferta positivo e permanente"
+      ],
+      "correta": 2,
+      "resposta": {
+        "situacao": "Economia em A antes do choque.",
+        "mecanismo": [
+          "Produto e inflação sobem juntos no período 0: a IS se deslocou para a direita.",
+          "No período 1, o produto cai abaixo do equilíbrio: a IS já voltou à posição original e o juro subiu no período 0 para trazer a inflação de volta.",
+          "Juro real final igual ao inicial: a IS terminou onde estava.",
+          "Logo, é um choque de demanda temporário positivo."
+        ],
+        "resultado": "Choque de demanda temporário positivo.",
+        "intuicao": "Num choque permanente, o juro terminaria maior; num choque inflacionário, o produto não subiria no período 0."
+      },
+      "criterios": [
+        "Usa o produto no período 0 para concluir que a IS se moveu.",
+        "Explica o produto abaixo do equilíbrio no período 1 pela defasagem e pela volta da IS.",
+        "Usa o juro final para descartar o choque permanente."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: demanda temporária",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.3 (Fig. 3.9)",
+        "cs2024": "seção 3.3.1 (Fig. 3.10)"
+      }
+    },
+    {
+      "id": "ident-demanda-permanente",
+      "tema": "F6",
+      "tipo": "identificacao",
+      "titulo": "Identifique o choque pelas trajetórias (3)",
+      "pergunta": "No modelo de 3 equações, observa-se: no período 0, produto e inflação sobem; o juro real sobe e, no fim, fica permanentemente acima do inicial; o produto volta ao nível inicial e a inflação volta à meta. Que choque é esse?",
+      "opcoes": [
+        "Choque de demanda permanente positivo",
+        "Choque de demanda temporário positivo",
+        "Choque inflacionário positivo",
+        "Aumento da meta de inflação"
+      ],
+      "correta": 0,
+      "resposta": {
+        "situacao": "Economia em A antes do choque.",
+        "mecanismo": [
+          "Produto e inflação sobem no período 0: a IS se deslocou para a direita.",
+          "O produto final é o inicial: $y_e$ não mudou, então o lado da oferta ficou igual.",
+          "O juro final é maior: a IS ficou na nova posição, e o banco central precisa de $r_S' > r_S$ para manter o produto em $y_e$.",
+          "Logo, é um choque de demanda permanente positivo."
+        ],
+        "resultado": "Choque de demanda permanente positivo.",
+        "intuicao": "O juro final denuncia o deslocamento duradouro da IS."
+      },
+      "criterios": [
+        "Identifica o deslocamento da IS pelo período 0.",
+        "Usa o juro final para concluir que o choque é permanente.",
+        "Usa o produto final para descartar choque de oferta."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: demanda permanente",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.4 (Fig. 3.10)"
+      }
+    },
+    {
+      "id": "ident-oferta",
+      "tema": "F6",
+      "tipo": "identificacao",
+      "titulo": "Identifique o choque pelas trajetórias (4)",
+      "pergunta": "No modelo de 3 equações, observa-se: no período 0, a inflação sobe acima da meta com o produto no nível antigo; o banco central sobe o juro, o produto cai e termina abaixo do nível inicial; a inflação volta à meta; o juro real termina acima do inicial. Que choque é esse?",
+      "opcoes": [
+        "Choque inflacionário positivo",
+        "Choque de oferta negativo e permanente",
+        "Choque de demanda permanente negativo",
+        "Redução da meta de inflação"
+      ],
+      "correta": 1,
+      "resposta": {
+        "situacao": "Economia em A antes do choque.",
+        "mecanismo": [
+          "Inflação sobe com o produto parado: a curva de Phillips se deslocou ou o equilíbrio mudou.",
+          "O produto termina abaixo do inicial: o produto de equilíbrio caiu, $y_e' < y_e$. No produto antigo, havia hiato de barganha positivo, daí a inflação no período 0.",
+          "O juro final maior vem de $r_S' = (A - y_e')/a$: com a mesma IS e produto de equilíbrio menor, o juro de estabilização sobe.",
+          "Logo, é um choque de oferta negativo e permanente (WS sobe ou PS desce)."
+        ],
+        "resultado": "Choque de oferta negativo e permanente.",
+        "intuicao": "Um choque inflacionário temporário devolveria o produto ao nível inicial."
+      },
+      "criterios": [
+        "Nota que o produto final mudou: o equilíbrio de oferta se moveu.",
+        "Explica a inflação do período 0 pelo hiato em relação ao novo $y_e$.",
+        "Explica o juro final pela IS com produto de equilíbrio menor."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: PS desce",
+          "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
+        },
+        {
+          "rotulo": "WS sobe",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2024": "seção 3.3.4 (pp. 145-148)"
+      }
+    },
+    {
+      "id": "temporaria-lags",
+      "tema": "F6",
+      "tipo": "discursiva",
+      "titulo": "Choque de demanda temporário, com e sem defasagem",
+      "pergunta": "Uma onda de otimismo eleva o consumo por um período só. Descreva, período a período, produto, inflação e juro real no modelo de 3 equações com a defasagem usual do juro. Depois, diga o que muda se o juro afetasse o produto no mesmo período.",
+      "resposta": {
+        "situacao": "Economia em A, com $y = y_e$, $\\pi = \\pi^T$, $r = r_S$; expectativas adaptativas.",
+        "mecanismo": [
+          "Período 0: a IS se desloca para a direita; com o juro ainda em $r_S$, o produto sobe acima de $y_e$ (ponto B) e a inflação sobe pela curva de Phillips.",
+          "Fim do período 0: o banco central sabe que a IS volta no período 1 e prevê PC($\\pi^E_1 = \\pi_0$); escolhe na MR um ponto com produto abaixo de $y_e$ e sobe o juro na IS original.",
+          "Período 1: o produto cai abaixo de $y_e$ (ponto C) e a inflação começa a cair.",
+          "Períodos seguintes: a economia desce pela MR, o juro volta a $r_S$ e a inflação à meta.",
+          "Sem defasagem: o banco central vê o choque e ajusta o juro no próprio período 0, mantendo o produto em $y_e$; a inflação fica na meta."
+        ],
+        "resultado": "Com defasagem: y ↑ e π ↑ no período 0; y abaixo de $y_e$ no período 1; no fim, tudo volta (r = r_S). Sem defasagem: produto e inflação ficam parados; só o juro sobe no período do choque.",
+        "naoMuda": "A MR, o produto de equilíbrio e o juro de estabilização no fim.",
+        "intuicao": "A defasagem é o que deixa o choque chegar à inflação; com ela, o banco central precisa de uma recessão para desfazer a inflação que entrou."
+      },
+      "criterios": [
+        "Explica o período 0 sem reação do juro.",
+        "Mostra a escolha do banco central pela curva de Phillips prevista e pela MR.",
+        "Explica o produto abaixo de $y_e$ no período 1.",
+        "Descreve a convergência e o juro final.",
+        "Compara com o caso sem defasagem."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "com defasagem",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
+        },
+        {
+          "rotulo": "sem defasagem",
+          "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos&d=0"
+        }
+      ],
+      "refs": {
+        "cs2024": "seções 3.3.1 e 3.3.2 (pp. 138-141)"
+      }
+    },
+    {
+      "id": "permanente-negativa",
+      "tema": "F6",
+      "tipo": "discursiva",
+      "titulo": "Queda permanente da demanda, período a período",
+      "pergunta": "As empresas revisam para baixo, de forma duradoura, suas expectativas de lucro, e o investimento autônomo cai. Descreva a trajetória no modelo de 3 equações e diga como ficam no fim o juro real e o juro nominal.",
+      "resposta": {
+        "situacao": "Economia em A; IS com intercepto A, juro de estabilização $r_S$.",
+        "mecanismo": [
+          "Período 0: a IS se desloca para a esquerda; o produto cai abaixo de $y_e$ e a inflação cai abaixo da meta (B).",
+          "O banco central prevê PC($\\pi^E_1 = \\pi_0$), escolhe na MR um ponto com produto acima de $y_e$ (para subir a inflação) e lê na IS nova o juro necessário: corta o juro para abaixo do novo $r_S'$.",
+          "Período 1: o produto fica acima de $y_e$ (C) e a inflação sobe; o banco central sobe o juro aos poucos.",
+          "A economia sobe pela MR até a meta, com o juro convergindo para $r_S' < r_S$."
+        ],
+        "resultado": "No fim: y = y_e, π = π^T, r = $r_S'$ < $r_S$, i = $r_S' + \\pi^T$ (menor que antes).",
+        "naoMuda": "O produto de equilíbrio e a meta.",
+        "ressalvas": "Se a queda for grande e o juro necessário ficar abaixo do piso, a economia pode cair na armadilha da deflação."
+      },
+      "criterios": [
+        "Desloca a IS e explica o período 0.",
+        "Explica a escolha na MR e o corte de juro na IS nova.",
+        "Mostra o produto acima de $y_e$ no período 1.",
+        "Diz que o juro real final é menor e calcula o nominal.",
+        "Menciona o risco do piso do juro."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: queda permanente da demanda",
+          "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
+        },
+        {
+          "rotulo": "armadilha da deflação",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seção 2.4",
+        "cs2024": "seção 3.1.3 (Fig. 3.4)"
+      }
+    },
+    {
+      "id": "oferta-combinada",
+      "tema": "F6",
+      "tipo": "discursiva",
+      "titulo": "Choque de oferta permanente junto com um choque inflacionário",
+      "pergunta": "Uma reforma reduz de forma duradoura o valor e a duração do seguro-desemprego e, no mesmo período, uma alta pontual de custos provoca um choque inflacionário temporário. Descreva o que acontece no mercado de trabalho e, no modelo de 3 equações, a trajetória de produto, inflação e juro real até o novo equilíbrio.",
+      "resposta": {
+        "situacao": "Economia em A. Dois choques no período 0: a WS desce (permanente) e ε > 0 (só no período 0).",
+        "mecanismo": [
+          "Mercado de trabalho: o seguro menor desloca a WS para baixo; com a PS horizontal, o novo cruzamento tem mais emprego e o mesmo salário real, e $y_e$ sobe para $y_e'$.",
+          "Período 0: com o produto ainda no nível antigo, abaixo de $y_e'$, o hiato de barganha negativo puxa a inflação para baixo, e o choque inflacionário a empurra para cima: $\\pi_0 = \\pi^T + \\alpha(y_e - y_e') + \\varepsilon$. O sinal depende do tamanho dos dois.",
+          "O banco central passa a usar a MR que corta a meta em $y_e'$, prevê a curva de Phillips do período 1 (que corta $\\pi^E_1$ em $y_e'$) e escolhe nela o ponto da MR. Se $\\pi_0$ ficou acima da meta, o ponto C tem produto abaixo de $y_e'$, mas acima do antigo; o juro fica acima do novo juro de estabilização, $r_0 = r_S' + k(\\pi_0 - \\pi^T)$, e pode ficar abaixo do inicial, porque $r_S' < r_S$.",
+          "Período 1: o produto sobe até C e a inflação começa a cair; daí em diante, a economia anda pela MR' até Z, com produto $y_e'$, inflação na meta e juro $r_S'$."
+        ],
+        "resultado": "No fim: y ↑ (= $y_e'$), N ↑, W/P =, π = π^T, r ↓. No caminho, se o choque inflacionário dominar: π acima da meta e caindo, produto subindo, juro acima de $r_S'$ e descendo até ele.",
+        "naoMuda": "A PS, o salário real de equilíbrio, a IS e a meta.",
+        "intuicao": "O choque inflacionário só muda o caminho; o destino é dado pelo choque de oferta.",
+        "ressalvas": "Diga qual efeito domina no período 0 ou desenhe os dois casos. Se o hiato de barganha dominar, a inflação começa abaixo da meta e o caminho é o da WS sozinha."
+      },
+      "criterios": [
+        "Desloca a WS e acha o novo $y_e$ com o salário real igual.",
+        "Escreve a inflação do período 0 com os dois efeitos.",
+        "Usa a nova MR, que passa por $y_e'$.",
+        "Explica o juro pela distância ao novo juro de estabilização.",
+        "Conclui o novo equilíbrio com juro menor."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: WS desce com choque inflacionário",
+          "rota": "#/passo?m=3eq&c=oferta-inflacionario&s=pos"
+        },
+        {
+          "rotulo": "WS desce sozinha",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        },
+        {
+          "rotulo": "choque inflacionário sozinho",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2024": "seções 3.2.2 e 3.3.4",
+        "cs2006": "cap. 3, seção 2.2; cap. 4, seção 1"
+      }
+    },
+    {
+      "id": "meta-sacrificio",
+      "tema": "F7",
+      "tipo": "discursiva",
+      "titulo": "Redução da meta e razão de sacrifício",
+      "pergunta": "O governo reduz a meta de inflação de 4% para 2%. Descreva o ajuste no modelo de 3 equações com expectativas adaptativas, explique por que a perda total de produto não depende de β e diga o que muda com expectativas ancoradas na nova meta.",
+      "resposta": {
+        "situacao": "Economia em equilíbrio com π = 4% (meta antiga) e y = y_e.",
+        "mecanismo": [
+          "A MR se desloca para baixo: passa a cortar a nova meta em $y_e$.",
+          "A inflação atual (4%) está acima da nova meta; com expectativas adaptativas, a curva de Phillips de amanhã passa por 4%. O banco central escolhe na MR nova um ponto com recessão e sobe o juro.",
+          "A economia desce pela MR: a cada período, a recessão reduz a inflação, e com ela a inflação esperada.",
+          "Cada ponto de hiato negativo reduz a inflação em α: para cair 2 pontos, a soma dos hiatos é $2/\\alpha$, qualquer que seja o caminho. β muda só o perfil: mais recessão no início com β grande, mais espalhada com β pequeno.",
+          "Com expectativas ancoradas na nova meta (anúncio crível), a curva de Phillips desce logo e a desinflação custa pouco ou nada."
+        ],
+        "resultado": "Razão de sacrifício $= 1/\\alpha$ por ponto de inflação, com curva de Phillips linear; menor com credibilidade.",
+        "intuicao": "O custo vem de tirar a inflação antiga das expectativas; só a recessão faz isso quando as expectativas são adaptativas.",
+        "ressalvas": "Com curva de Phillips convexa, a perda total é maior para o banco central mais avesso à inflação."
+      },
+      "criterios": [
+        "Desloca a MR para a nova meta.",
+        "Explica a recessão necessária pela inércia.",
+        "Mostra que a soma dos hiatos é $\\Delta\\pi/\\alpha$.",
+        "Discute β e a credibilidade.",
+        "Menciona a curva convexa como exceção."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: redução da meta",
+          "rota": "#/passo?m=3eq&c=meta&s=pos"
+        },
+        {
+          "rotulo": "com β maior",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&b=2"
+        },
+        {
+          "rotulo": "com expectativas ancoradas",
+          "rota": "#/passo?m=3eq&c=meta&s=pos&x=1"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 3, seções 1.5 a 1.7 e 2.6 (Figs. 3.5, 3.6, 3.11 e 3.12)"
+      }
+    },
+    {
+      "id": "vies-numerico",
+      "tema": "F8",
+      "tipo": "calculo",
+      "titulo": "Viés inflacionário e delegação em números",
+      "pergunta": "Um governo tem meta de inflação de 2%, mas quer o produto 1 ponto acima do de equilíbrio. A curva de Phillips tem $\\alpha = 1$ e o peso da inflação na perda do governo é $\\beta = 0{,}5$. Qual é a inflação de equilíbrio? E se a política for delegada a um banco central com $\\beta = 2$ e a mesma meta de produto?",
+      "campos": [
+        {
+          "id": "pi",
+          "rotulo": "Inflação de equilíbrio com o governo (%)",
+          "valor": 4,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "pi2",
+          "rotulo": "Inflação com o banco central conservador (%)",
+          "valor": 2.5,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "viesInflacionario",
+          "args": {
+            "piT": 2,
+            "alpha": 1,
+            "beta": 0.5,
+            "hiatoMeta": 1
+          },
+          "saidas": {
+            "pi": "pi"
+          }
+        },
+        {
+          "funcao": "viesInflacionario",
+          "args": {
+            "piT": 2,
+            "alpha": 1,
+            "beta": 2,
+            "hiatoMeta": 1
+          },
+          "saidas": {
+            "pi2": "pi"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "Equilíbrio com expectativas que antecipam a política: o produto fica em $y_e$ e a inflação é a que tira do governo a vontade de surpreender.",
+        "conta": "1. Viés: $\\pi = \\pi^T + \\frac{y^T - y_e}{\\alpha\\beta} = 2 + \\frac{1}{1 \\times 0{,}5} = 4$.\n2. Com banco central de $\\beta = 2$: $\\pi = 2 + \\frac{1}{1 \\times 2} = 2{,}5$.\n3. Se o banco central mirasse $y^T = y_e$, o viés seria zero e a inflação ficaria em 2%.",
+        "resultado": "4% com o governo; 2,5% com o banco central conservador; produto em $y_e$ nos dois casos.",
+        "intuicao": "O viés cai com β porque o banco central conservador sofre mais com a inflação e para de surpreender antes."
+      },
+      "criterios": [
+        "Escreve a fórmula do viés e substitui.",
+        "Calcula o caso delegado.",
+        "Diz que o produto de equilíbrio não muda."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: viés inflacionário",
+          "rota": "#/calculadora?f=vies"
+        },
+        {
+          "rotulo": "3 equações: viés",
+          "rota": "#/passo?m=3eq&c=vies&s=pos"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 6 (pp. 160-168)",
+        "cs2024": "seção 4.3.2"
+      }
+    },
+    {
+      "id": "vies-solucoes",
+      "tema": "F8",
+      "tipo": "discursiva",
+      "titulo": "Inconsistência temporal e soluções",
+      "pergunta": "Explique por que um governo que anuncia meta de 2% e quer produto acima do equilíbrio acaba com inflação maior que 2%, e discuta duas soluções.",
+      "resposta": {
+        "situacao": "Governo com perda centrada em ($y^T$, $\\pi^T$), $y^T > y_e$; agentes com expectativas racionais.",
+        "mecanismo": [
+          "Se os agentes acreditarem em 2%, a curva de Phillips passa por ($y_e$, 2%). O governo escolhe o ponto de tangência com a sua perda, que tem produto acima de $y_e$ e inflação acima de 2%: vale a pena surpreender.",
+          "Os agentes antecipam isso e esperam inflação maior; a curva de Phillips sobe.",
+          "O equilíbrio é o ponto em $y_e$ em que o governo não quer mais surpreender: inflação $\\pi^T + (y^T - y_e)/(\\alpha\\beta)$.",
+          "O anúncio de 2% é inconsistente no tempo: depois que as expectativas se fixam, o governo prefere descumprir.",
+          "Solução 1, delegação: um banco central independente com meta de produto $y_e$ (ou β maior) elimina ou reduz o viés. Solução 2, reputação: num jogo repetido, surpreender custa credibilidade futura, e o governo prefere cumprir."
+        ],
+        "resultado": "Inflação acima da meta sem ganho de produto; delegação ou reputação reduzem o viés.",
+        "ressalvas": "A regra com compromisso também resolveria, mas precisa ser difícil de revogar. O livro pergunta se $y^T > y_e$ descreve bem os bancos centrais atuais."
+      },
+      "criterios": [
+        "Mostra o incentivo a surpreender com expectativas fixas.",
+        "Explica o equilíbrio em $y_e$ com inflação maior.",
+        "Define inconsistência temporal.",
+        "Apresenta duas soluções com o mecanismo de cada uma."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rota": "#/passo?m=3eq&c=vies&s=pos"
+        },
+        {
+          "rotulo": "delegação",
+          "rota": "#/passo?m=3eq&c=vies&s=neg"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 6; cap. 16, seção 1",
+        "cs2024": "seções 4.3.1 a 4.3.3"
+      }
+    },
+    {
+      "id": "zlb",
+      "tema": "F7",
+      "tipo": "discursiva",
+      "titulo": "Piso do juro e armadilha da deflação",
+      "pergunta": "Um choque grande e duradouro derruba a demanda. Explique como o piso do juro nominal pode levar a uma armadilha da deflação e quais políticas podem tirar a economia dela.",
+      "resposta": {
+        "situacao": "Economia em A, com meta baixa e juro de estabilização pequeno.",
+        "mecanismo": [
+          "A IS se desloca muito para a esquerda: o produto cai e a inflação cai.",
+          "O banco central quer o ponto da MR, o que exige um juro real muito baixo. Mas o juro nominal não fica abaixo de zero, então o menor juro real é $-\\pi^E$.",
+          "Com a inflação caindo, $-\\pi^E$ sobe: o juro real mínimo aumenta justamente quando a economia precisa de juro menor.",
+          "O produto fica abaixo de $y_e$, a inflação cai mais, o juro real sobe mais: a deflação se realimenta.",
+          "Saídas: política fiscal que desloque a IS para a direita até o banco central voltar a alcançar a MR; meta de inflação mais alta antes da crise; medidas não convencionais."
+        ],
+        "resultado": "Sem outra política, produto abaixo do equilíbrio e deflação crescente.",
+        "intuicao": "O problema é o juro real, e não o nominal: deflação esperada encarece o crédito em termos reais."
+      },
+      "criterios": [
+        "Usa a equação de Fisher e o piso $i \\ge 0$.",
+        "Explica o juro real mínimo subindo com a deflação.",
+        "Descreve a realimentação.",
+        "Apresenta a política fiscal como saída, com o mecanismo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "3 equações: armadilha da deflação",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
+        },
+        {
+          "rotulo": "com resgate fiscal",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos&f=1"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 5, seção 5.1 (Fig. 5.11)",
+        "cs2024": "seção 3.3.3 (pp. 141-145)"
+      }
+    },
+    {
+      "id": "ml-numerico",
+      "tema": "A1",
+      "tipo": "calculo",
+      "titulo": "Marshall-Lerner e curva J em números",
+      "pergunta": "Partindo de comércio equilibrado, com exportações e importações de 100, a moeda deprecia 10%. No longo prazo, as elasticidades-preço são 0,8 para as exportações e 0,6 para as importações; no curto prazo, 0,2 e 0,3. Calcule o saldo comercial depois da depreciação nos dois casos.",
+      "campos": [
+        {
+          "id": "btLongo",
+          "rotulo": "Saldo no longo prazo",
+          "valor": 4.6,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "btCurto",
+          "rotulo": "Saldo no curto prazo",
+          "valor": -4.7,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "marshallLerner",
+          "args": {
+            "X0": 100,
+            "ex": 0.8,
+            "em": 0.6,
+            "d": 0.1
+          },
+          "saidas": {
+            "btLongo": "bt"
+          }
+        },
+        {
+          "funcao": "marshallLerner",
+          "args": {
+            "X0": 100,
+            "ex": 0.2,
+            "em": 0.3,
+            "d": 0.1
+          },
+          "saidas": {
+            "btCurto": "bt"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "Preços em moeda de origem dados; a depreciação encarece as importações em moeda doméstica.",
+        "conta": "Longo prazo:\n1. Exportações: $100 \\times (1 + 0{,}8 \\times 0{,}1) = 108$.\n2. Volume importado: $100 \\times (1 - 0{,}6 \\times 0{,}1) = 94$; valor em moeda doméstica: $94 \\times 1{,}1 = 103{,}4$.\n3. Saldo: $108 - 103{,}4 = 4{,}6$ (a soma das elasticidades, 1,4, passa de 1).\n\nCurto prazo:\n4. Exportações: $100 \\times 1{,}02 = 102$; volume importado: $100 \\times 0{,}97 = 97$; valor: $97 \\times 1{,}1 = 106{,}7$.\n5. Saldo: $102 - 106{,}7 = -4{,}7$ (soma 0,5, abaixo de 1).",
+        "resultado": "Saldo de +4,6 no longo prazo e -4,7 no curto prazo: a curva J.",
+        "intuicao": "O efeito preço age na hora, e o efeito volume leva tempo."
+      },
+      "criterios": [
+        "Separa efeito volume e efeito preço.",
+        "Calcula o valor das importações em moeda doméstica.",
+        "Compara a soma das elasticidades com 1 nos dois horizontes.",
+        "Liga o resultado à curva J."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: Marshall-Lerner",
+          "rota": "#/calculadora?f=ml"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 1.6 e apêndice"
+      }
+    },
+    {
+      "id": "isxm-numerico",
+      "tema": "A2",
+      "tipo": "calculo",
+      "titulo": "ISXM, saldos setoriais e expansão fiscal no câmbio fixo",
+      "pergunta": "Numa economia aberta com câmbio real 1, $C = 10 + 0{,}8(1 - 0{,}25)y$, $I = 20 - 100r^*$ com $r^* = 0{,}05$, $G = 25$, $X = 20 + 10\\theta$ e $M = 0{,}2y - 10\\theta$. Calcule o produto, o saldo comercial, o produto de comércio equilibrado e os saldos do governo e do setor privado. Depois, com câmbio fixo e juro dado, o gasto sobe 6: qual o novo produto e o novo saldo comercial?",
+      "campos": [
+        {
+          "id": "y",
+          "rotulo": "Produto",
+          "valor": 150,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "bt",
+          "rotulo": "Saldo comercial",
+          "valor": 10,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "ybt",
+          "rotulo": "Produto de comércio equilibrado",
+          "valor": 200,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "gov",
+          "rotulo": "Saldo do governo",
+          "valor": 12.5,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "priv",
+          "rotulo": "Saldo do setor privado",
+          "valor": -2.5,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "y2",
+          "rotulo": "Produto depois do gasto",
+          "valor": 160,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "bt2",
+          "rotulo": "Saldo depois do gasto",
+          "valor": 8,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "isxm",
+          "args": {
+            "c0": 10,
+            "cy": 0.8,
+            "ty": 0.25,
+            "a0": 20,
+            "a1": 100,
+            "rstar": 0.05,
+            "g": 25,
+            "x0": 20,
+            "x2": 10,
+            "m1": 0.2,
+            "m2": 10,
+            "theta": 1
+          },
+          "saidas": {
+            "y": "y",
+            "bt": "bt",
+            "ybt": "yBT",
+            "gov": "governo",
+            "priv": "privado"
+          }
+        },
+        {
+          "funcao": "isxm",
+          "args": {
+            "c0": 10,
+            "cy": 0.8,
+            "ty": 0.25,
+            "a0": 20,
+            "a1": 100,
+            "rstar": 0.05,
+            "g": 31,
+            "x0": 20,
+            "x2": 10,
+            "m1": 0.2,
+            "m2": 10,
+            "theta": 1
+          },
+          "saidas": {
+            "y2": "y",
+            "bt2": "bt"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "Curto prazo com preços dados e juro igual ao mundial (câmbio fixo crível): só o mercado de bens importa.",
+        "conta": "1. Investimento: $20 - 100 \\times 0{,}05 = 15$.\n2. Demanda autônoma: $10 + 15 + 25 + 20 + (10 + 10) \\times 1 = 90$.\n3. Denominador: $1 - 0{,}8 \\times 0{,}75 + 0{,}2 = 0{,}6$; multiplicador $1/0{,}6$.\n4. Produto: $y = 90/0{,}6 = 150$.\n5. Exportações $30$; importações $0{,}2 \\times 150 - 10 = 20$; saldo $BT = 10$.\n6. Comércio equilibrado: $y_{BT} = (20 + 20)/0{,}2 = 200$.\n7. Governo: $T - G = 0{,}25 \\times 150 - 25 = 12{,}5$. Privado: $y - C - T - I = 150 - 100 - 37{,}5 - 15 = -2{,}5$.\n8. Conferência: $-2{,}5 + 12{,}5 = 10 = X - M$.\n9. Com $\\Delta G = 6$: $\\Delta y = 6/0{,}6 = 10$, $y = 160$; as importações sobem $0{,}2 \\times 10 = 2$ e o saldo cai para 8.",
+        "resultado": "$y = 150$, $BT = 10$, $y_{BT} = 200$, saldo do governo 12,5, privado -2,5; depois, $y = 160$ e $BT = 8$.",
+        "intuicao": "O vazamento para importações reduz o multiplicador e transforma parte do estímulo fiscal em piora do saldo."
+      },
+      "criterios": [
+        "Calcula o multiplicador aberto com o vazamento das importações.",
+        "Calcula o saldo e $y_{BT}$.",
+        "Confere a identidade dos saldos setoriais.",
+        "Calcula o efeito do gasto sobre produto e saldo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: ISXM",
+          "rota": "#/calculadora?f=aberta"
+        },
+        {
+          "rotulo": "Mundell-Fleming: expansão fiscal no fixo",
+          "rota": "#/passo?m=mf&c=fiscal&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seções 1.1 e 1.2"
+      }
+    },
+    {
+      "id": "bp-numerico",
+      "tema": "A2",
+      "tipo": "calculo",
+      "titulo": "Balanço de pagamentos",
+      "pergunta": "Um país exporta 200, importa 230 e paga 10 de juros líquidos ao exterior. A conta financeira registra entrada líquida de capital de 25. Calcule a conta corrente e a variação das reservas.",
+      "campos": [
+        {
+          "id": "tc",
+          "rotulo": "Conta corrente",
+          "valor": -40,
+          "tolerancia": 0.01
+        },
+        {
+          "id": "dr",
+          "rotulo": "Variação das reservas",
+          "valor": -15,
+          "tolerancia": 0.01
+        }
+      ],
+      "verificacao": [
+        {
+          "funcao": "balancoPagamentos",
+          "args": {
+            "X": 200,
+            "M": 230,
+            "INT": -10,
+            "F": 25
+          },
+          "saidas": {
+            "tc": "TC",
+            "dr": "dR"
+          }
+        }
+      ],
+      "resposta": {
+        "situacao": "O balanço de pagamentos fecha em zero: o que a conta corrente e a conta financeira não cobrem sai das reservas.",
+        "conta": "1. Conta corrente: $X - M + INT = 200 - 230 - 10 = -40$.\n2. Conta financeira: $+25$.\n3. Variação de reservas: $-40 + 25 = -15$: o banco central vende 15 de reservas.",
+        "resultado": "Conta corrente de -40; reservas caem 15.",
+        "intuicao": "Com câmbio flexível e sem intervenção, as reservas ficariam paradas, e o câmbio se ajustaria até a entrada de capital cobrir os 40."
+      },
+      "criterios": [
+        "Inclui a renda líquida do exterior na conta corrente.",
+        "Soma a conta financeira.",
+        "Interpreta o sinal da variação de reservas."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Calculadora: balanço de pagamentos",
+          "rota": "#/calculadora?f=bp"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 4"
+      }
+    },
+    {
+      "id": "risco-queda",
+      "tema": "A3",
+      "tipo": "discursiva",
+      "titulo": "Queda do prêmio de risco nos dois regimes",
+      "pergunta": "Os investidores passam a ver o país como menos arriscado e o prêmio de risco cai. Analise o curto prazo no Mundell-Fleming (ISXM-LM e PDJ) com câmbio fixo e com câmbio flexível: produto, juro, câmbio, reservas, moeda e saldo comercial.",
+      "resposta": {
+        "situacao": "Economia em A, com $i = i^* + \\rho$, mobilidade perfeita de capital, preços dados e Marshall-Lerner valendo.",
+        "mecanismo": [
+          "Com ρ menor, a PDJ passa a exigir juro doméstico menor: ao juro antigo, os títulos domésticos rendem mais que o necessário e entra capital.",
+          "Câmbio fixo: a entrada de capital pressiona a moeda a apreciar; o banco central compra divisas, as reservas e a moeda sobem, a LM se desloca para a direita e o juro cai até $i^* + \\rho'$. O juro menor aumenta o investimento: produto maior, saldo comercial pior (mais importações).",
+          "Câmbio flexível: com a moeda fixada, a PDJ com ρ menor exige câmbio mais apreciado; a apreciação reduz as exportações líquidas, a ISXM vai para a esquerda, o produto e a demanda por moeda caem e o juro cai até $i^* + \\rho'$ sobre a LM."
+        ],
+        "resultado": "Fixo: y ↑, i ↓, e =, reservas ↑, M ↑, saldo ↓. Flexível: y ↓, i ↓, e ↓ (apreciação), reservas =, M =, saldo ↓.",
+        "naoMuda": "O juro mundial; no fixo, o câmbio; no flexível, a oferta de moeda e as reservas.",
+        "intuicao": "É o espelho do aumento do risco. No fixo, o ajuste vem pela moeda; no flexível, pelo câmbio.",
+        "ressalvas": "No flexível, se a queda do risco reduzir também a demanda por moeda estrangeira como reserva de valor, o resultado pode mudar."
+      },
+      "criterios": [
+        "Usa a PDJ com prêmio para mostrar a entrada de capital.",
+        "No fixo, explica a compra de divisas e a expansão da moeda.",
+        "No flexível, explica a apreciação e o efeito nas exportações líquidas.",
+        "Indica reservas, moeda e saldo nos dois regimes."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: queda do prêmio de risco no fixo",
+          "rota": "#/passo?m=mf&c=premio-risco&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?m=mf&c=premio-risco&s=neg&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seções 6.4 e 6.5 (Fig. 9.17); problema E (p. 341)"
+      }
+    },
+    {
+      "id": "revalorizacao",
+      "tema": "A3",
+      "tipo": "discursiva",
+      "titulo": "Revalorização da paridade",
+      "pergunta": "Um país com câmbio fixo revaloriza a paridade (a moeda doméstica passa a valer mais). Com Marshall-Lerner valendo, analise no Mundell-Fleming o que acontece com produto, saldo comercial, reservas e oferta de moeda.",
+      "resposta": {
+        "situacao": "Economia em A, com $i = i^* + \\rho$ e câmbio fixo crível na nova paridade.",
+        "mecanismo": [
+          "A revalorização reduz e, e com preços dados, θ cai: os bens domésticos ficam mais caros.",
+          "Com Marshall-Lerner, as exportações líquidas caem e a ISXM se desloca para a esquerda.",
+          "O produto menor reduz a demanda por moeda; o juro tenderia a cair abaixo de $i^* + \\rho$ e o capital sairia.",
+          "Para manter a nova paridade, o banco central vende divisas e recolhe moeda: as reservas e a moeda caem, e a LM se desloca até o juro voltar a $i^* + \\rho$."
+        ],
+        "resultado": "y ↓, θ ↓, saldo ↓, reservas ↓, M ↓, i =.",
+        "naoMuda": "O juro doméstico (igual ao mundial mais o prêmio).",
+        "ressalvas": "Se Marshall-Lerner falhar no curto prazo (curva J), o saldo pode melhorar antes de piorar."
+      },
+      "criterios": [
+        "Explica o efeito da revalorização sobre θ e a ISXM.",
+        "Usa Marshall-Lerner para o sinal do saldo.",
+        "Explica a venda de reservas e a contração da moeda.",
+        "Indica que o juro não muda."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: revalorização",
+          "rota": "#/passo?m=mf&c=peg&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "AD-BT-ERU: revalorização",
+          "rota": "#/passo?c=peg&s=neg&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seção 5.1.5 (p. 326)"
+      }
+    },
+    {
+      "id": "overshooting-expansao",
+      "tema": "A3",
+      "tipo": "discursiva",
+      "titulo": "Expansão monetária com expectativas racionais",
+      "pergunta": "Com câmbio flexível, o banco central aumenta a oferta de moeda de forma permanente. Os agentes têm expectativas racionais e os preços dos bens são rígidos no curto prazo. Descreva o caminho do câmbio e do juro e o ponto inicial, o intermediário e o final no ISXM-LM e na PDJ. O que muda sem rigidez de preços?",
+      "resposta": {
+        "situacao": "Economia em A no ISXM-LM, com $i = i^*$ e câmbio esperado igual ao atual.",
+        "mecanismo": [
+          "Os agentes sabem que, no novo equilíbrio, a moeda estará mais depreciada: o câmbio esperado sobe para o novo valor de equilíbrio.",
+          "Com mais moeda e preços rígidos, o juro doméstico cai abaixo do mundial ao longo da LM nova.",
+          "Pela PDJ, juro doméstico abaixo do mundial exige apreciação esperada daqui para frente. Para isso, o câmbio de hoje precisa depreciar além do novo valor de equilíbrio: overshooting.",
+          "Com a moeda muito depreciada, a ISXM se desloca para a direita; ao longo do ajuste, o câmbio aprecia, o juro volta ao mundial e a economia chega ao novo equilíbrio (Z) com produto maior e câmbio mais depreciado que o inicial.",
+          "Sem rigidez, o câmbio salta direto para o novo equilíbrio, sem ultrapassá-lo."
+        ],
+        "resultado": "No impacto: e ↑ além do final, i ↓. No caminho: e ↓ (apreciação), i ↑ até $i^*$. No fim: e ↑ em relação a A, i = i*, y ↑.",
+        "intuicao": "O câmbio precisa compensar o investidor pelo juro baixo; a única forma é a moeda estar barata demais hoje e se valorizar depois."
+      },
+      "criterios": [
+        "Explica a mudança do câmbio esperado.",
+        "Mostra a queda do juro na LM nova.",
+        "Usa a PDJ para justificar o overshooting.",
+        "Descreve o caminho até o novo equilíbrio.",
+        "Compara com o caso sem rigidez."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Mundell-Fleming: expansão monetária com expectativas racionais",
+          "rota": "#/passo?m=mf&c=monetaria&s=pos&r=flexivel&x=racionais"
+        },
+        {
+          "rotulo": "sem rigidez",
+          "rota": "#/passo?m=mf&c=monetaria&s=pos&r=flexivel&x=racionais&rg=0"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 9, seções 5.1.3 e 5.1.4 (Fig. 9.12)",
+        "cs2024": "seção 11.3.2 (pp. 519-524)"
+      }
+    },
+    {
+      "id": "demanda-aberta",
+      "tema": "A6",
+      "tipo": "discursiva",
+      "titulo": "Queda da demanda privada no fixo e no flexível",
+      "pergunta": "A confiança das famílias cai e o consumo autônomo diminui de forma duradoura. No AD-BT-ERU, descreva o curto prazo, o ajuste e o médio prazo com câmbio fixo e com câmbio flexível, e diga o que acontece com produto, câmbio real, salário real, inflação e saldo comercial. Para onde vai o longo prazo?",
+      "resposta": {
+        "situacao": "Economia em A = Z, sobre AD, BT e ERU, com inflação igual à mundial (fixo) ou à meta (flexível).",
+        "mecanismo": [
+          "A AD se desloca para a esquerda; BT e ERU ficam paradas. O novo médio prazo é B = AD' e ERU, com produto menor e θ maior.",
+          "Câmbio fixo: com θ parado, o produto cai até C sobre a AD'. C fica abaixo da ERU: a inflação cai abaixo da mundial, θ sobe aos poucos e a economia sobe pela AD' até B.",
+          "Câmbio flexível: com a moeda dada e o juro igual ao mundial, o mercado monetário segura o produto no nível de A. O câmbio nominal deprecia até pôr esse produto sobre a AD': ponto D, na vertical de A, com θ bem maior e salário real menor. D fica acima da ERU: a inflação passa da de referência, θ cai e a economia desce pela AD' até B.",
+          "Médio prazo em B, o mesmo nos dois regimes: produto e emprego menores, θ maior, salário real menor (a PS não se moveu, então ele cai com θ), inflação de volta à de referência. B está acima da BT: superávit.",
+          "Longo prazo: o superávit acumula ativos externos; se isso elevar a demanda, a AD volta para a direita até passar por Z."
+        ],
+        "resultado": "Médio prazo: y ↓, θ ↑, W/P ↓, π = referência, superávit. Longo prazo: volta a Z.",
+        "naoMuda": "ERU, BT e o ponto Z.",
+        "intuicao": "Com menos demanda doméstica, o país precisa de mais competitividade para empregar parte dos trabalhadores, e isso exige salário real menor.",
+        "ressalvas": "As forças que levam ao longo prazo são fracas; a economia pode ficar muito tempo em B."
+      },
+      "criterios": [
+        "Desloca só a AD.",
+        "Usa os rótulos do livro (fixo C, flexível D, médio prazo B).",
+        "Aplica a regra 1 nos dois regimes: no fixo, C abaixo da ERU e inflação abaixo da referência; no flexível, D acima da ERU e inflação acima.",
+        "Aplica a regra 2 para o sentido de θ ao longo da AD'.",
+        "Lê o salário real na PS e o saldo pela BT.",
+        "Discute o longo prazo pelo saldo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: queda da demanda privada no fixo",
+          "rota": "#/passo?c=demanda-privada&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?c=demanda-privada&s=neg&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 2 (pp. 391-393, Fig. 11.10)"
+      }
+    },
+    {
+      "id": "petroleo-queda",
+      "tema": "A6",
+      "tipo": "discursiva",
+      "titulo": "Queda do preço do petróleo importado",
+      "pergunta": "O preço real do petróleo, que o país importa, cai de forma duradoura. Mostre quais curvas se deslocam no AD-BT-ERU e descreva o efeito sobre inflação no impacto, produto e câmbio real de médio prazo.",
+      "resposta": {
+        "situacao": "Economia em A = Z; petróleo como insumo importado.",
+        "mecanismo": [
+          "A conta de importação fica mais barata: a demanda por bens domésticos e o saldo melhoram para cada (y, θ). AD e BT se deslocam para a direita.",
+          "O custo das firmas cai: a PS sobe para cada θ, e a ERU se desloca para a direita.",
+          "No impacto, A fica abaixo da nova ERU: o salário real vigente passa do que os trabalhadores exigem, e a inflação cai abaixo da de referência.",
+          "O novo médio prazo é B = AD' e ERU', com produto maior. O sentido de θ e do saldo depende do tamanho relativo dos deslocamentos."
+        ],
+        "resultado": "Inflação ↓ no impacto; produto de médio prazo ↑; θ e saldo dependem das magnitudes.",
+        "naoMuda": "A WS.",
+        "intuicao": "É o espelho do choque de 1973 e 1979: um choque externo de oferta favorável.",
+        "ressalvas": "Para um país exportador de petróleo, o sinal sobre a demanda se inverte (perda de renda de exportação)."
+      },
+      "criterios": [
+        "Desloca AD, BT e ERU, com justificativa para cada uma.",
+        "Explica a inflação no impacto pela posição em relação à nova ERU.",
+        "Indica o novo médio prazo.",
+        "Reconhece a ambiguidade de θ e do saldo."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: queda do petróleo",
+          "rota": "#/passo?c=petroleo&s=neg&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seção 4.2 (Figs. 11.13 e 11.14)",
+        "cs2024": "cap. 13, seção 13.2.1"
+      }
+    },
+    {
+      "id": "salario-real-politicas",
+      "tema": "A7",
+      "tipo": "discursiva",
+      "titulo": "Salário real: política fiscal contra política monetária",
+      "pergunta": "Num país com câmbio flexível, compare o salário real de curto e de médio prazo depois de uma expansão fiscal e depois de uma expansão monetária.",
+      "resposta": {
+        "situacao": "Economia em A, sobre AD, BT e ERU.",
+        "mecanismo": [
+          "Expansão fiscal: a AD se desloca para a direita. O câmbio nominal aprecia logo e o produto fica igual no curto prazo (ponto D, na vertical de A); com os importados mais baratos, o salário real salta. Depois, a inflação abaixo da de referência faz θ subir em parte, e a economia chega ao médio prazo B sobre a ERU, com mais emprego.",
+          "Em B, θ é menor; como a PS não se deslocou, o salário real é maior (os importados ficaram mais baratos).",
+          "Expansão monetária: o juro cai, o câmbio deprecia e a economia anda ao longo da AD: produto maior com θ maior, e o salário real cai.",
+          "O ponto fica acima da ERU, a inflação sobe acima da de referência, θ cai e a economia volta a A: o salário real volta ao inicial."
+        ],
+        "resultado": "Fiscal: W/P ↑ já no curto prazo e ↑ no médio prazo (menos que no impacto). Monetária: W/P ↓ no curto prazo e = no médio prazo.",
+        "intuicao": "O salário real de médio prazo segue θ em sentido contrário quando a PS não se move; só a fiscal muda θ de médio prazo."
+      },
+      "criterios": [
+        "Descreve o caminho da expansão fiscal até B.",
+        "Lê o salário real na PS com θ menor.",
+        "Descreve o movimento ao longo da AD na monetária.",
+        "Explica a volta ao ponto inicial."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal no flexível",
+          "rota": "#/passo?c=fiscal&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "expansão monetária",
+          "rota": "#/passo?c=monetaria&s=pos&r=flexivel"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 11, seções 1.2 e 1.3"
+      }
+    },
+    {
+      "id": "zonas-longo-prazo",
+      "tema": "A7",
+      "tipo": "discursiva",
+      "titulo": "Longo prazo com expectativas orientadas pela balança comercial",
+      "pergunta": "Um país está num médio prazo sobre a ERU, com déficit comercial. Explique por que essa posição pode durar com expectativas cambiais estáveis e o que muda se o mercado passar a esperar que o câmbio se ajuste até equilibrar o comércio. Use as zonas entre BT e ERU.",
+      "resposta": {
+        "situacao": "Ponto B sobre a ERU e abaixo da BT (déficit), à direita de Z.",
+        "mecanismo": [
+          "Com expectativas estáveis, nada no curto prazo tira a economia de B; só forças fracas (efeito riqueza, pressão do mercado, pressão política) podem levar a AD até Z.",
+          "Com expectativas orientadas pela BT, o déficit faz o mercado esperar depreciação; o câmbio deprecia e a economia sobe pela AD em direção à BT.",
+          "Acima da ERU (zona III), o emprego maior e os importados mais caros elevam os salários nominais: a inflação passa da mundial e puxa θ de volta para baixo.",
+          "O cabo de guerra entre câmbio e salários faz a inflação subir período após período.",
+          "Só em Z as duas expectativas se realizam; manter o produto acima de Z exige moeda crescendo cada vez mais, até uma política fiscal restritiva levar a AD a Z."
+        ],
+        "resultado": "B deixa de ser estável; a economia fica com inflação crescente até a política levá-la a Z.",
+        "intuicao": "Duas âncoras incompatíveis: o mercado de câmbio quer a BT, quem fixa salários e preços quer a ERU."
+      },
+      "criterios": [
+        "Distingue expectativas estáveis e orientadas pela BT.",
+        "Explica a depreciação esperada com déficit.",
+        "Explica a pressão inflacionária acima da ERU.",
+        "Nomeia a zona III e o cabo de guerra.",
+        "Conclui que só Z é estável."
+      ],
+      "diagramas": [
+        {
+          "rotulo": "Página explicativa: zonas entre BT e ERU",
+          "rota": "#/resumos?cap=zonas"
+        },
+        {
+          "rotulo": "AD-BT-ERU: contração fiscal com depreciação para chegar a Z",
+          "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+        }
+      ],
+      "refs": {
+        "cs2006": "cap. 10, seção 5 (Figs. 10.10 a 10.13)"
+      }
+    }
+  ]
+}

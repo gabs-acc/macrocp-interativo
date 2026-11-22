@@ -1,0 +1,10 @@
+{
+  "introducao": "As explicações deste site são próprias. O livro é citado por referência (edição, capítulo, seção, página e figura), sem reproduzir o texto.",
+  "livro": [
+    "Carlin, W. e Soskice, D. *Macroeconomics: Imperfections, Institutions and Policies*. Oxford University Press, 2006. Referência principal do site: caps. 1 a 5 (economia fechada) e 9 a 11 (economia aberta). As páginas citadas são as impressas.",
+    "Carlin, W. e Soskice, D. *Macroeconomics: Institutions, Instability, and Inequality*. Oxford University Press, 2024. Leitura complementar: caps. 1 a 4 e 6 (economia fechada), 11 a 14 (economia aberta). Esta edição usa Q para o câmbio real e não traz o Mundell-Fleming com LM."
+  ],
+  "erros": [
+    "C&S 2006, p. 382: o texto chama de Z o ponto de chegada do médio prazo no câmbio flexível; na Fig. 11.1 esse ponto é B."
+  ]
+}

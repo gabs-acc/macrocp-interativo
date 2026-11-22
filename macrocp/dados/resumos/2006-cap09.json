@@ -1,0 +1,173 @@
+{
+  "id": "2006-cap09",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 9",
+  "titulo": "A economia aberta no curto prazo",
+  "paginas2006": "pp. 289-342",
+  "cs2024": "cap. 11, seções 11.1 e 11.2.1 (pp. 487-502) e apêndice 11.5.1 (p. 526); cap. 12, seções 12.1 e 12.2.1 (pp. 543-564) e apêndice 12.5.1 (p. 585). A edição de 2024 não traz o Mundell-Fleming com preços dados.",
+  "ideia": "Abrir a economia acrescenta duas peças. No mercado de bens, a demanda passa a depender do câmbio real e parte de cada aumento de renda vaza para importações, o que reduz o multiplicador. No mercado financeiro, com mobilidade perfeita de capital, a paridade descoberta de juros (PDJ) amarra o juro doméstico ao mundial e às expectativas de câmbio. Com preços dados, o modelo Mundell-Fleming junta ISXM, LM e PDJ, e o regime cambial decide qual política funciona: no câmbio fixo a política monetária fica sem efeito e a fiscal ganha força; no flexível, o contrário.",
+  "secoes": [
+    {
+      "id": "bens",
+      "titulo": "Mercado de bens aberto, saldos setoriais e ISXM",
+      "p2006": "seções 1.1 e 1.2, pp. 291-296 (Figs. 9.1 e 9.2)",
+      "p2024": "seção 12.1.1 (pp. 545-549) e seção 12.2.1 (pp. 553-564)",
+      "texto": "A demanda agregada passa a ser $C + I + G + X - M$. As exportações dependem da renda mundial e do câmbio real; as importações sobem com a renda doméstica (propensão a importar $m$) e caem com o câmbio real. O multiplicador fica menor, $1/(1 - c(1 - t) + m)$, porque parte de cada rodada de gasto vai para bens estrangeiros. O equilíbrio pode ser lido como injeções planejadas (investimento, gasto, exportações) iguais a vazamentos planejados (poupança, impostos, importações) (Fig. 9.1).\n\nPara cada câmbio real, $y_{BT}$ é o produto que zera a balança comercial; acima dele há déficit. A identidade dos saldos setoriais, $(S - I) + (T - G) = X - M$, diz que um déficit externo é a soma do déficit do governo com o excesso de investimento privado sobre a poupança. Um aumento das exportações eleva o produto, mas menos que $y_{BT}$, e deixa superávit (Fig. 9.2).",
+      "site": [
+        {
+          "rotulo": "Calculadora: ISXM e saldos setoriais",
+          "rota": "#/calculadora?f=aberta"
+        },
+        {
+          "rotulo": "Mundell-Fleming: aumento da demanda externa",
+          "rota": "#/passo?m=mf&c=comercio-externo&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "cambio",
+      "titulo": "Câmbio nominal e real, termos de troca e Marshall-Lerner",
+      "p2006": "seções 1.3 a 1.6, pp. 296-304 (Tabela 9.2, Fig. 9.3) e apêndice",
+      "p2024": "seção 12.2.1 (pp. 560-562) e apêndice 12.5.1 (p. 585)",
+      "texto": "O câmbio nominal $e$ é o preço da moeda estrangeira em moeda doméstica: $e$ sobe quando a moeda doméstica deprecia. O câmbio real é $\\theta = P^* e / P$; quando sobe, os bens domésticos ficam relativamente mais baratos e o país ganha competitividade. Se as firmas fixam o preço de exportação pelo custo doméstico, uma depreciação real também piora os termos de troca (preço das exportações sobre o das importações, igual a $1/\\theta$): é preciso exportar mais para comprar a mesma quantidade de importados.\n\nUma depreciação real tem dois efeitos sobre o saldo: o efeito volume (exporta-se mais, importa-se menos) melhora; o efeito preço (cada unidade importada fica mais cara) piora. Partindo de comércio equilibrado, o saldo melhora se a soma das elasticidades-preço de exportações e importações passa de 1: é a condição de Marshall-Lerner. Como os volumes reagem devagar, logo depois da depreciação o efeito preço domina e o saldo piora antes de melhorar: a curva J.",
+      "site": [
+        {
+          "rotulo": "Calculadora: Marshall-Lerner",
+          "rota": "#/calculadora?f=ml"
+        },
+        {
+          "rotulo": "Mundell-Fleming: desvalorização com curva J",
+          "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo&ml=curvaJ"
+        }
+      ]
+    },
+    {
+      "id": "pdj",
+      "titulo": "Mercado financeiro: paridade descoberta de juros",
+      "p2006": "seção 2, pp. 306-311 (Tabela 9.3, Figs. 9.4 a 9.6); seção 6.4, pp. 334-335",
+      "p2024": "seção 11.2.1 (pp. 499-502) e apêndice 11.5.1 (p. 526)",
+      "texto": "Com mobilidade perfeita de capital e títulos domésticos e estrangeiros substitutos perfeitos, o investidor só fica indiferente se o retorno esperado for o mesmo: $i = i^* + (e^E - e)/e$, aproximadamente. Se o juro doméstico está acima do mundial, os mercados esperam uma depreciação que compense a diferença. Com a expectativa dada, juro doméstico maior faz o câmbio de hoje apreciar (para abrir espaço à depreciação esperada); a queda do juro mundial faz o câmbio apreciar para cada juro doméstico (Fig. 9.6).\n\nA paridade coberta usa o câmbio futuro contratado hoje, sem risco cambial: o diferencial de juros é igual ao prêmio do câmbio futuro. Ela vale por arbitragem. A descoberta depende de expectativas e de neutralidade ao risco; com aversão ao risco aparece o prêmio de risco ρ: $i = i^* + \\rho + (e^E - e)/e$.",
+      "site": [
+        {
+          "rotulo": "Mundell-Fleming: expectativa de depreciação",
+          "rota": "#/passo?m=mf&c=expectativa-cambial&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "aumento do prêmio de risco",
+          "rota": "#/passo?m=mf&c=premio-risco&s=pos&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "regimes-bp",
+      "titulo": "Regimes de câmbio, balanço do banco central e balanço de pagamentos",
+      "p2006": "seções 3 e 4, pp. 312-319 (Figs. 9.7 e 9.8, Tabela 9.4)",
+      "p2024": "seção 12.1.1 (pp. 545-549)",
+      "texto": "No câmbio flexível, o câmbio equilibra o mercado de divisas e o banco central controla a oferta de moeda. No fixo, o banco central compra ou vende divisas para manter a paridade; como as reservas fazem parte do ativo que lastreia a base monetária, a oferta de moeda fica endógena (Tabela 9.4). Uma queda da demanda por moeda, por exemplo, leva à depreciação no flexível e à perda de reservas no fixo (Fig. 9.8).\n\nO balanço de pagamentos soma conta corrente (saldo comercial mais renda líquida do exterior, $X - M + INT$) e conta financeira, com a variação de reservas fechando a conta: o total é zero por construção. Um déficit em conta corrente é financiado por entrada de capital ou por perda de reservas e acumula passivos externos, sobre os quais o país passa a pagar juros.",
+      "site": [
+        {
+          "rotulo": "Calculadora: balanço de pagamentos",
+          "rota": "#/calculadora?f=bp"
+        },
+        {
+          "rotulo": "Mundell-Fleming: queda da demanda por moeda",
+          "rota": "#/passo?m=mf&c=demanda-moeda&s=neg&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "mundell-fleming",
+      "titulo": "Mundell-Fleming: política monetária e fiscal nos dois regimes",
+      "p2006": "seção 5, pp. 319-328 (Figs. 9.9 a 9.14)",
+      "p2024": "sem correspondente direto; veja a seção 14.3.2 (p. 659) para a política fiscal no câmbio fixo",
+      "texto": "- **Monetária no fixo**: o juro cai abaixo do mundial, o capital sai, o banco central vende reservas para defender a paridade e a moeda volta ao nível inicial. Sem efeito sobre o produto (Fig. 9.9).\n- **Monetária no flexível**: o juro cai, o câmbio deprecia, a ISXM se desloca para a direita com a competitividade maior e o produto sobe (Figs. 9.10 e 9.11).\n- **Fiscal no fixo**: a ISXM vai para a direita, o juro tende a subir, entra capital, o banco central compra divisas e a moeda aumenta: o produto sobe com o multiplicador aberto inteiro.\n- **Fiscal no flexível**: a entrada de capital aprecia o câmbio, as exportações líquidas caem e desfazem o estímulo: o produto volta ao nível que a LM permite com o juro mundial, e o saldo comercial piora (Fig. 9.14).\n\nA mudança da paridade no câmbio fixo funciona como a política monetária no flexível: desvalorizar desloca a ISXM pela competitividade, e o banco central acompanha com mais moeda.",
+      "site": [
+        {
+          "rotulo": "Mundell-Fleming: expansão monetária",
+          "rota": "#/passo?m=mf&c=monetaria&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "expansão fiscal no fixo",
+          "rota": "#/passo?m=mf&c=fiscal&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "desvalorização da paridade",
+          "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "overshooting",
+      "titulo": "Expectativas racionais e overshooting",
+      "p2006": "seções 5.1.3 e 5.1.4, pp. 323-326 (Fig. 9.12)",
+      "p2024": "seção 11.3.2 (pp. 519-524)",
+      "texto": "Com expectativas racionais, o mercado já sabe para onde o câmbio vai no novo equilíbrio. Numa contração monetária com preços rígidos, o juro doméstico sobe; pela PDJ, isso exige uma apreciação esperada daqui em diante, de modo que o câmbio de hoje precisa apreciar além do seu novo valor de equilíbrio e depois depreciar aos poucos até ele. É o overshooting (Fig. 9.12). Sem rigidez no mercado de bens, o câmbio vai direto ao novo valor, sem passar dele.",
+      "site": [
+        {
+          "rotulo": "Contração monetária com expectativas racionais",
+          "rota": "#/passo?m=mf&c=monetaria&s=neg&r=flexivel&x=racionais"
+        },
+        {
+          "rotulo": "sem rigidez",
+          "rota": "#/passo?m=mf&c=monetaria&s=neg&r=flexivel&x=racionais&rg=0"
+        }
+      ]
+    },
+    {
+      "id": "extensoes",
+      "titulo": "Extensões: mobilidade imperfeita, economia grande, risco e esterilização",
+      "p2006": "seção 6, pp. 328-337 (Figs. 9.15 a 9.17, Tabela 9.5)",
+      "p2024": "seção 11.1.3 (p. 495); seção 12.1.1 (p. 548)",
+      "texto": "Com mobilidade imperfeita, o juro doméstico pode se afastar do mundial e a política monetária ganha algum efeito mesmo no fixo (Fig. 9.15). Numa economia grande, a política doméstica muda o juro mundial (Fig. 9.16). Um aumento do prêmio de risco eleva o juro doméstico que o mercado exige: no fixo o banco central perde reservas e a moeda encolhe, com recessão; no flexível o câmbio deprecia e o produto pode até subir, se o aumento do risco não vier acompanhado de fuga da moeda (Fig. 9.17). A intervenção esterilizada troca reservas por títulos domésticos no balanço do banco central e deixa a base monetária igual; com ativos substitutos perfeitos, ela não consegue sustentar um juro diferente do da PDJ por muito tempo (Tabela 9.5).",
+      "site": [
+        {
+          "rotulo": "Mundell-Fleming: prêmio de risco",
+          "rota": "#/passo?m=mf&c=premio-risco&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "parada súbita",
+          "rota": "#/passo?m=mf&c=sudden-stop&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "intervenção esterilizada",
+          "rota": "#/passo?m=mf&c=esterilizacao&s=pos&r=fixo"
+        }
+      ]
+    }
+  ],
+  "equacoes": [
+    {
+      "nome": "Câmbio real",
+      "tex": "\\theta = \\frac{P^* e}{P}"
+    },
+    {
+      "nome": "Saldos setoriais",
+      "tex": "(S - I) + (T - G) = X - M"
+    },
+    {
+      "nome": "Marshall-Lerner (partindo de comércio equilibrado)",
+      "tex": "\\eta_X + \\eta_M > 1"
+    },
+    {
+      "nome": "Paridade descoberta de juros com prêmio de risco",
+      "tex": "i = i^* + \\rho + \\frac{e^E - e}{e}"
+    },
+    {
+      "nome": "Balanço de pagamentos",
+      "tex": "\\underbrace{X - M + INT}_{\\text{conta corrente}} + \\text{conta financeira} + \\text{variação de reservas} = 0"
+    }
+  ],
+  "figuras": [
+    "Figs. 9.1 e 9.2 (pp. 294-295): equilíbrio com injeções e vazamentos; alta das exportações.",
+    "Fig. 9.6 (p. 311): PDJ com queda do juro mundial.",
+    "Figs. 9.9 a 9.11 (pp. 320-322): política monetária nos dois regimes.",
+    "Fig. 9.12 (p. 323): overshooting.",
+    "Fig. 9.14 (p. 328): política fiscal no flexível.",
+    "Fig. 9.17 (p. 335): prêmio de risco nos dois regimes."
+  ],
+  "pegadinhas": [
+    "$e$ maior é depreciação da moeda doméstica, e $\\theta$ maior é ganho de competitividade.",
+    "No câmbio fixo, a oferta de moeda acompanha as reservas: quem decide a moeda é o mercado de câmbio.",
+    "Na expansão fiscal com câmbio flexível, o produto não muda, mas a composição muda: mais gasto, menos exportações líquidas."
+  ]
+}

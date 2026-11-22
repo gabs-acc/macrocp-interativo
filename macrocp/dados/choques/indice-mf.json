@@ -1,0 +1,9 @@
+{
+  "modelo": "Mundell-Fleming: ISXM-LM-PDJ (C&S 2006, cap. 9)",
+  "grupos": [
+    { "nome": "Políticas", "choques": ["monetaria", "fiscal", "orcamento-equilibrado", "peg"] },
+    { "nome": "Mercados financeiros", "choques": ["premio-risco", "juro-mundial", "expectativa-cambial", "demanda-moeda"] },
+    { "nome": "Comércio", "choques": ["comercio-externo"] },
+    { "nome": "Extensões", "choques": ["sudden-stop", "esterilizacao"] }
+  ]
+}

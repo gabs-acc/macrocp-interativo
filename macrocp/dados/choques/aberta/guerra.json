@@ -1,0 +1,90 @@
+{
+  "id": "guerra",
+  "familia": "combinacao",
+  "titulo": "Guerra no exterior (gasto maior e energia mais cara)",
+  "modelo": { "variacoes": { "g": 3, "tau": 0.4 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z'" },
+  "aviso": "Aplicação proposta pelo próprio livro (prefácio, p. xii; cap. 11, checklist 6): o gasto militar é um choque de demanda; se a guerra encarecer a energia, vem junto um choque externo de oferta. Sem o efeito sobre a energia, o caso é a expansão fiscal.",
+  "refs": {
+    "cs2006": "prefácio, p. xii (como usar o modelo para analisar uma guerra no exterior); cap. 11, checklist 6; seções 1.2 (fiscal) e 4.2 (petróleo)",
+    "cs2024": "cap. 13, seções 13.1.1 e 13.2.1 (choques de preço de commodities)"
+  },
+  "questoes": ["C&S 2006, cap. 11, checklist 6 (uma guerra no exterior ajuda a sair de uma recessão? E se ela afetar muito o preço da energia?)"],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. O país importa energia e exporta manufaturados.\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Guerra no exterior com alta da energia",
+      "gatilho": "o país entra numa guerra no exterior: o gasto militar sobe e, ao mesmo tempo, o conflito reduz a oferta mundial de petróleo e eleva τ.",
+      "etapas": {
+        "diagnostico": "Dois choques ao mesmo tempo:\n- gasto maior: a AD vai para a direita;\n- energia mais cara: a conta das importações sobe, e AD e BT vão para a esquerda (a BT mais); o custo das firmas sobe, a PS desce e a ERU vai para a esquerda.\nCom os números do diagrama, o gasto domina na AD, que termina um pouco à direita; BT e ERU vão para a esquerda.\nCondição: g entra só na AD; τ entra na AD, na BT e na PS.",
+        "curto": {
+          "fixo": "No fixo, o gasto eleva o produto com θ parado: a guerra ajuda a sair da recessão no curto prazo. O salário real cai já no impacto, porque a energia mais cara encarece o consumo.\n- g ↑ e τ ↑ -> efeito líquido na AD: y ↑\n- τ ↑ -> salário real ↓\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, o câmbio se aprecia até o produto voltar a y_0: a apreciação compensa o gasto. O salário real cai com a energia mais cara, apesar da apreciação.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C fica acima da nova ERU: mais emprego, salário real menor e a ERU deslocada para a esquerda pela energia. A inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "D fica acima da nova ERU: a energia cortou o salário real e a ERU andou para a esquerda. A inflação passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial, θ cai e a economia desce pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da meta e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "Em B, com os números do diagrama, o produto fica um pouco abaixo do inicial: o efeito de oferta da energia supera o estímulo do gasto. θ cai, o salário real cai (a PS se deslocou, então w se lê na WS: menos emprego, salário menor) e há déficit comercial. O sentido do produto depende de qual efeito domina; o do salário real e o do saldo são mais robustos.\nCondição: B resolve AD' = ERU'; B abaixo da BT' (regra 4).",
+        "longo": "O déficit reduz a riqueza e a AD vai para a esquerda até Z', a interseção de ERU' e BT', com produto bem menor: o choque de energia muda o longo prazo (regra 5).\nCondição: regra 5.",
+        "politica": "A resposta do checklist 6: sem efeito sobre a energia, a guerra é uma expansão fiscal e ajuda a sair da recessão no curto e no médio prazo, com déficit externo. Com a energia mais cara, a ajuda fica no curto prazo; no médio prazo o choque externo de oferta pesa mais, e a política adequada passa a ser de oferta (acordos salariais, eficiência energética)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "↓", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↑" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A WS (no caso básico)."],
+      "intuicao": "O gasto de guerra aquece a demanda, mas, se encarecer a energia, também encarece produzir. O primeiro efeito domina no curto prazo; o segundo, no médio e no longo.",
+      "ressalvas": [
+        "O sentido do produto no médio prazo depende do tamanho dos dois choques.",
+        "Se a guerra for financiada com impostos sobre o trabalho, a ERU anda ainda mais para a esquerda."
+      ],
+      "pegadinhas": ["Guerra sem efeito na energia é só uma expansão fiscal; com efeito na energia, é expansão fiscal mais choque do petróleo."]
+    },
+    "-": {
+      "nome": "Fim da guerra com queda da energia",
+      "gatilho": "a guerra termina: o gasto militar cai e o preço da energia volta a cair (τ menor).",
+      "etapas": {
+        "diagnostico": "Dois choques ao mesmo tempo:\n- gasto menor: a AD vai para a esquerda;\n- energia mais barata: AD e BT vão para a direita (a BT mais), e a ERU vai para a direita.\nCom os números do diagrama, o corte de gasto domina na AD, que termina um pouco à esquerda.\nCondição: g entra só na AD; τ entra na AD, na BT e na PS.",
+        "curto": {
+          "fixo": "No fixo, o produto cai com θ parado (o gasto menor domina no curto prazo); o salário real sobe com a energia mais barata.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, o câmbio se deprecia até o produto voltar a y_0; o salário real sobe com a energia mais barata, apesar da depreciação.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C fica abaixo da nova ERU: menos emprego, salário real maior e a ERU deslocada para a direita. A inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "D fica abaixo da nova ERU: a inflação fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da meta e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "Em B, com os números do diagrama, o produto fica um pouco acima do inicial: o ganho de oferta da energia supera a perda de demanda do gasto. θ sobe, o salário real sobe (a PS se deslocou) e há superávit.\nCondição: B resolve AD' = ERU' (regras 3 e 4).",
+        "longo": "O superávit eleva a riqueza e a AD vai para a direita até Z', com produto bem maior (regra 5).\nCondição: regra 5.",
+        "politica": "O fim da guerra tira demanda no curto prazo, mas a energia mais barata melhora a oferta. A política fiscal pode suavizar a transição, sabendo que o médio e o longo prazo já melhoram com o choque de energia."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "↑", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↓" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A WS (no caso básico)."],
+      "intuicao": "O fim da guerra tira gasto e barateia a energia: a demanda cai primeiro, e a oferta melhor aparece depois.",
+      "ressalvas": ["O sentido do produto no médio prazo depende do tamanho dos dois choques."],
+      "pegadinhas": ["[[fixo|No curto prazo o produto cai; no médio prazo, sobe: a ordem dos efeitos importa.]][[flexivel|No curto prazo o produto fica parado (a depreciação compensa o corte de gasto); no médio prazo, sobe: a ordem dos efeitos importa.]]"]
+    }
+  },
+  "espelho": "Os dois sentidos são aproximadamente simétricos no modelo. Na prática, o preço da energia costuma cair mais devagar do que subiu."
+}

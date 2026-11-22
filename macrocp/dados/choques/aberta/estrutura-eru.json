@@ -1,0 +1,87 @@
+{
+  "id": "estrutura-eru",
+  "familia": "estrutural",
+  "titulo": "Inclinação da ERU (abertura, preferências, proteção ao emprego)",
+  "modelo": { "variacoes": { "phi": 0.15 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "A" }, "medio": "A", "longo": "Z" },
+  "aviso": "Mudança estrutural, e não choque de curto prazo: a ERU gira em torno do ponto com θ = 1, onde está A, e a economia fica parada. O que muda é a resposta a outros choques. No laboratório, mude φ ou a inclinação da WS e aplique, por exemplo, uma expansão fiscal para comparar.",
+  "refs": {
+    "cs2006": "cap. 10, seção 2.2.2 (pp. 355-356, inclinação da ERU) e apêndice (pp. 374-376, esboço da ERU e Figs. 10.14 a 10.16); cap. 10, checklist 3",
+    "cs2024": "seção 12.2.2 e Fig. 12.6 (pp. 564-569)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com θ = 1. A inclinação da ERU depende de quanto o salário real de consumo reage ao câmbio (o peso φ dos importados no consumo) e de quanto o salário exigido reage ao emprego (a inclinação da WS).\nCondição: ERU: $b(E) = \\lambda(1-\\mu)/[1+\\phi(\\theta-1)]$; com uma WS linear, $y = \\frac{1}{a}\\,\\frac{\\lambda(1-\\mu)}{1+\\phi(\\theta-1)}$ (C&S 2006, apêndice do cap. 10)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "ERU mais plana (economia mais aberta ou WS menos inclinada)",
+      "gatilho": "o país relaxa restrições ao comércio, os consumidores passam a preferir bens estrangeiros (φ maior), ou uma nova legislação de proteção ao emprego torna o salário real menos sensível ao desemprego (WS mais plana).",
+      "etapas": {
+        "diagnostico": "A ERU fica mais plana (C&S 2006, pp. 355-356):\n- com φ maior, uma variação de θ muda mais o custo dos importados e, portanto, o salário real que a PS comporta; a mesma variação de θ desloca mais o emprego de equilíbrio;\n- com uma WS mais plana, uma mesma variação do salário da PS muda mais o emprego que satisfaz a WS.\nComo em θ = 1 o termo φ(θ - 1) é zero, a ERU gira em torno desse ponto, que é A: a economia continua sobre ela. AD e BT ficam paradas no caso de φ e da WS.\nCondição: a ERU passa pelo produto da economia fechada em θ = 1 para qualquer φ (C&S 2006, p. 374).",
+        "curto": {
+          "fixo": "Nada acontece: A continua sobre a ERU girada, e AD e BT ficaram paradas.\nCondição: A está nas três curvas.",
+          "flexivel": "Nada acontece: A continua sobre a ERU girada.\nCondição: A está nas três curvas."
+        },
+        "pressao": {
+          "fixo": "Sem pressão: A está sobre a nova ERU e a inflação fica na referência.\nCondição: regra 1.",
+          "flexivel": "Sem pressão: A está sobre a nova ERU.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo continua em A. A diferença aparece diante de outros choques: com a ERU mais plana, há uma faixa maior de desemprego compatível com inflação constante (C&S 2006, cap. 10, checklist 3). Um choque de demanda passa a mudar mais o emprego de médio prazo e menos o câmbio real; um choque de oferta do mesmo tamanho desloca mais a ERU em termos de produto.\nCondição: B = AD e ERU; com a ERU mais plana, a interseção com uma AD deslocada fica mais longe de A no eixo y.",
+        "longo": "Z continua em A. Com a ERU mais plana, os choques que deslocam a BT mudam mais o produto de longo prazo.\nCondição: Z = ERU e BT.",
+        "politica": "Economias mais abertas têm ERU mais plana: o câmbio real é um instrumento mais forte de ajuste do salário real, e o custo de perder o câmbio (por exemplo, numa união monetária) depende dessa inclinação (C&S 2006, pp. 402-403, Fig. 11.17).\nAtenção: a mudança de preferências em favor de bens estrangeiros também é um choque externo de comércio (m_y maior desloca AD e BT para a esquerda), além de mudar φ. Para ver esse efeito, escolha 'Choque externo de comércio negativo'."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "=", "w": "=" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" }
+      },
+      "naoMuda": ["O equilíbrio A (a ERU gira em torno dele).", "AD e BT, no caso de φ e da WS."],
+      "intuicao": "A inclinação da ERU mede quanto o emprego de equilíbrio muda com o câmbio real. Numa economia fechada (φ = 0), a ERU é vertical e o emprego de equilíbrio independe de θ. Quanto mais aberta a economia e quanto menos o salário exigido reage ao emprego, mais plana a ERU.",
+      "ressalvas": ["Se o choque estrutural vier junto com mudança de mark-up (por exemplo, liberalização que aumenta a concorrência), a PS também sobe e a ERU se desloca, além de girar: veja deslocamento da PS."],
+      "pegadinhas": [
+        "Ao longo da ERU, a inflação é constante e o desemprego varia, e não o contrário.",
+        "Preferência por bens estrangeiros: ERU mais plana (φ maior) e, ao mesmo tempo, choque externo de comércio negativo (m_y maior)."
+      ]
+    },
+    "-": {
+      "nome": "ERU mais inclinada (economia mais fechada ou WS mais inclinada)",
+      "gatilho": "o país impõe restrições ao comércio, os consumidores passam a preferir bens domésticos (φ menor), ou o salário real passa a reagir mais ao desemprego (WS mais inclinada).",
+      "etapas": {
+        "diagnostico": "A ERU fica mais inclinada, girando em torno do ponto com θ = 1, que é A. No limite φ = 0, ela é vertical, como na economia fechada (C&S 2006, apêndice do cap. 10). AD e BT ficam paradas no caso de φ e da WS.\nCondição: ERU: $b(E) = \\lambda(1-\\mu)/[1+\\phi(\\theta-1)]$.",
+        "curto": {
+          "fixo": "Nada acontece: A continua sobre a ERU girada.\nCondição: A está nas três curvas.",
+          "flexivel": "Nada acontece: A continua sobre a ERU girada.\nCondição: A está nas três curvas."
+        },
+        "pressao": {
+          "fixo": "Sem pressão: A está sobre a nova ERU.\nCondição: regra 1.",
+          "flexivel": "Sem pressão: A está sobre a nova ERU.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar.\nCondição: regra 2."
+        },
+        "medio": "O médio prazo continua em A. Diante de outros choques, a faixa de desemprego com inflação constante encolhe: um choque de demanda muda menos o emprego de médio prazo e mais o câmbio real. Com ERU vertical, o choque de demanda deixa o emprego de médio prazo igual e só muda θ.\nCondição: B = AD e ERU.",
+        "longo": "Z continua em A.\nCondição: Z = ERU e BT.",
+        "politica": "Com ERU inclinada, o ajuste a choques exige variações maiores do câmbio real, e perder o instrumento cambial custa mais quando os salários reagem muito ao desemprego e há rigidez nominal (C&S 2006, p. 403)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "=", "w": "=" } },
+        "medio": { "y": "=", "theta": "=", "w": "=", "saldo": "zero" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" }
+      },
+      "naoMuda": ["O equilíbrio A.", "AD e BT, no caso de φ e da WS."],
+      "intuicao": "Economia mais fechada ou salários mais sensíveis ao emprego deixam a ERU mais perto da vertical da economia fechada.",
+      "ressalvas": ["Restrições ao comércio também protegem as firmas da concorrência e podem elevar o mark-up, baixando a PS: aí a ERU, além de girar, vai para a esquerda."],
+      "pegadinhas": ["A ERU vertical (φ = 0) é o caso da economia fechada: choques de demanda deixam o emprego de equilíbrio no lugar."]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos: a ERU gira para um lado ou para o outro em torno de A."
+}

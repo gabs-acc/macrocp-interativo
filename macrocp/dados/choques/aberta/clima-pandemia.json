@@ -1,0 +1,89 @@
+{
+  "id": "clima-pandemia",
+  "familia": "combinacao",
+  "titulo": "Desastre climático ou pandemia (demanda, oferta e comércio)",
+  "modelo": { "variacoes": { "c0": -1, "I0": -1, "lambda": -0.02, "sy": -1 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z'" },
+  "aviso": "Extensão da C&S 2024 (seção 13.3): choques climáticos e pandemias combinam elementos de demanda e de oferta, com efeitos sobre o comércio. O exemplo junta queda de consumo e investimento, queda persistente da produtividade e queda das exportações; os pesos são ilustrativos.",
+  "refs": {
+    "cs2006": "cap. 11, seções 2 a 4 (choques de demanda, de oferta e externos), que este caso combina",
+    "cs2024": "seção 13.3, pp. 612-614 (choques climáticos e pandemias)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU.\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Desastre climático ou pandemia (choque adverso)",
+      "gatilho": "um desastre natural de grandes proporções ou uma pandemia interrompe cadeias de produção, afasta pessoas do trabalho, deprime o consumo e o investimento e reduz o comércio mundial.",
+      "etapas": {
+        "diagnostico": "A C&S 2024 (pp. 612-613) separa três canais:\n- demanda: famílias com crédito restrito cortam consumo e a incerteza adia investimentos; a AD vai para a esquerda;\n- oferta: se a ruptura for grande e persistente, a produtividade cai, a PS desce e a ERU vai para a esquerda;\n- comércio: o comércio mundial encolhe, e a BT também se desloca.\nAo contrário do choque do petróleo, os três efeitos vêm por canais diferentes, e não há razão para AD' e BT' se cruzarem na vertical de A.\nCondição: c_0, I_0 e y* entram na AD; y* entra na BT; λ entra na PS.",
+        "curto": {
+          "fixo": "No fixo, o produto cai com θ parado; o salário real cai no impacto, porque a produtividade menor baixa a PS.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, o câmbio se deprecia até o produto voltar a y_0; o salário real cai pela depreciação e pela produtividade menor.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "Com os números do diagrama, C fica acima da nova ERU: a queda de produtividade baixou o salário que as firmas comportam mais do que a queda do emprego baixou o salário exigido. A inflação doméstica passa da mundial: é o choque inflacionário positivo de curto prazo que a C&S 2024 descreve para o risco físico.\nCondição: regra 1.",
+          "flexivel": "D fica acima da nova ERU: produtividade menor e depreciação cortam o salário real com o emprego igual. A inflação passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial, θ cai e a economia desce pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da meta e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "Em B, produto e emprego bem menores e salário real menor (a PS se deslocou: w se lê na WS). O sentido de θ e do saldo depende dos pesos dos três canais; com os números do diagrama, θ fica um pouco menor e há superávit, porque a queda da demanda doméstica reduz as importações.\nCondição: B resolve AD' = ERU' (regras 3 e 4).",
+        "longo": "O longo prazo muda, porque ERU e BT se deslocaram: Z' tem produto menor que A (regra 5).\nCondição: regra 5.",
+        "politica": "A C&S 2024 destaca o risco para a estabilidade financeira (lucros menores, empréstimos inadimplentes) e a necessidade de combinar apoio à demanda, que evita uma recessão maior que a necessária, com políticas de oferta, que recuperam a produtividade. Tratar o choque só como de demanda, como em 1973 com o petróleo, leva a inflação maior."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A WS (no caso básico)."],
+      "intuicao": "Um desastre ou uma pandemia reduz ao mesmo tempo o quanto se quer gastar e o quanto se consegue produzir. Por isso pode trazer inflação junto com recessão, como os choques de oferta.",
+      "ressalvas": [
+        "O sinal de θ e do saldo depende dos pesos de cada canal; o seguro é produto e salário real menores.",
+        "Se a queda de produtividade for temporária, o choque de oferta é um choque inflacionário passageiro, e o longo prazo volta ao inicial."
+      ],
+      "pegadinhas": ["Ao contrário do petróleo, aqui não há razão para AD' e BT' se cruzarem na vertical de A (C&S 2024, p. 613)."]
+    },
+    "-": {
+      "nome": "Recuperação depois de um desastre ou pandemia (choque favorável)",
+      "gatilho": "a recuperação traz de volta consumo, investimento, comércio e produtividade: os mesmos canais, no sentido oposto.",
+      "etapas": {
+        "diagnostico": "Os três canais no sentido oposto: a AD vai para a direita (consumo e investimento voltam), a ERU vai para a direita (produtividade volta) e a BT se desloca com o comércio mundial.\nCondição: c_0, I_0 e y* entram na AD; y* entra na BT; λ entra na PS.",
+        "curto": {
+          "fixo": "No fixo, o produto sobe com θ parado; o salário real sobe no impacto com a produtividade maior.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível, o câmbio se aprecia até o produto voltar a y_0; o salário real sobe pela apreciação e pela produtividade.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C fica abaixo da nova ERU: a inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "D fica abaixo da nova ERU: inflação abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da meta e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.\nCondição: regra 2."
+        },
+        "medio": "Em B, produto, emprego e salário real maiores. Com os números do diagrama, θ fica um pouco maior e há déficit.\nCondição: B resolve AD' = ERU' (regras 3 e 4).",
+        "longo": "O longo prazo melhora: Z' tem produto maior (regra 5).\nCondição: regra 5.",
+        "politica": "Na recuperação, o risco é retirar o apoio cedo demais ou tarde demais; o modelo mostra que a oferta também se recupera, e isso ajuda a conter a inflação."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A WS (no caso básico)."],
+      "intuicao": "A recuperação é o mesmo choque no sentido oposto: mais demanda, mais oferta e mais comércio.",
+      "ressalvas": ["Na prática, a recuperação raramente desfaz todo o choque: parte da perda de produtividade pode ser permanente (histerese)."],
+      "pegadinhas": ["O sinal de θ e do saldo depende dos pesos dos canais."]
+    }
+  },
+  "espelho": "No modelo, a recuperação é o espelho do choque. Na prática, não é: desastres e pandemias costumam deixar perdas permanentes de produtividade e de capital."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "fiscal",
+  "familia": "demanda",
+  "titulo": "Política fiscal (gasto do governo)",
+  "modelo": { "variacoes": { "g": 3 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 1.2, pp. 380-383, Figs. 11.1 a 11.3; cap. 10, seção 1 (pp. 344-350), exemplos 1 e 2",
+    "cs2024": "seção 11.3.1 (pp. 515-519, AD-ERU com câmbio flexível); Fig. 12.9b (p. 572); seção 14.3 (pp. 657-672, câmbio fixo)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 10, checklist 1 (contração fiscal nos dois regimes) e problema A"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre as três curvas: o mercado de bens está em equilíbrio com r = r* (AD), os salários exigidos e os salários que as firmas pagam coincidem (ERU) e o comércio está equilibrado (BT). A inflação é constante e igual [[fixo|à mundial, porque com o câmbio fixo a inflação doméstica acompanha a dos parceiros]][[flexivel|à meta do banco central, que no câmbio flexível define a inflação doméstica]]. Partir do equilíbrio completo isola o efeito da política (C&S 2006, p. 380).\nCondição: em A valem ao mesmo tempo $y = c(1-t)y + c_0 + I(r^*) + g + \\sigma(\\theta)y^* - \\theta m(\\theta)y$, $w^{WS}(E) = w^{PS}(\\theta)$ e $BT = 0$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expansão fiscal (aumento do gasto)",
+      "gatilho": "o governo aumenta o gasto g (por exemplo, um programa de investimento público), sem mudar impostos.",
+      "etapas": {
+        "diagnostico": "O gasto maior eleva a demanda por bens para cada θ: a AD se desloca para a direita, de AD para AD'. A BT fica parada, porque o saldo comercial num dado par (y, θ) independe de g. A ERU também fica parada: WS e PS dependem do emprego, de θ e das instituições, e g atua só pela demanda.\nCondição: g aparece só na equação da AD.",
+        "curto": {
+          "fixo": "Com câmbio fixo, o banco central mantém $e = \\bar{e}$. A demanda por bens maior aumenta a demanda por moeda e pressiona o juro para cima; para evitar a apreciação, o banco central compra divisas e emite moeda, e a LM se desloca até o juro voltar a i*. Com o juro igual ao mundial, o multiplicador age por inteiro, como no Mundell-Fleming.\n- g ↑ -> demanda por bens ↑ -> y ↑ e emprego ↑\n- demanda por moeda ↑ -> banco central compra divisas -> reservas ↑ e oferta de moeda ↑\n- e e P parados -> θ = eP*/P parado -> salário real parado\nA economia vai de A para C, sobre AD', na mesma altura de θ.\nCondição: PDJ com câmbio crível: i = i*; com e, P e P* dados, θ fica parado.",
+          "flexivel": "Com câmbio flexível e oferta de moeda dada, a demanda maior eleva a demanda por moeda e o juro doméstico tende a passar de i*. Pela PDJ, isso atrai capital e aprecia o câmbio nominal. A apreciação reduz as exportações líquidas até anular o estímulo: com M dado e i = i*, o mercado monetário só fica em equilíbrio com o produto inicial (crowding out pelo câmbio).\n- g ↑ -> pressão de alta sobre i -> entrada de capital -> e ↓\n- e ↓ com P parado -> θ ↓ -> exportações líquidas ↓\n- y fica em y_0; θ ↓; importados mais baratos -> salário real ↑\nA economia vai de A para D, sobre AD', na mesma vertical de A.\nCondição: LM: M/P = L(y, i) com M dado e i = i* fixa y = y_0; o câmbio salta até pôr y_0 sobre AD'."
+        },
+        "pressao": {
+          "fixo": "Em C o emprego é maior que em A e o salário real continua w_0, porque e e P ficaram parados. Como a WS é crescente, nesse emprego mais alto os trabalhadores esperam um salário real maior: C está acima da ERU. No reajuste seguinte, os salários nominais sobem mais que os preços esperados, as firmas repassam o custo para manter o mark-up e a inflação doméstica passa da mundial (C&S 2006, p. 381).\nCondição: regra 1, com a WS crescente, $w^{WS} = b(E)$, e o preço $P = W/[\\lambda(1-\\mu)]$.",
+          "flexivel": "Em D o emprego é o mesmo de A, mas a apreciação barateou os importados e elevou o salário real de consumo acima do que a WS exige nesse emprego: D está abaixo da ERU. No reajuste seguinte, os salários nominais crescem menos que os preços esperados, as firmas reduzem preços e a inflação doméstica fica abaixo da mundial (C&S 2006, p. 382).\nCondição: regra 1, com $P_c = (1-\\phi)P + \\phi P^* e$: e menor reduz $P_c$ e eleva $W/P_c$."
+        },
+        "ajuste": {
+          "fixo": "Com inflação doméstica acima da mundial e câmbio nominal fixo, os bens domésticos encarecem em relação aos estrangeiros: θ cai. O índice de preços ao consumidor sobe menos que o preço dos bens domésticos, porque os importados ficaram com o mesmo preço; por isso o salário real sobe. A perda de competitividade reduz as exportações líquidas e a economia desce pela AD' até B, onde a inflação volta à mundial.\n- π > π* e Δe = 0 -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> importados mais baratos -> w ↑ até alcançar a WS\nCondição: regra 2: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi$.",
+          "flexivel": "Com inflação doméstica abaixo da mundial e o câmbio nominal parado no novo nível, os bens domésticos barateiam em relação aos estrangeiros: θ sobe. O índice de preços ao consumidor cai menos que o preço dos bens domésticos, então o salário real recua a partir do pico de D. O ganho de competitividade eleva as exportações líquidas e a economia sobe pela AD' até B.\n- π < π* -> θ ↑\n- θ ↑ -> exportações líquidas ↑ -> y ↑ ao longo de AD'\n- θ ↑ -> importados mais caros -> w ↓, mas termina acima de w_0\nCondição: regra 2: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi$."
+        },
+        "medio": "B é a interseção de AD' e ERU. Ele depende só das curvas: no câmbio [[fixo|flexível]][[flexivel|fixo]], a economia chegaria ao mesmo B por outro caminho (C&S 2006, p. 380). Em B:\n- produto e emprego maiores, desemprego menor;\n- θ menor (apreciação real);\n- salário real maior: a PS só mudou por causa de θ, e θ menor barateia os importados (regra 3);\n- déficit comercial: B fica abaixo da BT (regra 4);\n- inflação constante e igual à inicial.\nComo a ERU é decrescente, existe uma faixa de desemprego com inflação constante. Por isso a política fiscal muda o equilíbrio de médio prazo, ao contrário do que ocorre na economia fechada com PS horizontal.\nCondição: B resolve AD'(y, θ) = ERU(y, θ), com $w = \\lambda(1-\\mu)/[1+\\phi(\\theta-1)]$.",
+        "longo": "Em B há déficit: o país se endivida com o exterior e a riqueza externa líquida cai. Com o tempo, o consumo reage à riqueza menor, ou o governo reage à pressão de mercado e política, e a AD volta para a esquerda. Como ERU e BT ficaram paradas, Z continua em A: no longo prazo a economia tende a voltar ao ponto inicial (regra 5).\nCondição: regra 5; Z é a interseção de ERU e BT, que não se moveram.",
+        "politica": "A expansão fiscal eleva o emprego no curto e no médio prazo, ao custo de um déficit externo que se acumula. Para manter o emprego maior de forma duradoura, é preciso deslocar a ERU para a direita com política de oferta. Antecipando a pressão do déficit, o governo pode retirar o estímulo aos poucos. Política monetária ou mudança da paridade levam a economia a outro ponto de AD', que a inflação depois desfaz; elas mudam o caminho, e B continua o mesmo."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "déficit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "acima", "flexivel": "abaixo" }
+      },
+      "naoMuda": [
+        "As curvas BT e ERU: só a AD se desloca.",
+        "O equilíbrio de longo prazo Z, que continua em A.",
+        "A inflação no médio prazo, que volta [[fixo|à mundial]][[flexivel|à meta]].",
+        "O juro nominal: i = i* em todos os horizontes."
+      ],
+      "intuicao": "Na economia aberta, o câmbio real faz o papel de variável de ajuste do salário real. Com θ mais baixo, os importados ficam mais baratos, a PS comporta salário real maior, e esse salário maior é compatível com emprego maior na WS. Por isso a expansão eleva o emprego de equilíbrio de médio prazo. [[fixo|No câmbio fixo, a economia chega a B por cima da ERU: primeiro o produto sobe, depois vem uma fase de inflação acima da mundial, e o salário real sobe aos poucos (C&S 2006, Fig. 11.2). No flexível, o caminho seria o oposto: por baixo da ERU, com um salto inicial do salário real.]][[flexivel|No câmbio flexível, a economia chega a B por baixo da ERU: o salário real salta no impacto com a apreciação, e vem uma fase de inflação abaixo da mundial enquanto o produto sobe (C&S 2006, Fig. 11.3). No fixo, o caminho seria o oposto: por cima da ERU, com inflação acima da mundial.]]",
+      "ressalvas": [
+        "O médio prazo supõe expectativas de inflação ancoradas e expectativas cambiais estáveis. Se o mercado passar a esperar depreciação sempre que houver déficit (C&S 2006, cap. 10, seção 5.2), a economia sai de B antes do longo prazo.",
+        "[[flexivel|O produto parado no curto prazo depende de mobilidade perfeita de capital e de oferta de moeda dada. Com um banco central que segue uma regra de juros (MR), o curto prazo é outro (C&S 2006, cap. 11, seção 7).]][[fixo|O multiplicador pleno no curto prazo depende de o banco central acomodar a demanda por moeda para defender a paridade; com reservas escassas ou paridade pouco crível, o juro pode ter de subir.]]",
+        "Se a expansão vier acompanhada de aumento de impostos, a ERU também se desloca: veja o choque de impostos."
+      ],
+      "pegadinhas": [
+        "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]. O que muda entre os regimes é o caminho e o sinal da inflação transitória: [[fixo|aqui, acima da mundial]][[flexivel|aqui, abaixo da mundial]].",
+        "[[flexivel|O produto fica parado no curto prazo, mas o salário real sobe já no impacto, por causa da apreciação.]][[fixo|No impacto o salário real fica parado: θ só muda depois, com a inflação acima da mundial.]]",
+        "A expansão fiscal deixa Z onde estava: sem política de oferta, o ganho de emprego tende a se desfazer no longo prazo pelo efeito do déficit.",
+        "Na p. 382 o livro escreve Z onde a Fig. 11.1 mostra B; o ponto de chegada do médio prazo é B."
+      ]
+    },
+    "-": {
+      "nome": "Contração fiscal (corte do gasto)",
+      "gatilho": "o governo corta o gasto g (por exemplo, para reduzir o déficit público), sem mudar impostos.",
+      "etapas": {
+        "diagnostico": "O gasto menor reduz a demanda por bens para cada θ: a AD se desloca para a esquerda, de AD para AD'. A BT fica parada, porque o saldo num dado par (y, θ) independe de g. A ERU também fica parada, porque g atua só pela demanda.\nCondição: g aparece só na equação da AD.",
+        "curto": {
+          "fixo": "Com câmbio fixo, a demanda menor reduz a demanda por moeda e pressiona o juro para baixo. Para evitar a depreciação, o banco central vende divisas e recolhe moeda, e a LM se desloca até o juro voltar a i*. Com o juro igual ao mundial, o multiplicador age por inteiro, agora para baixo.\n- g ↓ -> demanda por bens ↓ -> y ↓ e emprego ↓\n- demanda por moeda ↓ -> banco central vende divisas -> reservas ↓ e oferta de moeda ↓\n- e e P parados -> θ parado -> salário real parado\nA economia vai de A para C, sobre AD', na mesma altura de θ.\nCondição: PDJ com câmbio crível: i = i*; com e, P e P* dados, θ fica parado.",
+          "flexivel": "Com câmbio flexível e oferta de moeda dada, a demanda menor reduz a demanda por moeda e o juro doméstico tende a cair abaixo de i*. Pela PDJ, o capital sai e o câmbio nominal se deprecia. A depreciação eleva as exportações líquidas até compensar a queda do gasto: com M dado e i = i*, o mercado monetário só fica em equilíbrio com o produto inicial.\n- g ↓ -> pressão de baixa sobre i -> saída de capital -> e ↑\n- e ↑ com P parado -> θ ↑ -> exportações líquidas ↑\n- y fica em y_0; θ ↑; importados mais caros -> salário real ↓\nA economia vai de A para D, sobre AD', na mesma vertical de A.\nCondição: LM com M dado e i = i* fixa y = y_0; o câmbio salta até pôr y_0 sobre AD'."
+        },
+        "pressao": {
+          "fixo": "Em C o emprego é menor que em A e o salário real continua w_0. Com a WS crescente, nesse emprego mais baixo os trabalhadores aceitam um salário real menor: o salário vigente fica acima do exigido e C está abaixo da ERU. No reajuste seguinte, os salários nominais crescem menos que os preços esperados, as firmas reduzem preços e a inflação doméstica fica abaixo da mundial.\nCondição: regra 1, com $w^{WS} = b(E)$ crescente.",
+          "flexivel": "Em D o emprego é o mesmo de A, mas a depreciação encareceu os importados e cortou o salário real de consumo abaixo do que a WS exige nesse emprego: D está acima da ERU. No reajuste seguinte, os salários nominais sobem mais que os preços esperados, as firmas repassam o custo e a inflação doméstica passa da mundial.\nCondição: regra 1, com $P_c = (1-\\phi)P + \\phi P^* e$: e maior eleva $P_c$ e reduz $W/P_c$."
+        },
+        "ajuste": {
+          "fixo": "Com inflação doméstica abaixo da mundial e câmbio nominal fixo, os bens domésticos barateiam em relação aos estrangeiros: θ sobe. O índice de preços ao consumidor cai menos que o preço dos bens domésticos, então o salário real recua. O ganho de competitividade eleva as exportações líquidas e a economia sobe pela AD' até B.\n- π < π* e Δe = 0 -> θ ↑\n- θ ↑ -> exportações líquidas ↑ -> y ↑ ao longo de AD', recuperando parte da queda\n- θ ↑ -> importados mais caros -> w ↓\nCondição: regra 2: $\\Delta\\theta/\\theta \\approx \\pi^* + \\Delta e/e - \\pi$.",
+          "flexivel": "Com inflação doméstica acima da mundial e o câmbio nominal parado no novo nível, os bens domésticos encarecem em relação aos estrangeiros: θ cai, devolvendo parte da competitividade ganha na depreciação. O salário real se recupera em parte. A perda de competitividade reduz as exportações líquidas e a economia desce pela AD' até B.\n- π > π* -> θ ↓\n- θ ↓ -> exportações líquidas ↓ -> y ↓ ao longo de AD'\n- θ ↓ -> importados mais baratos -> w ↑, mas termina abaixo de w_0\nCondição: regra 2."
+        },
+        "medio": "B é a interseção de AD' e ERU; no câmbio [[fixo|flexível]][[flexivel|fixo]] o ponto seria o mesmo. Em B:\n- produto e emprego menores, desemprego maior;\n- θ maior (depreciação real);\n- salário real menor: a PS só mudou por causa de θ, e θ maior encarece os importados (regra 3);\n- superávit comercial: B fica acima da BT (regra 4);\n- inflação constante e igual à inicial.\nNa economia aberta, B já é um ponto de inflação constante. Diferente da economia fechada, em que as forças automáticas levam de volta à única taxa de desemprego de equilíbrio, aqui o médio prazo para em B.\nCondição: B resolve AD'(y, θ) = ERU(y, θ).",
+        "longo": "Em B há superávit: o país acumula ativos externos e a riqueza externa líquida sobe. Com o tempo, o consumo reage à riqueza maior e a AD volta para a direita, até passar de novo por A, porque ERU e BT ficaram paradas (regra 5). Esse mecanismo costuma ser lento: as pressões sobre países superavitários são mais fracas que sobre deficitários (C&S 2006, p. 368).\nCondição: regra 5; Z continua em A.",
+        "politica": "A contração reduz o déficit público, mas custa produto e emprego no médio prazo e gera superávit externo. Se o objetivo for consolidar as contas sem recessão prolongada, o livro discute combinar o ajuste fiscal com política de oferta (por exemplo, acordo salarial)[[fixo| ou com uma desvalorização, que acelera a transição para o novo ponto (C&S 2006, p. 403)]]. [[flexivel|Uma expansão monetária leva a economia a outro ponto de AD', e a inflação seguinte a traz de volta a B.]][[fixo|Sem desvalorizar, a transição depende da fase de inflação abaixo da mundial.]]"
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "=" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "superávit" },
+        "longo": { "y": "=", "theta": "=" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "acima" }
+      },
+      "naoMuda": [
+        "As curvas BT e ERU: só a AD se desloca.",
+        "O equilíbrio de longo prazo Z, que continua em A.",
+        "A inflação no médio prazo.",
+        "O juro nominal: i = i* em todos os horizontes."
+      ],
+      "intuicao": "O corte de gasto reduz o emprego. Com emprego menor, a WS comporta salário real menor; para que a PS também comporte esse salário menor, os importados precisam ficar mais caros, isto é, θ precisa subir. A depreciação real eleva as exportações líquidas e recupera parte da demanda perdida, mas o emprego de médio prazo fica menor que em A. [[flexivel|No câmbio flexível, a depreciação imediata protege o produto no curto prazo, à custa de um corte imediato do salário real e de inflação transitória acima da mundial; no fixo, o produto cairia primeiro.]][[fixo|No câmbio fixo, o produto cai primeiro e a inflação fica abaixo da mundial durante o ajuste; no flexível, a depreciação imediata protegeria o produto, à custa do salário real.]]",
+      "ressalvas": [
+        "Se a contração vier de aumento de impostos, a ERU também se desloca para a esquerda (cunha fiscal): veja o choque de impostos.",
+        "[[fixo|Com rigidez nominal para baixo nos salários, a fase com inflação abaixo da mundial pode ser lenta, e a economia passa mais tempo perto de C.]][[flexivel|Com rigidez nominal para baixo, o câmbio flexível tem a vantagem de fazer o ajuste pela depreciação, sem exigir queda dos salários nominais.]]",
+        "[[flexivel|O produto parado no curto prazo depende de mobilidade perfeita de capital e de oferta de moeda dada.]][[fixo|O produto cai por inteiro no curto prazo porque o banco central defende a paridade e acompanha a queda da demanda por moeda.]]"
+      ],
+      "pegadinhas": [
+        "[[flexivel|A contração fiscal mantém o produto no curto prazo, mas reduz o salário real no impacto, por causa da depreciação.]][[fixo|No impacto o salário real fica parado e o produto cai por inteiro; a queda do salário real vem depois, com θ subindo.]]",
+        "A contração gera superávit externo no médio prazo; somada ao superávit público, dá os superávits gêmeos.",
+        "Não confunda com um choque de comércio negativo: o B é o mesmo, mas aqui há superávit, porque a BT ficou parada."
+      ]
+    }
+  },
+  "espelho": "No modelo, a contração fiscal é o espelho exato da expansão (C&S 2006, p. 380): mesmas curvas, sentidos opostos, e o sinal da inflação transitória se inverte. A diferença prática está nas ressalvas: com salários rígidos para baixo, o ajuste da contração [[fixo|neste regime]][[flexivel|no câmbio fixo]] tende a ser mais lento."
+}

@@ -1,0 +1,29 @@
+{
+  "modelo": "Modelo de 3 equações IS-PC-MR (C&S 2024, cap. 3)",
+  "grupos": [
+    {
+      "nome": "Choques de demanda e de inflação",
+      "choques": [
+        "choque-inflacionario",
+        "demanda-temporaria",
+        "demanda-permanente"
+      ]
+    },
+    {
+      "nome": "Oferta (mudam o produto de equilíbrio)",
+      "choques": [
+        "oferta-ws",
+        "oferta-ps",
+        "oferta-inflacionario"
+      ]
+    },
+    {
+      "nome": "Política monetária e credibilidade",
+      "choques": [
+        "meta",
+        "vies",
+        "armadilha-deflacao"
+      ]
+    }
+  ]
+}

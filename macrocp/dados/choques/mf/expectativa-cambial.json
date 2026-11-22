@@ -1,0 +1,99 @@
+{
+  "id": "expectativa-cambial",
+  "familia": "financeiro",
+  "titulo": "Expectativa cambial",
+  "modelo": { "tipo": "expectativa", "variacoes": { "eE": 0.04 } },
+  "refs": {
+    "cs2006": "cap. 9, seção 2.2 (pp. 309-311), uso da PDJ e mudanças de expectativa; seção 6.5 (pp. 335-336), especulação e crise cambial",
+    "cs2024": "seção 11.2.1 (p. 499), PDJ e expectativas"
+  },
+  "questoes": [
+    "C&S 2006, cap. 9, pergunta D: cenários de diferencial de juros e variação esperada do câmbio na PDJ."
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. O câmbio esperado é igual ao atual. [[fixo|O banco central mantém $e = \\bar e$ e o mercado confia na paridade.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com $e^E = e$.",
+      "politica": "[[fixo|No fixo, uma expectativa de desvalorização é um ataque à paridade: o banco central só a defende com juro maior e perda de reservas. Se as reservas não bastarem, a paridade cai, e a expectativa se confirma.]][[flexivel|No flexível, a expectativa de depreciação deprecia o câmbio hoje: a profecia se cumpre em parte. Se o mercado passar a esperar ainda mais depreciação, o processo se repete e pode virar crise cambial (C&S 2006, p. 336).]] Aqui o câmbio esperado muda por um motivo de fora do modelo e fica parado depois; no caso das expectativas graduais dos outros choques, ele acompanha o câmbio observado.\nCondição: $e^E$ dado de fora durante todo o episódio."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expectativa de depreciação (ou de desvalorização)",
+      "gatilho": "o mercado passa a esperar que a moeda doméstica valha menos no futuro, por exemplo por dúvidas sobre a política econômica.",
+      "etapas": {
+        "diagnostico": "O câmbio esperado sobe, e a PDJ se desloca para cima: para cada câmbio de hoje, o retorno esperado dos títulos externos, medido em moeda doméstica, aumenta. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: $i = i^* + \\rho + (e^E - e)/e$ com $e^E$ maior.",
+        "impacto": {
+          "fixo": "Com o câmbio na paridade, a PDJ passa a exigir juro maior: $i = i^* + \\rho + (e^E - \\bar e)/\\bar e$. O juro doméstico ainda é o inicial, e o capital sai.\n- e^E ↑ -> retorno esperado dos títulos externos ↑ -> saída de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "O capital sai e o câmbio salta para cima até a PDJ nova valer com o juro antigo (no ISXM-LM, B coincide com A).\n- e^E ↑ -> saída de capital -> e ↑\nCondição: $e_B = e^E/(1 + i_A - i^* - \\rho)$."
+        },
+        "cambio": {
+          "fixo": "O banco central vende reservas para defender a paridade: a moeda cai, a LM se desloca para a esquerda e o juro sobe até compensar a desvalorização esperada.\n- reservas ↓ -> M ↓ -> LM para a esquerda -> i ↑\nCondição: $i = i^* + \\rho + (e^E - \\bar e)/\\bar e$.",
+          "flexivel": "A depreciação aumenta as exportações líquidas e a ISXM se desloca para a direita.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> ISXM para a direita\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "O juro maior reduz o investimento e o produto cai ao longo da ISXM.\n- i ↑ -> investimento ↓ -> y ↓\nCondição: em Z valem ISXM, a LM nova e a PDJ com a desvalorização esperada.",
+          "flexivel": "O produto maior eleva a demanda por moeda e o juro sobe ao longo da LM. Com o juro acima de $i^* + \\rho$, a PDJ pede um câmbio um pouco menor que o do salto inicial, e a economia converge para um ponto em que ISXM, LM e PDJ valem juntas.\n- y ↑ -> i ↑ ao longo da LM -> e recua um pouco\nCondição: em Z, $i - i^* - \\rho = (e^E - e_Z)/e_Z > 0$: o mercado continua a esperar depreciação."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro ficou acima de $i^* + \\rho$ pelo valor da desvalorização esperada, o produto caiu, e as reservas e a moeda caíram. Com o produto menor, o saldo comercial fica em superávit.\nCondição: em Z valem ISXM, a LM nova e a PDJ com $e^E > \\bar e$.",
+          "flexivel": "Em Z, o câmbio depreciou, o juro subiu e o produto subiu. O juro fica acima de $i^* + \\rho$, porque a expectativa de depreciação continua lá: Z está acima da reta $i = i^* + \\rho$ no diagrama ISXM-LM. A depreciação desloca $y_{BT}$ para a direita e o saldo fica em superávit.\nCondição: em Z valem ISXM($e_Z$), LM e a PDJ com $e^E$ dado."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "↑", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "=" },
+        "flexivel": { "y": "↑", "i": "↑", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais, o juro mundial e o prêmio de risco.",
+        "[[fixo|O câmbio, enquanto as reservas durarem.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "Quem espera que a moeda doméstica perca valor só mantém títulos domésticos se o juro compensar a perda esperada. [[fixo|No fixo, o banco central paga essa compensação com juro maior, e a economia entra em recessão.]][[flexivel|No flexível, parte do ajuste vem do próprio câmbio, que deprecia hoje.]]",
+      "ressalvas": [
+        "Aqui o câmbio esperado é dado de fora e fica parado. Se o mercado revisar a expectativa a cada depreciação observada, a PDJ continua a subir e o câmbio pode disparar (C&S 2006, p. 336).",
+        "[[fixo|Um ataque grande pode esgotar as reservas: veja a extensão sobre sudden stop.]][[flexivel|O choque tem o mesmo sinal, no diagrama, que um aumento do prêmio de risco; a diferença é que aqui o juro de equilíbrio fica acima de $i^* + \\rho$ porque a PDJ inclui a depreciação esperada.]]"
+      ],
+      "pegadinhas": [
+        "[[fixo|No fixo, o juro sobe mesmo com a paridade intacta: o mercado cobra pelo risco de desvalorização.]][[flexivel|No flexível, Z fica fora da reta $i = i^* + \\rho$, porque as expectativas não são validadas.]]"
+      ]
+    },
+    "-": {
+      "nome": "Expectativa de apreciação (ou de valorização)",
+      "gatilho": "o mercado passa a esperar que a moeda doméstica valha mais no futuro, por exemplo depois de uma descoberta de recursos naturais.",
+      "etapas": {
+        "diagnostico": "O câmbio esperado cai, e a PDJ se desloca para baixo: para cada câmbio de hoje, o retorno esperado dos títulos externos diminui. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: $i = i^* + \\rho + (e^E - e)/e$ com $e^E$ menor.",
+        "impacto": {
+          "fixo": "Com o câmbio na paridade, a PDJ passa a aceitar um juro menor; o juro doméstico ainda é o inicial, e entra capital.\n- e^E ↓ -> títulos domésticos mais atraentes -> entrada de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "Entra capital e o câmbio cai até a PDJ nova valer com o juro antigo.\n- e^E ↓ -> entrada de capital -> e ↓\nCondição: $e_B = e^E/(1 + i_A - i^* - \\rho)$."
+        },
+        "cambio": {
+          "fixo": "O banco central compra divisas para segurar a paridade: a moeda sobe, a LM se desloca para a direita e o juro cai.\n- reservas ↑ -> M ↑ -> LM para a direita -> i ↓\nCondição: $i = i^* + \\rho + (e^E - \\bar e)/\\bar e$.",
+          "flexivel": "A apreciação reduz as exportações líquidas e a ISXM se desloca para a esquerda.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> ISXM para a esquerda\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "O juro menor estimula o investimento e o produto sobe ao longo da ISXM.\nCondição: em Z valem ISXM, a LM nova e a PDJ com a valorização esperada.",
+          "flexivel": "O produto menor reduz a demanda por moeda e o juro cai ao longo da LM; o câmbio recua um pouco do salto inicial.\nCondição: em Z, $i - i^* - \\rho = (e^E - e_Z)/e_Z < 0$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro ficou abaixo de $i^* + \\rho$, o produto subiu, e as reservas e a moeda subiram. O saldo comercial fica em déficit.\nCondição: em Z valem ISXM, a LM nova e a PDJ com $e^E < \\bar e$.",
+          "flexivel": "Em Z, o câmbio apreciou, o juro caiu e o produto caiu; Z fica abaixo da reta $i = i^* + \\rho$. A apreciação desloca $y_{BT}$ para a esquerda e o saldo fica em déficit.\nCondição: em Z valem ISXM($e_Z$), LM e a PDJ com $e^E$ dado."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "↓", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" },
+        "flexivel": { "y": "↓", "i": "↓", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais, o juro mundial e o prêmio de risco.",
+        "[[fixo|O câmbio.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "Quem espera ganhar com a valorização da moeda doméstica aceita um juro menor. [[fixo|No fixo, o juro cai e o investimento sobe.]][[flexivel|No flexível, a moeda aprecia hoje e as exportações líquidas caem.]]",
+      "ressalvas": [
+        "Aqui o câmbio esperado é dado de fora e fica parado durante o episódio."
+      ],
+      "pegadinhas": [
+        "No flexível, a expectativa de apreciação aprecia o câmbio hoje: as expectativas cambiais se cumprem em parte."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos. A defesa contra a expectativa de desvalorização no fixo é limitada pelas reservas; a expectativa de valorização obriga o banco central a acumular reservas, o que não tem esse limite."
+}

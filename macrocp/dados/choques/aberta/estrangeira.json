@@ -1,0 +1,95 @@
+{
+  "id": "estrangeira",
+  "familia": "mundo",
+  "titulo": "Política fiscal de uma grande economia estrangeira (y* e i* juntos)",
+  "modelo": { "variacoes": { "sy": 3, "rstar": 0.01 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "D" }, "medio": "B", "longo": "Z'" },
+  "controles": [
+    { "tipo": "dYcurto", "rotulo": "Câmbio flexível: aumento do produto de curto prazo causado pelo juro mundial maior (Δy pelo mercado monetário)", "min": 0, "max": 8, "passo": 0.5, "padrao": 4 }
+  ],
+  "aviso": "Extensão coerente com o modelo: o livro trata separadamente o juro mundial (cap. 11, seção 2) e o comércio mundial (seção 4.1), e o caso combinado aparece só no modelo de dois blocos do cap. 12. Na aula, a AD' ficou à direita da AD (o efeito de y* domina o de i*), e é essa a hipótese aqui. [[flexivel|No câmbio flexível, a posição do ponto de curto prazo depende de magnitudes que o modelo deixa em aberto: use o controle para ver os dois casos.]]",
+  "refs": {
+    "cs2006": "cap. 11, seção 2 e nota 5 (p. 391, juro mundial); seção 4.1 (pp. 394-396, comércio mundial); cap. 9, Fig. 9.6 (p. 311); cap. 12, seções 1.2 e 3.3-3.4 (pp. 419-426 e 436-438, expansão fiscal num bloco e efeitos sobre o outro)",
+    "cs2024": "seção 13.5 (pp. 624-633, modelo de dois blocos)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia doméstica é pequena e está em A, sobre AD, BT e ERU. Uma grande economia estrangeira muda sua política fiscal; para a economia doméstica, isso aparece como mudança simultânea de y* (demanda mundial) e de i* (juro mundial).\nCondição: em A valem AD, ERU e BT ao mesmo tempo."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expansão fiscal de uma grande economia estrangeira",
+      "gatilho": "uma grande economia (por exemplo, os Estados Unidos) expande o gasto público: a renda dela sobe, e o juro mundial sobe junto.",
+      "etapas": {
+        "diagnostico": "Dois choques chegam juntos:\n- y* maior eleva as exportações para cada θ: desloca AD e BT para a direita, a BT mais que a AD (choque externo de comércio);\n- i* maior reduz o investimento doméstico para cada θ: desloca a AD para a esquerda e deixa a BT parada.\nNa hipótese da aula, o efeito de y* domina e a AD' fica à direita da AD. A BT anda mais que a AD, porque só ela fica livre do efeito do juro. A ERU fica parada.\nCondição: y* entra na AD e na BT; r* entra só na AD.",
+        "curto": {
+          "fixo": "No fixo, o banco central acompanha o juro mundial para manter a paridade. Com θ parado, o produto vai até a AD': sobe de y_0 para y_0 + s, em que s é o deslocamento horizontal líquido da AD (efeito de y* menos efeito de i*).\n- y* ↑ -> exportações ↑; i* ↑ -> investimento ↓; efeito líquido: y ↑\n- θ e salário real parados\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*; com θ dado, y vem da AD'.",
+          "flexivel": "No flexível com moeda dada, o produto de curto prazo é determinado pelo mercado monetário: com i* maior, a demanda por moeda cai e o produto sobe ao longo da AD' até equilibrar a LM; o câmbio ajusta θ para fechar o mercado de bens (C&S 2006, nota 5, p. 391).\n- i* ↑ -> demanda por moeda ↓ -> com M dado, y ↑\n- θ se ajusta até pôr esse y sobre a AD'\nSe o aumento de y causado por i* (controle acima) for maior que o deslocamento horizontal da AD, o câmbio se deprecia e D fica acima de A; se for menor, o câmbio se aprecia e D fica abaixo de A. O modelo deixa essa posição em aberto sem as magnitudes.\nCondição: LM com M dado e i = i* maior fixa o produto; a PDJ ajusta θ."
+        },
+        "pressao": {
+          "fixo": "C está acima da ERU: mais emprego com o mesmo salário real. A inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "Com a posição escolhida no controle, [[pos-acima|D fica acima da ERU: o emprego subiu e o salário real vigente ficou abaixo do que a WS exige. A inflação doméstica passa da meta.]][[pos-abaixo|D fica abaixo da ERU: o câmbio apreciou o bastante para o salário real vigente superar o que a WS exige. A inflação doméstica fica abaixo da meta.]][[pos-sobre|D fica sobre a ERU: sem pressão, e a inflação fica na meta.]] Mova o controle para ver o outro caso.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial e e fixo, θ cai e a economia desce pela AD' de C até B, como no caminho de C para B da expansão fiscal doméstica.\nCondição: regra 2.",
+          "flexivel": "[[pos-acima|Com inflação acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.]][[pos-abaixo|Com inflação abaixo da mundial e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.]][[pos-sobre|D já está sobre a ERU e coincide com B.]] Com o controle em outra posição, o caminho muda, e o destino continua sendo B.\nCondição: regra 2."
+        },
+        "medio": "B, interseção de AD' e ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]][[flexivel| e com qualquer posição de D]]: produto maior que o inicial, θ menor (apreciação real), salário real maior e superávit comercial, porque a BT andou mais que a AD (o efeito do juro desloca só a AD).\nCondição: B resolve AD' = ERU; a PS só mudou por θ (regra 3); B acima da BT' (regra 4).",
+        "longo": "O superávit eleva a riqueza e desloca a AD para a direita, até Z', a interseção da ERU com a BT'. Como a BT mudou, o longo prazo mudou: produto maior e θ menor que em A (regra 5).\nCondição: regra 5.",
+        "politica": "Para a economia pequena, a expansão estrangeira é favorável se o efeito sobre a demanda mundial dominar o do juro. Como contraste, no modelo de dois blocos do livro, com dois blocos do mesmo tamanho, a expansão fiscal de um bloco eleva o juro mundial a ponto de reduzir o produto de médio prazo do outro (C&S 2006, cap. 12, seções 3.3 e 3.4): as hipóteses são outras (o juro e a demanda mundiais passam a ser endógenos)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "=" }, "flexivel": { "y": "↑", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A ERU.", "O ponto B, que independe do regime[[flexivel| e da posição de D]]."],
+      "intuicao": "A expansão estrangeira é uma combinação de choque externo de comércio positivo (y*) com alta do juro mundial (i*). O primeiro desloca AD e BT; o segundo só a AD. Por isso o médio prazo tem superávit, e o longo prazo melhora.",
+      "ressalvas": [
+        "A hipótese de AD' à direita da AD vem da aula. Se o efeito do juro dominasse, a AD iria para a esquerda; a BT continuaria indo para a direita, e o médio prazo teria produto menor com superávit ainda maior.",
+        "[[flexivel|A trajetória é compatível com a AD' à direita da AD qualquer que seja a posição de D; a posição só muda o caminho e o sinal da inflação transitória.]][[fixo|No câmbio fixo, o ponto de curto prazo fica bem definido (θ parado), e o produto sobe exatamente o deslocamento líquido da AD.]]"
+      ],
+      "pegadinhas": [
+        "Não use 'AD' à esquerda' como condição: a trajetória vale com AD' à direita.",
+        "[[flexivel|O produto de curto prazo vem do mercado monetário (i* maior reduz a demanda por moeda), e não do deslocamento da AD.]][[fixo|O produto de curto prazo vem do deslocamento líquido da AD, porque o banco central acompanha o juro mundial e θ fica parado.]]"
+      ]
+    },
+    "-": {
+      "nome": "Contração fiscal de uma grande economia estrangeira",
+      "gatilho": "uma grande economia corta o gasto público: a renda dela cai, e o juro mundial cai junto.",
+      "etapas": {
+        "diagnostico": "Dois choques chegam juntos, agora no sentido oposto:\n- y* menor reduz as exportações para cada θ: desloca AD e BT para a esquerda, a BT mais que a AD;\n- i* menor estimula o investimento doméstico para cada θ: desloca a AD para a direita e deixa a BT parada.\nCom o efeito de y* dominando, a AD' fica à esquerda da AD, e a BT anda mais que a AD. A ERU fica parada.\nCondição: y* entra na AD e na BT; r* entra só na AD.",
+        "curto": {
+          "fixo": "No fixo, o banco central acompanha a queda do juro mundial. Com θ parado, o produto cai até a AD', de y_0 para y_0 - s.\n- y* ↓ -> exportações ↓; i* ↓ -> investimento ↑; efeito líquido: y ↓\n- θ e salário real parados\nA economia vai de A para C.\nCondição: PDJ com câmbio crível: i = i*.",
+          "flexivel": "No flexível com moeda dada, a queda de i* eleva a demanda por moeda; com M dado, o produto de curto prazo cai, e o câmbio ajusta θ para pôr esse produto sobre a AD'.\n- i* ↓ -> demanda por moeda ↑ -> com M dado, y ↓\n- θ se ajusta até pôr esse y sobre a AD'\nSe a queda de y causada pelo juro (controle acima, com o sinal trocado) for maior que o deslocamento da AD, o câmbio se aprecia e D fica abaixo de A; se for menor, o câmbio se deprecia e D fica acima de A.\nCondição: LM com M dado e i = i* menor fixa o produto; a PDJ ajusta θ."
+        },
+        "pressao": {
+          "fixo": "C está abaixo da ERU: menos emprego com o mesmo salário real. A inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "Com a posição escolhida no controle, [[pos-abaixo|D fica abaixo da ERU: menos emprego e câmbio apreciado deixam o salário real vigente acima do exigido. A inflação fica abaixo da meta.]][[pos-acima|D fica acima da ERU: o câmbio depreciou o bastante para cortar o salário real abaixo do exigido. A inflação passa da meta.]][[pos-sobre|D fica sobre a ERU: sem pressão, e a inflação fica na meta.]] Mova o controle para ver o outro caso.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial e e fixo, θ sobe e a economia sobe pela AD' de C até B.\nCondição: regra 2.",
+          "flexivel": "[[pos-abaixo|Com inflação abaixo da mundial e o câmbio nominal parado, θ sobe e a economia sobe pela AD' até B.]][[pos-acima|Com inflação acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD' até B.]][[pos-sobre|D já está sobre a ERU e coincide com B.]] Com o controle em outra posição, o caminho muda, e o destino continua sendo B.\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]][[flexivel| e com qualquer posição de D]]: produto menor que o inicial, θ maior (depreciação real), salário real menor e déficit comercial, porque a BT andou mais que a AD.\nCondição: B resolve AD' = ERU (regras 3 e 4).",
+        "longo": "O déficit reduz a riqueza e desloca a AD para a esquerda, até Z', a interseção da ERU com a BT': produto menor e θ maior que em A (regra 5).\nCondição: regra 5.",
+        "politica": "A contração estrangeira é um choque externo desfavorável para a economia pequena. Expandir a demanda doméstica recupera produto, mas aprofunda o déficit, porque a BT andou; a resposta duradoura é de oferta. Como no caso da expansão, o modelo de dois blocos do livro, com blocos do mesmo tamanho, chega a outro resultado, porque lá o juro e a demanda mundiais são endógenos."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "=" }, "flexivel": { "y": "↓", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A ERU.", "O ponto B, que independe do regime[[flexivel| e da posição de D]]."],
+      "intuicao": "A contração estrangeira combina um choque externo de comércio negativo com uma queda do juro mundial. O comércio menor desloca AD e BT; o juro menor compensa em parte a AD. O médio prazo tem déficit e o longo prazo piora.",
+      "ressalvas": ["Se o efeito do juro dominasse, a AD iria para a direita, mas a BT continuaria indo para a esquerda: o médio prazo teria produto maior com déficit ainda maior."],
+      "pegadinhas": ["[[flexivel|Com moeda dada, a queda do juro mundial reduz o produto de curto prazo, somando-se à queda da demanda externa.]][[fixo|No câmbio fixo, a queda do juro mundial ajuda: o juro doméstico acompanha e compensa parte da queda da demanda externa.]]"]
+    }
+  },
+  "espelho": "Os dois sentidos são simétricos no modelo, mas o passo a passo de cada um está escrito à parte, porque a resposta de política[[flexivel| e a posição de D]] mudam de caso para caso."
+}

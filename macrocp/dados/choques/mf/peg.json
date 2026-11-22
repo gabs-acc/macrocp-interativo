@@ -1,0 +1,89 @@
+{
+  "id": "peg",
+  "familia": "politica",
+  "titulo": "Mudança da paridade",
+  "regimes": ["fixo"],
+  "modelo": { "relativas": { "ebar": 1.1 } },
+  "indisponivel": { "flexivel": "A mudança da paridade só existe no câmbio fixo. No câmbio flexível, o instrumento equivalente é a política monetária." },
+  "refs": {
+    "cs2006": "cap. 9, seção 5.1.5 (p. 326), mudanças discretas da paridade; seção 1.6 (pp. 300-303), efeitos volume e preço e condição de Marshall-Lerner",
+    "cs2024": "seção 12.2.1 (pp. 560-562) e apêndice 12.5.1 (p. 585), condição de Marshall-Lerner"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, com câmbio fixo: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. O banco central mantém $e = \\bar e$ e a oferta de moeda é endógena.\nCondição: em A valem ISXM, LM e PDJ com a paridade crível.",
+      "politica": "A mudança da paridade é o instrumento de demanda do câmbio fixo: ela faz pelo câmbio o que a política monetária faz no flexível. [[ml-falha|Se Marshall-Lerner falhar, o instrumento funciona ao contrário.]][[curva-j|Com curva J, o efeito demora a aparecer e o saldo piora antes de melhorar.]] No médio prazo, a inflação desfaz o ganho de competitividade: veja a desvalorização no modelo AD-BT-ERU.\nCondição: a nova paridade é crível, então a expectativa acompanha a paridade e o juro volta a $i^* + \\rho$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Desvalorização",
+      "gatilho": "o banco central anuncia uma nova paridade, com mais unidades de moeda doméstica por unidade de moeda estrangeira, para ganhar competitividade.",
+      "etapas": {
+        "diagnostico": "O câmbio sobe de $\\bar e_0$ para $\\bar e_1$. Com preços dados, o câmbio real sobe junto: os bens domésticos ficam mais baratos para o resto do mundo e os importados ficam mais caros. [[ml-valida,curva-j|Com Marshall-Lerner, as exportações líquidas sobem: a ISXM se desloca para a direita e $y_{BT}$ também.]][[ml-falha|Com Marshall-Lerner falhando, o efeito preço domina e as exportações líquidas caem: a ISXM e $y_{BT}$ se deslocam para a esquerda.]] A LM fica parada no primeiro momento.\nCondição: $\\theta = e P^*/P$ sobe com P e P* parados.",
+        "impacto": {
+          "fixo": "[[ml-valida|Com a moeda inicial, o produto maior eleva a demanda por moeda e o juro sobe até B.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> y ↑\n- y ↑ -> demanda por moeda ↑ -> i ↑ (ponto B)\nCom $i > i^* + \\rho$, entra capital.]][[curva-j|No primeiro momento, os volumes de comércio quase não reagem e o efeito preço domina: as exportações líquidas caem, a ISXM recua e o juro cai até B.\n- e ↑ -> importados mais caros com volume parado -> exportações líquidas ↓ -> y ↓\nCom $i < i^* + \\rho$, sai capital.]][[ml-falha|Com Marshall-Lerner falhando, as exportações líquidas caem, o produto cai e o juro cai até B.\n- e ↑ -> efeito preço > efeito volume -> exportações líquidas ↓ -> y ↓ -> i ↓\nCom $i < i^* + \\rho$, sai capital.]]\nCondição: em B valem a ISXM nova e a LM inicial; a nova paridade é crível."
+        },
+        "cambio": {
+          "fixo": "[[ml-valida|A entrada de capital pressiona o câmbio para baixo da nova paridade. O banco central compra divisas: as reservas sobem e a LM se desloca para a direita até o juro voltar a $i^* + \\rho$.\n- entrada de capital -> banco central compra divisas -> reservas ↑ -> M ↑]][[curva-j,ml-falha|A saída de capital pressiona o câmbio para cima da nova paridade. O banco central vende divisas: as reservas caem e a LM se desloca para a esquerda até o juro voltar a $i^* + \\rho$.\n- saída de capital -> banco central vende divisas -> reservas ↓ -> M ↓]]\nCondição: com a paridade crível, a PDJ exige $i = i^* + \\rho$."
+        },
+        "ajuste": {
+          "fixo": "[[ml-valida|O banco central acomoda toda a demanda por moeda nova; o produto sobe pelo multiplicador aplicado ao ganho de exportações líquidas.]][[curva-j|Com o tempo, os volumes reagem: as exportações sobem, as importações caem e a ISXM passa para a direita da posição inicial. O produto, que tinha caído, sobe além do inicial, e a intervenção se inverte: o banco central passa a comprar divisas.]][[ml-falha|O produto fica abaixo do inicial: a desvalorização funciona como um choque negativo de demanda.]]\nCondição: $\\Delta y = k \\times$ (variação das exportações líquidas no produto inicial)."
+        },
+        "equilibrio": {
+          "fixo": "[[ml-valida,curva-j|Em Z, o produto é maior, o juro é o mundial e o câmbio está na nova paridade. As reservas e a oferta de moeda subiram. A depreciação desloca $y_{BT}$ para a direita mais do que o produto: Z fica à esquerda da nova $y_{BT}$, com superávit comercial.]][[ml-falha|Em Z, o produto é menor e o saldo comercial piorou: Z fica à direita da nova $y_{BT}$, que se deslocou para a esquerda. As reservas e a moeda caíram.]]\nCondição: em Z valem ISXM($\\bar e_1$), a LM nova e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "=", "e": "↑", "moeda": "↑", "reservas": "↑", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio, que volta a $i^* + \\rho$ porque a nova paridade é crível.",
+        "Os preços domésticos e externos, neste curto prazo."
+      ],
+      "intuicao": "Desvalorizar barateia o país para o resto do mundo. [[ml-valida,curva-j|Se os volumes de comércio reagem o bastante (Marshall-Lerner), a demanda externa sobe, o produto cresce e o banco central acumula reservas para segurar a paridade nova.]][[ml-falha|Se os volumes reagem pouco, o país paga mais pelo mesmo volume de importados e o saldo piora.]]",
+      "ressalvas": [
+        "Marshall-Lerner: a depreciação melhora o saldo se a soma das elasticidades das exportações e das importações passar de 1. Use o seletor Marshall-Lerner para ver a falha e a curva J.",
+        "Se o mercado passar a esperar novas desvalorizações, a paridade deixa de ser crível e o juro precisa subir acima de $i^* + \\rho$: veja a expectativa cambial."
+      ],
+      "pegadinhas": [
+        "As reservas sobem com a desvalorização (com Marshall-Lerner): o produto maior aumenta a demanda por moeda, e o banco central a atende comprando divisas.",
+        "O juro sobe só no ponto de pressão B; em Z, ele está em $i^* + \\rho$."
+      ]
+    },
+    "-": {
+      "nome": "Valorização (revalorização da paridade)",
+      "gatilho": "o banco central anuncia uma nova paridade, com menos unidades de moeda doméstica por unidade de moeda estrangeira, por exemplo para conter pressões de demanda.",
+      "etapas": {
+        "diagnostico": "O câmbio cai de $\\bar e_0$ para $\\bar e_1$ e o câmbio real cai junto. [[ml-valida,curva-j|Com Marshall-Lerner, as exportações líquidas caem: a ISXM e $y_{BT}$ se deslocam para a esquerda.]][[ml-falha|Com Marshall-Lerner falhando, as exportações líquidas sobem: a ISXM e $y_{BT}$ se deslocam para a direita.]] A LM fica parada no primeiro momento.\nCondição: $\\theta = e P^*/P$ cai com P e P* parados.",
+        "impacto": {
+          "fixo": "[[ml-valida|Com a moeda inicial, o produto menor reduz a demanda por moeda e o juro cai até B.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> y ↓ -> i ↓\nCom $i < i^* + \\rho$, sai capital.]][[curva-j|No primeiro momento, o efeito preço domina: os importados ficam mais baratos com volume parado, as exportações líquidas sobem e o juro sobe até B.\nCom $i > i^* + \\rho$, entra capital.]][[ml-falha|Com Marshall-Lerner falhando, as exportações líquidas sobem, o produto sobe e o juro sobe até B; entra capital.]]\nCondição: em B valem a ISXM nova e a LM inicial."
+        },
+        "cambio": {
+          "fixo": "[[ml-valida|A saída de capital pressiona o câmbio para cima da nova paridade. O banco central vende divisas: reservas e moeda caem, e a LM se desloca para a esquerda até o juro voltar a $i^* + \\rho$.]][[curva-j,ml-falha|A entrada de capital pressiona o câmbio para baixo. O banco central compra divisas: reservas e moeda sobem até o juro voltar a $i^* + \\rho$.]]\nCondição: com a paridade crível, a PDJ exige $i = i^* + \\rho$."
+        },
+        "ajuste": {
+          "fixo": "[[ml-valida|O produto cai pelo multiplicador aplicado à perda de exportações líquidas.]][[curva-j|Com o tempo, os volumes reagem e a ISXM passa para a esquerda da posição inicial: o produto cai abaixo do inicial.]][[ml-falha|O produto fica acima do inicial.]]\nCondição: $\\Delta y = k \\times$ (variação das exportações líquidas no produto inicial)."
+        },
+        "equilibrio": {
+          "fixo": "[[ml-valida,curva-j|Em Z, o produto é menor, o juro é o mundial, as reservas e a moeda caíram, e o saldo comercial fica em déficit: $y_{BT}$ se deslocou para a esquerda mais do que o produto.]][[ml-falha|Em Z, o produto é maior e o saldo melhorou.]]\nCondição: em Z valem ISXM($\\bar e_1$), a LM nova e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "=", "e": "↓", "moeda": "↓", "reservas": "↓", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio.",
+        "Os preços domésticos e externos, neste curto prazo."
+      ],
+      "intuicao": "Valorizar encarece o país para o resto do mundo: com Marshall-Lerner, a demanda externa cai, o produto cai e o banco central perde reservas.",
+      "ressalvas": [
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital e com Marshall-Lerner falhando."
+      ],
+      "pegadinhas": [
+        "Na valorização, as reservas caem: o produto menor reduz a demanda por moeda, e o banco central recolhe moeda vendendo divisas."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos. A curva J é assimétrica no tempo, e não no sentido: em qualquer sentido, o efeito preço vem antes do efeito volume."
+}

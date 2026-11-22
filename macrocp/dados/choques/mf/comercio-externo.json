@@ -1,0 +1,97 @@
+{
+  "id": "comercio-externo",
+  "familia": "comercio",
+  "titulo": "Demanda externa pelas exportações",
+  "modelo": { "variacoes": { "x0": 3 } },
+  "refs": {
+    "cs2006": "cap. 9, seção 1.7 (pp. 304-305), produto e saldo comercial no curto prazo; seção 5 (pp. 319-328)",
+    "cs2024": "seção 12.2.1 (p. 553), demanda e saldo comercial"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "[[fixo|No fixo, um choque de demanda externa passa inteiro para o produto e para o saldo comercial.]][[flexivel|No flexível, o câmbio isola o produto dos choques de demanda externa: a apreciação desfaz o ganho de exportações.]] No médio prazo, a demanda externa maior desloca a AD e a BT juntas: veja o comércio externo no modelo AD-BT-ERU.\nCondição: resultado com preços dados."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento da demanda externa pelas exportações",
+      "gatilho": "o resto do mundo passa a comprar mais bens domésticos para cada câmbio, por exemplo por crescimento dos parceiros ou mudança de preferências.",
+      "etapas": {
+        "diagnostico": "As exportações autônomas sobem: a ISXM se desloca para a direita e $y_{BT}$ também, porque com mais exportações o comércio equilibra num produto maior. A LM e a reta $i = i^* + \\rho$ ficam paradas.\nCondição: $\\Delta y_{BT} = \\Delta x / m_1$.",
+        "impacto": {
+          "fixo": "O produto maior eleva a demanda por moeda e o juro sobe ao longo da LM até B; com $i > i^* + \\rho$, entra capital.\n- x ↑ -> y ↑ -> demanda por moeda ↑ -> i ↑\nCondição: em B valem a ISXM' e a LM.",
+          "flexivel": "No primeiro momento, o juro sobe ao longo da LM até B; com $i > i^* + \\rho$, entra capital.\n- x ↑ -> y ↑ -> i ↑\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "O banco central compra divisas para segurar a paridade: reservas e moeda sobem, e a LM se desloca para a direita até o juro voltar a $i^* + \\rho$.\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A entrada de capital aprecia o câmbio.\n- i > i* + ρ -> entrada de capital -> e ↓\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "Com o juro de volta a $i^* + \\rho$, o produto sobe pelo multiplicador aplicado às exportações novas.\nCondição: $\\Delta y = k\\,\\Delta x$, com $k = 1/[1 - c_y(1 - t_y) + m_1]$.",
+          "flexivel": "A apreciação reduz as exportações líquidas: a ISXM e $y_{BT}$ voltam para a esquerda, e o produto e o juro caem ao longo da LM até o juro voltar a $i^* + \\rho$.\nCondição: o juro só volta a $i^* + \\rho$ no produto inicial."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é maior e o saldo comercial fica em superávit: $y_{BT}$ andou $\\Delta x / m_1$ e o produto andou só $k\\,\\Delta x$, que é menor, porque a renda nova vaza também para poupança e impostos, além de importações (C&S 2006, Fig. 9.2). As reservas e a moeda subiram.\nCondição: $k < 1/m_1$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM: produto e juro iniciais, câmbio apreciado. A apreciação devolve $y_{BT}$ ao produto inicial, e o saldo comercial fica em zero: a queda das exportações líquidas causada pela apreciação compensa exatamente o ganho de exportações.\nCondição: com y parado, saldo = $\\Delta x$ + efeito da apreciação = 0."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "=", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "superávit", "yBT": "↑" },
+        "flexivel": { "y": "=", "i": "=", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "zero", "yBT": "=" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio e a LM inicial.",
+        "[[fixo|O câmbio.]][[flexivel|O produto, o saldo comercial e a reta $y_{BT}$ em Z.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, o mundo compra mais e o país produz mais; como só parte da renda nova vira importação, sobra superávit.]][[flexivel|No flexível, a demanda externa maior aprecia a moeda até as exportações líquidas voltarem ao nível inicial: o produto, o saldo e a composição da demanda doméstica ficam iguais.]]",
+      "ressalvas": [
+        "A comparação com a política fiscal no flexível é instrutiva: as duas elevam a demanda e apreciam o câmbio, mas a fiscal termina com déficit comercial, e a demanda externa termina com saldo zero.",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "No fixo, o produto sobe menos que $y_{BT}$: por isso o saldo melhora (C&S 2006, Fig. 9.2).",
+        "[[flexivel|No flexível, o saldo comercial fica igual, ao contrário da expansão fiscal.]][[fixo|No fixo, o superávit vem junto com produto maior.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda da demanda externa pelas exportações",
+      "gatilho": "o resto do mundo passa a comprar menos bens domésticos para cada câmbio, por exemplo por recessão nos parceiros.",
+      "etapas": {
+        "diagnostico": "As exportações autônomas caem: a ISXM e $y_{BT}$ se deslocam para a esquerda. A LM e a reta $i = i^* + \\rho$ ficam paradas.\nCondição: $\\Delta y_{BT} = \\Delta x / m_1 < 0$.",
+        "impacto": {
+          "fixo": "O produto menor reduz a demanda por moeda e o juro cai ao longo da LM até B; com $i < i^* + \\rho$, sai capital.\n- x ↓ -> y ↓ -> i ↓\nCondição: em B valem a ISXM' e a LM.",
+          "flexivel": "No primeiro momento, o juro cai ao longo da LM até B; com $i < i^* + \\rho$, sai capital.\n- x ↓ -> y ↓ -> i ↓\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "O banco central vende divisas para segurar a paridade: reservas e moeda caem, e a LM se desloca para a esquerda até o juro voltar a $i^* + \\rho$.\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A saída de capital deprecia o câmbio.\n- i < i* + ρ -> saída de capital -> e ↑\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "Com o juro de volta a $i^* + \\rho$, o produto cai pelo multiplicador.\nCondição: $\\Delta y = k\\,\\Delta x$.",
+          "flexivel": "A depreciação aumenta as exportações líquidas: a ISXM e $y_{BT}$ voltam para a direita até o produto inicial.\nCondição: o juro só volta a $i^* + \\rho$ no produto inicial."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é menor e o saldo comercial fica em déficit, porque $y_{BT}$ andou mais para a esquerda do que o produto. As reservas e a moeda caíram.\nCondição: $k < 1/m_1$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM, com o câmbio depreciado e saldo comercial zero.\nCondição: com y parado, saldo = $\\Delta x$ + efeito da depreciação = 0."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "=", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "déficit", "yBT": "↓" },
+        "flexivel": { "y": "=", "i": "=", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "zero", "yBT": "=" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio e a LM inicial.",
+        "[[fixo|O câmbio.]][[flexivel|O produto, o saldo comercial e a reta $y_{BT}$ em Z.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, a recessão dos parceiros chega inteira ao país.]][[flexivel|No flexível, a depreciação protege o produto da recessão dos parceiros.]]",
+      "ressalvas": [
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[flexivel|O câmbio flexível funciona como amortecedor de choques de demanda externa.]][[fixo|O déficit aparece com produto menor: a queda das exportações supera a queda das importações.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

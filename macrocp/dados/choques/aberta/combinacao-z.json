@@ -1,0 +1,93 @@
+{
+  "id": "combinacao-z",
+  "familia": "combinacao",
+  "titulo": "Fiscal e câmbio juntos: ir a Z pela ERU",
+  "modelo": { "tipo": "combinacao-z", "inicio": { "variacoes": { "g": 3 } } },
+  "rotulos": { "curto": { "fixo": "Z", "flexivel": "Z" }, "medio": "Z", "longo": "Z" },
+  "aviso": "Aqui a economia parte de um equilíbrio de médio prazo com desequilíbrio externo (A sobre AD e ERU, fora da BT). As duas políticas são dimensionadas pelo modelo para levar a economia exatamente a Z: a fiscal desloca a AD até passar por Z, e [[fixo|a desvalorização]][[flexivel|a expansão monetária, pela depreciação,]] move a economia ao longo da nova AD até Z.",
+  "refs": {
+    "cs2006": "cap. 10, seção 4, pp. 361-363, Figs. 10.7 a 10.9 (dois instrumentos, duas metas e a ERU como terceira restrição); cap. 11, checklist 4 (combinação de políticas para andar sobre a ERU sem ajuste de salários e preços)",
+    "cs2024": "seção 12.2.3 (equilíbrio de médio e de longo prazo, Fig. 12.12)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 4 (que combinação permite andar sobre a ERU sem que salários e preços se ajustem) e checklist 2, item d (alternativa quando não dá para desvalorizar nem fazer acordo)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre a AD e a ERU: inflação constante, mas fora da BT. É um equilíbrio de médio prazo, e não de longo (C&S 2006, pp. 362-363). O governo quer chegar a Z, a interseção de ERU e BT, sem passar por uma rodada de inflação ou de recessão.\nCondição: A resolve AD = ERU com $BT \\neq 0$; Z resolve ERU = BT."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "A partir de um déficit: contração fiscal com depreciação",
+      "gatilho": "a economia está num médio prazo com déficit comercial; o governo corta o gasto e, ao mesmo tempo, [[fixo|desvaloriza a paridade]][[flexivel|expande a moeda]].",
+      "etapas": {
+        "diagnostico": "Duas políticas, cada uma com um papel:\n- a contração fiscal desloca a AD para a esquerda, até que a nova AD passe por Z;\n- a desvalorização (ou a expansão monetária) move a economia ao longo da nova AD, com θ maior, até Z.\nERU e BT ficam paradas: as políticas de demanda e de câmbio mexem só na AD e na posição sobre ela.\nCondição: dois instrumentos (gasto e câmbio nominal) para duas metas (inflação constante, isto é, ficar na ERU, e comércio equilibrado, isto é, ficar na BT).",
+        "curto": {
+          "fixo": "No câmbio fixo, o corte de gasto e a desvalorização entram juntos. Com P e P* parados, a desvalorização eleva θ na mesma proporção; o gasto menor reduz a demanda doméstica e as exportações líquidas maiores a substituem. A economia vai de A direto a Z.\n- g ↓ -> AD para a esquerda, até passar por Z\n- e ↑ com P parado -> θ ↑ até θ_Z\n- y ↓ para y_Z; importados mais caros -> salário real ↓\nCondição: θ = eP*/P com P e P* dados; o tamanho da desvalorização é θ_Z/θ_A - 1.",
+          "flexivel": "No câmbio flexível, o corte de gasto e a expansão monetária entram juntos. O corte desloca a AD até passar por Z; a moeda maior derruba o juro, deprecia o câmbio e leva o produto ao nível de Z, sobre a nova AD.\n- g ↓ -> AD para a esquerda, até passar por Z\n- M ↑ -> i < i* -> e ↑ -> θ ↑ até θ_Z\n- y vai para y_Z; salário real ↓\nCondição: a LM com a nova oferta de moeda fixa y = y_Z; o câmbio salta até pôr y_Z sobre a nova AD."
+        },
+        "pressao": {
+          "fixo": "Z está sobre a ERU: o salário real menor (importados mais caros) é exatamente o que a WS exige no emprego menor. Sem pressão: a inflação fica igual à mundial.\nCondição: regra 1, com Z sobre a ERU.",
+          "flexivel": "Z está sobre a ERU: sem pressão sobre salários, inflação na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar: a economia chegou a Z sem passar por fora da ERU. É isso que o livro chama de andar sobre a ERU sem deixar salários e preços se ajustarem (cap. 11, checklist 4).\nCondição: regra 2, com π = π*.",
+          "flexivel": "Nada a ajustar: a economia está em Z, sobre a ERU e a BT.\nCondição: regra 2."
+        },
+        "medio": "Z é equilíbrio de médio e de longo prazo: inflação constante (ERU) e comércio equilibrado (BT). Em relação a A: produto e emprego menores, θ maior, salário real menor e déficit eliminado.\nA lição de C&S 2006 (p. 363): com dois instrumentos é possível atingir duas metas, mas a ERU é uma terceira restrição. Se o governo mirar um produto acima do de Z com comércio equilibrado, o ponto escolhido fica acima da ERU, e a inflação o desfaz; para ter mais produto com comércio equilibrado, é preciso deslocar a ERU com política de oferta.\nCondição: Z = ERU e BT; w se lê na PS, que só mudou por θ (regra 3); Z sobre a BT (regra 4).",
+        "longo": "Z é o equilíbrio de longo prazo: com saldo zero, a riqueza externa fica constante (regra 5). A combinação antecipou o que o efeito riqueza faria devagar, e sem a fase de inflação.\nCondição: regra 5.",
+        "politica": "Por isso, a partir de um médio prazo fora do longo prazo, combinar fiscal e monetária expansionistas para mirar um produto de médio prazo maior leva a um ponto fora da ERU; a política monetária e o câmbio mudam só o caminho, e o médio prazo depende da AD e da ERU. A combinação que funciona é a de sentidos opostos: aperto fiscal com depreciação (a partir de um déficit), ou expansão fiscal com apreciação (a partir de um superávit). Numa união monetária, o câmbio fica indisponível, e sobra a política fiscal sozinha, que leva a Z pela recessão (checklist 2, item d)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "zero" }, "flexivel": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "zero" } },
+        "medio": { "y": "↓", "theta": "↑", "w": "↓", "saldo": "zero" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" },
+        "posicaoCurto": { "fixo": "sobre", "flexivel": "sobre" }
+      },
+      "naoMuda": ["ERU e BT.", "A inflação, que fica na referência durante todo o caminho.", "O ponto Z: as políticas de demanda e de câmbio levam a economia até ele, sem mudá-lo."],
+      "intuicao": "A partir de um déficit, a economia precisa de mais competitividade (θ maior) e de menos demanda doméstica ao mesmo tempo. A desvalorização entrega a competitividade; o corte de gasto abre espaço para as exportações sem aquecer o mercado de trabalho. Juntas, elas fazem em um passo o ajuste que, sem política, levaria anos pelo efeito riqueza.",
+      "ressalvas": [
+        "O tamanho certo das duas políticas exige conhecer as curvas; na prática, errar o tamanho leva a um ponto fora da ERU e a uma rodada de inflação ou de recessão.",
+        "[[fixo|A desvalorização precisa ser crível como única; se o mercado esperar outras, o juro doméstico terá de ficar acima do mundial.]][[flexivel|A expansão monetária precisa ser vista como pontual; se o mercado passar a esperar depreciação contínua, a PDJ exige juro acima do mundial.]]"
+      ],
+      "pegadinhas": [
+        "Fiscal e monetária na mesma direção não escolhem o produto de médio prazo: a monetária só muda o caminho.",
+        "A combinação que leva a Z junta políticas em sentidos opostos (aperto fiscal com depreciação)."
+      ]
+    },
+    "-": {
+      "nome": "A partir de um superávit: expansão fiscal com apreciação",
+      "gatilho": "a economia está num médio prazo com superávit comercial; o governo aumenta o gasto e, ao mesmo tempo, [[fixo|revaloriza a paridade]][[flexivel|contrai a moeda]].",
+      "etapas": {
+        "diagnostico": "Duas políticas, cada uma com um papel:\n- a expansão fiscal desloca a AD para a direita, até que a nova AD passe por Z;\n- a revalorização (ou a contração monetária) move a economia ao longo da nova AD, com θ menor, até Z.\nERU e BT ficam paradas.\nCondição: dois instrumentos para duas metas (ficar na ERU e na BT).",
+        "curto": {
+          "fixo": "No câmbio fixo, a expansão do gasto e a revalorização entram juntas. A revalorização reduz θ; o gasto maior compensa a perda de exportações líquidas. A economia vai de A direto a Z.\n- g ↑ -> AD para a direita, até passar por Z\n- e ↓ com P parado -> θ ↓ até θ_Z\n- y ↑ para y_Z; importados mais baratos -> salário real ↑\nCondição: θ = eP*/P com P e P* dados.",
+          "flexivel": "No câmbio flexível, a expansão do gasto e a contração monetária entram juntas. A AD vai para a direita até passar por Z; a moeda menor eleva o juro, aprecia o câmbio e leva o produto ao nível de Z, sobre a nova AD.\n- g ↑ -> AD para a direita\n- M ↓ -> i > i* -> e ↓ -> θ ↓ até θ_Z\nCondição: a LM com a nova oferta de moeda fixa y = y_Z."
+        },
+        "pressao": {
+          "fixo": "Z está sobre a ERU: o salário real maior é exatamente o que a WS exige no emprego maior. Sem pressão, inflação igual à mundial.\nCondição: regra 1.",
+          "flexivel": "Z está sobre a ERU: sem pressão, inflação na meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Nada a ajustar: a economia chegou a Z pela ERU.\nCondição: regra 2.",
+          "flexivel": "Nada a ajustar: a economia está em Z.\nCondição: regra 2."
+        },
+        "medio": "Z é equilíbrio de médio e de longo prazo. Em relação a A: produto e emprego maiores, θ menor, salário real maior e superávit eliminado. Um país superavitário pode usar essa combinação para crescer sem gerar inflação.\nCondição: Z = ERU e BT (regras 3 e 4).",
+        "longo": "Com saldo zero, a riqueza externa fica constante e Z é o longo prazo (regra 5). Sem a combinação, o superávit levaria muito tempo para se desfazer, porque as pressões sobre países superavitários são fracas (C&S 2006, p. 368).\nCondição: regra 5.",
+        "politica": "Expandir só a demanda, sem apreciar, levaria a um ponto acima da ERU e a uma rodada de inflação; apreciar sem expandir a demanda levaria a recessão. A combinação faz as duas coisas ao mesmo tempo e na medida certa."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "zero" }, "flexivel": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "zero" } },
+        "medio": { "y": "↑", "theta": "↓", "w": "↑", "saldo": "zero" },
+        "inflacao": { "fixo": "igual", "flexivel": "igual" },
+        "posicaoCurto": { "fixo": "sobre", "flexivel": "sobre" }
+      },
+      "naoMuda": ["ERU e BT.", "A inflação durante todo o caminho.", "O ponto Z."],
+      "intuicao": "A partir de um superávit, há espaço para mais demanda doméstica, desde que a competitividade caia junto; a apreciação libera recursos das exportações para a demanda doméstica sem aquecer demais o mercado de trabalho.",
+      "ressalvas": ["Como no outro sentido, o tamanho certo das políticas exige conhecer as curvas."],
+      "pegadinhas": ["A combinação certa tem sentidos opostos: expansão fiscal com apreciação."]
+    }
+  },
+  "espelho": "Os dois sentidos são simétricos no modelo: de um déficit, aperto fiscal com depreciação; de um superávit, expansão fiscal com apreciação. Na prática, a pressão para ajustar é maior sobre o país deficitário."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "demanda-permanente",
+  "titulo": "Choque de demanda permanente",
+  "modelo": { "variacoes": { "A": 2 } },
+  "refs": {
+    "cs2024": "seção 3.1.3 (pp. 124-127, Fig. 3.4) e seção 3.3.2 (pp. 139-141, Fig. 3.11: choque permanente e caso sem defasagem)",
+    "cs2006": "cap. 3, seção 2.4 (pp. 86-87, Fig. 3.10); cap. 5, seção 3.4 (pp. 149-150, Fig. 5.7)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta $\\pi^T$ e juro real em $r_S$. A curva de Phillips é PC($\\pi^E = \\pi^T$) e o banco central está no seu ponto de felicidade, sobre a MR.\nCondição: em A valem IS, PC e MR com $y = y_e$ e $\\pi = \\pi^T$.",
+      "politica": "Um choque de demanda permanente muda o juro de estabilização: o banco central precisa descobrir o novo $r_S$, e uma previsão atrasada custa inflação ou desemprego. Sem defasagem, ele iria direto ao novo $r_S$ e a inflação nem sairia da meta (C&S 2024, Fig. 3.11). Sem banco central estabilizador, com o juro real parado, a inflação muda sem parar (C&S 2024, Fig. 2.18).\nCondição: $r_S' = (A' - y_e)/a$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque de demanda permanente positivo",
+      "gatilho": "as famílias ou as empresas passam a gastar mais de forma duradoura (um aumento permanente de confiança, de riqueza ou do gasto público).",
+      "etapas": {
+        "choque": "A IS se desloca para a direita de vez (IS'). Com o juro ainda em $r_S$, o produto sobe acima de $y_e$ e a inflação sobe acima da meta: a economia vai de A para B.\n- A ↑ -> IS' -> y_0 > y_e -> π_0 > π^T\nCondição: $y_0 = A' - a\\,r_S$.",
+        "resposta": "O banco central prevê PC($\\pi^E_1 = \\pi_0$) e escolhe o ponto C da MR, com produto abaixo de $y_e$. Como a IS fica em IS', ele lê o juro em IS': precisa subir o juro mais do que num choque temporário, porque além de corrigir a inflação precisa compensar a demanda maior.\n- π_0 > π^T -> C com y_1 < y_e\n- IS' permanente -> r_0 maior que no choque temporário\nCondição: $r_0 = (A' - y_1)/a$.",
+        "periodo1": "No período 1, o juro alto derruba o produto para $y_1 < y_e$, ao longo de IS': a economia chega a C e a inflação cai. O banco central escolhe D e reduz um pouco o juro, mas sem voltar ao $r_S$ antigo.\n- y_1 < y_e -> π_1 < π_0 -> r_1 < r_0\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$ e IS'.",
+        "ajuste": "A economia desce pela MR em direção a $y_e$, e o juro converge para o novo juro de estabilização, mais alto que o antigo.\nCondição: a distância à meta cai pela fração $(1 - \\chi)/(1 + \\alpha^2\\beta)$ a cada período.",
+        "equilibrio": "Em Z, produto e inflação voltam a $y_e$ e $\\pi^T$, mas o juro real fica em $r_S' > r_S$: com a demanda autônoma maior, só um juro mais alto mantém a IS em $y_e$. No diagrama de baixo, Z coincide com A; no de cima, Z está em IS', acima de A.\nCondição: $r_S' = (A' - y_e)/a$."
+      },
+      "resultado": {
+        "impacto": { "y": "↑", "pi": "↑", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↑", "r": "↑" },
+        "final": { "y": "=", "pi": "=", "r": "↑" }
+      },
+      "naoMuda": ["A MR, a curva de Phillips de equilíbrio e o produto de equilíbrio.", "A inflação e o produto de médio prazo; só o juro real muda."],
+      "intuicao": "A demanda maior não muda o que a economia consegue produzir sem acelerar a inflação: $y_e$ vem do mercado de trabalho. O banco central precisa de um juro real mais alto para segurar a demanda nesse nível, e no caminho provoca uma recessão para desfazer a inflação que surgiu antes da reação.",
+      "ressalvas": [
+        "O juro real de médio prazo é o juro de estabilização da IS, e não um valor fixo.",
+        "Sem banco central (opção Juro real fixo), o produto fica acima de $y_e$ e a inflação sobe a cada período."
+      ],
+      "pegadinhas": [
+        "No diagrama PC-MR, Z = A; no diagrama IS, Z fica acima de A: mesmo produto, juro maior.",
+        "O juro sobe mais no período 0 do que no choque temporário, porque o banco central lê o juro na IS deslocada."
+      ]
+    },
+    "-": {
+      "nome": "Choque de demanda permanente negativo",
+      "gatilho": "as famílias ou as empresas passam a gastar menos de forma duradoura (perda de confiança ou de riqueza, corte permanente do gasto público).",
+      "etapas": {
+        "choque": "A IS se desloca para a esquerda de vez. Com o juro ainda em $r_S$, o produto cai abaixo de $y_e$ e a inflação cai abaixo da meta: a economia vai de A para B.\n- A ↓ -> y_0 < y_e -> π_0 < π^T\nCondição: $y_0 = A' - a\\,r_S$.",
+        "resposta": "O banco central escolhe o ponto C da MR sobre PC($\\pi^E_1 = \\pi_0$), com produto acima de $y_e$, e lê o juro na IS deslocada: reduz o juro bem abaixo de $r_S$.\nCondição: $r_0 = (A' - y_1)/a$.",
+        "periodo1": "No período 1, o juro baixo leva o produto acima de $y_e$: a economia chega a C e a inflação sobe em direção à meta. O banco central escolhe D e sobe um pouco o juro, sem voltar ao $r_S$ antigo.\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$ e IS deslocada.",
+        "ajuste": "A economia sobe pela MR até $y_e$, e o juro converge para o novo juro de estabilização, mais baixo.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Em Z, produto e inflação voltam a $y_e$ e $\\pi^T$, com juro real $r_S' < r_S$.\nCondição: $r_S' = (A' - y_e)/a$."
+      },
+      "resultado": {
+        "impacto": { "y": "↓", "pi": "↓", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↓", "r": "↓" },
+        "final": { "y": "=", "pi": "=", "r": "↓" }
+      },
+      "naoMuda": ["A MR e o produto de equilíbrio.", "A inflação e o produto de médio prazo."],
+      "intuicao": "Com a demanda autônoma menor, o banco central precisa de um juro real mais baixo para manter o produto em $y_e$.",
+      "ressalvas": ["Se o novo juro de estabilização for muito baixo, o piso do juro nominal pode impedir a resposta: veja a armadilha da deflação."],
+      "pegadinhas": ["O juro de médio prazo cai; produto e inflação de médio prazo ficam iguais."]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos, enquanto o juro nominal fica acima de zero. O sentido negativo tem um limite que o positivo não tem: o piso do juro nominal."
+}

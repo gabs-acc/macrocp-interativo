@@ -1,0 +1,101 @@
+{
+  "id": "juro-mundial",
+  "familia": "financeiro",
+  "titulo": "Juro mundial",
+  "modelo": { "variacoes": { "istar": 0.01 } },
+  "refs": {
+    "cs2006": "cap. 9, pergunta C (p. 340): queda do juro mundial nos dois regimes; seção 2 (pp. 306-311), PDJ; seção 5 (pp. 319-328)",
+    "cs2024": "seção 11.2.1 (p. 499), PDJ"
+  },
+  "questoes": [
+    "C&S 2006, cap. 9, pergunta C: queda do juro mundial, efeito sobre o produto e o saldo comercial nos dois regimes."
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "O juro mundial entra na economia pela PDJ, como o prêmio de risco: o mecanismo é o mesmo, com o choque vindo de fora. [[fixo|No fixo, o país importa a política monetária do resto do mundo: juro mundial maior é contração doméstica.]][[flexivel|No flexível, o câmbio absorve o choque e o efeito sobre o produto tem o sinal oposto ao do fixo.]]\nCondição: resultado com preços dados e país pequeno (o juro mundial é dado)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta do juro mundial",
+      "gatilho": "os bancos centrais dos grandes países sobem os juros, e o retorno dos títulos externos aumenta.",
+      "etapas": {
+        "diagnostico": "O choque desloca a PDJ para cima e, no diagrama ISXM-LM, a reta $i = i^* + \\rho$ sobe. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: $i = i^* + \\rho + (e^E - e)/e$ com $i^*$ maior.",
+        "impacto": {
+          "fixo": "O juro doméstico ainda é o inicial, abaixo do novo juro mundial: os títulos externos rendem mais e o capital sai.\n- i* ↑ -> i < i*' + ρ -> saída de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "Com o juro doméstico abaixo do novo juro mundial, o capital sai e o câmbio salta para cima até a PDJ nova valer com o juro antigo (no ISXM-LM, B coincide com A).\n- i* ↑ -> saída de capital -> e ↑\nCondição: $e_B = e^E/(1 + i_A - i^{*\\prime} - \\rho)$, com $e^E = e_0$."
+        },
+        "cambio": {
+          "fixo": "O banco central vende reservas para segurar a paridade: a moeda cai e a LM se desloca para a esquerda até o juro doméstico alcançar o novo juro mundial.\n- reservas ↓ -> M ↓ -> LM para a esquerda -> i ↑\nCondição: com câmbio fixo crível, $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "A depreciação aumenta as exportações líquidas e a ISXM se desloca para a direita.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> ISXM para a direita\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "O juro maior reduz o investimento e o produto cai ao longo da ISXM.\n- i ↑ -> investimento ↓ -> y ↓\nCondição: em Z valem ISXM, a LM nova e $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "O produto maior eleva a demanda por moeda e o juro sobe ao longo da LM; o câmbio continua a subir enquanto o juro estiver abaixo do novo juro mundial.\nCondição: o processo para quando $i = i^{*\\prime} + \\rho$, sobre a LM inicial."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro doméstico acompanhou o mundial, o produto caiu e as reservas e a moeda caíram. Com o produto menor e $y_{BT}$ parada, o saldo comercial fica em superávit.\nCondição: em Z valem ISXM, a LM nova e $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "Em Z, o juro subiu, o câmbio depreciou e o produto subiu, porque juro maior sobre a LM parada exige produto maior. A depreciação desloca $y_{BT}$ para a direita mais do que o produto e o saldo fica em superávit.\nCondição: em Z valem ISXM($e_Z$), LM e $i = i^{*\\prime} + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "↑", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "=" },
+        "flexivel": { "y": "↑", "i": "↑", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "O juro doméstico acompanha o mundial nos dois regimes. [[fixo|No fixo, o banco central entrega o juro maior perdendo reservas, e o investimento cai.]][[flexivel|No flexível, a depreciação estimula as exportações líquidas e o produto sobe até a demanda por moeda caber no juro maior.]]",
+      "ressalvas": [
+        "O choque é igual ao aumento do prêmio de risco no diagrama: os dois deslocam a reta $i = i^* + \\rho$.",
+        "Num país grande, o juro mundial responderia à política doméstica, e o modelo de país pequeno deixa de valer (C&S 2006, seção 6.3).",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[flexivel|No flexível, a alta do juro externo aumenta o produto doméstico neste modelo, pela depreciação.]][[fixo|No fixo, a alta do juro externo é uma contração monetária importada.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda do juro mundial",
+      "gatilho": "os bancos centrais dos grandes países cortam os juros, e o retorno dos títulos externos diminui.",
+      "etapas": {
+        "diagnostico": "O choque desloca a PDJ para baixo e, no diagrama ISXM-LM, a reta $i = i^* + \\rho$ desce. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: $i = i^* + \\rho + (e^E - e)/e$ com $i^*$ menor.",
+        "impacto": {
+          "fixo": "O juro doméstico ainda é o inicial, acima do novo juro mundial: os títulos domésticos rendem mais e entra capital.\n- i* ↓ -> i > i*' + ρ -> entrada de capital\nCondição: em A, a PDJ nova fica violada.",
+          "flexivel": "Com o juro doméstico acima do novo juro mundial, entra capital e o câmbio cai até a PDJ nova valer com o juro antigo.\n- i* ↓ -> entrada de capital -> e ↓\nCondição: $e_B = e^E/(1 + i_A - i^{*\\prime} - \\rho)$, com $e^E = e_0$."
+        },
+        "cambio": {
+          "fixo": "O banco central compra divisas para segurar a paridade: a moeda sobe e a LM se desloca para a direita até o juro doméstico cair ao novo juro mundial.\n- reservas ↑ -> M ↑ -> LM para a direita -> i ↓\nCondição: com câmbio fixo crível, $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "A apreciação reduz as exportações líquidas e a ISXM se desloca para a esquerda.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> ISXM para a esquerda\nCondição: Marshall-Lerner."
+        },
+        "ajuste": {
+          "fixo": "O juro menor estimula o investimento e o produto sobe ao longo da ISXM.\n- i ↓ -> investimento ↑ -> y ↑\nCondição: em Z valem ISXM, a LM nova e $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "O produto menor reduz a demanda por moeda e o juro cai ao longo da LM; o câmbio continua a cair enquanto o juro estiver acima do novo juro mundial.\nCondição: o processo para quando $i = i^{*\\prime} + \\rho$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro caiu com o mundial, o produto subiu e as reservas e a moeda subiram. Com o produto maior e $y_{BT}$ parada, o saldo comercial fica em déficit. Esta é a resposta da pergunta C de 2006 para o fixo: efeito expansionista, com piora do saldo.\nCondição: em Z valem ISXM, a LM nova e $i = i^{*\\prime} + \\rho$.",
+          "flexivel": "Em Z, o juro caiu, o câmbio apreciou e o produto caiu. A apreciação desloca $y_{BT}$ para a esquerda mais do que o produto, e o saldo fica em déficit. Esta é a resposta da pergunta C de 2006 para o flexível: efeito contracionista, também com piora do saldo.\nCondição: em Z valem ISXM($e_Z$), LM e $i = i^{*\\prime} + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "↓", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" },
+        "flexivel": { "y": "↓", "i": "↓", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "As curvas ISXM e LM iniciais.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|A oferta de moeda e as reservas.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, o país importa o juro mais baixo e o investimento sobe; o produto maior puxa importações.]][[flexivel|No flexível, o capital que entra aprecia a moeda e corta as exportações líquidas; o produto cai até a demanda por moeda caber no juro menor.]]",
+      "ressalvas": [
+        "O saldo comercial piora nos dois regimes, por razões diferentes: [[fixo|aqui, pelo produto maior com câmbio parado.]][[flexivel|aqui, pela apreciação.]]",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "A pergunta C pede o sinal do efeito sobre o produto: ele depende do regime (expansionista no fixo, contracionista no flexível)."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

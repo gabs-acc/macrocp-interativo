@@ -1,0 +1,100 @@
+{
+  "id": "orcamento-equilibrado",
+  "familia": "politica",
+  "titulo": "Gasto financiado por imposto (orçamento equilibrado)",
+  "modelo": { "variacoes": { "g": 3, "T0": 3 } },
+  "refs": {
+    "cs2006": "cap. 9, pergunta A (p. 340): orçamento equilibrado com imposto fixo e saldos setoriais; seção 1.2 (pp. 295-296), saldos setoriais; seção 5.2 (pp. 326-328), fiscal nos dois regimes",
+    "cs2024": "seção 12.1.1 (p. 545), contabilidade da economia aberta e saldos setoriais"
+  },
+  "questoes": [
+    "C&S 2006, cap. 9, pergunta A, item b: orçamento equilibrado na economia aberta, comparação com a fechada e saldos setoriais."
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "Financiar o gasto com imposto reduz o efeito sobre a demanda, mas não o anula: o governo gasta cada real, e as famílias cortam o consumo só na fração $c_y$ do imposto. [[fixo|No fixo, o efeito líquido passa inteiro para o produto.]][[flexivel|No flexível, a apreciação anula o efeito sobre o produto, como em qualquer expansão fiscal.]]\nCondição: resultado com preços dados."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento do gasto financiado por imposto",
+      "gatilho": "o governo aumenta os gastos e eleva o imposto fixo no mesmo valor, mantendo o orçamento equilibrado no momento da decisão.",
+      "etapas": {
+        "diagnostico": "A ISXM se desloca para a direita, menos do que com o gasto financiado por dívida: o gasto entra inteiro na demanda, e o imposto tira do consumo apenas $c_y$ vezes o seu valor. A LM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas.\nCondição: impulso na demanda autônoma $= \\Delta g - c_y\\,\\Delta \\bar T = (1 - c_y)\\,\\Delta g > 0$.",
+        "impacto": {
+          "fixo": "Com a moeda inicial, o produto maior eleva a demanda por moeda e o juro sobe até B.\n- g ↑ e T ↑ -> demanda ↑ (líquida) -> y ↑ -> i ↑\nCom $i > i^* + \\rho$, entra capital.\nCondição: em B valem a ISXM' e a LM.",
+          "flexivel": "O produto sobe um pouco e o juro sobe ao longo da LM até B; com $i > i^* + \\rho$, entra capital.\n- demanda líquida ↑ -> y ↑ -> i ↑\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "O banco central compra as divisas que entram para segurar a paridade: reservas e moeda sobem, e a LM se desloca para a direita até o juro voltar a $i^* + \\rho$.\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A entrada de capital aprecia o câmbio.\n- i > i* + ρ -> entrada de capital -> e ↓\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$."
+        },
+        "ajuste": {
+          "fixo": "Com o juro de volta a $i^* + \\rho$, o produto sobe pelo multiplicador aplicado ao impulso líquido.\nCondição: $\\Delta y = k\\,(\\Delta g - c_y\\,\\Delta \\bar T)$.",
+          "flexivel": "A apreciação reduz as exportações líquidas e a ISXM volta para a esquerda até o produto voltar ao inicial, que é o único compatível com a LM parada e $i = i^* + \\rho$.\nCondição: o processo para em $i = i^* + \\rho$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é um pouco maior e o juro é o mundial. O multiplicador do orçamento equilibrado é menor que 1: com imposto fixo e sem alíquota sobre a renda, ele valeria 1 na economia fechada e $(1 - c_y)/(1 - c_y + m_1)$ na aberta, porque parte da demanda nova vaza para importações. O produto maior com câmbio parado gera déficit comercial.\nCondição: em Z valem ISXM', a LM nova e $i = i^* + \\rho$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM, com o câmbio apreciado. A apreciação desloca $y_{BT}$ para a esquerda e o saldo comercial fica em déficit: as exportações líquidas caíram o valor do impulso líquido.\nCondição: em Z valem ISXM'($e_Z$), LM e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "=", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" },
+        "flexivel": { "y": "=", "i": "=", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|O produto e a oferta de moeda.]]"
+      ],
+      "intuicao": "O imposto devolve ao governo o que ele gasta, mas a demanda privada cai menos do que a pública sobe, porque as famílias pagam parte do imposto com poupança. O impulso líquido é pequeno e positivo. [[fixo|Na economia aberta, ele ainda perde força com as importações.]][[flexivel|No flexível, a apreciação o anula.]]",
+      "ressalvas": [
+        "Saldos setoriais (pergunta A de 2006): [[fixo|com o produto maior, a renda disponível cai menos que o imposto, a poupança privada líquida do investimento cai, o saldo do governo quase não muda e o país passa a ter déficit externo. A conferência pelo modelo, na etapa 6, mostra os três saldos.]][[flexivel|com o produto igual, a renda disponível cai o valor do imposto e a poupança privada cai; o déficit externo aparece pelo câmbio. A conferência pelo modelo, na etapa 6, mostra os três saldos.]]",
+        "No modelo do site existe também uma alíquota sobre a renda: com o produto maior, a arrecadação sobe um pouco além do imposto fixo, e o saldo do governo melhora um pouco no câmbio fixo."
+      ],
+      "pegadinhas": [
+        "Orçamento equilibrado não quer dizer efeito nulo: o multiplicador é positivo, só que menor que o do gasto financiado por dívida.",
+        "Na economia aberta, o multiplicador do orçamento equilibrado fica abaixo de 1 mesmo com imposto fixo, ao contrário da economia fechada."
+      ]
+    },
+    "-": {
+      "nome": "Corte do gasto com redução de imposto",
+      "gatilho": "o governo corta gastos e reduz o imposto fixo no mesmo valor.",
+      "etapas": {
+        "diagnostico": "A ISXM se desloca para a esquerda, menos do que com um corte de gastos sem redução de imposto: as famílias usam parte do imposto que deixam de pagar para consumir mais. A LM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas.\nCondição: impulso na demanda autônoma $= (1 - c_y)\\,\\Delta g < 0$.",
+        "impacto": {
+          "fixo": "Com a moeda inicial, o produto menor reduz a demanda por moeda e o juro cai até B; com $i < i^* + \\rho$, sai capital.\n- demanda líquida ↓ -> y ↓ -> i ↓\nCondição: em B valem a ISXM' e a LM.",
+          "flexivel": "O juro cai ao longo da LM até B; com $i < i^* + \\rho$, sai capital.\n- demanda líquida ↓ -> y ↓ -> i ↓\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "O banco central vende divisas para segurar a paridade: reservas e moeda caem, e a LM se desloca para a esquerda até o juro voltar a $i^* + \\rho$.\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A saída de capital deprecia o câmbio.\n- i < i* + ρ -> saída de capital -> e ↑\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$."
+        },
+        "ajuste": {
+          "fixo": "Com o juro de volta a $i^* + \\rho$, o produto cai pelo multiplicador aplicado ao impulso líquido.\nCondição: $\\Delta y = k\\,(\\Delta g - c_y\\,\\Delta \\bar T)$.",
+          "flexivel": "A depreciação aumenta as exportações líquidas e a ISXM volta para a direita até o produto inicial.\nCondição: o processo para em $i = i^* + \\rho$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é um pouco menor, o juro é o mundial e o saldo comercial fica em superávit, porque as importações caem com o produto.\nCondição: em Z valem ISXM', a LM nova e $i = i^* + \\rho$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM, com o câmbio depreciado e superávit comercial.\nCondição: em Z valem ISXM'($e_Z$), LM e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "=", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "=" },
+        "flexivel": { "y": "=", "i": "=", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|O produto e a oferta de moeda.]]"
+      ],
+      "intuicao": "Encolher o governo e devolver o imposto às famílias reduz a demanda, porque as famílias poupam parte do que recebem. [[fixo|No fixo, o produto cai pouco.]][[flexivel|No flexível, a depreciação compensa.]]",
+      "ressalvas": [
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "O efeito é pequeno, mas tem o sinal do gasto, e não o do imposto."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

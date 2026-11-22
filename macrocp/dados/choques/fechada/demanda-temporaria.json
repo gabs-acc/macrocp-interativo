@@ -1,0 +1,61 @@
+{
+  "id": "demanda-temporaria",
+  "titulo": "Choque de demanda temporário",
+  "modelo": { "variacoes": { "A": 2 }, "temporario": true },
+  "refs": {
+    "cs2024": "seção 3.3.1 (pp. 138-139, Fig. 3.10); seção 3.3.2 (pp. 139-141), previsão e defasagens",
+    "cs2006": "cap. 3, seção 2.3 (pp. 85-86, Fig. 3.9)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta $\\pi^T$ e juro real em $r_S$. A curva de Phillips é PC($\\pi^E = \\pi^T$) e o banco central está no seu ponto de felicidade, sobre a MR.\nCondição: em A valem IS, PC e MR com $y = y_e$ e $\\pi = \\pi^T$.",
+      "politica": "O que importa para a resposta é a previsão do banco central: sabendo que o choque dura um período, ele calcula o juro na IS original. Se o tratasse como permanente, subiria demais o juro. Sem defasagem, o banco central poderia compensar o choque no próprio período 0 (C&S 2024, seção 3.3.2).\nCondição: o juro é escolhido com a IS prevista para o período seguinte."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque de demanda temporário positivo",
+      "gatilho": "por um período, as famílias ou as empresas gastam mais (uma onda de otimismo, um gasto público pontual).",
+      "etapas": {
+        "choque": "A IS se desloca para a direita no período 0 (IS'). Com o juro ainda em $r_S$, o produto sobe acima de $y_e$, e o hiato de barganha positivo eleva a inflação: a economia vai de A para B.\n- A ↑ -> IS' -> y_0 > y_e\n- y_0 > y_e -> π_0 > π^T\nCondição: $y_0 = A' - a\\,r_S$ e $\\pi_0 = \\pi^T + \\alpha(y_0 - y_e)$.",
+        "resposta": "O banco central prevê PC($\\pi^E_1 = \\pi_0$) e escolhe nela o ponto C da MR, com produto abaixo de $y_e$. Como sabe que a IS volta à posição original no período 1, calcula o juro na IS original: sobe o juro para $r_0$.\n- π_0 > π^T -> C com y_1 < y_e\n- IS do período 1 = IS original -> r_0 > r_S\nCondição: MR e IS prevista para o período 1.",
+        "periodo1": "No período 1, a IS já voltou e o juro alto derruba o produto para $y_1 < y_e$: a economia chega a C, e a inflação cai. Daqui em diante, o caminho é igual ao de um choque inflacionário: o banco central escolhe D e reduz um pouco o juro.\n- IS volta + r_0 alto -> y_1 < y_e -> π_1 < π_0\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia desce pela MR até A, com o juro voltando a $r_S$ e a inflação à meta.\nCondição: a distância à meta cai pela fração $(1 - \\chi)/(1 + \\alpha^2\\beta)$ a cada período.",
+        "equilibrio": "Z coincide com A: produto em $y_e$, inflação na meta e juro em $r_S$, porque a IS voltou à posição inicial.\nCondição: IS, PC e MR originais."
+      },
+      "resultado": {
+        "impacto": { "y": "↑", "pi": "↑", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↑", "r": "↑" },
+        "final": { "y": "=", "pi": "=", "r": "=" }
+      },
+      "naoMuda": ["A MR e o produto de equilíbrio.", "O juro de estabilização $r_S$: a IS volta à posição inicial."],
+      "intuicao": "O choque some sozinho, mas deixa inflação herdada. O banco central precisa de um período de produto abaixo do equilíbrio para tirar essa inflação da economia.",
+      "ressalvas": ["Se o banco central errasse a previsão e tratasse o choque como permanente, subiria mais o juro e provocaria uma recessão maior que a necessária."],
+      "pegadinhas": [
+        "O produto sobe no período 0 e fica abaixo de $y_e$ no período 1: o banco central reage à inflação herdada, e não à demanda, que já voltou.",
+        "A partir do período 1, o caminho é o mesmo de um choque inflacionário de tamanho igual ao salto da inflação em B."
+      ]
+    },
+    "-": {
+      "nome": "Choque de demanda temporário negativo",
+      "gatilho": "por um período, as famílias ou as empresas gastam menos (uma onda de pessimismo, um corte pontual de gasto).",
+      "etapas": {
+        "choque": "A IS se desloca para a esquerda no período 0. Com o juro ainda em $r_S$, o produto cai abaixo de $y_e$ e a inflação cai abaixo da meta: a economia vai de A para B.\n- A ↓ -> y_0 < y_e -> π_0 < π^T\nCondição: $y_0 = A' - a\\,r_S$ e $\\pi_0 = \\pi^T + \\alpha(y_0 - y_e)$.",
+        "resposta": "O banco central prevê PC($\\pi^E_1 = \\pi_0$), abaixo da original, e escolhe o ponto C da MR, com produto acima de $y_e$. Com a IS de volta no período 1, reduz o juro para $r_0 < r_S$.\nCondição: MR e IS prevista para o período 1.",
+        "periodo1": "No período 1, a IS voltou e o juro baixo eleva o produto acima de $y_e$: a economia chega a C, e a inflação sobe em direção à meta.\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia sobe pela MR até A.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Z coincide com A.\nCondição: IS, PC e MR originais."
+      },
+      "resultado": {
+        "impacto": { "y": "↓", "pi": "↓", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↓", "r": "↓" },
+        "final": { "y": "=", "pi": "=", "r": "=" }
+      },
+      "naoMuda": ["A MR e o produto de equilíbrio.", "O juro de estabilização $r_S$."],
+      "intuicao": "A queda passageira da demanda deixa inflação abaixo da meta; o banco central aquece a economia por algum tempo para trazê-la de volta.",
+      "ressalvas": ["Um choque negativo grande pode levar o juro ao piso: veja a armadilha da deflação."],
+      "pegadinhas": ["No período 1 o produto fica acima de $y_e$, embora o choque tenha sido recessivo."]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos, enquanto o juro nominal fica acima de zero."
+}

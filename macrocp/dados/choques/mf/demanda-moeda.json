@@ -1,0 +1,99 @@
+{
+  "id": "demanda-moeda",
+  "familia": "financeiro",
+  "titulo": "Demanda por moeda",
+  "modelo": { "variacoes": { "md": 2 } },
+  "refs": {
+    "cs2006": "cap. 9, seção 3 (pp. 312-315, Fig. 9.8: queda da demanda por moeda nos dois regimes); seção 6.5 (pp. 335-336), demanda por moeda maior como alerta no caso do prêmio de risco",
+    "cs2024": "a edição de 2024 trabalha com regra de juros, em que choques de demanda por moeda são acomodados pelo banco central"
+  },
+  "questoes": [
+    "C&S 2006, Fig. 9.8: queda da demanda por moeda com câmbio flexível e fixo."
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "[[fixo|No fixo, os choques de demanda por moeda são absorvidos pelo banco central, que troca moeda por divisas sem afetar o produto. É uma vantagem do câmbio fixo quando os choques vêm do mercado monetário.]][[flexivel|No flexível com moeda dada, o choque de demanda por moeda passa para o câmbio e para o produto. Um banco central que fixa o juro em vez da moeda acomodaria o choque (C&S 2024, cap. 11).]]\nCondição: resultado com preços dados."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento da demanda por moeda",
+      "gatilho": "as famílias e as empresas passam a querer mais moeda para cada nível de renda e juro, por exemplo por insegurança financeira.",
+      "etapas": {
+        "diagnostico": "O choque desloca a LM para a esquerda: com a mesma oferta de moeda, o mercado monetário só fica em equilíbrio com produto menor ou juro maior. A ISXM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas.\nCondição: LM com demanda por moeda maior para cada (y, i).",
+        "impacto": {
+          "fixo": "O juro sobe ao longo da ISXM até B; com $i > i^* + \\rho$, entra capital.\n- demanda por moeda ↑ -> i ↑ -> investimento ↓ -> y ↓ (ponto B)\nCondição: em B valem a ISXM e a LM', e a PDJ fica violada.",
+          "flexivel": "No primeiro momento, o juro sobe ao longo da ISXM até B; com $i > i^* + \\rho$, entra capital.\n- demanda por moeda ↑ -> i ↑ -> y ↓\nCondição: em B valem a ISXM e a LM'."
+        },
+        "cambio": {
+          "fixo": "O banco central compra as divisas que entram e emite moeda: a oferta de moeda sobe e atende a demanda nova. A LM volta à posição inicial.\n- entrada de capital -> banco central compra divisas -> reservas ↑ -> M ↑\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A entrada de capital aprecia o câmbio.\n- i > i* + ρ -> entrada de capital -> e ↓\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "Com a moeda nova, o juro volta a $i^* + \\rho$ e o produto volta ao inicial.\nCondição: a oferta de moeda acompanha a demanda.",
+          "flexivel": "A apreciação reduz as exportações líquidas: a ISXM se desloca para a esquerda, e o produto e o juro caem ao longo da LM'. O câmbio continua a cair enquanto o juro estiver acima de $i^* + \\rho$.\n- e ↓ -> exportações líquidas ↓ -> ISXM para a esquerda -> y ↓ e i ↓\nCondição: o processo para em $i = i^* + \\rho$, sobre a LM'."
+        },
+        "equilibrio": {
+          "fixo": "Z coincide com A: produto, juro e câmbio iniciais. As reservas e a oferta de moeda subiram o valor da demanda nova.\nCondição: Z = A, com mais moeda e mais reservas.",
+          "flexivel": "Em Z, a LM' corta a reta $i = i^* + \\rho$ mais à esquerda: produto menor, câmbio apreciado e juro igual ao mundial. A apreciação desloca $y_{BT}$ para a esquerda mais do que o produto e o saldo fica em déficit.\nCondição: em Z valem ISXM($e_Z$), LM' e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "=", "i": "=", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "zero", "yBT": "=" },
+        "flexivel": { "y": "↓", "i": "=", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "A ISXM inicial e a reta $i = i^* + \\rho$.",
+        "[[fixo|Produto, juro e câmbio.]][[flexivel|A oferta de moeda e o juro de equilíbrio.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, quem quer mais moeda vende títulos e divisas, e o banco central entrega a moeda pedida: nada mais muda.]][[flexivel|No flexível, a moeda é escassa: o juro tende a subir, o capital entra, a moeda aprecia e o produto cai até a demanda por moeda caber na oferta.]] Funciona como uma contração monetária feita pelo público.",
+      "ressalvas": [
+        "No caso do prêmio de risco com câmbio flexível, o livro lembra que a desconfiança pode aumentar a demanda por moeda; somando os dois choques, a expansão do produto pode virar recessão (C&S 2006, p. 335).",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[fixo|No fixo, o choque monetário muda só a quantidade de moeda e as reservas.]][[flexivel|No flexível, o efeito é o de uma contração monetária: produto menor e câmbio apreciado.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda da demanda por moeda",
+      "gatilho": "as famílias e as empresas passam a querer menos moeda para cada nível de renda e juro, por exemplo por causa de inovações nos meios de pagamento.",
+      "etapas": {
+        "diagnostico": "O choque desloca a LM para a direita: com a mesma oferta de moeda, o mercado monetário fica em equilíbrio com produto maior ou juro menor. A ISXM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas.\nCondição: LM com demanda por moeda menor para cada (y, i).",
+        "impacto": {
+          "fixo": "O juro cai ao longo da ISXM até B; com $i < i^* + \\rho$, sai capital.\n- demanda por moeda ↓ -> i ↓ -> investimento ↑ -> y ↑ (ponto B)\nCondição: em B valem a ISXM e a LM', e a PDJ fica violada.",
+          "flexivel": "No primeiro momento, o juro cai ao longo da ISXM até B; com $i < i^* + \\rho$, sai capital.\n- demanda por moeda ↓ -> i ↓ -> y ↑\nCondição: em B valem a ISXM e a LM'."
+        },
+        "cambio": {
+          "fixo": "O banco central vende divisas e recolhe a moeda que sobra: as reservas caem e a LM volta à posição inicial (C&S 2006, Fig. 9.8, painel de baixo).\n- saída de capital -> banco central vende divisas -> reservas ↓ -> M ↓\nCondição: com câmbio fixo crível, $i = i^* + \\rho$.",
+          "flexivel": "A saída de capital deprecia o câmbio (C&S 2006, Fig. 9.8, painel de cima).\n- i < i* + ρ -> saída de capital -> e ↑\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "Com a moeda recolhida, o juro volta a $i^* + \\rho$ e o produto volta ao inicial.\nCondição: a oferta de moeda acompanha a demanda.",
+          "flexivel": "A depreciação aumenta as exportações líquidas: a ISXM se desloca para a direita, e o produto e o juro sobem ao longo da LM'. O câmbio continua a subir enquanto o juro estiver abaixo de $i^* + \\rho$.\nCondição: o processo para em $i = i^* + \\rho$, sobre a LM'."
+        },
+        "equilibrio": {
+          "fixo": "Z coincide com A: produto, juro e câmbio iniciais. As reservas e a oferta de moeda caíram.\nCondição: Z = A, com menos moeda e menos reservas.",
+          "flexivel": "Em Z, o produto é maior, o câmbio depreciou e o juro voltou ao mundial. A depreciação desloca $y_{BT}$ para a direita mais do que o produto e o saldo fica em superávit.\nCondição: em Z valem ISXM($e_Z$), LM' e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "=", "i": "=", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "zero", "yBT": "=" },
+        "flexivel": { "y": "↑", "i": "=", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "A ISXM inicial e a reta $i = i^* + \\rho$.",
+        "[[fixo|Produto, juro e câmbio.]][[flexivel|A oferta de moeda e o juro de equilíbrio.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, a moeda que sobra sai pelo balanço de pagamentos e as reservas caem.]][[flexivel|No flexível, a moeda que sobra derruba o juro, o capital sai, a moeda deprecia e o produto sobe: funciona como uma expansão monetária.]]",
+      "ressalvas": [
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "A Fig. 9.8 do livro mostra este caso nos dois regimes: no flexível, o ajuste vem pelo câmbio; no fixo, pelas reservas."
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos."
+}

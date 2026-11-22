@@ -1,0 +1,96 @@
+{
+  "id": "oferta-ps",
+  "familia": "oferta",
+  "titulo": "Oferta: deslocamento da PS",
+  "modelo": { "variacoes": { "mu": -0.02 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "A" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 1.4.2, pp. 387-388 (fatores que deslocam a PS para θ dado); seção 1.4.4, pp. 389-391, Fig. 11.9 (corte de imposto: salário real e custo real dos importados maiores no novo médio prazo); cap. 4, seções 2.1 e 2.2 (pp. 107-109, cunha fiscal, mark-up, produtividade, juro real)",
+    "cs2024": "Tabela 12.2 (p. 574, alta de produtividade: depreciação real e salário real maior); seção 2.5.4 (PS com cunha fiscal e petróleo); Fig. 2.19 (p. 101, menos concorrência na economia fechada)"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 8 (concorrência e produtividade numa união monetária)"
+  ],
+  "aviso": "O exemplo numérico usa uma queda do mark-up. Produtividade maior, contribuições sobre a folha menores, impostos indiretos menores e juro real menor têm a mesma geometria: a PS sobe para θ dado e a ERU vai para a direita.",
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. No mercado de trabalho, A está na interseção da WS com a PS(θ_0).\nCondição: em A, $b(E_0) = \\lambda(1-\\mu)(1-t)/[1+\\phi(\\theta_0-1)]$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "PS sobe (mais concorrência, mais produtividade, menos impostos sobre o trabalho)",
+      "gatilho": "uma reforma aumenta a concorrência e reduz o mark-up, a produtividade do trabalho sobe (por exemplo, por treinamento ou tecnologia), o governo reduz contribuições sobre a folha ou impostos indiretos, ou o juro real cai.",
+      "etapas": {
+        "diagnostico": "Para θ dado, as firmas passam a comportar salário real maior: com mark-up menor, produtividade maior ou cunha fiscal menor, sobra mais do produto por trabalhador para o salário (C&S 2006, p. 387). A PS sobe, cruza a WS num emprego maior, e a ERU se desloca para a direita. AD e BT ficam paradas.\nCondição: $w^{PS} = \\lambda(1-\\mu)(1-t)/[1+\\phi(\\theta-1)]$ sobe com λ e cai com μ e t; uma mudança de θ desloca a PS, mas deixa a ERU no lugar, porque θ é um dos eixos.",
+        "curto": {
+          "fixo": "Produto e câmbio ficam parados no curto prazo, porque a AD não se moveu. O salário real, porém, sobe já no impacto: o salário efetivo fica sempre sobre a PS, e a PS subiu. É o ponto A'' do livro no diagrama WS-PS (C&S 2006, p. 391).\n- PS ↑ com θ parado -> salário real ↑\n- y e θ parados -> a economia continua em A no diagrama AD-BT-ERU\nCondição: o salário real efetivo é o da PS (C&S 2006, p. 379).",
+          "flexivel": "Produto e câmbio ficam parados no curto prazo: a AD ficou no lugar e o mercado monetário continua em equilíbrio no mesmo produto. O salário real sobe no impacto, porque a PS subiu.\n- PS ↑ com θ parado -> salário real ↑\n- y e θ parados\nCondição: o salário real efetivo é o da PS."
+        },
+        "pressao": {
+          "fixo": "A está agora abaixo da nova ERU: o salário real vigente, sobre a nova PS, fica acima do que a WS exige no emprego E_0. No reajuste seguinte, os salários nominais crescem menos que os preços esperados, os preços caem junto e a inflação doméstica fica abaixo da mundial (C&S 2006, p. 391).\nCondição: regra 1.",
+          "flexivel": "A está abaixo da nova ERU: o salário vigente supera o exigido pela WS. Os salários nominais crescem menos que o esperado e a inflação doméstica fica abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Os preços domésticos caem em relação aos mundiais e θ sobe. Os importados ficam com o mesmo preço, então o índice ao consumidor cai menos que o preço dos bens domésticos e o salário real recua do pico do impacto. A competitividade maior eleva as exportações líquidas e a economia sobe pela AD até B.\n- π < π* -> θ ↑ -> y ↑ ao longo da AD\n- θ ↑ -> salário real recua, mas termina acima do inicial\nCondição: regra 2.",
+          "flexivel": "Com o câmbio nominal parado e inflação abaixo da mundial, θ sobe, as exportações líquidas aumentam e a economia sobe pela AD até B; o salário real recua do pico, terminando acima do inicial.\nCondição: regra 2."
+        },
+        "medio": "B, interseção da AD com a nova ERU, seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego maiores, θ maior (depreciação real), superávit comercial e salário real maior.\nO salário real sobe mesmo com depreciação real porque foi a PS que se deslocou: a WS ficou parada, e sobre ela emprego maior significa salário real maior (regra 3). O livro diz o mesmo do corte de imposto: no novo médio prazo, lucros reais iguais, salário real e custo real dos importados maiores (C&S 2006, p. 391); e a C&S 2024 registra, para a alta de produtividade, depreciação real com salário real maior (Tabela 12.2).\nCondição: B resolve AD = ERU'; B fica acima da BT (regra 4).",
+        "longo": "O superávit em B eleva a riqueza externa e desloca a AD para a direita, até Z, a interseção da nova ERU com a BT. Z mudou: no longo prazo o produto é ainda maior que em B (regra 5).\nCondição: regra 5; Z = ERU' e BT.",
+        "politica": "Como no deslocamento da WS, a política de oferta muda o emprego de equilíbrio de forma duradoura, e [[fixo|uma desvalorização]][[flexivel|uma expansão monetária]] pode acelerar a transição. Duas ressalvas do livro: aumento de produtividade tende a ser incorporado às demandas salariais com o tempo, deslocando também a WS (C&S 2006, pp. 110 e 388); e mais concorrência costuma também reduzir o poder de barganha, descendo a WS (p. 387)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "=", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["AD e BT.", "Produto e câmbio no curto prazo.", "A WS (no caso básico)."],
+      "intuicao": "A PS maior significa que, para cada θ, as firmas comportam salário real maior. A economia passa a ter emprego de equilíbrio maior; a demanda adicional vem das exportações, o que exige depreciação real. Mesmo com os importados mais caros, o salário real termina maior, porque o ganho de produtividade, a margem menor ou o imposto menor mais que compensam.",
+      "ressalvas": [
+        "Se a WS acompanhar a produtividade (opção no laboratório), o desemprego de equilíbrio deixa de mudar com λ: os trabalhadores passam a exigir salário maior na mesma proporção (C&S 2006, p. 110).",
+        "Uma queda de impostos que também aumente a demanda desloca a AD: veja o choque de imposto de renda sem compensação.",
+        "A regra 'o salário real segue θ ao contrário' falha aqui: θ sobe e o salário real também sobe, porque a PS se deslocou."
+      ],
+      "pegadinhas": [
+        "Choque de PS: salário real sobe no médio prazo. Choque de WS do mesmo sentido: salário real cai. Nos dois, θ sobe e há superávit.",
+        "Um aumento de θ também desloca a PS, mas deixa a ERU no lugar; só fatores além de θ (impostos, mark-up, produtividade, juro real) deslocam a ERU (C&S 2006, p. 387)."
+      ]
+    },
+    "-": {
+      "nome": "PS desce (menos concorrência, menos produtividade, mais impostos sobre o trabalho)",
+      "gatilho": "o mark-up sobe (por exemplo, por concentração de mercado ou tarifas que protegem as firmas domésticas da concorrência), a produtividade desacelera, o governo eleva contribuições sobre a folha ou impostos indiretos, ou o juro real sobe.",
+      "etapas": {
+        "diagnostico": "Para θ dado, as firmas passam a comportar salário real menor: a PS desce, cruza a WS num emprego menor, e a ERU se desloca para a esquerda. AD e BT ficam paradas.\nCondição: $w^{PS}$ cai com μ e t e sobe com λ.",
+        "curto": {
+          "fixo": "Produto e câmbio ficam parados no curto prazo. O salário real cai já no impacto, porque o salário efetivo fica sobre a PS, que desceu.\n- PS ↓ com θ parado -> salário real ↓\n- y e θ parados\nCondição: o salário real efetivo é o da PS.",
+          "flexivel": "Produto e câmbio ficam parados no curto prazo. O salário real cai no impacto, porque a PS desceu.\nCondição: o salário real efetivo é o da PS."
+        },
+        "pressao": {
+          "fixo": "A está agora acima da nova ERU: o salário vigente fica abaixo do que a WS exige no emprego E_0. Os salários nominais sobem mais que os preços esperados, as firmas repassam e a inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "A está acima da nova ERU: os salários nominais sobem mais que o esperado e a inflação doméstica passa da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial e e fixo, θ cai, as exportações líquidas diminuem e a economia desce pela AD até B. O salário real se recupera em parte ao longo do caminho, porque os importados barateiam em termos relativos.\n- π > π* -> θ ↓ -> y ↓ ao longo da AD\nCondição: regra 2.",
+          "flexivel": "Com o câmbio nominal parado e inflação acima da mundial, θ cai e a economia desce pela AD até B.\nCondição: regra 2."
+        },
+        "medio": "B seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego menores, θ menor (apreciação real), déficit comercial e salário real menor. O salário real cai mesmo com apreciação real, porque a PS se deslocou: sobre a WS parada, emprego menor significa salário menor (regra 3).\nCondição: B resolve AD = ERU'; B fica abaixo da BT (regra 4).",
+        "longo": "O déficit em B reduz a riqueza externa e desloca a AD para a esquerda, até Z, a interseção da nova ERU com a BT: produto ainda menor (regra 5).\nCondição: regra 5.",
+        "politica": "Só reverter o choque de oferta restaura o equilíbrio inicial. Política fiscal expansionista eleva o emprego, mas aprofunda o déficit; desvalorização dá alívio temporário, porque deixa a economia acima da nova ERU."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "=", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["AD e BT.", "Produto e câmbio no curto prazo.", "A WS (no caso básico)."],
+      "intuicao": "Margem maior, produtividade menor ou imposto maior deixam menos do produto por trabalhador para o salário. O emprego de equilíbrio cai, e o salário real termina menor apesar da apreciação real.",
+      "ressalvas": ["A distribuição muda junto: com mark-up maior, a parcela dos lucros na renda sobe (C&S 2024, seção 2.3.2)."],
+      "pegadinhas": ["No médio prazo o salário real cai com θ também caindo: a regra 'w segue θ ao contrário' vale só quando a PS fica parada."]
+    }
+  },
+  "espelho": "No modelo, a descida da PS é o espelho exato da subida. A assimetria prática está no ajuste: a subida da PS exige uma fase de inflação abaixo da mundial, mais lenta quando os salários são rígidos para baixo."
+}

@@ -1,0 +1,99 @@
+{
+  "id": "petroleo",
+  "familia": "mundo",
+  "titulo": "Petróleo e matérias-primas importadas (τ)",
+  "modelo": { "relativas": { "tau": 1.5 } },
+  "rotulos": { "curto": { "fixo": "C", "flexivel": "A'" }, "medio": "B'", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 4.2, pp. 396-398, Figs. 11.13 e 11.14, nota 7 (PS com matéria-prima) e nota 8 (queda de y* junto); cap. 11, checklist 5 e 7 e problema D",
+    "cs2024": "cap. 13, seções 13.1.1 e 13.2.1 (pp. 593-596 e 604-607, Figs. 13.1, 13.2, 13.7 e 13.8); apêndice 13.7.1"
+  },
+  "questoes": [
+    "C&S 2006, cap. 11, checklist 5 (termos de troca mundiais), checklist 6 (guerra que eleva o preço da energia), checklist 7 (aperto monetário com acordo salarial contra expansão) e problema D (Friedman e os bancos centrais)"
+  ],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU. O país importa uma matéria-prima essencial (petróleo) e exporta manufaturados; para simplificar, o livro supõe que ele importa só petróleo (C&S 2006, p. 397). τ é o preço mundial da matéria-prima em relação ao dos manufaturados.\nCondição: com matéria-prima importada, $P_c = P + \\nu\\tau P^* e$ e $w^{PS} = (1-\\mu)\\lambda/(1+\\nu\\tau\\theta)$ (nota 7)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta do petróleo (choque externo de oferta adverso)",
+      "gatilho": "sobe o preço mundial do petróleo em relação aos manufaturados (τ maior), como nos choques de 1973 e 1979.",
+      "etapas": {
+        "diagnostico": "A alta de τ tem três efeitos ao mesmo tempo (C&S 2006, pp. 396-397):\n- demanda: a conta do insumo importado absorve uma parte maior da renda para cada θ, e a AD se desloca para a esquerda;\n- comércio: para cada θ, as importações em valor sobem, e a BT se desloca para a esquerda, mais que a AD (como num choque externo de comércio);\n- oferta: o custo das firmas sobe; para proteger a margem, elas só comportam salário real menor, a PS desce e a ERU se desloca para a esquerda.\nAs três curvas vão para o mesmo lado.\nCondição: τ aparece na AD, na BT e na PS: $w^{PS} = (1-\\mu)\\lambda/(1+\\nu\\tau\\theta)$ cai quando τ sobe.",
+        "curto": {
+          "fixo": "No fixo, o produto cai com θ parado, até C sobre a AD'. O salário real cai já no impacto, porque o preço ao consumidor incorpora o insumo mais caro (a PS desceu).\n- conta do petróleo ↑ -> demanda ↓ -> y ↓\n- custo ↑ -> preços ↑ em relação aos salários -> w ↓\n- demanda por moeda ↓ -> reservas ↓\nCondição: PDJ com câmbio crível: i = i*; o salário efetivo é o da PS.",
+          "flexivel": "No flexível, o câmbio se deprecia até o produto voltar a y_0, em A'. O salário real cai duas vezes: pelo petróleo mais caro e pela depreciação.\n- demanda ↓ -> i tende a cair -> e ↑ -> θ ↑; y fica em y_0\n- w ↓ (petróleo e depreciação)\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "Com a ERU' mais à esquerda, C fica ligeiramente acima dela no desenho do livro (Fig. 11.14): a queda do emprego reduziu o salário exigido, mas o salário vigente caiu ainda mais com o custo do insumo. A pressão inflacionária é pequena.\nCondição: regra 1, com a ERU' deslocada.",
+          "flexivel": "A' fica muito acima da ERU': os custos subiram e a depreciação cortou o salário real com o emprego igual. A inflação doméstica sobe forte, acima da meta. É por isso que o custo do ajuste via depreciação é maior no choque do petróleo que num choque de comércio puro (C&S 2006, p. 398).\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação um pouco acima da mundial, θ cai um pouco e a economia desce pela AD' de C até B'. O ajuste é curto (de A para C para B', o caminho de 1979).\nCondição: regra 2.",
+          "flexivel": "Com inflação bem acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD' de A' até B', com desemprego crescente e inflação alta: estagflação, o caminho de 1973 (C&S 2006, p. 398).\nCondição: regra 2."
+        },
+        "medio": "B', interseção de AD' e ERU', seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto e emprego menores e salário real menor. O sentido de θ depende do tamanho relativo dos deslocamentos de AD' e ERU'; na Fig. 11.14 (e no exemplo numérico), B' fica um pouco abaixo de θ_0, isto é, com leve apreciação real, e abaixo da BT', com déficit.\nO salário real cai mesmo com θ quase parado porque a PS se deslocou: sobre a WS parada, emprego menor significa salário menor (regra 3).\nCondição: B' resolve AD' = ERU'; B' abaixo da BT' (regra 4).",
+        "longo": "O déficit reduz a riqueza e desloca a AD para a esquerda, até Z, a interseção de ERU' e BT', com produto bem menor e θ maior que em A. O equilíbrio de longo prazo mudou (regra 5).\nCondição: regra 5; Z = ERU' e BT'.",
+        "politica": "Os dois choques dos anos 1970 mostram a diferença (C&S 2006, p. 398):\n- em 1973, muitos países trataram o choque como de demanda e expandiram as políticas fiscal e monetária; o câmbio depreciou até A' e veio a estagflação no caminho de A' a B';\n- em 1979, entendido como choque de oferta, muitos apertaram a política monetária para evitar a depreciação e a explosão da inflação (de A para C e depois B'), e alguns negociaram acordos salariais para descer a WS e compensar parte do deslocamento da ERU.\nA resposta adequada é de oferta (acordos salariais, eficiência energética, que reduz ν), e não expansão de demanda."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↓", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "↑", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↑" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A WS (no caso básico).", "A inflação de médio prazo, depois do surto."],
+      "intuicao": "O petróleo mais caro é ao mesmo tempo um choque externo de comércio (a conta das importações sobe para cada θ) e um choque de oferta (o custo das firmas sobe e a PS desce). Por isso a economia já começa acima da nova ERU: o choque traz inflação junto com desemprego.",
+      "ressalvas": [
+        "O sentido de θ e do saldo em B' depende do tamanho relativo dos deslocamentos; o que é seguro é produto, emprego e salário real menores.",
+        "Como o choque é mundial, a renda dos outros importadores de petróleo também cai, e y* diminui; os exportadores de petróleo raramente gastam o bastante para compensar. Isso reforça os deslocamentos de AD e BT (C&S 2006, nota 8, p. 397).",
+        "Para um país exportador da matéria-prima, a alta de τ é ganho de termos de troca (C&S 2024, p. 603); o curso trata o caso do importador. O caso do exportador, com riqueza de recursos e doença holandesa (C&S 2024, seção 13.4.1), fica como extensão."
+      ],
+      "pegadinhas": [
+        "O petróleo desloca AD, BT e ERU; o choque de comércio puro desloca só AD e BT.",
+        "[[flexivel|A depreciação protege o produto no impacto, mas aumenta muito a inflação; no câmbio fixo, o produto cairia antes e a inflação ficaria contida.]][[fixo|O produto cai antes e a inflação fica contida; no câmbio flexível, a depreciação protegeria o produto, mas a inflação subiria muito.]]",
+        "Na Fig. 11.14 do livro, C fica ligeiramente acima da ERU' e B' tem θ um pouco menor que θ_0: [[fixo|há uma pequena pressão inflacionária, e não deflacionária.]][[flexivel|no câmbio fixo haveria uma pequena pressão inflacionária, e não deflacionária.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda do petróleo (choque externo de oferta favorável)",
+      "gatilho": "cai o preço mundial do petróleo em relação aos manufaturados (τ menor), por exemplo por aumento da oferta mundial.",
+      "etapas": {
+        "diagnostico": "A queda de τ desloca as três curvas para a direita:\n- demanda: a conta do insumo cai e sobra renda para os bens domésticos, e a AD vai para a direita;\n- comércio: as importações em valor caem para cada θ, e a BT vai para a direita, mais que a AD;\n- oferta: o custo das firmas cai, a PS sobe e a ERU vai para a direita.\nCondição: τ aparece na AD, na BT e na PS.",
+        "curto": {
+          "fixo": "No fixo, o produto sobe com θ parado, até C. O salário real sobe no impacto, porque o insumo mais barato reduz os preços (a PS subiu).\n- conta do petróleo ↓ -> demanda ↑ -> y ↑\n- custo ↓ -> w ↑\n- reservas ↑\nCondição: PDJ com câmbio crível: i = i*; o salário efetivo é o da PS.",
+          "flexivel": "No flexível, o câmbio se aprecia até o produto voltar a y_0, em A'. O salário real sobe duas vezes: petróleo mais barato e apreciação.\nCondição: LM com M dado e i = i* fixa y = y_0."
+        },
+        "pressao": {
+          "fixo": "C fica abaixo da ERU': o emprego subiu, mas o salário vigente subiu mais com o custo menor. A inflação doméstica fica abaixo da mundial.\nCondição: regra 1.",
+          "flexivel": "A' fica bem abaixo da ERU': mesmo emprego e salário real bem acima do exigido. A inflação doméstica cai abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação abaixo da mundial, θ sobe e a economia sobe pela AD' de C até B'.\nCondição: regra 2.",
+          "flexivel": "Com inflação abaixo da mundial e o câmbio nominal parado, θ sobe e a economia sobe pela AD' de A' até B'.\nCondição: regra 2."
+        },
+        "medio": "B' seria o mesmo no câmbio [[fixo|flexível]][[flexivel|fixo]]: produto, emprego e salário real maiores. Com os números do diagrama, θ fica um pouco acima de θ_0 e há superávit; em geral, esses dois sinais dependem do tamanho relativo dos deslocamentos.\nCondição: B' resolve AD' = ERU' (regras 3 e 4).",
+        "longo": "O superávit eleva a riqueza e a AD vai para a direita, até Z, a interseção de ERU' e BT', com produto bem maior e θ menor que em A (regra 5).\nCondição: regra 5.",
+        "politica": "O choque é favorável. O risco é tratar o ganho como permanente quando o preço do petróleo pode voltar a subir; a política de oferta (eficiência energética) protege contra a volta do choque."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "↑", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "↓", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↓" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A WS (no caso básico).", "A inflação de médio prazo, depois da fase de desinflação."],
+      "intuicao": "O petróleo mais barato funciona como um ganho de termos de troca para o importador: sobra renda, o custo das firmas cai e o salário real que elas comportam sobe.",
+      "ressalvas": [
+        "O sentido de θ e do saldo em B' depende das magnitudes.",
+        "A história dos anos 1970 (1973 e 1979) é do choque adverso; a queda do petróleo em 1986 é o caso favorável mais citado, mas fica fora do livro."
+      ],
+      "pegadinhas": ["A queda do petróleo traz desinflação junto com crescimento: é o espelho da estagflação."]
+    }
+  },
+  "espelho": "No modelo, a queda é o espelho exato da alta. Na prática há assimetrias: a experiência histórica do livro é toda de choques adversos, e o exportador da matéria-prima vê o sinal oposto."
+}

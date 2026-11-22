@@ -1,0 +1,112 @@
+{
+  "id": "fiscal",
+  "titulo": "Política fiscal (gasto do governo)",
+  "modelo": {
+    "variacoes": {
+      "G": 5
+    }
+  },
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, no cruzamento da IS com a [[moeda|LM: o mercado de bens e o mercado monetário estão em equilíbrio com a quantidade de moeda fixada pelo banco central]][[juro|reta do juro fixado pelo banco central: ele oferta a moeda que o público demandar nesse juro]]. Os preços estão dados e a inflação esperada é zero, então o juro real é igual ao nominal.\nCondição: IS, $Y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r)$, e [[moeda|LM, $M/P = l_y Y - l_i i$]][[juro|$i = \\bar i$]].",
+      "politica": "Com o banco central fixando a moeda, choques de demanda mexem no juro e são amortecidos pelo crowding out, e choques monetários mexem no produto. Com o banco central fixando o juro, os choques de demanda passam inteiros para o produto, pelo multiplicador, e os choques de demanda por moeda somem: a moeda se ajusta. É por isso que os bancos centrais modernos fixam o juro e o ajustam conforme a economia (C&S 2006, cap. 3, seção 3.1; C&S 2024, cap. 3).\nCondição: compare os dois regimes na tabela acima."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento do gasto do governo",
+      "gatilho": "o governo gasta mais, financiado por dívida, com os impostos parados.",
+      "etapas": {
+        "diagnostico": "O gasto maior desloca a IS para a direita: para cada juro, o mercado de bens equilibra com produto maior, pelo multiplicador $k = 1/(1 - c_1)$. [[moeda|A LM fica parada: o banco central não mexe na moeda.]][[juro|A reta do juro fica parada: o banco central mantém $\\bar i$.]]\n- G ↑ -> demanda planejada ↑ -> IS para a direita\nCondição: $\\Delta Y = k\\,\\Delta G$ para cada juro.",
+        "impacto": {
+          "moeda": "O mercado monetário se ajusta na hora, mas o produto ainda não mudou: o juro fica onde está e B coincide com A (C&S 2006, Fig. 2.5).\nCondição: com Y parado, a demanda por moeda não muda.",
+          "juro": "O juro está fixado e o produto ainda não mudou: B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto sobe pelo multiplicador. Com mais renda, a demanda por moeda sobe e, com a moeda fixa, o juro sobe ao longo da LM. O juro maior reduz o investimento e corta parte da expansão: é o crowding out.\n- G ↑ -> Y ↑ -> demanda por moeda ↑ -> i ↑\n- i ↑ -> investimento ↓ -> parte da expansão se perde\nCondição: $\\Delta Y < k\\,\\Delta G$, ao longo da LM.",
+          "juro": "O produto sobe pelo multiplicador inteiro, porque o juro não muda. Com mais renda, o público demanda mais moeda, e o banco central a fornece para manter o juro: a oferta de moeda é endógena.\n- G ↑ -> Y ↑ (k vezes) -> demanda por moeda ↑ -> M ↑\nCondição: $\\Delta Y = k\\,\\Delta G$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto e o juro são maiores; o investimento caiu e o consumo subiu com a renda. A moeda ficou igual.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto subiu o multiplicador inteiro e o juro ficou igual; o investimento ficou parado, o consumo subiu e a moeda aumentou.\nCondição: cruzamento de IS' com $i = \\bar i$."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "↑",
+          "M": "=",
+          "C": "↑",
+          "I": "↓"
+        },
+        "juro": {
+          "Y": "↑",
+          "i": "=",
+          "M": "↑",
+          "C": "↑",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "Os impostos e o consumo autônomo.",
+        "[[moeda|A quantidade de moeda.]][[juro|O juro.]]"
+      ],
+      "intuicao": "[[moeda|Com a moeda fixa, a expansão disputa a moeda existente: o juro sobe e afasta parte do investimento.]][[juro|Com o juro fixo, o banco central acomoda a expansão, e o multiplicador age por inteiro.]]",
+      "ressalvas": [
+        "Com a LM mais inclinada (demanda por moeda pouco sensível ao juro), o crowding out é maior."
+      ],
+      "pegadinhas": [
+        "[[juro|Juro fixo não quer dizer moeda fixa: para manter o juro, a moeda sobe com a renda.]][[moeda|O consumo sobe e o investimento cai: a composição da demanda muda.]]"
+      ]
+    },
+    "-": {
+      "nome": "Corte do gasto do governo",
+      "gatilho": "o governo gasta menos, com os impostos parados.",
+      "etapas": {
+        "diagnostico": "O corte desloca a IS para a esquerda. [[moeda|A LM fica parada.]][[juro|A reta do juro fica parada.]]\n- G ↓ -> IS para a esquerda\nCondição: $\\Delta Y = k\\,\\Delta G$ para cada juro.",
+        "impacto": {
+          "moeda": "Com o produto ainda parado, o juro fica onde está: B coincide com A.\nCondição: demanda por moeda parada.",
+          "juro": "B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto cai, a demanda por moeda cai e o juro cai ao longo da LM; o juro menor estimula o investimento e amortece a queda.\n- G ↓ -> Y ↓ -> i ↓ -> investimento ↑\nCondição: $|\\Delta Y| < k\\,|\\Delta G|$.",
+          "juro": "O produto cai pelo multiplicador inteiro; a moeda cai com a renda.\nCondição: $\\Delta Y = k\\,\\Delta G$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto e juro são menores; o investimento subiu, o consumo caiu.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto caiu o multiplicador inteiro, com juro igual e menos moeda.\nCondição: cruzamento de IS' com $i = \\bar i$."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↓",
+          "M": "=",
+          "C": "↓",
+          "I": "↑"
+        },
+        "juro": {
+          "Y": "↓",
+          "i": "=",
+          "M": "↓",
+          "C": "↓",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "Os impostos.",
+        "[[moeda|A quantidade de moeda.]][[juro|O juro.]]"
+      ],
+      "intuicao": "[[moeda|O juro menor devolve parte da demanda perdida.]][[juro|Sem queda do juro, o corte passa inteiro para o produto.]]",
+      "ressalvas": [],
+      "pegadinhas": [
+        "[[moeda|O investimento sobe com o corte de gastos, pelo juro menor.]][[juro|Com o juro fixo, a contração fiscal tem o efeito máximo sobre o produto.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

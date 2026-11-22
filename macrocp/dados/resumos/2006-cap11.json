@@ -1,0 +1,159 @@
+{
+  "id": "2006-cap11",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 11",
+  "titulo": "Choques e respostas de política na economia aberta",
+  "paginas2006": "pp. 377-414",
+  "cs2024": "cap. 11, seção 11.3 (pp. 515-524); cap. 12, seção 12.2.3 e Tabela 12.2 (pp. 569-578); cap. 13 (pp. 592-642); cap. 14, seção 14.3 (pp. 657-672)",
+  "ideia": "O capítulo usa o AD-BT-ERU para analisar choques e políticas. Choques de demanda e política fiscal mudam o médio prazo (nova AD sobre a ERU); política monetária e mudança da paridade só andam ao longo da AD e não mudam o médio prazo; choques de oferta deslocam a ERU. O regime cambial muda o caminho: no fixo o ajuste vem por inflação diferente da mundial, devagar; no flexível vem pelo câmbio nominal, depressa. O saldo comercial do médio prazo diz para onde vai o longo prazo.",
+  "secoes": [
+    {
+      "id": "fiscal",
+      "titulo": "Política fiscal: novo médio prazo nos dois regimes",
+      "p2006": "seção 1.2, pp. 380-383 (Figs. 11.1 a 11.3)",
+      "p2024": "seção 11.3.1 (pp. 515-519); Fig. 12.9b (p. 572)",
+      "texto": "Uma expansão fiscal desloca a AD para a direita, e o novo médio prazo B fica sobre a ERU com produto maior, câmbio real apreciado, salário real maior e déficit comercial (Fig. 11.1). No fixo, o produto sobe primeiro com θ parado (ponto C), a inflação passa da mundial e o câmbio real aprecia aos poucos até B (Fig. 11.2). No flexível, o câmbio nominal aprecia logo e anula o estímulo no curto prazo: a economia vai para D, sobre a nova AD e na mesma vertical de A, com θ menor e salário real maior. D fica abaixo da ERU, a inflação cai abaixo da de referência, θ sobe aos poucos e a economia sobe pela AD até B (Fig. 11.3). O médio prazo é o mesmo nos dois regimes; muda o caminho.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal no fixo",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?c=fiscal&s=pos&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "monetaria",
+      "titulo": "Política monetária e câmbio: só no curto prazo",
+      "p2006": "seção 1.3, pp. 383-386 (Figs. 11.4 a 11.6, Tabela 11.1)",
+      "p2024": "seção 11.3.2 (pp. 519-524)",
+      "texto": "Uma expansão monetária no flexível (ou uma desvalorização no fixo) deprecia o câmbio real e move a economia ao longo da AD: produto maior no curto prazo. Mas o ponto fica acima da ERU, a inflação sobe acima da mundial, o câmbio real volta a apreciar e a economia retorna ao ponto inicial (Figs. 11.4 a 11.6, Tabela 11.1). O salário real cai no curto prazo e volta ao inicial. Com a política fiscal, o salário real de médio prazo sobe; com a monetária, nada muda no médio prazo.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: expansão monetária no flexível",
+          "rota": "#/passo?c=monetaria&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "desvalorização da paridade",
+          "rota": "#/passo?c=peg&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "oferta",
+      "titulo": "Políticas e choques de oferta",
+      "p2006": "seções 1.4 e 3, pp. 386-394 (Figs. 11.7 a 11.11)",
+      "p2024": "Fig. 12.9a e Tabela 12.2 (pp. 572-574)",
+      "texto": "Políticas que deslocam a WS para baixo (seguro-desemprego menor, acordo salarial) ou a PS para cima (mais concorrência, mais produtividade, menos impostos sobre o trabalho) deslocam a ERU para a direita: o emprego de médio prazo sobe, com depreciação real e superávit, se a AD não mudar (Figs. 11.7 a 11.9). O salário real segue a regra de leitura: se só a WS se moveu, ele se lê na PS e cai com a depreciação real; se a PS se moveu, ele se lê na WS e sobe com o emprego. Um corte de imposto de renda com gasto cortado para manter a AD é uma política de oferta pura (seção 1.4.4).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: WS desce",
+          "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "PS sobe",
+          "rota": "#/passo?c=oferta-ps&s=pos&r=flexivel"
+        },
+        {
+          "rotulo": "corte de IR com corte de gasto",
+          "rota": "#/passo?c=corte-ir-gasto&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "externos",
+      "titulo": "Choques externos de comércio e de oferta",
+      "p2006": "seção 4, pp. 394-398 (Figs. 11.12 a 11.14)",
+      "p2024": "seção 12.2.3 (pp. 573-574, Fig. 12.10); cap. 13, seções 13.1.1 e 13.2.1 (pp. 593-596 e 604-607)",
+      "texto": "Um choque externo de comércio negativo (queda da demanda mundial ou da participação do país) desloca AD e BT para a esquerda, a BT mais: no novo médio prazo há produto menor, depreciação real e déficit comercial, porque B fica à direita da nova BT (Fig. 11.12). Um choque de demanda doméstico tem o mesmo B, mas não mexe na BT: o saldo e o longo prazo mudam.\n\nUma alta do petróleo (choque externo de oferta) desloca AD, BT e ERU para a esquerda: a ERU porque a PS cai com o custo maior da matéria-prima importada. A inflação sobe já no primeiro momento. Em 1973, muitos países acomodaram com política expansionista e tiveram estagflação; em 1979, apertaram a política monetária para evitar a depreciação, e alguns negociaram acordos salariais (Figs. 11.13 e 11.14).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: choque externo de comércio",
+          "rota": "#/passo?c=comercio-externo&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "alta do petróleo",
+          "rota": "#/passo?c=petroleo&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "salario-real",
+      "titulo": "Salário real na economia aberta e na fechada",
+      "p2006": "seção 5, pp. 398-401 (Figs. 11.15 e 11.16)",
+      "p2024": "Tabela 12.2 (p. 574)",
+      "texto": "Na economia fechada com PS horizontal, o salário real não varia com o ciclo nem com choques na WS: uma WS mais baixa aumenta o emprego com o mesmo salário real. Na economia aberta, choques de demanda (IS) dão salários reais pró-cíclicos no médio prazo, porque a economia sobe pela WS com apreciação real (Fig. 11.15); choques monetários (ao longo da AD) dão salários reais contracíclicos, e só no curto prazo. E mais emprego só se sustenta no longo prazo com salário real menor: para fechar o déficit, a economia precisa de depreciação real, mesmo com a PS horizontal (Fig. 11.16).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: WS desce",
+          "rota": "#/passo?c=oferta-ws&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "3 equações: WS desce (economia fechada)",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
+        }
+      ]
+    },
+    {
+      "id": "uniao",
+      "titulo": "Uniões monetárias",
+      "p2006": "seção 6, pp. 401-403 (Fig. 11.17)",
+      "p2024": "cap. 14, seção 14.3 (pp. 657-672, Fig. 14.8)",
+      "texto": "Entrar numa união monetária tira do país o câmbio como instrumento. Os ganhos são microeconômicos (menos custos de transação, mercados mais integrados e competitivos) e, às vezes, macroeconômicos (credibilidade importada). O custo aparece em choques específicos do país: sem câmbio, o ajuste vem pela inflação diferente da média da união, devagar, e o juro real pode ir no sentido errado (inflação maior reduz o juro real comum). O câmbio nominal é útil quando o choque pede um câmbio real diferente e salários e preços demoram a se ajustar: a desvalorização chega ao novo câmbio real depressa e com menos desemprego. Sem rigidez nominal, o regime é irrelevante; com rigidez e WS inclinada, perder o câmbio custa mais (Fig. 11.17). Diante de um choque externo de comércio duradouro, porém, a desvalorização só alivia por um tempo, porque põe a economia acima da ERU.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: choque específico numa união monetária",
+          "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
+        },
+        {
+          "rotulo": "acordo salarial com desvalorização",
+          "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "mr-aberta",
+      "titulo": "Regra monetária na economia aberta",
+      "p2006": "seção 7, pp. 403-407 (Fig. 11.18)",
+      "p2024": "cap. 11, seções 11.2.3 (pp. 507-512) e 11.3.1 (pp. 515-519)",
+      "texto": "Com câmbio flexível e meta de inflação, o banco central fixa o juro real pela MR, como na economia fechada. Depois de um choque de demanda positivo, ele sobe o juro acima do mundial; com expectativas cambiais inerciais, o câmbio aprecia um pouco a cada período, e a economia anda até o novo médio prazo sem os saltos do câmbio real que a meta monetária provoca (Fig. 11.18). Com expectativas cambiais racionais, o câmbio salta logo para o valor do novo equilíbrio e a inflação nem chega a subir. Mesmo sem saber o novo equilíbrio, o banco central consegue descobri-lo pelos dados de inflação (seção 7.1).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU com meta de inflação",
+          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
+        },
+        {
+          "rotulo": "3 equações: banco central que não percebe o novo equilíbrio",
+          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos&v=n"
+        }
+      ]
+    },
+    {
+      "id": "apendice",
+      "titulo": "Apêndice: curvas de Phillips na economia aberta",
+      "p2006": "apêndices, pp. 411-414 (Fig. 11.19; PS com impostos na economia aberta)",
+      "texto": "O apêndice acompanha a inflação num ajuste. Numa expansão fiscal com câmbio fixo, o emprego sobe, a WS pede salário real maior e os salários nominais sobem acima da inflação esperada. As firmas repassam o custo aos preços domésticos, mas os preços ao consumidor sobem menos, porque os importados seguem a inflação mundial. Então o salário real de consumo sobe e o câmbio real aprecia, o que desloca a PS para cima e reduz o desemprego de equilíbrio do período seguinte. Cada curva de Phillips é indexada por θ: PC(θ). A diferença entre o salário pedido e o recebido encolhe a cada rodada, e a inflação volta à mundial no novo médio prazo (Fig. 11.19).",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: expansão fiscal no fixo",
+          "rota": "#/passo?c=fiscal&s=pos&r=fixo"
+        }
+      ]
+    }
+  ],
+  "figuras": [
+    "Figs. 11.1 a 11.3 (pp. 380-383): política fiscal nos dois regimes.",
+    "Figs. 11.4 a 11.6 (pp. 384-386): política monetária e câmbio.",
+    "Figs. 11.7 a 11.9 (pp. 389-390): políticas de oferta.",
+    "Figs. 11.12 a 11.14 (pp. 395-398): choques externos de comércio e de oferta.",
+    "Figs. 11.15 e 11.16 (p. 400): salário real aberto e fechado.",
+    "Fig. 11.18 (p. 405): regra monetária na economia aberta."
+  ],
+  "pegadinhas": [
+    "Os rótulos do livro: no fixo A, C, B; no flexível A, D, B; Z é o longo prazo.",
+    "Política monetária não muda o médio prazo; política fiscal muda.",
+    "Choque de comércio e choque de demanda podem ter o mesmo B, mas só o de comércio desloca a BT, então o saldo e Z são diferentes."
+  ]
+}

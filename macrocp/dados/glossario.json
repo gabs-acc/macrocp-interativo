@@ -1,0 +1,89 @@
+{
+  "introducao": "Definições curtas, escritas para este site. A referência indica onde o conceito aparece no livro (C&S 2006, salvo indicação).",
+  "notacao": [
+    { "conceito": "Câmbio real", "site": "θ = eP*/P (θ maior: depreciação real, mais competitividade)", "outras": "Q, e q = log Q, em C&S 2024 (caps. 11 a 13)." },
+    { "conceito": "Peso da meta nas expectativas (ancoragem)", "site": "χ, como em C&S 2024 (p. 182)", "outras": "C&S 2006 não usa um peso explícito para a meta. Não confundir com θ, o câmbio real." },
+    { "conceito": "Pontos do choque de demanda no AD-BT-ERU", "site": "Como o livro: fixo A, C, B; flexível A, D, B (C&S 2006, Fig. 11.1)", "outras": "Na p. 382, o texto de C&S 2006 chama de Z o ponto de chegada que a Fig. 11.1 chama de B." },
+    { "conceito": "Curva deslocada", "site": "AD', BT', ERU'; AD'' para a AD de longo prazo", "outras": "O livro também usa AD(g_0) e AD(g_1)." },
+    { "conceito": "Equilíbrio de longo prazo", "site": "Z = ERU e BT", "outras": "C&S 2006 (p. 371) chama a taxa de desemprego associada de LERU." }
+  ],
+  "grupos": [
+    {
+      "nome": "Economia fechada: IS-LM e modelo de 3 equações",
+      "termos": [
+        { "termo": "IS (economia fechada)", "definicao": "Pares (y, r) em que o mercado de bens está em equilíbrio: $y = A - a\\,r$, com A juntando a demanda autônoma e o multiplicador. No modelo de 3 equações, o juro age com um período de defasagem: $y_t = A - a\\,r_{t-1}$. C&S 2024, seção 1.2.3." },
+        { "termo": "LM", "definicao": "Pares (Y, i) em que a demanda por moeda é igual à oferta, quando o banco central fixa a quantidade de moeda. Se ele fixa o juro, a LM vira uma reta horizontal e a moeda passa a ser endógena. C&S 2006, cap. 2, seção 3, e cap. 3, seção 3.1." },
+        { "termo": "Curva de Phillips (PC)", "definicao": "$\\pi_t = \\pi^E_t + \\alpha(y_t - y_e)$: a inflação sobe acima da esperada quando o produto passa do equilíbrio (hiato de barganha positivo). O site escreve PC($\\pi^E = x$) para a curva que corta $y_e$ na inflação esperada x. C&S 2024, seção 2.2.3." },
+        { "termo": "MR (regra monetária)", "definicao": "Melhores pontos para o banco central em cada curva de Phillips: $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$. Sai da minimização da perda $(y - y_e)^2 + \\beta(\\pi - \\pi^T)^2$ sujeita à PC. Inclinação $-1/(\\alpha\\beta)$ no plano (y, π). C&S 2024, seção 3.2.1." },
+        { "termo": "Juro de estabilização ($r_S$)", "definicao": "Juro real que põe a IS em $y_e$: $r_S = (A - y_e)/a$. Muda com choques permanentes de demanda e de oferta. C&S 2024, seção 3.2.1." },
+        { "termo": "Regra de juros", "definicao": "Com defasagem de um período: $r_t - r_S = \\dfrac{\\alpha\\beta(1 - \\chi)}{a(1 + \\alpha^2\\beta)}(\\pi_t - \\pi^T)$; com $\\alpha = \\beta = a = 1$ e $\\chi = 0$, o coeficiente é 0,5. C&S 2006, cap. 5, seção 4.2; C&S 2024, apêndice 3.5.1." },
+        { "termo": "Ancoragem (χ)", "definicao": "Peso da meta nas expectativas: $\\pi^E_t = \\chi\\pi^T + (1 - \\chi)\\pi_{t-1}$. Com χ = 1, um choque inflacionário dura um período e a desinflação sai sem custo. C&S 2024, seção 4.4.1." },
+        { "termo": "Razão de sacrifício", "definicao": "Perda acumulada de produto dividida pela queda permanente da inflação. Com a curva de Phillips linear, vale $1/\\alpha$, qualquer que seja β; com a convexa, o gradualismo sai mais barato. C&S 2006, cap. 3, seção 2.6." },
+        { "termo": "Armadilha da deflação", "definicao": "Com juro nominal zero e deflação, o juro real mínimo $-\\pi^E$ fica positivo; o juro alto aprofunda a recessão e a deflação, e a política monetária convencional perde o efeito. C&S 2024, seção 3.3.3; C&S 2006, cap. 5, seção 5.1." },
+        { "termo": "Armadilha da liquidez", "definicao": "No IS-LM, com juro nominal zero, o público aceita guardar qualquer moeda extra: a LM fica horizontal, a política monetária não mexe no produto e a fiscal age sem crowding out. C&S 2006, Fig. 2.6." },
+        { "termo": "Viés inflacionário", "definicao": "Com meta de produto $y^T > y_e$, a inflação de equilíbrio fica em $\\pi^T + (y^T - y_e)/(\\alpha\\beta)$, sem ganho de produto. C&S 2024, seção 4.3.2; C&S 2006, cap. 5, seção 6.2." },
+        { "termo": "Inconsistência temporal", "definicao": "Anunciar a meta e depois explorar a curva de Phillips é tentador; antecipando isso, o público não acredita no anúncio. Soluções: compromisso com regra, delegação a um banco central independente ou conservador, reputação. C&S 2006, cap. 5, seções 6.3 e 6.4; C&S 2024, seção 4.3.3." },
+        { "termo": "Crítica de Lucas", "definicao": "Relações estimadas sob uma política, como a curva de Phillips com certas expectativas, mudam quando a política muda, porque o público muda a forma de formar expectativas. C&S 2024, seções 4.3.1 e 4.4.3." },
+        { "termo": "Elipses (ou círculos) de perda", "definicao": "Curvas de nível da perda do banco central em torno do ponto de felicidade ($y_e$, $\\pi^T$): círculos com β = 1, elipses deitadas com β > 1 e em pé com β < 1. O ponto escolhido em cada curva de Phillips é a tangência com a menor elipse. Cap. 5, seção 3 (Figs. 5.1 e 5.2); página explicativa Função perda." },
+        { "termo": "Regra de Taylor com dupla defasagem", "definicao": "Se o juro afeta o produto um período depois e o produto afeta a inflação mais um período depois, a regra passa a responder ao hiato do produto e à inflação: com α = β = a = 1, $r_0 - r_S = 0{,}5(\\pi_0 - \\pi^T) + 0{,}5(y_0 - y_e)$. Cap. 5, seção 4.2." }
+      ]
+    },
+    {
+      "nome": "Curvas do modelo AD-BT-ERU",
+      "termos": [
+        { "termo": "AD", "definicao": "Pares (y, θ) em que o mercado de bens está em equilíbrio com o juro real igual ao mundial, r = r*. É crescente: θ maior eleva as exportações líquidas (com Marshall-Lerner). Cap. 10, seção 3." },
+        { "termo": "BT", "definicao": "Pares (y, θ) com saldo comercial zero. É crescente e mais plana que a AD: para equilibrar o comércio, um aumento de θ exige mais produto (e mais importações) do que o mercado de bens gera sozinho. Abaixo da BT há déficit; acima, superávit." },
+        { "termo": "ERU", "definicao": "Pares (y, θ) em que o salário exigido pela WS é igual ao salário compatível com a PS. Ao longo da ERU a inflação é constante. Com φ > 0 ela é decrescente: θ menor barateia os importados, eleva o salário real da PS e comporta mais emprego. Com φ = 0 é vertical, como na economia fechada. O desemprego varia ao longo da ERU." },
+        { "termo": "WS", "definicao": "Salário real de consumo que os fixadores de salário exigem para cada nível de emprego: $w^{WS} = b(E, z_w)$, crescente em E. Desce com menos seguro-desemprego, sindicatos mais fracos ou acordo salarial. Cap. 4, seção 2.3; cap. 11, seção 1.4.1." },
+        { "termo": "PS(θ)", "definicao": "Salário real de consumo compatível com o mark-up das firmas: $w^{PS} = \\lambda(1-\\mu)/[1+\\phi(\\theta-1)]$, com impostos e petróleo reduzindo o numerador ou aumentando o denominador. Na economia aberta, desce quando θ sobe. Sobe com menos impostos sobre o trabalho, mark-up menor, produtividade maior ou juro real menor. Cap. 10, seção 2.1.2; cap. 11, seção 1.4.2." }
+      ]
+    },
+    {
+      "nome": "Curvas e condições do Mundell-Fleming",
+      "termos": [
+        { "termo": "ISXM", "definicao": "Pares (y, i) em que o mercado de bens da economia aberta está em equilíbrio para um câmbio dado: y = c + I(i) + g + x - m. É decrescente; câmbio mais depreciado a desloca para a direita (com Marshall-Lerner). C&S 2006, cap. 9, seção 5." },
+        { "termo": "LM", "definicao": "Pares (y, i) em que a demanda por moeda é igual à oferta: M/P = l_y y - l_i i. É crescente. No câmbio fixo, a oferta de moeda é endógena (crédito doméstico mais reservas) e a LM se move com a intervenção. C&S 2006, cap. 9, seção 3." },
+        { "termo": "PDJ (paridade descoberta de juros)", "definicao": "i = i* + ρ + (e^E - e)/e: o retorno dos títulos domésticos iguala o dos externos ajustado pela variação esperada do câmbio e pelo prêmio de risco. No plano (e, i), é decrescente; acima dela entra capital, abaixo sai. Com expectativas validadas, vira a reta i = i* + ρ no diagrama ISXM-LM. C&S 2006, cap. 9, seção 2." },
+        { "termo": "y_BT", "definicao": "Produto com comércio equilibrado para um câmbio dado: reta vertical no diagrama ISXM-LM. Depreciação a desloca para a direita. À direita dela há déficit; à esquerda, superávit. C&S 2006, cap. 9, seção 1.1 (Fig. 9.1)." },
+        { "termo": "Curva BP", "definicao": "Com mobilidade imperfeita de capital, o balanço de pagamentos fecha com saldo comercial mais entrada de capital, que cresce com o diferencial de juros. Com mobilidade nula, vale BT = 0. C&S 2006, cap. 9, seção 6.2." },
+        { "termo": "Expectativas cambiais graduais e racionais", "definicao": "Graduais: o câmbio esperado acompanha o câmbio observado, e a economia passa por A, B, C, ... até Z. Racionais: o câmbio esperado salta para o do novo equilíbrio, e sem rigidez a economia vai direto de A a Z. C&S 2006, Fig. 9.11." },
+        { "termo": "Overshooting do câmbio", "definicao": "Com expectativas racionais e produto lento para reagir, uma mudança da moeda leva o câmbio além do novo equilíbrio no impacto; depois ele volta. O diferencial de juros do impacto é compensado pela variação esperada do câmbio. C&S 2006, cap. 9, seção 5.1.3 (pp. 323-324); C&S 2024, seção 11.3.2." },
+        { "termo": "Reservas e base monetária", "definicao": "No balanço do banco central, a base monetária é igual aos títulos em carteira mais as reservas internacionais. Comprar divisas aumenta a base; vender reduz. C&S 2006, Tabela 9.5." },
+        { "termo": "Intervenção esterilizada", "definicao": "O banco central compensa a variação de reservas com uma operação de títulos de sinal oposto, e a base monetária fica parada. Com o prêmio de risco fixo, ela não detém o fluxo de capital. C&S 2006, cap. 9, seção 6.6." },
+        { "termo": "Parada súbita (sudden stop)", "definicao": "Interrupção brusca do financiamento externo. No câmbio fixo, a defesa da paridade consome reservas; se elas acabam, o câmbio passa a flutuar. C&S 2024, seção 12.1.1; C&S 2006, cap. 9, seção 6.5." }
+      ]
+    },
+    {
+      "nome": "Variáveis e parâmetros",
+      "termos": [
+        { "termo": "θ", "definicao": "Câmbio real, eP*/P: preço dos bens estrangeiros em bens domésticos. Sobe com depreciação nominal ou com inflação doméstica abaixo da mundial." },
+        { "termo": "e", "definicao": "Câmbio nominal: preço da moeda estrangeira em moeda doméstica. e maior é depreciação." },
+        { "termo": "P_c", "definicao": "Índice de preços ao consumidor: $P_c = (1-\\phi)P + \\phi P^* e$. Com matéria-prima importada, ganha o termo $\\nu\\tau P^* e$ (cap. 11, nota 7)." },
+        { "termo": "φ", "definicao": "Peso dos importados no consumo. Define a inclinação da ERU: economias mais abertas têm ERU mais plana (cap. 10, seção 2.2.2)." },
+        { "termo": "σ, y*, m_y", "definicao": "Participação do país no comércio mundial, produto mundial e propensão a importar. Mudanças nelas são choques externos de comércio: deslocam AD e BT no mesmo sentido, com a BT deslocando-se mais (cap. 11, seção 4.1)." },
+        { "termo": "τ e ν", "definicao": "Preço real mundial da matéria-prima (τ, por exemplo petróleo em relação a manufaturados) e quantidade de matéria-prima por unidade de produto (ν). τ maior desloca AD, BT e ERU para a esquerda (cap. 11, seção 4.2)." },
+        { "termo": "π*, π^T", "definicao": "Inflação mundial e meta de inflação. No câmbio fixo, a inflação de médio prazo é π*; no flexível, é a meta (ou o crescimento da moeda), e o câmbio nominal varia à taxa Δe/e = π - π* (cap. 10, seção 4.1)." },
+        { "termo": "i*, r*, ρ", "definicao": "Juro nominal e real mundiais e prêmio de risco. Pela PDJ, $i = i^* + \\Delta e^E/e + \\rho$." }
+      ]
+    },
+    {
+      "nome": "Conceitos",
+      "termos": [
+        { "termo": "Curto, médio e longo prazo", "definicao": "Curto: salários e preços dados, a economia fica sobre a AD. Médio: salários e preços se ajustam até AD e ERU. Longo: saldos externos mudam a riqueza e a economia vai a Z (cap. 11, seção 1.1)." },
+        { "termo": "Marshall-Lerner", "definicao": "Condição para que uma depreciação real melhore o saldo comercial com o produto dado: a soma dos valores absolutos das elasticidades-preço de exportações e importações maior que 1 (cap. 9, apêndice; C&S 2024, seção 12.5.1)." },
+        { "termo": "Curva J", "definicao": "Logo após uma depreciação, o saldo piora, porque os preços dos importados sobem antes de as quantidades reagirem; depois melhora (C&S 2006, p. 303)." },
+        { "termo": "Crowding out pelo câmbio", "definicao": "No câmbio flexível com mobilidade perfeita, a apreciação provocada por uma expansão fiscal reduz as exportações líquidas na mesma medida, e o produto de curto prazo fica parado." },
+        { "termo": "Choque externo de comércio", "definicao": "Mudança não antecipada nas exportações líquidas para θ dado: muda o comércio mundial, a participação do país ou a propensão a importar. Desloca AD e BT (cap. 11, seção 4.1)." },
+        { "termo": "Choque externo de oferta", "definicao": "Mudança nos termos de troca mundiais entre matérias-primas e manufaturados, como uma alta do petróleo. Desloca AD, BT e ERU (cap. 11, seção 4.2)." },
+        { "termo": "Duas metas, três restrições", "definicao": "Com dois instrumentos (política fiscal e câmbio nominal), o governo pode mirar duas metas, como um nível de produto e o comércio equilibrado. Mas a ERU é uma terceira restrição: se o ponto escolhido ficar fora dela, a inflação o desfaz. Para ter mais produto com comércio equilibrado, é preciso deslocar a ERU (C&S 2006, p. 363)." },
+        { "termo": "União monetária", "definicao": "Grupo de países com moeda comum e um banco central para todos. Cada membro perde o câmbio e o juro como instrumentos contra choques específicos; ganha menos custos de transação e, possivelmente, credibilidade (C&S 2006, cap. 11, seção 6; C&S 2024, cap. 14)." },
+        { "termo": "Canal do juro real", "definicao": "Numa união monetária, o juro nominal é comum; um país com inflação acima da média tem juro real menor, o que estimula sua demanda e amplia o choque. É desestabilizador, ao contrário do canal do câmbio real, em que a inflação maior reduz a competitividade e contém a demanda (C&S 2024, seção 14.3.3, Fig. 14.8)." },
+        { "termo": "Desvalorização interna", "definicao": "Ganho de competitividade obtido com inflação abaixo da dos parceiros (salários e preços crescendo menos), quando o câmbio nominal fica indisponível, como dentro de uma união monetária. É lento e costuma vir com desemprego alto (C&S 2024, seção 14.4.1)." },
+        { "termo": "Termos de troca", "definicao": "Preço das exportações dividido pelo preço das importações em moeda doméstica. Com preços de exportação fixados pelo custo doméstico, é $1/\\theta$: uma depreciação real piora os termos de troca, porque é preciso exportar mais para comprar a mesma quantidade de importados. Cap. 9, seção 1.6 (p. 302)." },
+        { "termo": "Paridade coberta de juros", "definicao": "O diferencial de juros é igual ao prêmio do câmbio futuro contratado hoje; vale por arbitragem, sem risco cambial. A paridade descoberta troca o câmbio futuro pelo esperado e depende de expectativas e de neutralidade ao risco. C&S 2024, apêndice 11.5.1 (p. 526)." },
+        { "termo": "Expectativas cambiais orientadas pela BT", "definicao": "Hipótese do cap. 10, seção 5.2: o mercado espera que o câmbio vá para o nível que equilibra a balança comercial. Com déficit espera-se depreciação; com superávit, apreciação. A BT vira condição de equilíbrio do mercado de câmbio, e só Z é estável." },
+        { "termo": "Zonas entre BT e ERU", "definicao": "Com expectativas orientadas pela BT, o plano (y, θ) se divide em quatro zonas: I e II, em que câmbio e salários empurram θ no mesmo sentido; III (déficit e acima da ERU), com inflação crescente; IV (superávit e abaixo da ERU), com inflação decrescente. Cap. 10, Fig. 10.13 (p. 371); página explicativa Longo prazo." }
+      ]
+    }
+  ]
+}

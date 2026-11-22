@@ -1,0 +1,90 @@
+{
+  "id": "sudden-stop",
+  "familia": "extensao",
+  "titulo": "Parada súbita de capital (extensão)",
+  "regimes": ["fixo"],
+  "modelo": { "tipo": "sudden-stop", "variacoes": { "rho": 0.04 }, "parametros": { "R0": 10 } },
+  "controles": [{ "tipo": "reservas", "rotulo": "Reservas iniciais do banco central", "min": 2, "max": 30, "passo": 1, "padrao": 10 }],
+  "indisponivel": { "flexivel": "A parada súbita aqui é estudada como teste da paridade: no câmbio flexível, o mesmo choque é um aumento do prêmio de risco (veja esse choque)." },
+  "aviso": "Extensão: o cap. 9 de 2006 trata o aumento do prêmio de risco e a crise cambial (seção 6.5) e o limite das reservas (seção 6.6); o termo parada súbita aparece no livro de 2024 (seção 12.1.1). O modelo junta as duas ideias: o banco central defende a paridade enquanto tiver reservas. Mude as reservas iniciais para ver os dois desfechos.",
+  "refs": {
+    "cs2006": "cap. 9, seção 6.5 (pp. 335-336), aumento do risco e crise cambial; seção 6.6 (pp. 336-337), limite das reservas; seção 4 (pp. 316-318), balanço de pagamentos",
+    "cs2024": "seção 12.1.1 (p. 548), posição externa líquida e paradas súbitas de financiamento externo"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, com câmbio fixo: ISXM, LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$. O banco central tem um estoque limitado de reservas para defender a paridade.\nCondição: em A valem ISXM, LM e PDJ; a oferta de moeda é crédito doméstico mais reservas.",
+      "politica": "[[colapso|Com poucas reservas, a defesa da paridade fracassa e o câmbio passa a flutuar. O produto cai menos do que cairia se a paridade fosse mantida, porque a depreciação devolve parte da demanda; o custo é a perda das reservas e da âncora cambial.]][[sem-colapso|Com reservas suficientes, a paridade sobrevive, e o preço é a recessão causada pelo juro maior.]] Reservas maiores permitem sustentar a defesa da paridade diante de choques maiores.\nCondição: o desfecho depende do estoque inicial de reservas."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Parada súbita de capital",
+      "gatilho": "os investidores estrangeiros deixam, de repente, de financiar o país e exigem um prêmio muito maior para manter títulos domésticos.",
+      "etapas": {
+        "diagnostico": "O prêmio de risco sobe muito: a PDJ e a reta $i = i^* + \\rho$ sobem. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: PDJ com risco, $i = i^* + \\rho + (e^E - e)/e$.",
+        "impacto": {
+          "fixo": "Para manter a paridade, o juro doméstico precisa subir até $i^* + \\rho'$. O ponto de defesa B fica sobre a ISXM, com juro alto e produto menor. Para chegar lá, o banco central precisa vender reservas e recolher moeda.\n- ρ ↑ -> saída de capital -> banco central vende reservas -> M ↓ -> i ↑\nCondição: em B valem a ISXM e a PDJ nova com $e = \\bar e$."
+        },
+        "cambio": {
+          "fixo": "[[sem-colapso|As reservas bastam: o banco central vende o necessário e a paridade se mantém.]][[colapso|A defesa exigiria vender mais reservas do que o banco central tem. As reservas acabam antes, o banco central abandona a paridade e o câmbio passa a flutuar: ele deprecia.\n- reservas = 0 -> fim da intervenção -> e ↑]]\nCondição: perda de reservas necessária = queda da demanda por moeda entre A e o ponto de defesa."
+        },
+        "ajuste": {
+          "fixo": "[[sem-colapso|A economia fica no ponto de defesa: juro alto, produto menor, câmbio na paridade.]][[colapso|Com o câmbio livre, a oferta de moeda fica no valor do crédito doméstico. A depreciação aumenta as exportações líquidas e a ISXM se desloca para a direita; o produto se recupera em parte, enquanto o juro fica em $i^* + \\rho'$.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> ISXM para a direita -> y ↑]]\nCondição: depois do colapso, valem as regras do câmbio flexível."
+        },
+        "equilibrio": {
+          "fixo": "[[sem-colapso|Em Z, o juro subiu o valor do prêmio, o produto caiu, as reservas e a moeda caíram, e o saldo comercial fica em superávit: a recessão corta as importações e o país passa a gerar as divisas que deixaram de entrar.]][[colapso|Em Z, o câmbio depreciou, o juro está em $i^* + \\rho'$, as reservas acabaram e o produto está abaixo do inicial, mas acima do ponto de defesa. O saldo comercial fica em superávit: com o financiamento externo interrompido, o país precisa gerar divisas pelo comércio.]]\nCondição: em Z valem ISXM, LM e $i = i^* + \\rho'$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "↑", "e": "↑", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "O juro mundial e as curvas ISXM e LM iniciais.",
+        "[[sem-colapso|O câmbio.]][[colapso|O crédito doméstico do banco central.]]"
+      ],
+      "intuicao": "Quando o capital estrangeiro para de entrar, o país precisa de um juro muito maior para manter os investidores, ou de um câmbio mais fraco que gere divisas pelo comércio. Com câmbio fixo, o banco central tenta a primeira saída usando reservas; se elas acabam, a segunda saída se impõe.",
+      "ressalvas": [
+        "O modelo trata o colapso como passagem para a flutuação com o câmbio esperado acompanhando o câmbio observado. Numa crise real, a expectativa de nova depreciação pode deslocar a PDJ de novo e aprofundar a depreciação (C&S 2006, p. 336)."
+      ],
+      "pegadinhas": [
+        "Mais reservas mudam o desfecho, e não o choque: com reservas iniciais a partir de 11, a paridade sobrevive.",
+        "O superávit comercial aparece nos dois desfechos: sem financiamento externo, o país precisa gerar divisas."
+      ]
+    },
+    "-": {
+      "nome": "Entrada súbita de capital",
+      "gatilho": "os investidores estrangeiros passam, de repente, a querer muito mais títulos domésticos e aceitam um prêmio bem menor.",
+      "etapas": {
+        "diagnostico": "O prêmio de risco cai muito: a PDJ e a reta $i = i^* + \\rho$ descem. A ISXM, a LM e $y_{BT}$ ficam paradas no primeiro momento.\nCondição: PDJ com risco, $i = i^* + \\rho + (e^E - e)/e$.",
+        "impacto": {
+          "fixo": "O juro doméstico ainda é o inicial, acima do novo retorno exigido: entra capital em grande volume.\n- ρ ↓ -> i > i* + ρ' -> entrada de capital\nCondição: em A, a PDJ nova fica violada."
+        },
+        "cambio": {
+          "fixo": "O banco central compra as divisas e emite moeda: as reservas sobem e a LM se desloca para a direita até o juro cair a $i^* + \\rho'$. A defesa contra a apreciação usa moeda doméstica, que o banco central pode emitir sem limite.\n- reservas ↑ -> M ↑ -> LM para a direita -> i ↓\nCondição: com câmbio fixo crível, $i = i^* + \\rho'$."
+        },
+        "ajuste": {
+          "fixo": "O juro menor estimula o investimento e o produto sobe ao longo da ISXM.\n- i ↓ -> investimento ↑ -> y ↑\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o juro caiu muito, o produto subiu, as reservas e a moeda subiram, e o saldo comercial fica em déficit: o país usa o capital que entra para importar mais.\nCondição: em Z valem ISXM, a LM nova e $i = i^* + \\rho'$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "↓", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" }
+      },
+      "naoMuda": [
+        "O câmbio: entradas de capital nunca forçam o abandono da paridade por falta de reservas.",
+        "O juro mundial e as curvas ISXM e LM iniciais."
+      ],
+      "intuicao": "Capital abundante baixa o juro, aquece a economia e financia déficit comercial. É o espelho da parada súbita: se o fluxo se inverter, o país volta ao caso anterior com um déficit para fechar.",
+      "ressalvas": [
+        "O banco central pode tentar esterilizar a emissão de moeda vendendo títulos; veja a extensão sobre esterilização."
+      ],
+      "pegadinhas": [
+        "O controle de reservas iniciais só importa no sentido da parada súbita."
+      ]
+    }
+  },
+  "espelho": "Os sentidos são assimétricos: defender a paridade contra saída de capital consome reservas, que acabam; defender contra entrada de capital exige emitir moeda, que o banco central pode criar."
+}

@@ -1,0 +1,27 @@
+{
+  "modelo": "IS-LM (C&S 2006, cap. 2)",
+  "grupos": [
+    {
+      "nome": "Políticas",
+      "choques": [
+        "fiscal",
+        "orcamento-equilibrado",
+        "monetaria"
+      ]
+    },
+    {
+      "nome": "Choques privados",
+      "choques": [
+        "confianca",
+        "demanda-moeda"
+      ]
+    },
+    {
+      "nome": "Armadilha da liquidez",
+      "choques": [
+        "armadilha-liquidez",
+        "fiscal-armadilha"
+      ]
+    }
+  ]
+}

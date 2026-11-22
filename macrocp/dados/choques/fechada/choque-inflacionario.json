@@ -1,0 +1,64 @@
+{
+  "id": "choque-inflacionario",
+  "titulo": "Choque inflacionário (temporário)",
+  "modelo": { "variacoes": { "eps": 2 } },
+  "refs": {
+    "cs2024": "seção 3.2.2 (pp. 134-137, Figs. 3.8 e 3.9: choque inflacionário e função de resposta ao impulso); seção 4.4.1 (pp. 182-184, Fig. 4.7: o mesmo choque com expectativas ancoradas)",
+    "cs2006": "cap. 3, seção 2.2 (pp. 84-85, Fig. 3.8); cap. 5, seção 3.3 (pp. 144-148, Figs. 5.3 a 5.6: preferências do banco central e inclinação da MR)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta $\\pi^T$ e juro real em $r_S$, o juro de estabilização, que põe a IS em $y_e$. A curva de Phillips é PC($\\pi^E = \\pi^T$) e o banco central está no seu ponto de felicidade, sobre a MR.\nCondição: em A valem IS, PC e MR com $y = y_e$ e $\\pi = \\pi^T$.",
+      "politica": "[[adaptativas|Com expectativas adaptativas, o choque se propaga pela inércia, e o banco central precisa provocar uma recessão para desfazê-lo.]][[parciais|Com expectativas parcialmente ancoradas, a inércia é menor, e a recessão necessária também.]][[ancoradas|Com expectativas ancoradas na meta, a curva de Phillips volta sozinha à posição inicial no período 1, e o banco central nem precisa mexer no juro (C&S 2024, Fig. 4.7).]] Um banco central mais avesso à inflação (β maior) tem MR mais plana: reage com mais força e traz a inflação de volta mais depressa, com recessão mais funda no início.\nCondição: inclinação da MR igual a $-1/(\\alpha\\beta)$ no plano (y, π)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque inflacionário positivo",
+      "gatilho": "num período, salários ou preços sobem mais do que o hiato do produto explicaria: um choque de expectativas, um desastre natural que encarece a produção, um surto de reivindicações salariais.",
+      "etapas": {
+        "choque": "O choque desloca a curva de Phillips para cima no período 0. A IS fica parada e o juro ainda é o de A, então o produto continua em $y_e$, e a economia vai de A para B, com inflação acima da meta.\n- ε > 0 -> PC sobe -> π_0 > π^T\n- IS parada e r = r_S -> y_0 = y_e\nCondição: $\\pi_0 = \\pi^T + \\varepsilon_0$ com $y_0 = y_e$.",
+        "resposta": "O banco central prevê a curva de Phillips do período 1. Com expectativas adaptativas, ela passa pela inflação de B: PC($\\pi^E_1 = \\pi_0$). Nessa curva, o ponto de menor perda é onde ela corta a MR: o ponto C, com produto abaixo de $y_e$ e inflação menor que a de B. Como o juro de hoje só age no produto do período seguinte, o banco central lê na IS o juro que leva o produto a $y_1$ e o sobe agora.\n- π_0 > π^T -> PC(π^E_1 = π_0) acima da original\n- melhor ponto dessa PC está na MR -> y_1 < y_e\n- IS: y_1 = A - a r_0 -> r_0 > r_S\nCondição: MR, $y_1 - y_e = -\\alpha\\beta(\\pi_1 - \\pi^T)$, e IS com defasagem.",
+        "periodo1": "No período 1, o juro alto faz efeito: o produto cai a $y_1$ e a economia chega a C. A recessão abre um hiato de barganha negativo, e a inflação cai em relação a B. O banco central repete o raciocínio: prevê PC($\\pi^E_2 = \\pi_1$), escolhe D na MR e reduz um pouco o juro.\n- y_1 < y_e -> hiato de barganha < 0 -> π_1 < π_0\n- π_1 mais perto da meta -> D mais perto de A -> r_1 < r_0\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$ e MR.",
+        "ajuste": "A cada período, a curva de Phillips desce, a economia desce pela MR em direção a A e o juro volta aos poucos a $r_S$. O produto se recupera e a inflação converge para a meta.\nCondição: com $\\chi = 0$ e $\\alpha = \\beta = 1$, a distância da inflação à meta cai pela metade a cada período.",
+        "equilibrio": "Z coincide com A: produto em $y_e$, inflação na meta e juro em $r_S$. O choque era temporário e nada mudou na oferta nem na demanda, então o equilíbrio é o mesmo. A recessão do caminho foi o custo de tirar da economia a inflação herdada.\nCondição: PC($\\pi^E = \\pi^T$) e MR voltam a se cruzar em A."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "↑", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↑", "r": "↑" },
+        "final": { "y": "=", "pi": "=", "r": "=" }
+      },
+      "naoMuda": ["A IS, a MR e o produto de equilíbrio.", "O equilíbrio de médio prazo: Z = A."],
+      "intuicao": "O choque não muda o equilíbrio, mas a inflação herdada contamina as expectativas. Para desfazer essa inércia, o banco central precisa de alguns períodos com produto abaixo do equilíbrio, que reduzem a inflação aos poucos.",
+      "ressalvas": [
+        "Se o choque mudasse a oferta de forma permanente, $y_e$ mudaria: veja os choques de oferta.",
+        "O tamanho da recessão depende de β, de α e da ancoragem: a etapa 7 compara os casos."
+      ],
+      "pegadinhas": [
+        "No período 0 o produto fica em $y_e$: o juro só age com defasagem, e o produto cai no período 1.",
+        "O banco central escolhe C numa PC que ainda não aconteceu: ele prevê a PC do período 1 a partir da inflação do período 0."
+      ]
+    },
+    "-": {
+      "nome": "Choque inflacionário negativo",
+      "gatilho": "num período, salários ou preços sobem menos do que o hiato do produto explicaria: uma safra excepcional, uma queda temporária de custos, um acordo pontual de moderação.",
+      "etapas": {
+        "choque": "O choque desloca a curva de Phillips para baixo no período 0. Com a IS parada e o juro de A, o produto fica em $y_e$ e a economia vai de A para B, com inflação abaixo da meta.\n- ε < 0 -> PC desce -> π_0 < π^T\nCondição: $\\pi_0 = \\pi^T + \\varepsilon_0$ com $y_0 = y_e$.",
+        "resposta": "O banco central prevê PC($\\pi^E_1 = \\pi_0$), abaixo da original, e escolhe nela o ponto C da MR, com produto acima de $y_e$. Para chegar lá, reduz o juro agora.\n- π_0 < π^T -> PC(π^E_1 = π_0) abaixo da original\n- melhor ponto está na MR -> y_1 > y_e -> r_0 < r_S\nCondição: MR e IS com defasagem.",
+        "periodo1": "No período 1, o juro baixo eleva o produto a $y_1$ e a economia chega a C. O hiato de barganha positivo puxa a inflação para cima, em direção à meta. O banco central escolhe D e sobe um pouco o juro.\n- y_1 > y_e -> π_1 > π_0\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$ e MR.",
+        "ajuste": "A economia sobe pela MR em direção a A: o produto volta a $y_e$, a inflação volta à meta e o juro volta a $r_S$.\nCondição: a distância à meta cai pela fração $(1 - \\chi)/(1 + \\alpha^2\\beta)$ a cada período.",
+        "equilibrio": "Z coincide com A. O choque favorável não muda o equilíbrio; ele dá alguns períodos de produto acima de $y_e$ enquanto a inflação volta à meta.\nCondição: PC($\\pi^E = \\pi^T$) e MR voltam a se cruzar em A."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "↓", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↓", "r": "↓" },
+        "final": { "y": "=", "pi": "=", "r": "=" }
+      },
+      "naoMuda": ["A IS, a MR e o produto de equilíbrio.", "O equilíbrio de médio prazo: Z = A."],
+      "intuicao": "Com inflação abaixo da meta, o banco central aquece a economia: o produto acima do equilíbrio puxa a inflação de volta para a meta.",
+      "ressalvas": ["Se a inflação estiver perto de zero, o juro necessário pode bater no piso: veja a armadilha da deflação."],
+      "pegadinhas": ["A resposta a um choque favorável de custos é expansionista: o banco central quer a inflação de volta à meta, e não abaixo dela."]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos, enquanto o juro nominal fica acima de zero."
+}

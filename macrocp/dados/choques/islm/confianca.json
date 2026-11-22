@@ -1,0 +1,112 @@
+{
+  "id": "confianca",
+  "titulo": "Demanda privada (confiança)",
+  "modelo": {
+    "variacoes": {
+      "c0": 5
+    }
+  },
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, no cruzamento da IS com a [[moeda|LM: o mercado de bens e o mercado monetário estão em equilíbrio com a quantidade de moeda fixada pelo banco central]][[juro|reta do juro fixado pelo banco central: ele oferta a moeda que o público demandar nesse juro]]. Os preços estão dados e a inflação esperada é zero, então o juro real é igual ao nominal.\nCondição: IS, $Y = k\\,(c_0 - c_1 T + I_0 + G - a\\,r)$, e [[moeda|LM, $M/P = l_y Y - l_i i$]][[juro|$i = \\bar i$]].",
+      "politica": "Com o banco central fixando a moeda, choques de demanda mexem no juro e são amortecidos pelo crowding out, e choques monetários mexem no produto. Com o banco central fixando o juro, os choques de demanda passam inteiros para o produto, pelo multiplicador, e os choques de demanda por moeda somem: a moeda se ajusta. É por isso que os bancos centrais modernos fixam o juro e o ajustam conforme a economia (C&S 2006, cap. 3, seção 3.1; C&S 2024, cap. 3).\nCondição: compare os dois regimes na tabela acima."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Alta da confiança das famílias",
+      "gatilho": "as famílias passam a consumir mais para cada renda (o consumo autônomo sobe).",
+      "etapas": {
+        "diagnostico": "O consumo autônomo maior desloca a IS para a direita. [[moeda|A LM fica parada.]][[juro|A reta do juro fica parada.]]\nCondição: $\\Delta Y = k\\,\\Delta c_0$ para cada juro.",
+        "impacto": {
+          "moeda": "B coincide com A: o produto ainda não mudou.\nCondição: demanda por moeda parada.",
+          "juro": "B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto sobe pelo multiplicador, o juro sobe ao longo da LM e o investimento cai em parte.\nCondição: ajuste ao longo da LM.",
+          "juro": "O produto sobe pelo multiplicador inteiro; a moeda sobe com a renda.\nCondição: $\\Delta Y = k\\,\\Delta c_0$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto e juro são maiores; consumo sobe, investimento cai.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto subiu o multiplicador inteiro, com juro igual e mais moeda.\nCondição: cruzamento de IS' com $i = \\bar i$."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "↑",
+          "M": "=",
+          "C": "↑",
+          "I": "↓"
+        },
+        "juro": {
+          "Y": "↑",
+          "i": "=",
+          "M": "↑",
+          "C": "↑",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "Gasto do governo e impostos."
+      ],
+      "intuicao": "Mais consumo autônomo eleva a renda, que eleva mais o consumo: é o multiplicador.",
+      "ressalvas": [
+        "É o mesmo choque do modelo de 3 equações, sem banco central que reage à inflação."
+      ],
+      "pegadinhas": [
+        "[[moeda|O investimento cai mesmo com a economia aquecida, pelo juro maior.]][[juro|O efeito é igual ao de uma expansão fiscal do mesmo tamanho.]]"
+      ]
+    },
+    "-": {
+      "nome": "Queda da confiança das famílias (mais poupança)",
+      "gatilho": "as famílias passam a consumir menos e poupar mais para cada renda.",
+      "etapas": {
+        "diagnostico": "O consumo autônomo menor desloca a IS para a esquerda.\nCondição: $\\Delta Y = k\\,\\Delta c_0$ para cada juro.",
+        "impacto": {
+          "moeda": "B coincide com A.\nCondição: demanda por moeda parada.",
+          "juro": "B coincide com A.\nCondição: $i = \\bar i$."
+        },
+        "ajuste": {
+          "moeda": "O produto cai, o juro cai ao longo da LM e o investimento sobe em parte.\nCondição: ajuste ao longo da LM.",
+          "juro": "O produto cai pelo multiplicador inteiro.\nCondição: $\\Delta Y = k\\,\\Delta c_0$."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, produto e juro são menores; consumo cai, investimento sobe.\nCondição: cruzamento de IS' com a LM.",
+          "juro": "Em Z, o produto caiu o multiplicador inteiro. Com o investimento parado, a poupança total também fica igual: as famílias tentam poupar mais, mas a renda cai até a poupança voltar ao valor do investimento. É o paradoxo da parcimônia.\nCondição: $S = I$ com I parado."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "↓",
+          "M": "=",
+          "C": "↓",
+          "I": "↑"
+        },
+        "juro": {
+          "Y": "↓",
+          "i": "=",
+          "M": "↓",
+          "C": "↓",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "Gasto do governo e impostos."
+      ],
+      "intuicao": "Querer poupar mais sem investir mais derruba a renda.",
+      "ressalvas": [
+        "Com a moeda fixa, o juro menor eleva o investimento, e a poupança total sobe um pouco."
+      ],
+      "pegadinhas": [
+        "[[juro|Paradoxo da parcimônia: a poupança desejada sobe, a efetiva fica igual.]][[moeda|O juro menor amortece a queda.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

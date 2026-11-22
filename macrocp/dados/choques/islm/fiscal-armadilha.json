@@ -1,0 +1,98 @@
+{
+  "id": "fiscal-armadilha",
+  "titulo": "Política fiscal na armadilha da liquidez",
+  "regimes": [
+    "moeda"
+  ],
+  "modelo": {
+    "parametros": {
+      "ibar": 0,
+      "folgaM": 10
+    },
+    "variacoes": {
+      "G": 4
+    }
+  },
+  "aviso": "Neste caso o banco central fixa a moeda e o juro já está em zero. Com o juro fixado, o caso é o mesmo: o juro não pode cair abaixo de zero.",
+  "refs": {
+    "cs2006": "cap. 2, seções 2 a 4 (pp. 29-44, Figs. 2.1 a 2.5: IS, LM, ajuste com mercado de bens lento e mercado monetário rápido); cap. 3, seção 3.1 (p. 91: banco central que fixa o juro contra o que fixa a moeda)",
+    "cs2024": "seções 1.2.1 a 1.2.3 (pp. 24-32: equilíbrio do mercado de bens, multiplicador e IS); a edição de 2024 substitui a LM pela regra de juros do banco central (cap. 3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, com juro zero: a moeda ofertada é maior que a demandada a juro zero, e o público fica indiferente entre moeda e títulos. A LM é horizontal em $i = 0$ até a renda em que a moeda extra acaba, e só então volta a subir (C&S 2006, Fig. 2.6).\nCondição: $i = 0$ e $M/P \\ge l_y Y$.",
+      "politica": "Na armadilha da liquidez, a política monetária convencional perde força para baixo, e a política fiscal ganha força, porque o juro não sobe para provocar crowding out. É a versão IS-LM do piso do juro do modelo de 3 equações (veja a armadilha da deflação).\nCondição: LM horizontal em $i = 0$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Aumento do gasto com juro zero",
+      "gatilho": "o governo gasta mais com a economia na armadilha da liquidez.",
+      "etapas": {
+        "diagnostico": "A IS se desloca para a direita; a LM fica parada, horizontal em $i = 0$ no trecho relevante.\nCondição: $\\Delta Y = k\\,\\Delta G$ para cada juro.",
+        "impacto": {
+          "moeda": "Com o produto parado, o juro continua em zero: B coincide com A.\nCondição: piso do juro nominal."
+        },
+        "ajuste": {
+          "moeda": "O produto sobe pelo multiplicador inteiro: com sobra de moeda, a demanda maior por moeda não sobe o juro, e o investimento fica igual.\nCondição: trecho horizontal da LM."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto subiu $k\\,\\Delta G$, com juro zero e investimento parado.\nCondição: cruzamento de IS' com a LM horizontal."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↑",
+          "i": "=",
+          "M": "=",
+          "C": "↑",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "O juro e o investimento."
+      ],
+      "intuicao": "No piso, a política fiscal não disputa moeda com o setor privado: ela age com toda a força.",
+      "ressalvas": [
+        "Se a expansão for grande o bastante para sair do trecho horizontal, o juro volta a subir e aparece o crowding out."
+      ],
+      "pegadinhas": [
+        "Na armadilha, a fiscal funciona plenamente e a monetária não funciona: o oposto do que acontece com a moeda escassa."
+      ]
+    },
+    "-": {
+      "nome": "Corte do gasto com juro zero",
+      "gatilho": "o governo corta o gasto com a economia na armadilha da liquidez.",
+      "etapas": {
+        "diagnostico": "A IS se desloca para a esquerda.\nCondição: $\\Delta Y = k\\,\\Delta G$ para cada juro.",
+        "impacto": {
+          "moeda": "B coincide com A.\nCondição: piso do juro nominal."
+        },
+        "ajuste": {
+          "moeda": "O produto cai pelo multiplicador inteiro: o juro já está em zero e não pode cair para amortecer.\nCondição: trecho horizontal da LM."
+        },
+        "equilibrio": {
+          "moeda": "Em Z, o produto caiu $k\\,|\\Delta G|$, com juro zero.\nCondição: cruzamento de IS' com a LM horizontal."
+        }
+      },
+      "resultado": {
+        "moeda": {
+          "Y": "↓",
+          "i": "=",
+          "M": "=",
+          "C": "↓",
+          "I": "="
+        }
+      },
+      "naoMuda": [
+        "O juro e o investimento."
+      ],
+      "intuicao": "No piso, nada amortece um ajuste fiscal: o juro já está no mínimo.",
+      "ressalvas": [],
+      "pegadinhas": [
+        "Corte de gasto na armadilha tem o efeito máximo sobre o produto."
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos."
+}

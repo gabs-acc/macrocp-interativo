@@ -1,0 +1,65 @@
+{
+  "id": "armadilha-deflacao",
+  "titulo": "Choque grande de demanda e armadilha da deflação",
+  "modelo": { "variacoes": { "A": -5 } },
+  "controles": ["piso"],
+  "aviso": "O piso do juro nominal ($i \\ge 0$) limita o juro real a $r \\ge -\\pi^E$. Use as caixas de opções para tirar o piso ou para pôr a política fiscal em ação, e o seletor de expectativas para ancorá-las na meta.",
+  "refs": {
+    "cs2024": "seção 3.1.2 (pp. 121-123, perigos da deflação); seção 3.3.3 (pp. 141-145, Figs. 3.12 e 3.13: o piso do juro e a armadilha da deflação); seção 6.4.3 (p. 279, política monetária no piso)",
+    "cs2006": "cap. 5, seção 5.1 (pp. 158-159, Fig. 5.11: o piso do juro nominal e a armadilha da deflação); cap. 5, seção 1.5 (p. 137, deflação)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto em $y_e$, inflação na meta e juro real em $r_S$, com juro nominal $i = r_S + \\pi^T$ positivo.\nCondição: em A valem IS, PC e MR.",
+      "politica": "Saídas da armadilha (C&S 2024, seção 3.3.3): deslocar a IS para a direita com política fiscal ou recuperação espontânea da demanda, para que o juro mínimo baste; criar expectativas de inflação mais altas, que baixam o juro real mínimo; e política monetária não convencional (C&S 2024, cap. 6). Uma meta de inflação positiva existe em parte para deixar distância do piso.\nCondição: $r_{\\min} = -\\pi^E$; quanto maior a inflação esperada, mais espaço para o juro real cair."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Choque negativo grande e permanente de demanda",
+      "gatilho": "a demanda autônoma cai muito e de forma duradoura: uma crise financeira, um colapso de confiança.",
+      "etapas": {
+        "choque": "A IS se desloca muito para a esquerda e o novo juro de estabilização fica negativo. Com o juro ainda em $r_S$, o produto despenca e a inflação fica negativa: a economia vai de A para B, com deflação.\n- A ↓↓ -> y_0 << y_e -> π_0 < 0\nCondição: $y_0 = A' - a\\,r_S$ e $\\pi_0 = \\pi^T + \\alpha(y_0 - y_e)$ (C&S 2024, Fig. 3.13).",
+        "resposta": "O banco central quer o ponto C' da MR sobre PC($\\pi^E_1 = \\pi_0$), o que exigiria um juro real muito negativo. Com inflação esperada negativa, o juro real mínimo é positivo: $r_{\\min} = -\\pi^E_1$. [[com-piso|O banco central leva o juro nominal a zero e para ali, com juro real acima do necessário.]][[sem-piso|Sem o piso, o banco central chega ao juro desejado e a economia segue pela MR.]][[resgate|A política fiscal desloca a IS para a direita, e o juro mínimo passa a bastar para chegar à MR.]]\n- π^E_1 < 0 -> r_min = -π^E_1 > 0\n- r desejado < r_min -> i = 0\nCondição: $i_0 = r_0 + \\pi^E_1 \\ge 0$.",
+        "periodo1": "[[com-piso|No período 1, o juro real alto deixa o produto abaixo de $y_e$, e a deflação aumenta: a economia vai a C. Com a deflação maior, o juro real mínimo sobe de novo.\n- y_1 < y_e -> π_1 < π_0 -> r_min ↑]][[sem-piso|No período 1, o produto sobe acima de $y_e$ e a inflação começa a voltar.]]\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "[[armadilha|A economia entra na armadilha da deflação: a cada período, a inflação cai mais, o juro real sobe e o produto cai mais. A política monetária convencional perde a capacidade de trazer a economia de volta.]][[sem-armadilha|A economia volta ao equilíbrio pela MR.]]\nCondição: com $i = 0$, $r = -\\pi^E$ sobe quando a deflação aumenta.",
+        "equilibrio": "[[armadilha|Não há chegada: sem mudança de política, a economia se afasta do equilíbrio. O equilíbrio Z existe, com juro real negativo e juro nominal positivo, mas o caminho até lá passa por um juro que o piso proíbe.]][[sem-armadilha|Em Z, o produto e a inflação voltam a $y_e$ e $\\pi^T$, com um juro real de equilíbrio negativo.]]\nCondição: $r_S' = (A' - y_e)/a < 0$."
+      },
+      "resultado": {
+        "impacto": { "y": "↓", "pi": "↓", "r": "↓" },
+        "seguinte": { "y": "↓", "pi": "↓", "r": "↑" }
+      },
+      "naoMuda": ["O produto de equilíbrio e a meta de inflação.", "A existência de um equilíbrio: o problema é o caminho até ele."],
+      "intuicao": "Com deflação, o juro nominal zero vira um juro real alto. O juro real alto derruba a demanda, a demanda baixa aprofunda a deflação, e a deflação maior eleva ainda mais o juro real.",
+      "ressalvas": [
+        "A deflação também aumenta o peso real das dívidas e esbarra na resistência a cortes de salário nominal (C&S 2024, seção 3.1.2).",
+        "Com um choque menor, o piso não chega a prender o banco central; o limite depende da inflação esperada."
+      ],
+      "pegadinhas": [
+        "No piso, o juro real sobe enquanto o nominal está parado em zero.",
+        "O banco central não consegue sair sozinho: a saída vem da política fiscal, das expectativas ou de instrumentos não convencionais."
+      ]
+    },
+    "-": {
+      "nome": "Choque positivo grande e permanente de demanda",
+      "gatilho": "a demanda autônoma sobe muito e de forma duradoura.",
+      "etapas": {
+        "choque": "A IS se desloca muito para a direita. Com o juro em $r_S$, o produto e a inflação sobem bem acima de $y_e$ e da meta: a economia vai de A para B.\nCondição: $y_0 = A' - a\\,r_S$.",
+        "resposta": "O banco central escolhe o ponto C da MR sobre PC($\\pi^E_1 = \\pi_0$) e sobe muito o juro. O piso do juro nominal fica irrelevante: o juro precisa subir, e não cair.\nCondição: MR e IS deslocada.",
+        "periodo1": "No período 1, o juro alto leva o produto abaixo de $y_e$ e a inflação cai: a economia chega a C.\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia desce pela MR até o equilíbrio, com o juro convergindo para o novo $r_S$, bem mais alto.\nCondição: a distância à meta cai a cada período.",
+        "equilibrio": "Em Z, produto e inflação voltam a $y_e$ e $\\pi^T$, com juro real de equilíbrio maior.\nCondição: $r_S' = (A' - y_e)/a$."
+      },
+      "resultado": {
+        "impacto": { "y": "↑", "pi": "↑", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↑", "r": "↑" },
+        "final": { "y": "=", "pi": "=", "r": "↑" }
+      },
+      "naoMuda": ["O produto de equilíbrio e a meta de inflação."],
+      "intuicao": "Para cima, o banco central não tem limite: pode subir o juro quanto for preciso.",
+      "ressalvas": ["É o mesmo caso do choque de demanda permanente, com tamanho maior."],
+      "pegadinhas": ["O piso só limita a política em choques negativos."]
+    }
+  },
+  "espelho": "Os sentidos são assimétricos: o piso do juro nominal só limita o banco central quando ele precisa cortar o juro. O sentido positivo é um choque de demanda permanente comum."
+}

@@ -1,0 +1,129 @@
+{
+  "id": "2006-cap05",
+  "tipo": "capitulo",
+  "rotulo": "Cap. 5",
+  "titulo": "Política monetária",
+  "paginas2006": "pp. 131-172; cap. 16, seção 1 (pp. 640-648)",
+  "cs2024": "cap. 3, seções 3.1.2 e 3.3.3 (pp. 121-124 e 141-145); cap. 4, seções 4.3 e 4.4 (pp. 174-194); cap. 6, seção 6.3 (pp. 264-273) e seção 6.4.3 (p. 279)",
+  "ideia": "O capítulo aprofunda a regra monetária: por que a meta é de inflação baixa e positiva, como a MR sai da minimização da perda do banco central e como ela vira uma regra de juros (a regra de Taylor). Depois mostra os limites dessa política (o piso do juro e a armadilha da deflação) e o problema do viés inflacionário: um governo que quer produto acima do equilíbrio gera inflação maior sem ganho de produto, e as soluções são regras, delegação a um banco central independente e reputação.",
+  "secoes": [
+    {
+      "id": "custos",
+      "titulo": "Inflação, desinflação e deflação: por que meta baixa e positiva",
+      "p2006": "seção 1, pp. 132-138",
+      "p2024": "seção 3.1.2 (pp. 121-124)",
+      "texto": "Inflação alta e volátil tem custos: confunde os sinais de preços relativos, redistribui renda de forma arbitrária (credores e quem tem renda fixa perdem), gera custos de remarcação e de reter pouca moeda, e em casos extremos (hiperinflação) desorganiza a economia. A deflação também é perigosa: aumenta o peso real das dívidas e, com o juro nominal no piso, eleva o juro real justamente quando a economia precisa de estímulo. Por isso os bancos centrais escolhem metas baixas, mas positivas, que deixam margem para cortar o juro real."
+    },
+    {
+      "id": "mr",
+      "titulo": "Derivando a MR",
+      "p2006": "seção 3, pp. 140-151 (Figs. 5.1 a 5.6)",
+      "p2024": "seções 3.2.1 (pp. 128-134) e 6.3.2 (pp. 266-271)",
+      "texto": "O banco central minimiza $L = (y - y_e)^2 + \\beta(\\pi - \\pi^T)^2$ sujeito à curva de Phillips que vai enfrentar. Com $\\beta = 1$, as curvas de perda são círculos em torno do ponto de felicidade ($y_e$, $\\pi^T$); com $\\beta > 1$, elipses deitadas (desvio de inflação pesa mais); com $\\beta < 1$, elipses em pé. O ponto escolhido em cada curva de Phillips é a tangência com a menor elipse, e esses pontos formam a MR, de inclinação $-1/(\\alpha\\beta)$ no plano (y, π). Banco central mais avesso à inflação (β maior) ou curva de Phillips mais inclinada (α maior) dão MR mais plana: reação mais forte do produto para cada ponto de inflação.",
+      "site": [
+        {
+          "rotulo": "Página explicativa: elipses de perda",
+          "rota": "#/resumos?cap=perda"
+        },
+        {
+          "rotulo": "Choque inflacionário com β menor",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&b=0.5"
+        },
+        {
+          "rotulo": "com β maior",
+          "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&b=2"
+        }
+      ]
+    },
+    {
+      "id": "taylor",
+      "titulo": "Regra de juros e regra de Taylor",
+      "p2006": "seção 4, pp. 151-157 (Figs. 5.8 a 5.10)",
+      "p2024": "seção 6.3.3 (pp. 271-273) e apêndice 3.5.1 (pp. 149-152)",
+      "texto": "Juntando MR, curva de Phillips e IS, sai uma regra para o juro. Com a defasagem do modelo, $r_t - r_S = k(\\pi_t - \\pi^T)$, com $k = \\frac{\\alpha\\beta}{a(1 + \\alpha^2\\beta)}$; com $\\alpha = \\beta = a = 1$, $k = 0{,}5$. Com expectativas parcialmente ancoradas na meta (peso χ), o coeficiente é multiplicado por $(1 - \\chi)$: quanto mais ancoradas, menos o juro precisa reagir. A regra de Taylor empírica responde também ao hiato do produto. No modelo, o hiato aparece quando se acrescenta uma segunda defasagem: o juro de hoje afeta o produto de amanhã, e esse produto só afeta a inflação um período depois. Com essa dupla defasagem e $\\alpha = \\beta = a = 1$, a regra fica $r_0 - r_S = 0{,}5(\\pi_0 - \\pi^T) + 0{,}5(y_0 - y_e)$ (seção 4.2, Figs. 5.8 a 5.10). O juro nominal é o real mais a inflação esperada, então para subir o juro real o nominal precisa subir mais que a inflação (princípio de Taylor, no caso sem ancoragem).",
+      "site": [
+        {
+          "rotulo": "Calculadora: regra monetária e juros",
+          "rota": "#/calculadora?f=regra"
+        }
+      ]
+    },
+    {
+      "id": "zlb",
+      "titulo": "Piso do juro e armadilha da deflação",
+      "p2006": "seção 5, pp. 157-160 (Fig. 5.11)",
+      "p2024": "seção 3.3.3 (pp. 141-145, Figs. 3.12 e 3.13); seção 6.4.3 (p. 279)",
+      "texto": "O juro nominal não cai abaixo de zero (na prática, pouco abaixo), então o menor juro real possível é $-\\pi^E$. Depois de um choque de demanda negativo grande, o juro real de que o banco central precisaria pode estar abaixo desse piso. Com a inflação caindo, $-\\pi^E$ sobe, o juro real mínimo aumenta, a demanda cai mais, e a inflação cai mais ainda: é a armadilha da deflação. Saídas: política fiscal expansionista que desloca a IS, metas de inflação mais altas antes da crise e políticas não convencionais (como a flexibilização quantitativa).",
+      "site": [
+        {
+          "rotulo": "3 equações: armadilha da deflação",
+          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
+        }
+      ]
+    },
+    {
+      "id": "vies",
+      "titulo": "Viés inflacionário e inconsistência temporal",
+      "p2006": "seção 6, pp. 160-164 (Figs. 5.12 e 5.13); cap. 16, seção 1 (pp. 640-643)",
+      "p2024": "seções 4.3.1 e 4.3.2 (pp. 174-179, Fig. 4.6)",
+      "texto": "Se o governo quer um produto acima do de equilíbrio ($y^T > y_e$), sua perda tem centro em ($y^T$, $\\pi^T$). Depois que as expectativas estão fixadas, vale a pena gerar uma surpresa de inflação para elevar o produto. Mas os agentes sabem disso: só há equilíbrio quando o produto está em $y_e$ e a inflação é alta o bastante para que o governo não queira mais surpreender. O resultado é inflação $\\pi^T + (y^T - y_e)/(\\alpha\\beta)$, acima da meta, com o mesmo produto $y_e$: o viés inflacionário. Anunciar a meta e cumprir é inconsistente no tempo: depois do anúncio, o governo prefere descumprir.\n\nNa equação de oferta de Lucas, só a inflação não antecipada afeta o produto; com expectativas racionais, a política sistemática não muda o produto, e a crítica de Lucas lembra que parâmetros estimados mudam quando a política muda.",
+      "site": [
+        {
+          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rota": "#/passo?m=3eq&c=vies&s=pos"
+        },
+        {
+          "rotulo": "Calculadora: viés inflacionário",
+          "rota": "#/calculadora?f=vies"
+        }
+      ]
+    },
+    {
+      "id": "solucoes",
+      "titulo": "Soluções: regra, delegação e reputação",
+      "p2006": "seção 6.4 a 6.6, pp. 164-169 (Fig. 5.14); cap. 16, seções 1.2 a 1.4 (pp. 643-648)",
+      "p2024": "seção 4.3.3 (pp. 179-182); seção 4.4.1 (pp. 182-186)",
+      "texto": "- **Regra com compromisso**: amarrar a política a uma regra que não pode ser revista (difícil de garantir).\n- **Delegação**: entregar a política a um banco central independente, com meta de produto igual a $y_e$ ou com peso maior na inflação (banqueiro central conservador). A inflação de equilíbrio cai sem perda de produto de médio prazo.\n- **Reputação**: num jogo repetido, o governo que surpreende perde credibilidade e paga com expectativas maiores no futuro; se o futuro pesa o bastante, ele prefere não surpreender.\n\nO livro questiona se $y^T > y_e$ descreve bem os bancos centrais modernos e lembra que, na prática, regras e discricionariedade se misturam: o banco central segue uma regra, mas aprende e se adapta.",
+      "site": [
+        {
+          "rotulo": "3 equações: delegação a um banco central independente",
+          "rota": "#/passo?m=3eq&c=vies&s=neg"
+        }
+      ]
+    }
+  ],
+  "equacoes": [
+    {
+      "nome": "Perda do banco central",
+      "tex": "L = (y - y_e)^2 + \\beta(\\pi - \\pi^T)^2"
+    },
+    {
+      "nome": "MR",
+      "tex": "y - y_e = -\\alpha\\beta(\\pi - \\pi^T)"
+    },
+    {
+      "nome": "Regra de juros com defasagem e ancoragem",
+      "tex": "r_t - r_S = \\frac{\\alpha\\beta(1 - \\chi)}{a(1 + \\alpha^2\\beta)}(\\pi_t - \\pi^T)"
+    },
+    {
+      "nome": "Piso do juro real",
+      "tex": "i \\ge 0 \\;\\Rightarrow\\; r \\ge -\\pi^E"
+    },
+    {
+      "nome": "Viés inflacionário",
+      "tex": "\\pi = \\pi^T + \\frac{y^T - y_e}{\\alpha\\beta}"
+    }
+  ],
+  "figuras": [
+    "Fig. 5.1 (p. 143): círculos e elipses de perda.",
+    "Fig. 5.2 (p. 144): elipses e curvas de Phillips.",
+    "Figs. 5.3 a 5.6 (pp. 145-148): MR e preferências do banco central.",
+    "Fig. 5.11 (p. 159): armadilha da deflação.",
+    "Figs. 5.12 a 5.14 (pp. 161-166): viés inflacionário e soluções."
+  ],
+  "pegadinhas": [
+    "β maior deixa a MR mais plana (no plano y, π), e não mais inclinada.",
+    "O viés inflacionário não traz produto maior no equilíbrio: só inflação maior.",
+    "No piso do juro, o problema não é o juro nominal, mas o juro real, que sobe quando a inflação esperada cai."
+  ]
+}

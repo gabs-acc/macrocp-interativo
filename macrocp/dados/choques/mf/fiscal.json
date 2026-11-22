@@ -1,0 +1,98 @@
+{
+  "id": "fiscal",
+  "familia": "politica",
+  "titulo": "Política fiscal",
+  "modelo": { "variacoes": { "g": 3 } },
+  "refs": {
+    "cs2006": "cap. 9, seção 5.2 (pp. 326-328): câmbio fixo na seção 5.2.1, câmbio flexível na seção 5.2.2 (Fig. 9.14); saldos setoriais na seção 1.2 (pp. 295-296)",
+    "cs2024": "a edição de 2024 analisa a política fiscal no modelo de três equações (cap. 11) e no câmbio fixo e na união monetária (seção 14.3.2, p. 659), sem o Mundell-Fleming com preços dados"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: a ISXM, a LM e a reta $i = i^* + \\rho$ se cruzam no mesmo ponto, e A está sobre $y_{BT}$, com saldo comercial zero. Preços e salários estão dados ($P = P^* = 1$), então o câmbio real é igual ao nominal. [[fixo|O banco central mantém $e = \\bar e$, e a oferta de moeda é endógena.]][[flexivel|O banco central fixa a oferta de moeda e deixa o câmbio livre.]]\nCondição: em A valem ISXM, LM e PDJ com expectativas validadas.",
+      "politica": "[[fixo|No câmbio fixo, a política fiscal é forte: o banco central acomoda a demanda por moeda e o multiplicador da economia aberta age por inteiro.]][[flexivel|No câmbio flexível, a política fiscal perde o efeito sobre o produto: a apreciação desloca exportações líquidas no mesmo valor do gasto (crowding out pelo câmbio).]] Os dois resultados formam o par clássico do Mundell-Fleming com mobilidade perfeita: a monetária funciona no flexível, a fiscal funciona no fixo. No médio prazo, a fiscal desloca a AD e muda o equilíbrio: veja a política fiscal no modelo AD-BT-ERU.\nCondição: resultado com preços dados (curto prazo do cap. 9)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Expansão fiscal",
+      "gatilho": "o governo aumenta os gastos (ou corta impostos) sem mudar a política monetária.",
+      "etapas": {
+        "diagnostico": "O gasto maior desloca a ISXM para a direita: para cada juro, o mercado de bens fica em equilíbrio com um produto maior. A LM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas: o gasto do governo fica fora do mercado monetário e da balança comercial.\nCondição: $y_{BT}$ depende só de exportações, importações e câmbio.",
+        "impacto": {
+          "fixo": "Com a moeda inicial, o produto maior eleva a demanda por moeda e o juro sobe ao longo da LM até B.\n- g ↑ -> demanda ↑ -> y ↑\n- y ↑ -> demanda por moeda ↑ -> i ↑ (ponto B)\nCom $i > i^* + \\rho$, os títulos domésticos rendem mais e entra capital.\nCondição: em B valem a ISXM' e a LM, e a PDJ fica violada.",
+          "flexivel": "No primeiro momento, o produto maior eleva a demanda por moeda e o juro sobe ao longo da LM até B.\n- g ↑ -> y ↑ -> demanda por moeda ↑ -> i ↑\nCom $i > i^* + \\rho$, entra capital.\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "A entrada de capital pressiona o câmbio para baixo. Para manter a paridade, o banco central compra divisas e emite moeda: as reservas sobem e a LM se desloca para a direita.\n- entrada de capital -> pressão de apreciação -> banco central compra divisas\n- reservas ↑ -> M ↑ -> LM para a direita -> i volta a i* + ρ\nCondição: com $e = \\bar e$ crível, a PDJ só vale com $i = i^* + \\rho$.",
+          "flexivel": "Com o juro acima de $i^* + \\rho$ e a expectativa presa ao câmbio inicial, só uma apreciação equilibra a PDJ: o câmbio cai.\n- i > i* + ρ -> entrada de capital -> e ↓\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "A expansão da moeda continua até o juro voltar a $i^* + \\rho$. Com o juro parado, o investimento fica igual, e o produto sobe pelo multiplicador inteiro da economia aberta.\nCondição: $\\Delta y = k\\,\\Delta g$, com $k = 1/[1 - c_y(1 - t_y) + m_1]$.",
+          "flexivel": "A apreciação encarece os bens domésticos e reduz as exportações líquidas: a ISXM volta para a esquerda, o produto e o juro caem ao longo da LM. Enquanto o juro estiver acima de $i^* + \\rho$, o câmbio continua a cair e a ISXM continua a recuar.\n- e ↓ -> θ ↓ -> exportações líquidas ↓ -> ISXM para a esquerda\n- ISXM para a esquerda -> y ↓ e i ↓ ao longo da LM\nCondição: o processo para quando o juro volta a $i^* + \\rho$, o que só acontece no produto inicial, porque a LM não se moveu."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é maior e o juro é o mundial; o câmbio continua na paridade. As reservas e a oferta de moeda subiram. Como o câmbio não mudou, $y_{BT}$ fica parada e Z está à direita dela: o produto maior puxa importações e o saldo comercial fica em déficit.\nCondição: em Z valem ISXM', a LM nova e $i = i^* + \\rho$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM: o produto e o juro são os iniciais, porque a LM não se moveu e o juro tem de voltar a $i^* + \\rho$. O câmbio está apreciado. A apreciação desloca $y_{BT}$ para a esquerda e o saldo comercial fica em déficit: as exportações líquidas caíram exatamente o valor do gasto novo.\nCondição: em Z valem ISXM'($e_Z$), LM e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↑", "i": "=", "e": "=", "moeda": "↑", "reservas": "↑", "saldo": "déficit", "yBT": "=" },
+        "flexivel": { "y": "=", "i": "=", "e": "↓", "moeda": "=", "reservas": "=", "saldo": "déficit", "yBT": "↓" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio, que volta a $i^* + \\rho$.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|O produto e a oferta de moeda: a LM fica parada e decide o produto.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, o juro não pode subir, então nada contém a demanda nova: o banco central fornece a moeda que o produto maior exige, e o multiplicador age por inteiro.]][[flexivel|No flexível, a LM parada só aceita o juro mundial no produto inicial. A pressão para o juro subir atrai capital, aprecia o câmbio e corta as exportações líquidas até o produto voltar. O gasto do governo troca de lugar com as exportações líquidas: é o crowding out pelo câmbio.]]",
+      "ressalvas": [
+        "Nos saldos setoriais, o déficit do governo aumenta. [[fixo|Parte dele aparece como déficit externo e parte como poupança privada maior, porque a renda subiu.]][[flexivel|Como o produto não muda, a poupança privada também fica igual, e todo o déficit novo do governo aparece como déficit externo: os déficits gêmeos.]]",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital: com mobilidade nula e câmbio flexível, a expansão fiscal deprecia o câmbio em vez de apreciar."
+      ],
+      "pegadinhas": [
+        "[[flexivel|No flexível, o produto não muda, mas a composição muda: mais gasto do governo e menos exportações líquidas.]][[fixo|No fixo, quem aumenta a moeda é a intervenção do banco central, e a política monetária fica passiva.]]",
+        "O déficit comercial aparece nos dois regimes, por motivos diferentes: [[fixo|aqui, pelo produto maior com o câmbio parado.]][[flexivel|aqui, pela apreciação com o produto parado.]]"
+      ]
+    },
+    "-": {
+      "nome": "Contração fiscal",
+      "gatilho": "o governo corta gastos (ou aumenta impostos) sem mudar a política monetária.",
+      "etapas": {
+        "diagnostico": "O corte de gastos desloca a ISXM para a esquerda: para cada juro, o mercado de bens fica em equilíbrio com um produto menor. A LM, a reta $i = i^* + \\rho$ e $y_{BT}$ ficam paradas.\nCondição: $y_{BT}$ depende só de exportações, importações e câmbio.",
+        "impacto": {
+          "fixo": "Com a moeda inicial, o produto menor reduz a demanda por moeda e o juro cai ao longo da LM até B.\n- g ↓ -> demanda ↓ -> y ↓\n- y ↓ -> demanda por moeda ↓ -> i ↓ (ponto B)\nCom $i < i^* + \\rho$, os títulos externos rendem mais e sai capital.\nCondição: em B valem a ISXM' e a LM, e a PDJ fica violada.",
+          "flexivel": "No primeiro momento, o produto menor reduz a demanda por moeda e o juro cai ao longo da LM até B.\n- g ↓ -> y ↓ -> demanda por moeda ↓ -> i ↓\nCom $i < i^* + \\rho$, sai capital.\nCondição: em B valem a ISXM' e a LM."
+        },
+        "cambio": {
+          "fixo": "A saída de capital pressiona o câmbio para cima. Para manter a paridade, o banco central vende divisas e recolhe moeda: as reservas caem e a LM se desloca para a esquerda.\n- saída de capital -> pressão de depreciação -> banco central vende divisas\n- reservas ↓ -> M ↓ -> LM para a esquerda -> i volta a i* + ρ\nCondição: com $e = \\bar e$ crível, a PDJ só vale com $i = i^* + \\rho$.",
+          "flexivel": "Com o juro abaixo de $i^* + \\rho$, só uma depreciação equilibra a PDJ: o câmbio sobe.\n- i < i* + ρ -> saída de capital -> e ↑\nCondição: $e_1 = e^E/(1 + i_B - i^* - \\rho)$, com $e^E = e_0$."
+        },
+        "ajuste": {
+          "fixo": "A contração da moeda continua até o juro voltar a $i^* + \\rho$. Com o juro parado, o produto cai pelo multiplicador inteiro.\nCondição: $\\Delta y = k\\,\\Delta g$.",
+          "flexivel": "A depreciação barateia os bens domésticos e aumenta as exportações líquidas: a ISXM volta para a direita, o produto e o juro sobem ao longo da LM, até o juro voltar a $i^* + \\rho$.\n- e ↑ -> θ ↑ -> exportações líquidas ↑ -> ISXM para a direita\nCondição: o juro só volta a $i^* + \\rho$ no produto inicial."
+        },
+        "equilibrio": {
+          "fixo": "Em Z, o produto é menor, o juro é o mundial e o câmbio continua na paridade. As reservas e a oferta de moeda caíram. Com $y_{BT}$ parada e o produto menor, as importações caem e o saldo comercial fica em superávit.\nCondição: em Z valem ISXM', a LM nova e $i = i^* + \\rho$.",
+          "flexivel": "Z coincide com A no diagrama ISXM-LM: produto e juro iniciais, câmbio depreciado. A depreciação desloca $y_{BT}$ para a direita e o saldo comercial fica em superávit: as exportações líquidas subiram o valor do corte de gastos.\nCondição: em Z valem ISXM'($e_Z$), LM e $i = i^* + \\rho$."
+        }
+      },
+      "resultado": {
+        "fixo": { "y": "↓", "i": "=", "e": "=", "moeda": "↓", "reservas": "↓", "saldo": "superávit", "yBT": "=" },
+        "flexivel": { "y": "=", "i": "=", "e": "↑", "moeda": "=", "reservas": "=", "saldo": "superávit", "yBT": "↑" }
+      },
+      "naoMuda": [
+        "O juro de equilíbrio, que volta a $i^* + \\rho$.",
+        "[[fixo|O câmbio e a reta $y_{BT}$.]][[flexivel|O produto e a oferta de moeda.]]"
+      ],
+      "intuicao": "[[fixo|No fixo, um ajuste fiscal derruba o produto pelo multiplicador inteiro, porque o banco central recolhe a moeda que sobra para segurar o câmbio.]][[flexivel|No flexível, a depreciação compensa o corte de gastos: as exportações líquidas ocupam o lugar do gasto público e o produto fica igual.]]",
+      "ressalvas": [
+        "A pergunta A do cap. 9 de 2006 (p. 340) discute se um corte de gastos sempre melhora o saldo comercial: com câmbio fixo e preços dados, melhora, porque o produto e as importações caem.",
+        "A etapa 7 traz o resultado com mobilidade imperfeita e nula de capital."
+      ],
+      "pegadinhas": [
+        "[[flexivel|O ajuste fiscal no flexível tem custo zero de produto no curto prazo deste modelo, porque a depreciação substitui a demanda perdida.]][[fixo|O ajuste fiscal no fixo melhora o saldo comercial à custa do produto.]]"
+      ]
+    }
+  },
+  "espelho": "No modelo, os dois sentidos são simétricos: basta trocar cada seta pela oposta."
+}

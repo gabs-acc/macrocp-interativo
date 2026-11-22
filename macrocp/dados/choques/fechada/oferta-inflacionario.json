@@ -1,0 +1,106 @@
+{
+  "id": "oferta-inflacionario",
+  "titulo": "Choque de oferta permanente (WS) com choque inflacionário",
+  "modelo": {
+    "variacoes": {
+      "zw": -0.008,
+      "eps": 3
+    }
+  },
+  "refs": {
+    "cs2024": "seção 3.2.2 (pp. 134-137, choque inflacionário) e seção 3.3.4 (pp. 145-148, Fig. 3.14, choque de oferta); seção 2.2.1 (pp. 80-88, deslocamentos da WS)",
+    "cs2006": "cap. 3, seção 2.2 (pp. 84-85, Fig. 3.8); cap. 4, seção 1 (pp. 104-106, Figs. 4.1 a 4.3)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta e juro em $r_S$. No mercado de trabalho, $y_e$ vem do cruzamento da WS com a PS.\nCondição: $w^{WS}(N_e) = w^{PS}$ e $y_e = \\lambda N_e$.",
+      "politica": "Os dois choques pedem respostas opostas do juro: o inflacionário pede juro acima do de estabilização, e o de oferta muda o próprio juro de estabilização. O banco central combina os dois numa decisão só: escolhe o ponto da MR nova na curva de Phillips que vai enfrentar. Numa resposta discursiva, diga qual efeito domina no período 0, porque o sinal da inflação e o do juro em relação ao inicial dependem dos tamanhos.\nCondição: $r_0 = r_S' + k(\\pi_0 - \\pi^T)$, com a MR passando por ($y_e'$, $\\pi^T$)."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "WS desce com choque inflacionário positivo",
+      "gatilho": "o poder de barganha dos trabalhadores cai de forma duradoura (menos sindicalização, seguro-desemprego menor) e, no mesmo período, uma alta pontual de custos empurra a inflação para cima.",
+      "etapas": {
+        "choque": "São dois choques no período 0. A WS desce: o novo cruzamento com a PS tem mais emprego, $y_e$ sobe para $y_e'$ e a MR se desloca para passar por ($y_e'$, $\\pi^T$). Ao mesmo tempo, o choque inflacionário desloca a curva de Phillips para cima só neste período. Com o produto ainda no nível antigo, a inflação soma os dois efeitos: o hiato de barganha negativo (produto abaixo do novo equilíbrio) a puxa para baixo, e o choque a empurra para cima. A economia vai de A para B.\n- WS ↓ -> y_e ↑ -> y_0 = y_e < y_e' -> efeito ↓ sobre π\n- ε > 0 -> efeito ↑ sobre π\nCondição: $\\pi_0 = \\pi^T + \\alpha(y_e - y_e') + \\varepsilon_0$. Na calibração do site, o choque inflacionário domina e $\\pi_0$ fica acima da meta.",
+        "resposta": "[[adaptativas,parciais|O banco central prevê a curva de Phillips do período 1, que passa pela inflação esperada e corta essa inflação em $y_e'$: PC($\\pi^E_1$, $y_e'$). Como a inflação esperada está acima da meta, o melhor ponto C da MR nova tem produto abaixo de $y_e'$; mas fica acima do produto antigo, porque o equilíbrio subiu. Para chegar lá, o juro fica acima do novo juro de estabilização e, nesta calibração, abaixo do inicial: $r_S' < r_0 < r_S$.\n- π^E_1 > π^T -> C abaixo de y_e' -> r_0 > r_S'\n- y_e' > y_e -> r_S' < r_S -> r_0 < r_S aqui\nCondição: MR' e IS com defasagem.]][[ancoradas|Com expectativas ancoradas na meta, a curva de Phillips do período 1 volta a passar pela meta em $y_e'$: o choque inflacionário não se propaga. O banco central leva o produto direto ao novo equilíbrio, com o juro no novo juro de estabilização, $r_0 = r_S' < r_S$.\nCondição: com $\\chi = 1$, $\\pi^E_1 = \\pi^T$.]]",
+        "periodo1": "[[adaptativas,parciais|No período 1, o produto sobe para $y_1$, entre o antigo e o novo equilíbrio: a economia chega a C. Com o produto ainda abaixo de $y_e'$, o hiato de barganha é negativo e a inflação cai em direção à meta. O banco central escolhe D na MR' e reduz um pouco o juro.\nCondição: PC($\\pi^E_2$, $y_e'$) e MR'.]][[ancoradas|No período 1, a economia já está no novo equilíbrio, com o produto em $y_e'$ e a inflação na meta.\nCondição: PC($\\pi^E = \\pi^T$, $y_e'$).]]",
+        "ajuste": "[[adaptativas,parciais|A economia anda pela MR' até o novo equilíbrio: o produto sobe até $y_e'$, a inflação desce até a meta e o juro desce até $r_S'$.\nCondição: a distância à meta cai a cada período.]][[ancoradas|Não há ajuste a fazer: a ancoragem eliminou a inércia, e a economia ficou no novo equilíbrio desde o período 1.\nCondição: $\\chi = 1$.]]",
+        "equilibrio": "Em Z, o produto é $y_e' > y_e$, a inflação está na meta e o juro real é $r_S' < r_S$. No mercado de trabalho, o emprego de equilíbrio é maior e o salário real é o mesmo, porque a PS é horizontal. O choque inflacionário não deixa marca no equilíbrio: só mudou o caminho.\nCondição: $w^{WS'}(N_e') = w^{PS}$ e $r_S' = (A - y_e')/a$."
+      },
+      "resultado": {
+        "impacto": {
+          "y": "=",
+          "pi": "↑",
+          "r": "↓"
+        },
+        "seguinte": {
+          "y": "↑",
+          "pi": "↑",
+          "r": "↓"
+        },
+        "final": {
+          "y": "↑",
+          "pi": "=",
+          "r": "↓",
+          "N": "↑",
+          "w": "="
+        }
+      },
+      "naoMuda": [
+        "A IS, a PS e a meta de inflação.",
+        "O salário real de equilíbrio."
+      ],
+      "intuicao": "O choque inflacionário pede juro maior; o choque de oferta pede juro menor, porque o novo equilíbrio tem mais produto. O banco central leva o produto para cima, em direção ao novo equilíbrio, mas sem pressa, para a inflação voltar à meta.",
+      "ressalvas": [
+        "Com um choque inflacionário menor que o efeito do hiato de barganha, a inflação do período 0 ficaria abaixo da meta, e o caminho seria o da WS sozinha, com o produto passando do novo equilíbrio antes de voltar."
+      ],
+      "pegadinhas": [
+        "Com a inflação acima da meta, o juro pode ficar abaixo do inicial: o que importa é a distância ao novo juro de estabilização.",
+        "O produto do período 1 fica acima do inicial e abaixo do novo equilíbrio."
+      ]
+    },
+    "-": {
+      "nome": "WS sobe com choque inflacionário negativo",
+      "gatilho": "o poder de barganha dos trabalhadores aumenta de forma duradoura (seguro-desemprego maior, sindicatos mais fortes) e, no mesmo período, uma queda pontual de custos empurra a inflação para baixo.",
+      "etapas": {
+        "choque": "São dois choques no período 0. A WS sobe: o novo cruzamento com a PS tem menos emprego, $y_e$ cai para $y_e'$ e a MR se desloca para passar por ($y_e'$, $\\pi^T$). O choque inflacionário negativo desloca a curva de Phillips para baixo só neste período. Com o produto ainda no nível antigo, acima do novo equilíbrio, o hiato de barganha positivo puxa a inflação para cima, e o choque a empurra para baixo. A economia vai de A para B.\n- WS ↑ -> y_e ↓ -> y_0 = y_e > y_e' -> efeito ↑ sobre π\n- ε < 0 -> efeito ↓ sobre π\nCondição: $\\pi_0 = \\pi^T + \\alpha(y_e - y_e') + \\varepsilon_0$. Na calibração do site, o choque inflacionário domina e $\\pi_0$ fica abaixo da meta.",
+        "resposta": "[[adaptativas,parciais|O banco central prevê PC($\\pi^E_1$, $y_e'$). Com a inflação esperada abaixo da meta, o melhor ponto C da MR nova tem produto acima de $y_e'$, mas abaixo do produto antigo. O juro fica abaixo do novo juro de estabilização e, nesta calibração, acima do inicial: $r_S < r_0 < r_S'$.\n- π^E_1 < π^T -> C acima de y_e' -> r_0 < r_S'\n- y_e' < y_e -> r_S' > r_S -> r_0 > r_S aqui\nCondição: MR' e IS com defasagem.]][[ancoradas|Com expectativas ancoradas, a curva de Phillips do período 1 volta a passar pela meta em $y_e'$, e o banco central leva o produto direto ao novo equilíbrio, com $r_0 = r_S' > r_S$.\nCondição: com $\\chi = 1$, $\\pi^E_1 = \\pi^T$.]]",
+        "periodo1": "[[adaptativas,parciais|No período 1, o produto cai para $y_1$, entre o novo e o antigo equilíbrio: a economia chega a C. Com o produto acima de $y_e'$, a inflação sobe em direção à meta. O banco central escolhe D e sobe um pouco o juro.\nCondição: PC($\\pi^E_2$, $y_e'$) e MR'.]][[ancoradas|No período 1, a economia já está no novo equilíbrio.\nCondição: PC($\\pi^E = \\pi^T$, $y_e'$).]]",
+        "ajuste": "[[adaptativas,parciais|A economia desce pela MR' até o novo equilíbrio: o produto cai até $y_e'$, a inflação sobe até a meta e o juro sobe até $r_S'$.\nCondição: a distância à meta cai a cada período.]][[ancoradas|Não há ajuste a fazer depois do período 1.\nCondição: $\\chi = 1$.]]",
+        "equilibrio": "Em Z, o produto é $y_e' < y_e$, a inflação está na meta e o juro real é $r_S' > r_S$. O emprego de equilíbrio é menor e o salário real é o mesmo (PS horizontal).\nCondição: $w^{WS'}(N_e') = w^{PS}$ e $r_S' = (A - y_e')/a$."
+      },
+      "resultado": {
+        "impacto": {
+          "y": "=",
+          "pi": "↓",
+          "r": "↑"
+        },
+        "seguinte": {
+          "y": "↓",
+          "pi": "↓",
+          "r": "↑"
+        },
+        "final": {
+          "y": "↓",
+          "pi": "=",
+          "r": "↑",
+          "N": "↓",
+          "w": "="
+        }
+      },
+      "naoMuda": [
+        "A IS, a PS e a meta de inflação.",
+        "O salário real de equilíbrio."
+      ],
+      "intuicao": "O choque inflacionário negativo pede juro menor; o choque de oferta adverso pede juro maior, porque o novo equilíbrio tem menos produto. O banco central leva o produto para baixo, até o novo equilíbrio, sem derrubá-lo de uma vez.",
+      "ressalvas": [
+        "Com um choque inflacionário pequeno, a inflação do período 0 ficaria acima da meta, e o caminho seria o da WS sozinha."
+      ],
+      "pegadinhas": [
+        "Com a inflação abaixo da meta, o juro pode subir em relação ao inicial, porque o juro de estabilização subiu."
+      ]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos, enquanto o juro nominal fica acima de zero."
+}

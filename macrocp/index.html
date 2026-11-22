@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Macro CP interativo</title>
+    <meta name="description" content="Estudo interativo de Macroeconomia de Curto Prazo (Insper): choques passo a passo, laboratório, calculadora, treino com resposta esperada, resumos por capítulo e mapa dos tópicos, com base em Carlin e Soskice." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Aplica o tema salvo antes da pintura, para não piscar.
+      try {
+        const t = localStorage.getItem('macrocp-tema');
+        if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t;
+      } catch (_) {}
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="topo-linha">
+        <a class="marca" href="#/inicio">Macro CP <span>interativo</span></a>
+        <button class="botao-tema" type="button" id="botao-tema" aria-label="Alternar tema claro e escuro">
+          <span aria-hidden="true">Tema</span>
+        </button>
+      </div>
+      <nav class="abas" aria-label="Seções">
+        <a href="#/inicio" data-aba="inicio">Início</a>
+        <a href="#/passo" data-aba="passo">Passo a passo</a>
+        <a href="#/laboratorio" data-aba="laboratorio">Laboratório</a>
+        <a href="#/calculadora" data-aba="calculadora">Calculadora</a>
+        <a href="#/treino" data-aba="treino">Treino</a>
+        <a href="#/resumos" data-aba="resumos">Resumos</a>
+        <a href="#/mapa" data-aba="mapa">Mapa</a>
+        <a href="#/glossario" data-aba="glossario">Glossário e notação</a>
+        <a href="#/fontes" data-aba="fontes">Fontes</a>
+      </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <noscript>
+        <p class="aviso">Este site precisa de JavaScript para desenhar os diagramas e montar os passos.</p>
+      </noscript>
+      <p class="carregando">Carregando...</p>
+    </main>
+    <footer class="rodape">
+      <p>Material de estudo independente de Macroeconomia de Curto Prazo, baseado em Carlin e Soskice (2006 e 2024). Não reproduz textos do livro. Os números dos diagramas são ilustrativos.</p>
+    </footer>
+  </body>
+</html>

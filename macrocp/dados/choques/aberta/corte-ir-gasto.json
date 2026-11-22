@@ -1,0 +1,86 @@
+{
+  "id": "corte-ir-gasto",
+  "familia": "oferta",
+  "titulo": "Corte de imposto de renda com corte de gasto (AD fixa)",
+  "modelo": { "variacoes": { "t": -0.02, "g": -1.6 } },
+  "rotulos": { "curto": { "fixo": "A", "flexivel": "A" }, "medio": "B", "longo": "Z" },
+  "refs": {
+    "cs2006": "cap. 11, seção 1.4.4, pp. 389-391, Fig. 11.9 (política de oferta pelo imposto, com gasto cortado para manter a AD)",
+    "cs2024": "seção 2.5.4 (PS com cunha fiscal)"
+  },
+  "questoes": ["C&S 2006, cap. 11, checklist 12 (corte de imposto de renda no câmbio fixo)", "C&S 2006, cap. 11, problema A (meta de desemprego sem piorar a inflação)"],
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A, sobre AD, BT e ERU, com WS = PS(θ_0, t_0) no mercado de trabalho.\nCondição: em A, $b(E_0) = \\lambda(1-\\mu)(1-t_0)/[1+\\phi(\\theta_0-1)]$."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Corte de imposto de renda com corte de gasto",
+      "gatilho": "o governo reduz o imposto de renda e corta o gasto na medida certa para que a demanda agregada fique igual (o exemplo do livro para isolar o efeito de oferta do imposto).",
+      "etapas": {
+        "diagnostico": "O corte de imposto eleva o salário líquido para o mesmo custo do trabalho: a PS sobe para θ dado, de PS(θ_0, t_0) para PS(θ_0, t_1), e a ERU se desloca para a direita. O corte de gasto compensa o efeito do imposto sobre o consumo, e a AD fica onde estava (C&S 2006, p. 390). A BT também fica parada.\nCondição: t entra na PS; o gasto menor anula o efeito de t na AD.",
+        "curto": {
+          "fixo": "Produto e câmbio ficam parados. O salário real líquido sobe no impacto: no diagrama WS-PS, a economia passa de A para A'', sobre a nova PS, com θ parado (C&S 2006, p. 391).\nCondição: o salário efetivo é o da PS; a AD ficou parada.",
+          "flexivel": "Produto e câmbio ficam parados; o salário real líquido sobe no impacto, para A'' no diagrama WS-PS.\nCondição: o salário efetivo é o da PS; a AD ficou parada."
+        },
+        "pressao": {
+          "fixo": "O salário real em A'' fica acima do que a WS exige no emprego E_0: a economia está abaixo da nova ERU. No reajuste seguinte, os salários nominais caem em relação aos preços esperados, as firmas reduzem preços e a inflação doméstica fica abaixo da mundial (p. 391).\nCondição: regra 1.",
+          "flexivel": "O salário real em A'' supera o exigido pela WS: abaixo da nova ERU, inflação abaixo da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Os custos do trabalho caem e as firmas baixam preços; como os importados ficam com o mesmo custo, o índice ao consumidor cai menos que o preço dos bens domésticos, e o salário real recua a partir de A''. A competitividade sobe, as exportações líquidas aumentam e a economia sobe pela AD de A para B; no diagrama WS-PS, vai de A'' para B (p. 391).\nCondição: regra 2.",
+          "flexivel": "Com o câmbio nominal parado e inflação abaixo da mundial, θ sobe e a economia sobe pela AD até B; o salário real recua de A'' até B.\nCondição: regra 2."
+        },
+        "medio": "B: desemprego menor e competitividade maior. Os lucros reais ficam iguais, enquanto o salário real líquido e o custo real dos importados ficam maiores: os impostos reais por trabalhador caíram (C&S 2006, p. 391). B fica acima da BT: superávit.\nO salário real sobe com θ subindo porque a PS se deslocou (regra 3).\nCondição: B resolve AD = ERU'.",
+        "longo": "O superávit eleva a riqueza e desloca a AD para a direita, até Z, com desemprego ainda menor (C&S 2006, p. 390; regra 5).\nCondição: Z = ERU' e BT.",
+        "politica": "A lição do livro: mudanças de imposto funcionam como política de oferta, e quando são feitas por outros motivos o efeito sobre a oferta deve entrar na conta (p. 391)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "↑" }, "flexivel": { "y": "=", "theta": "=", "w": "↑" } },
+        "medio": { "y": "↑", "theta": "↑", "w": "↑", "saldo": "superávit" },
+        "longo": { "y": "↑", "theta": "↑" },
+        "inflacao": { "fixo": "abaixo", "flexivel": "abaixo" },
+        "posicaoCurto": { "fixo": "abaixo", "flexivel": "abaixo" }
+      },
+      "naoMuda": ["A AD (por construção) e a BT.", "Os lucros reais no médio prazo (C&S 2006, p. 391).", "Produto e câmbio no curto prazo."],
+      "intuicao": "Com a mesma demanda, só a oferta muda: a cunha fiscal menor deixa os trabalhadores com salário líquido maior para o mesmo custo do trabalho. A economia passa a ter emprego de equilíbrio maior, e a demanda adicional vem das exportações, o que exige depreciação real.",
+      "ressalvas": ["Manter a AD exatamente parada exige um corte de gasto do tamanho certo; aqui ele é calibrado para que a AD passe pelo mesmo ponto A."],
+      "pegadinhas": ["Aqui o salário real de consumo sobe, ao contrário do acordo salarial (WS desce), em que ele cai. A diferença é a curva que se deslocou."]
+    },
+    "-": {
+      "nome": "Aumento de imposto de renda com aumento de gasto (AD fixa)",
+      "gatilho": "o governo eleva o imposto de renda e aumenta o gasto na medida certa para que a demanda agregada fique igual.",
+      "etapas": {
+        "diagnostico": "O imposto maior reduz o salário líquido para o mesmo custo do trabalho: a PS desce para θ dado e a ERU se desloca para a esquerda. O gasto maior compensa o efeito sobre o consumo e a AD fica parada. A BT também.\nCondição: t entra na PS; o gasto maior anula o efeito de t na AD.",
+        "curto": {
+          "fixo": "Produto e câmbio ficam parados; o salário real líquido cai no impacto, porque a PS desceu.\nCondição: o salário efetivo é o da PS.",
+          "flexivel": "Produto e câmbio ficam parados; o salário real líquido cai no impacto.\nCondição: o salário efetivo é o da PS."
+        },
+        "pressao": {
+          "fixo": "O salário vigente fica abaixo do exigido pela WS em E_0: a economia está acima da nova ERU e a inflação doméstica passa da mundial.\nCondição: regra 1.",
+          "flexivel": "Acima da nova ERU: inflação acima da meta.\nCondição: regra 1."
+        },
+        "ajuste": {
+          "fixo": "Com inflação acima da mundial, θ cai, as exportações líquidas diminuem e a economia desce pela AD até B.\nCondição: regra 2.",
+          "flexivel": "Com inflação acima da mundial e o câmbio nominal parado, θ cai e a economia desce pela AD até B.\nCondição: regra 2."
+        },
+        "medio": "B: desemprego maior, competitividade menor, salário real líquido menor (regra 3: a PS se deslocou) e déficit comercial (regra 4).\nCondição: B resolve AD = ERU'.",
+        "longo": "O déficit reduz a riqueza e desloca a AD para a esquerda, até Z, com desemprego ainda maior (regra 5).\nCondição: Z = ERU' e BT.",
+        "politica": "Financiar gasto com imposto sobre o trabalho tem custo de oferta, mesmo com a demanda parada. Por isso o livro trata o orçamento equilibrado com cautela como instrumento de estabilização (C&S 2006, p. 393)."
+      },
+      "resultado": {
+        "curto": { "fixo": { "y": "=", "theta": "=", "w": "↓" }, "flexivel": { "y": "=", "theta": "=", "w": "↓" } },
+        "medio": { "y": "↓", "theta": "↓", "w": "↓", "saldo": "déficit" },
+        "longo": { "y": "↓", "theta": "↓" },
+        "inflacao": { "fixo": "acima", "flexivel": "acima" },
+        "posicaoCurto": { "fixo": "acima", "flexivel": "acima" }
+      },
+      "naoMuda": ["A AD (por construção) e a BT.", "Produto e câmbio no curto prazo."],
+      "intuicao": "Com a mesma demanda, a cunha fiscal maior reduz o salário líquido que as firmas comportam. O emprego de equilíbrio cai.",
+      "ressalvas": ["Manter a AD parada exige o aumento de gasto do tamanho certo."],
+      "pegadinhas": ["O déficit externo aparece mesmo sem expansão de demanda: vem da perda de competitividade durante o ajuste."]
+    }
+  },
+  "espelho": "No modelo, o aumento é o espelho exato do corte."
+}

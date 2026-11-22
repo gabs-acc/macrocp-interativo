@@ -1,0 +1,64 @@
+{
+  "id": "meta",
+  "titulo": "Mudança da meta de inflação (desinflação)",
+  "modelo": { "variacoes": { "piT": -2 } },
+  "refs": {
+    "cs2024": "seção 4.2.3 (pp. 171-174, expectativas racionais e adaptativas no modelo de 3 equações); seção 4.4.1 (pp. 182-185, ancoragem e credibilidade)",
+    "cs2006": "cap. 3, seções 1.5 a 1.7 (pp. 76-80, Figs. 3.5 e 3.6: desinflação custosa, preferências do banco central e desinflação sem custo com expectativas racionais) e seção 2.6 (pp. 88-90, Figs. 3.11 e 3.12: razão de sacrifício, choque de uma vez contra gradualismo, curva de Phillips convexa); cap. 5, seção 6.1 (pp. 160-161, Fig. 5.12: nova meta anunciada e credibilidade)"
+  },
+  "comum": {
+    "etapas": {
+      "partida": "A economia está em A: produto em $y_e$, inflação na meta antiga e juro em $r_S$. A curva de Phillips é PC($\\pi^E = \\pi^T$), com a meta antiga.\nCondição: em A valem IS, PC e MR com a meta antiga.",
+      "politica": "[[adaptativas|Com expectativas adaptativas, a credibilidade do anúncio não ajuda: a inflação só cai com recessão.]][[parciais|Com expectativas parcialmente ancoradas, parte da queda vem do próprio anúncio e a recessão é menor.]][[ancoradas|Com expectativas ancoradas na nova meta, a desinflação acontece sem recessão: é o caso das expectativas racionais com banco central crível (C&S 2006, seção 3.1.7).]] O banco central escolhe a velocidade: um banco central mais avesso à inflação desinflaciona de uma vez, com recessão curta e funda; um menos avesso faz isso aos poucos. Com a curva de Phillips linear, a perda total de produto por ponto de inflação, a razão de sacrifício, é a mesma nos dois casos e vale $1/\\alpha$; com a curva convexa, o gradualismo sai mais barato (C&S 2006, Figs. 3.11 e 3.12).\nCondição: soma dos hiatos $= -\\Delta\\pi/\\alpha$, pela curva de Phillips."
+    }
+  },
+  "sinais": {
+    "+": {
+      "nome": "Redução da meta de inflação",
+      "gatilho": "o governo ou o banco central decide trazer a inflação para um nível permanentemente mais baixo, por exemplo de 4% para 2%.",
+      "etapas": {
+        "choque": "A meta cai e a MR se desloca para baixo: o ponto de felicidade passa a ser ($y_e$, $\\pi^{T\\prime}$). No período 0, nada mais muda: com expectativas adaptativas, os salários ainda são reajustados pela inflação passada, e a curva de Phillips continua passando pela meta antiga. B coincide com A.\n- π^T ↓ -> MR desce\n- π^E_0 = π_{-1} -> PC parada -> B = A\nCondição: $\\pi^E_0 = \\pi_{-1}$, igual à meta antiga.",
+        "resposta": "Na PC($\\pi^E_1 = \\pi_0$), que ainda passa pela meta antiga, o melhor ponto para o banco central é C, na nova MR: produto abaixo de $y_e$ e inflação menor. Ele sobe o juro.\n- PC parada e MR mais baixa -> C com y_1 < y_e -> r_0 > r_S\nCondição: MR', $y_1 - y_e = -\\alpha\\beta(\\pi_1 - \\pi^{T\\prime})$.",
+        "periodo1": "No período 1, o juro alto derruba o produto e a inflação cai: a economia chega a C. A curva de Phillips do período 2 já passa pela inflação de C, mais baixa, e o banco central escolhe D, reduzindo um pouco o juro.\n- y_1 < y_e -> π_1 < π_0\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia desce pela nova MR até ($y_e$, $\\pi^{T\\prime}$), com o juro real voltando a $r_S$.\nCondição: a distância à nova meta cai pela fração $(1 - \\chi)/(1 + \\alpha^2\\beta)$ a cada período.",
+        "equilibrio": "Em Z, o produto volta a $y_e$ e o juro real volta a $r_S$, mas a inflação fica na nova meta, e o juro nominal cai junto com ela. A recessão do caminho foi o preço de mudar as expectativas.\nCondição: $i = r_S + \\pi^{T\\prime}$."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "=", "r": "↑" },
+        "seguinte": { "y": "↓", "pi": "↓", "r": "↑" },
+        "final": { "y": "=", "pi": "↓", "r": "=" }
+      },
+      "naoMuda": ["A IS, o produto de equilíbrio e o juro real de equilíbrio.", "A razão de sacrifício, quando β muda (com a PC linear)."],
+      "intuicao": "A inflação passada está embutida nos reajustes. Para quebrar essa inércia, o banco central precisa de desemprego acima do equilíbrio por algum tempo, a menos que o público passe a acreditar na nova meta.",
+      "ressalvas": [
+        "Com a curva de Phillips convexa, o produto perdido por ponto de inflação cai com o gradualismo (C&S 2006, Fig. 3.12).",
+        "Uma meta muito baixa deixa pouco espaço para cortar o juro em recessões: veja a armadilha da deflação e as razões para metas positivas (C&S 2024, seção 3.1.2)."
+      ],
+      "pegadinhas": [
+        "No período 0 nada acontece com a inflação: só a MR se move.",
+        "A razão de sacrifício é a mesma para qualquer β quando a curva de Phillips é linear: muda o perfil da recessão, e não o total."
+      ]
+    },
+    "-": {
+      "nome": "Aumento da meta de inflação",
+      "gatilho": "o governo ou o banco central decide elevar a meta, por exemplo de 2% para 4%.",
+      "etapas": {
+        "choque": "A meta sobe e a MR se desloca para cima. No período 0, os reajustes ainda seguem a inflação passada: a curva de Phillips fica parada e B coincide com A.\n- π^T ↑ -> MR sobe; PC parada -> B = A\nCondição: $\\pi^E_0 = \\pi_{-1}$.",
+        "resposta": "Na PC parada, o melhor ponto da nova MR tem produto acima de $y_e$: o banco central reduz o juro para aquecer a economia e levar a inflação para cima.\nCondição: MR' e IS com defasagem.",
+        "periodo1": "No período 1, o produto sobe acima de $y_e$ e a inflação sobe: a economia chega a C. O banco central escolhe D e sobe um pouco o juro.\nCondição: PC com $\\pi^E_t = \\pi_{t-1}$.",
+        "ajuste": "A economia sobe pela nova MR até ($y_e$, $\\pi^{T\\prime}$).\nCondição: a distância à nova meta cai a cada período.",
+        "equilibrio": "Em Z, o produto e o juro real voltam aos valores iniciais e a inflação fica na nova meta, com juro nominal maior.\nCondição: $i = r_S + \\pi^{T\\prime}$."
+      },
+      "resultado": {
+        "impacto": { "y": "=", "pi": "=", "r": "↓" },
+        "seguinte": { "y": "↑", "pi": "↑", "r": "↓" },
+        "final": { "y": "=", "pi": "↑", "r": "=" }
+      },
+      "naoMuda": ["A IS, o produto de equilíbrio e o juro real de equilíbrio."],
+      "intuicao": "Para subir a inflação com expectativas adaptativas, o banco central aquece a economia por algum tempo.",
+      "ressalvas": ["Uma meta maior dá mais espaço contra o piso do juro nominal, ao custo de inflação mais alta (C&S 2024, seção 3.1.2)."],
+      "pegadinhas": ["O produto de médio prazo não muda: o ganho de produto é só do caminho."]
+    }
+  },
+  "espelho": "No modelo linear, os dois sentidos são simétricos. A razão de sacrifício só faz sentido para a redução."
+}
