@@ -2,7 +2,7 @@
 
 Site estático de estudo de Macroeconomia de Curto Prazo baseado em Carlin e Soskice (2006, com remissões à edição de 2024). Cada choque ou política vem com diagrama, etapas encadeadas (causa, efeito, sentido de cada variável e condição que justifica o passo) e resultado em cada horizonte. Um único modelo numérico, em `js/modelo.js`, alimenta todas as telas e é conferido por testes automáticos.
 
-O site é feito em HTML, CSS e JavaScript (módulos ES), com SVG para os gráficos e KaTeX (por CDN, versão fixa) para as fórmulas. Não há framework nem etapa de build. Todos os caminhos são relativos, para funcionar num subcaminho como `usuario.github.io/<repositorio>/macrocp/`.
+O site é feito em HTML, CSS e JavaScript (módulos ES), com SVG para os gráficos e KaTeX (por CDN, versão fixa) para as fórmulas. Não há framework nem etapa de build. Todos os caminhos são relativos, para funcionar num subcaminho como `usuario.github.io/<repositorio>/`.
 
 ## Como rodar localmente
 
@@ -12,11 +12,11 @@ Os navegadores bloqueiam a leitura dos arquivos de dados quando a página é abe
 python3 -m http.server 8000
 ```
 
-Depois abra `http://localhost:8000/macrocp/` no navegador.
+Depois abra `http://localhost:8000/` no navegador.
 
 ## Testes
 
-Os testes usam o executor nativo do Node (versão 18 ou mais nova) e não têm dependências. A partir da pasta `macrocp/`:
+Os testes usam o executor nativo do Node (versão 18 ou mais nova) e não têm dependências. A partir da raiz do repositório:
 
 ```sh
 node --test tests/*.test.mjs
@@ -31,10 +31,12 @@ node --test tests/*.test.mjs
 
 ## Como publicar no GitHub Pages
 
-1. Envie o repositório para o GitHub com a pasta `macrocp/` na raiz.
+1. Envie o repositório para o GitHub.
 2. No repositório, abra Settings, depois Pages.
 3. Em "Build and deployment", escolha "Deploy from a branch", a branch `main` e a pasta `/ (root)`.
-4. Depois da publicação, o site fica em `https://usuario.github.io/<repositorio>/macrocp/`.
+4. Depois da publicação, o site fica em `https://usuario.github.io/<repositorio>/`.
+
+O arquivo vazio `.nojekyll` na raiz diz ao Pages para servir os arquivos como estão, sem passar pelo Jekyll.
 
 Como não há build, qualquer alteração enviada para a branch publicada aparece no site depois da atualização do Pages.
 

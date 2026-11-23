@@ -1,4 +1,4 @@
-// Inicialização, roteamento por hash e carregamento dos dados. Todos os caminhos são relativos, para funcionar em usuario.github.io/<repositorio>/macrocp/.
+// Inicialização, roteamento por hash e carregamento dos dados. Todos os caminhos são relativos, para funcionar em usuario.github.io/<repositorio>/.
 
 import * as inicio from './telas/inicio.js';
 import * as passo from './telas/passo.js';
