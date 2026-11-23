@@ -2,9 +2,9 @@
 
 import { md, num, pct, escapar } from '../texto.js';
 import { resolverChoque, adY, btY, eruY, wPS, wWS, saldo } from '../modelo.js';
-import { figuraADBTERU, figuraWSPS, figuraSerie, visibilidade, curvasDeslocadas } from '../figuras.js';
+import { figuraADBTERU, figuraWSPS, figuraSeriesADBTERU, tempoMedio, horizonte, visibilidade, curvasDeslocadas } from '../figuras.js';
 import { gravarRota } from '../rota.js';
-import { ligarNavegacao, distribuirFiguras, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
+import { ligarNavegacao, mostrarFiguras, ligarPlacar, serieEmDestaque, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
 import * as passoMF from './passo-mf.js';
 import * as passo3eq from './passo-3eq.js';
 import * as passoISLM from './passo-islm.js';
@@ -218,11 +218,15 @@ function placarADBTERU(c, rot, k) {
   const agora = estadoEtapa(ETAPAS[k].id, c, rot);
   const antes = k > 0 ? estadoEtapa(ETAPAS[k - 1].id, c, rot).valores : null;
   const pontos = ['A', rot.curto, rot.medio, rot.longo].filter((p, i, arr) => p && arr.indexOf(p) === i);
-  return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
+  return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR });
 }
 
-/** Figura menor que acompanha o texto de cada etapa. */
-const FIGURA_DA_ETAPA = { diagnostico: 'wsps', curto: 'y', pressao: 'wsps', ajuste: 'pi', medio: 'w', longo: 'y', politica: 'pi' };
+/** Aba sugerida em cada etapa e, nas séries, a variável em destaque. */
+const SUGESTAO = { pressao: { aba: 'trabalho' }, ajuste: { aba: 'series', serie: 'pi' }, medio: { aba: 'series', serie: 'w' } };
+
+/** O que cada ficha do placar abre. */
+const ALVOS_PLACAR = { y: { aba: 'series', serie: 'y' }, theta: { aba: 'series', serie: 'theta' }, w: { aba: 'series', serie: 'w' }, pi: { aba: 'series', serie: 'pi' }, saldo: { aba: 'series', serie: 'bt' } };
+const DICAS_PLACAR = Object.fromEntries(Object.keys(ALVOS_PLACAR).map((k) => [k, 'Ver esta variável nas séries no tempo']));
 
 function lista(itens) {
   if (!itens || !itens.length) return '';
@@ -311,17 +315,19 @@ export async function render(main, params, dados) {
     <div id="aviso-choque"></div>
     <div id="faixa-choque"></div>
     <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
-    <div id="placar"></div>
+    <div class="barra-etapa" id="barra-etapa">
+      <div id="placar"></div>
+      <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
+    </div>
     <div class="passo-grade">
       <div class="coluna-figura">
+        <div class="abas-figura" id="abas-figura" role="tablist" aria-label="Figuras"></div>
         <figure class="figura" id="fig-principal"></figure>
       </div>
       <div class="coluna-texto">
         <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
-        <div class="fig-etapa" id="fig-etapa" hidden></div>
       </div>
     </div>
-    <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
 
   ligarModelo(main, dados);
@@ -423,7 +429,6 @@ function desenhar(main, dados, estado) {
   });
   main.querySelector('#placar').innerHTML = placarADBTERU(c, rot, estado.etapa);
 
-  main.querySelector('#fig-principal').innerHTML = `${figuraADBTERU(c, vis, rot)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição original. Seta laranja: trajetória da economia.</figcaption>`;
 
   const texto = textoEtapa(def, estado.sinal, etapa.id, estado.regime, cond);
   const conf = fatos(etapa.id, c, rot);
@@ -434,18 +439,27 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS, estado.etapa)}
     <div>${md(texto)}</div>
     ${regras ? `<div class="fichas">${regras}</div>` : ''}
-    ${conferencia(conf)}
-    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
+    ${conferencia(conf)}`;
   ligarConferencia(cartao);
 
   ligarNavegacao(main, ETAPAS, estado, () => desenhar(main, dados, estado));
 
-  distribuirFiguras(main, [
-    ['wsps', `<figure class="figura">${figuraWSPS(c, vis, rot)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption></figure>`],
-    ['w', `<figure class="figura">${figuraSerie(c, 'w', vis)}<figcaption>Salário real de consumo ao longo do tempo.</figcaption></figure>`],
-    ['pi', `<figure class="figura">${figuraSerie(c, 'pi', vis)}<figcaption>Inflação doméstica ao longo do tempo; tracejado: ${estado.regime === 'flexivel' ? 'meta' : estado.regime === 'uniao' ? 'inflação da união' : 'π*'}.</figcaption></figure>`],
-    ['y', `<figure class="figura">${figuraSerie(c, 'y', vis)}<figcaption>Produto ao longo do tempo.</figcaption></figure>`],
-  ], FIGURA_DA_ETAPA[etapa.id]);
+  // figuras em abas sobre o diagrama preso; a série em destaque e a aba sugerida dependem da etapa
+  const tB = tempoMedio(c);
+  const momentos = { partida: [0, 0], diagnostico: [0, 0], curto: [1, 1], pressao: [1, 1], ajuste: [1, tB], medio: [tB, tB] };
+  const pontoAtual = estadoEtapa(etapa.id, c, rot).ponto;
+  const curtoMudou = c.tabela.curto.y !== '=' || c.tabela.curto.theta !== '=';
+  const marcos = [{ t: 0, rotulo: 'A' }, ...(curtoMudou ? [{ t: 1, rotulo: rot.curto }] : []), ...(tB > 1 ? [{ t: tB, rotulo: rot.medio }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
+  const desl = curvasDeslocadas(c);
+  const sug = etapa.id === 'diagnostico' ? { aba: desl.WS || desl.PS ? 'trabalho' : 'principal' } : SUGESTAO[etapa.id] ?? { aba: 'principal' };
+  const refPi = estado.regime === 'flexivel' ? 'a meta' : estado.regime === 'uniao' ? 'a inflação da união' : 'π*';
+  const construir = () => [
+    ['principal', 'AD-BT-ERU', `${figuraADBTERU(c, vis, rot)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição original. Seta laranja: trajetória da economia.</figcaption>`],
+    ['trabalho', 'Mercado de trabalho', `${figuraWSPS(c, vis, rot)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeriesADBTERU(c, vis, { momento: momentos[etapa.id] ?? null, marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A (na inflação, ${refPi}). As letras são os pontos do diagrama AD-BT-ERU, e a faixa laranja marca o momento desta etapa. As séries vão até o médio prazo; o ajuste de longo prazo até Z, pela riqueza externa, fica fora da simulação.</figcaption>`],
+  ];
+  mostrarFiguras(main, estado, sug.aba, construir);
+  ligarPlacar(main, estado, ALVOS_PLACAR, sug.aba, construir);
 
   const nao = adLista(sinal.naoMuda);
   const ressalvas = adLista(sinal.ressalvas);

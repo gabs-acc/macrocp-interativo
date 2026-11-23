@@ -3,6 +3,7 @@
 import { Plano, faixa } from './diagramas.js';
 import { inflacaoMR, wsFechada, isY, demandaPlanejada } from './modelo.js';
 import { num } from './texto.js';
+import { seriesEmpilhadas } from './figuras-series.js';
 
 const LINHA = "'";
 const ORDEM_3EQ = ['partida', 'choque', 'resposta', 'periodo1', 'ajuste', 'equilibrio', 'politica'];
@@ -299,3 +300,16 @@ export function figuraCruz(c, vis) {
   return P.svg();
 }
 
+
+/** Séries do modelo de 3 equações empilhadas no mesmo eixo de tempo; o período -1 é o ponto A. opcoes: { momento, marcos, destaque }. */
+export function figuraSeries3eq(c, vis, opcoes = {}) {
+  const pts = pontos3eq(c);
+  const T = pts.length - 1;
+  const paineis = ['y', 'pi', 'r', 'i'].map((chave) => {
+    const meta = SERIES_3EQ[chave];
+    const valorA = chave === 'i' ? c.A.r + c.p0.piT : c.A[chave];
+    const dados = [[-1, valorA], ...pts.map((q) => [q.t, q[chave]])];
+    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt, minimo: meta.minimo, dados, ref: meta.ref(c), classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' };
+  });
+  return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [-1, T + 1], tVisivel: vis.tMax, ...opcoes });
+}

@@ -3,6 +3,7 @@
 import { Plano, faixa } from './diagramas.js';
 import { amostrarCurva, adY, btY, eruY, wPS, wWS } from './modelo.js';
 import { num, pct } from './texto.js';
+import { seriesEmpilhadas } from './figuras-series.js';
 
 const LINHA = "'";
 
@@ -311,4 +312,36 @@ export function figuraSerie(c, chave, vis) {
   const fim = dados[dados.length - 1][1];
   P.descricao = `${meta.titulo}. Valor inicial ${meta.pct ? pct(dados[0][1]) : num(dados[0][1], meta.casas)}; valor final ${meta.pct ? pct(fim) : num(fim, meta.casas)}.`;
   return P.svg();
+}
+
+/** Instante em que a trajetória chega perto do médio prazo B (5% da distância entre o ponto de curto prazo e B). */
+export function tempoMedio(c) {
+  const T = horizonte(c);
+  const ini = c.caminho[1] ?? c.caminho[0];
+  const dTh = Math.abs(ini.theta - c.B.theta);
+  const dY = Math.abs(ini.y - c.B.y);
+  for (let k = 1; k <= T; k++) {
+    const q = c.caminho[k];
+    if (Math.abs(q.theta - c.B.theta) <= 0.05 * dTh + 1e-9 && Math.abs(q.y - c.B.y) <= 0.05 * dY + 1e-9) return q.t;
+  }
+  return c.caminho[T].t;
+}
+
+/** Séries do AD-BT-ERU empilhadas no mesmo eixo de tempo. opcoes: { momento, marcos, destaque }. */
+export function figuraSeriesADBTERU(c, vis, opcoes = {}) {
+  const T = horizonte(c);
+  const pts = c.caminho.slice(0, T + 1);
+  const refPi = c.regime === 'flexivel' ? c.p1.piT : c.p1.piStar;
+  const def = [
+    ['y', 'Produto', 'y', (x) => num(x, 1), 4],
+    ['pi', 'Inflação doméstica', 'π', (x) => pct(x), 0.01],
+    ['w', 'Salário real de consumo', 'W/P_c', (x) => num(x, 3), 0.02],
+    ['theta', 'Câmbio real', 'θ', (x) => num(x, 3), 0.05],
+    ['bt', 'Saldo comercial', 'BT', (x) => num(x, 2), 1],
+  ];
+  const paineis = def.map(([chave, titulo, rotulo, fmt, minimo]) => {
+    const dados = pts.map((q) => [q.t, q[chave]]);
+    return { chave, titulo, rotulo, fmt, minimo, dados, ref: chave === 'pi' ? refPi : dados[0][1], classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' };
+  });
+  return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T], tVisivel: Math.min(T, vis.tMax), ...opcoes });
 }

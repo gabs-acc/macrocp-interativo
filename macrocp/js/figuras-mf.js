@@ -3,6 +3,7 @@
 import { Plano, faixa } from './diagramas.js';
 import { isxmY, lmY, yBTmf, pdjI, btMF } from './modelo.js';
 import { num, pct } from './texto.js';
+import { seriesEmpilhadas } from './figuras-series.js';
 
 const LINHA = "'";
 const ORDEM = ['partida', 'diagnostico', 'impacto', 'cambio', 'ajuste', 'equilibrio', 'politica'];
@@ -43,7 +44,7 @@ export function horizonteMF(c) {
 }
 
 /** Trajetória reduzida para desenho: os primeiros pontos e o ponto final. */
-function trilha(c, ate = Infinity) {
+export function trilha(c, ate = Infinity) {
   const pts = c.caminho;
   const h = horizonteMF(c);
   const corte = pts.slice(0, Math.min(h, ate) + 1).filter((q) => !q.final);
@@ -219,28 +220,15 @@ export function valorSerie(c, q, chave) {
   return q[chave];
 }
 
-/** Trajetória de uma variável no tempo. */
-export function figuraSerieMF(c, chave, vis) {
-  const meta = SERIES_MF[chave];
+/** Séries do Mundell-Fleming empilhadas no mesmo eixo de tempo. opcoes: { momento, marcos, destaque }. */
+export function figuraSeriesMF(c, vis, opcoes = {}) {
   const pts = trilha(c);
   const T = pts.length - 1;
-  const dados = pts.map((q, t) => [t, valorSerie(c, q, chave)]);
-  const ref = dados[0][1];
-  const valores = dados.map((d) => d[1]);
-  const span = Math.max(...valores) - Math.min(...valores);
-  const yr = faixa(valores.concat([ref]), { minimo: Math.max(meta.minimo, span), folga: 0.2 });
-  const P = new Plano({ largura: 420, altura: 220, margem: { t: 16, r: 36, b: 34, l: 58 }, x: [0, T + 1], y: yr, rotuloX: 't', rotuloY: meta.rotulo, titulo: meta.titulo, descricao: '' });
-  P.guia(0, ref, T + 1, ref);
-  P.texto(P.margem.l - 6, P.py(ref) + 4, meta.pct ? pct(ref) : num(ref, meta.casas), { classe: 'valor-eixo', ancora: 'end', bruto: true });
-  const visiveis = dados.filter(([t]) => t <= vis.tMax);
-  const degrau = [];
-  visiveis.forEach(([t, v], k) => {
-    if (k > 0) degrau.push([t, visiveis[k - 1][1]]);
-    degrau.push([t, v]);
+  const chaves = ['y', 'i', 'e', 'bt', ...(c.regime === 'fixo' ? ['R'] : [])];
+  const paineis = chaves.map((chave) => {
+    const meta = SERIES_MF[chave];
+    const dados = pts.map((q, t) => [t, valorSerie(c, q, chave)]);
+    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt: (x) => (meta.pct ? pct(x) : num(x, meta.casas)), minimo: meta.minimo, dados, ref: dados[0][1] };
   });
-  if (visiveis.length && visiveis[visiveis.length - 1][0] === T) degrau.push([T + 1, visiveis[visiveis.length - 1][1]]);
-  P.curva(degrau, { classe: 'c-serie' });
-  const fim = dados[dados.length - 1][1];
-  P.descricao = `${meta.titulo}. Valor inicial ${meta.pct ? pct(ref) : num(ref, meta.casas)}; valor final ${meta.pct ? pct(fim) : num(fim, meta.casas)}.`;
-  return P.svg();
+  return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T + 1], tVisivel: vis.tMax, ...opcoes });
 }

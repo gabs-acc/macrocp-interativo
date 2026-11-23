@@ -5,7 +5,7 @@ import { resolverISLM, isY, lmJuro } from '../modelo.js';
 import { figuraISLM, figuraMercadoMonetario, figuraCruz, visibilidadeISLM } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
-import { ligarNavegacao, distribuirFiguras, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
+import { ligarNavegacao, mostrarFiguras, ligarPlacar, serieEmDestaque, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_ISLM = [
   { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
@@ -105,11 +105,15 @@ function placarISLM(c, k) {
   const linhas = [['Y', 'Produto (Y)'], ['i', 'Juro (i = r)'], ['M', 'Oferta de moeda']];
   const agora = estadoEtapaISLM(ETAPAS_ISLM[k].id, c);
   const antes = k > 0 ? estadoEtapaISLM(ETAPAS_ISLM[k - 1].id, c).valores : null;
-  return placar({ pontos: ['A', 'B', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
+  return placar({ pontos: ['A', 'B', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR_ISLM });
 }
 
-/** Figura menor que acompanha o texto de cada etapa. */
-const FIGURA_DA_ETAPA_ISLM = { diagnostico: 'cruz', impacto: 'moeda', ajuste: 'cruz', equilibrio: 'moeda' };
+/** Aba sugerida em cada etapa. */
+const SUGESTAO_ISLM = { diagnostico: { aba: 'cruz' }, impacto: { aba: 'moeda' }, ajuste: { aba: 'cruz' } };
+
+/** O que cada ficha do placar abre: o produto na cruz keynesiana, o juro e a moeda no mercado monetário. */
+const ALVOS_PLACAR_ISLM = { Y: { aba: 'cruz' }, i: { aba: 'moeda' }, M: { aba: 'moeda' } };
+const DICAS_PLACAR_ISLM = { Y: 'Ver na cruz keynesiana', i: 'Ver no mercado monetário', M: 'Ver no mercado monetário' };
 
 function lista(itens) {
   if (!itens || !itens.length) return '';
@@ -145,17 +149,19 @@ export async function render(main, params, dados, cabecalho) {
     <div id="aviso-choque"></div>
     <div id="faixa-choque"></div>
     <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
-    <div id="placar"></div>
+    <div class="barra-etapa" id="barra-etapa">
+      <div id="placar"></div>
+      <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
+    </div>
     <div class="passo-grade">
       <div class="coluna-figura">
+        <div class="abas-figura" id="abas-figura" role="tablist" aria-label="Figuras"></div>
         <figure class="figura" id="fig-principal"></figure>
       </div>
       <div class="coluna-texto">
         <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
-        <div class="fig-etapa" id="fig-etapa" hidden></div>
       </div>
     </div>
-    <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
   const sel = main.querySelector('#sel-choque');
   sel.value = `${estado.id}|${estado.sinal}`;
@@ -207,7 +213,6 @@ function desenhar(main, dados, estado) {
     main.querySelector('#cartao').focus?.();
   });
   main.querySelector('#placar').innerHTML = placarISLM(c, estado.etapa);
-  main.querySelector('#fig-principal').innerHTML = `${figuraISLM(c, vis)}<figcaption>Diagrama IS-LM, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição anterior. Seta laranja: o mercado monetário se ajusta na hora (A para B) e o de bens devagar (B para Z), como na Fig. 2.5 de 2006.</figcaption>`;
   const texto = textoEtapaISLM(def, estado.sinal, etapa.id, estado.regime, cond);
   const conf = fatosISLM(etapa.id, c);
   const cartao = main.querySelector('#cartao');
@@ -216,16 +221,20 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS_ISLM, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Os dois regimes lado a lado</h3>${comparacao(def, estado.sinal)}` : ''}
-    ${conferencia(conf)}
-    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
+    ${conferencia(conf)}`;
   ligarConferencia(cartao);
 
   ligarNavegacao(main, ETAPAS_ISLM, estado, () => desenhar(main, dados, estado));
 
-  distribuirFiguras(main, [
-    ['moeda', `<figure class="figura">${figuraMercadoMonetario(c, vis)}<figcaption>Mercado monetário: demanda por moeda para cada renda e oferta ${estado.regime === 'moeda' ? 'vertical (moeda fixada)' : 'horizontal no juro fixado (moeda endógena)'}.</figcaption></figure>`],
-    ['cruz', `<figure class="figura">${figuraCruz(c, vis)}<figcaption>Cruz keynesiana: o mercado de bens equilibra onde a demanda planejada cruza a reta de 45 graus, com o juro de cada equilíbrio.</figcaption></figure>`],
-  ], FIGURA_DA_ETAPA_ISLM[etapa.id]);
+  // figuras em abas sobre o diagrama preso; a aba sugerida depende da etapa
+  const sug = SUGESTAO_ISLM[etapa.id] ?? { aba: 'principal' };
+  const construir = () => [
+    ['principal', 'IS-LM', `${figuraISLM(c, vis)}<figcaption>Diagrama IS-LM, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição anterior. Seta laranja: o mercado monetário se ajusta na hora (A para B) e o de bens devagar (B para Z), como na Fig. 2.5 de 2006.</figcaption>`],
+    ['moeda', 'Mercado monetário', `${figuraMercadoMonetario(c, vis)}<figcaption>Mercado monetário: demanda por moeda para cada renda e oferta ${estado.regime === 'moeda' ? 'vertical (moeda fixada)' : 'horizontal no juro fixado (moeda endógena)'}.</figcaption>`],
+    ['cruz', 'Cruz keynesiana', `${figuraCruz(c, vis)}<figcaption>Cruz keynesiana: o mercado de bens equilibra onde a demanda planejada cruza a reta de 45 graus, com o juro de cada equilíbrio.</figcaption>`],
+  ];
+  mostrarFiguras(main, estado, sug.aba, construir);
+  ligarPlacar(main, estado, ALVOS_PLACAR_ISLM, sug.aba, construir);
 
   const refs = def.refs ?? {};
   const nao = adLista(sinal.naoMuda);

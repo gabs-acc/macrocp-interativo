@@ -2,10 +2,10 @@
 
 import { md, escapar } from '../texto.js';
 import { resolver3eq, coeficienteRegra } from '../modelo.js';
-import { figuraISPCMR, figuraSerie3eq, figuraWSPSfechada, visibilidade3eq, horizonte3eq } from '../figuras-fechada.js';
+import { figuraISPCMR, figuraSeries3eq, figuraWSPSfechada, visibilidade3eq, horizonte3eq } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
-import { ligarNavegacao, distribuirFiguras, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
+import { ligarNavegacao, mostrarFiguras, ligarPlacar, serieEmDestaque, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_3EQ = [
   { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
@@ -189,11 +189,15 @@ function placar3eq(c, k) {
   const linhas = [['y', 'Produto (y)'], ['pi', 'Inflação (π)'], ['r', 'Juro real (r)']];
   const agora = estadoEtapa3eq(ETAPAS_3EQ[k].id, c);
   const antes = k > 0 ? estadoEtapa3eq(ETAPAS_3EQ[k - 1].id, c).valores : null;
-  return placar({ pontos: ['A', 'B', 'C', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
+  return placar({ pontos: ['A', 'B', 'C', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR_3EQ });
 }
 
-/** Figura menor que acompanha o texto de cada etapa. */
-const FIGURA_DA_ETAPA_3EQ = { choque: 'pi', resposta: 'r', periodo1: 'y', ajuste: 'pi', equilibrio: 'y' };
+/** Aba sugerida em cada etapa e, nas séries, a variável em destaque. */
+const SUGESTAO_3EQ = { choque: { aba: 'series', serie: 'pi' }, resposta: { aba: 'series', serie: 'r' }, periodo1: { aba: 'series', serie: 'y' }, ajuste: { aba: 'series', serie: 'pi' }, equilibrio: { aba: 'series', serie: 'y' } };
+
+/** O que cada ficha do placar abre. */
+const ALVOS_PLACAR_3EQ = { y: { aba: 'series', serie: 'y' }, pi: { aba: 'series', serie: 'pi' }, r: { aba: 'series', serie: 'r' } };
+const DICAS_PLACAR_3EQ = Object.fromEntries(Object.keys(ALVOS_PLACAR_3EQ).map((k) => [k, 'Ver esta variável nas séries no tempo']));
 
 function lista(itens) {
   if (!itens || !itens.length) return '';
@@ -241,17 +245,19 @@ export async function render(main, params, dados, cabecalho) {
     <div id="aviso-choque"></div>
     <div id="faixa-choque"></div>
     <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
-    <div id="placar"></div>
+    <div class="barra-etapa" id="barra-etapa">
+      <div id="placar"></div>
+      <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
+    </div>
     <div class="passo-grade">
       <div class="coluna-figura">
+        <div class="abas-figura" id="abas-figura" role="tablist" aria-label="Figuras"></div>
         <figure class="figura" id="fig-principal"></figure>
       </div>
       <div class="coluna-texto">
         <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
-        <div class="fig-etapa" id="fig-etapa" hidden></div>
       </div>
     </div>
-    <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
   const sel = main.querySelector('#sel-choque');
   sel.value = `${estado.id}|${estado.sinal}`;
@@ -327,7 +333,6 @@ function desenhar(main, dados, estado) {
   });
   main.querySelector('#placar').innerHTML = placar3eq(c, estado.etapa);
   const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');
-  main.querySelector('#fig-principal').innerHTML = `${figuraISPCMR(c, vis)}<figcaption>${legenda('Em cima, a IS no plano (y, r); embaixo, as curvas de Phillips e a MR no plano (y, π), com o mesmo eixo de produto. Os pontos B, C, D, ... são os períodos 0, 1, 2, ... Curvas tracejadas: posição anterior.')}</figcaption>`;
 
   const texto = textoEtapa3eq(def, estado.sinal, etapa.id, cond, c);
   const conf = fatos3eq(etapa.id, c);
@@ -337,19 +342,25 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS_3EQ, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, opcoes)}` : ''}
-    ${conferencia(conf)}
-    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
+    ${conferencia(conf)}`;
   ligarConferencia(cartao);
 
   ligarNavegacao(main, ETAPAS_3EQ, estado, () => desenhar(main, dados, estado));
 
   const oferta = !perto(c.p0.ye, c.p1.ye);
-  distribuirFiguras(main, [
-    ['pi', `<figure class="figura">${figuraSerie3eq(c, 'pi', vis)}<figcaption>Inflação ao longo do tempo; tracejado: a meta. O período -1 é o ponto A.</figcaption></figure>`],
-    ['y', `<figure class="figura">${figuraSerie3eq(c, 'y', vis)}<figcaption>Produto ao longo do tempo; tracejado: o produto de equilíbrio.</figcaption></figure>`],
-    ['r', `<figure class="figura">${figuraSerie3eq(c, 'r', vis)}<figcaption>${legenda('Juro real fixado pelo banco central em cada período; tracejado: $r_S$ inicial.')}</figcaption></figure>`],
-    oferta ? ['wsps', `<figure class="figura">${figuraWSPSfechada(c, vis)}<figcaption>${legenda('Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).')}</figcaption></figure>`] : ['i', `<figure class="figura">${figuraSerie3eq(c, 'i', vis)}<figcaption>${legenda('Juro nominal, $i = r + \\pi^E$.')}</figcaption></figure>`],
-  ], etapa.id === 'equilibrio' && oferta ? 'wsps' : FIGURA_DA_ETAPA_3EQ[etapa.id]);
+  // figuras em abas sobre o diagrama preso; a série em destaque e a aba sugerida dependem da etapa
+  const T3 = horizonte3eq(c);
+  const momentos = { partida: [-1, -1], choque: [0, 0], resposta: [0, 0], periodo1: [1, 1], ajuste: [1, T3], equilibrio: [T3, T3], politica: [T3, T3] };
+  const pontoAtual = estadoEtapa3eq(etapa.id, c).ponto;
+  const marcos = [{ t: -1, rotulo: 'A' }, { t: 0, rotulo: 'B' }, { t: 1, rotulo: 'C' }, ...(c.converge ? [{ t: T3, rotulo: 'Z' }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
+  const sug = etapa.id === 'equilibrio' && oferta ? { aba: 'trabalho' } : SUGESTAO_3EQ[etapa.id] ?? { aba: 'principal' };
+  const construir = () => [
+    ['principal', 'IS-PC-MR', `${figuraISPCMR(c, vis)}<figcaption>${legenda('Em cima, a IS no plano (y, r); embaixo, as curvas de Phillips e a MR no plano (y, π), com o mesmo eixo de produto. Os pontos B, C, D, ... são os períodos 0, 1, 2, ... Curvas tracejadas: posição anterior.')}</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeries3eq(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>${legenda('Cada painel é uma variável, no mesmo eixo de tempo; tracejado: produto de equilíbrio, meta, $r_S$ e juro nominal inicial. O período -1 é o ponto A. As letras são os pontos do diagrama IS-PC-MR, e a faixa laranja marca o momento desta etapa.')}</figcaption>`],
+    ...(oferta ? [['trabalho', 'Mercado de trabalho', `${figuraWSPSfechada(c, vis)}<figcaption>${legenda('Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).')}</figcaption>`]] : []),
+  ];
+  mostrarFiguras(main, estado, sug.aba, construir);
+  ligarPlacar(main, estado, ALVOS_PLACAR_3EQ, sug.aba, construir);
 
   const nao = adLista(sinal.naoMuda);
   const ressalvas = adLista(sinal.ressalvas);

@@ -60,13 +60,11 @@ export function ligarTrilha(el, aoEscolher) {
   }
 }
 
-const SETAS = new Set(['↑', '↓', '=']);
-
 /**
  * Placar das variáveis na etapa: onde a economia está (sequência de pontos) e o sentido de cada variável em relação ao ponto de partida. Destaca o que mudou desde a etapa anterior.
- * linhas: [[chave, nome]]; atual e anterior: objetos chave -> valor ('↑', '↓', '=' ou um rótulo curto).
+ * linhas: [[chave, nome]]; atual e anterior: objetos chave -> valor ('↑', '↓', '=' ou um rótulo curto); clicaveis: chave -> dica, para as variáveis que abrem uma figura.
  */
-export function placar({ pontos, ponto, legenda, linhas, atual, anterior }) {
+export function placar({ pontos, ponto, legenda, linhas, atual, anterior, clicaveis = {} }) {
   const idx = pontos.indexOf(ponto);
   const trajeto = pontos
     .map((p, k) => `<li class="${k === idx ? 'atual' : k < idx ? 'feito' : ''}"${k === idx ? ' aria-current="location"' : ''}>${nomeVar(p)}</li>`)
@@ -76,7 +74,8 @@ export function placar({ pontos, ponto, legenda, linhas, atual, anterior }) {
       const v = atual[k] ?? 'n/a';
       const mudou = anterior !== null && (anterior[k] ?? 'n/a') !== v;
       const classe = v === '↑' ? 'sobe' : v === '↓' ? 'desce' : v === '=' ? 'igual' : v === 'n/a' ? 'na' : 'texto';
-      return `<li class="${mudou ? 'mudou' : ''}"><span class="placar-nome">${nomeVar(nome)}</span><span class="placar-valor ${classe}">${escapar(SETAS.has(v) ? v : v)}</span>${mudou ? '<span class="placar-marca">mudou</span>' : ''}</li>`;
+      const conteudo = `<span class="placar-nome">${nomeVar(nome)}</span><span class="placar-valor ${classe}">${escapar(v)}</span>${mudou ? '<span class="placar-marca">mudou</span>' : ''}`;
+      return `<li class="${mudou ? 'mudou' : ''}">${clicaveis[k] ? `<button type="button" class="placar-ficha" data-var="${escapar(k)}" title="${escapar(clicaveis[k])}">${conteudo}</button>` : conteudo}</li>`;
     })
     .join('');
   return `<section class="placar" aria-label="Variáveis nesta etapa">
@@ -103,16 +102,16 @@ export function ligarConferencia(el) {
   el.querySelector('details.calculado')?.addEventListener('toggle', (ev) => (conferenciaAberta = ev.target.open));
 }
 
-/** Botões de navegação entre etapas. */
+/** Botões de navegação entre etapas. Os rótulos têm tamanho fixo, para os botões ficarem sempre no mesmo lugar; o nome da próxima etapa vai na dica. */
 export function navegacao(etapas, k) {
+  const ultima = k === etapas.length - 1;
   return `
-    <button type="button" class="botao" data-nav="-1" ${k === 0 ? 'disabled' : ''}>Anterior</button>
+    <button type="button" class="botao" data-nav="-1" ${k === 0 ? 'disabled' : `title="Voltar para: ${escapar(etapas[k - 1].titulo)}"`}>Anterior</button>
     <span class="etapa-indicador" aria-live="polite">${k + 1} de ${etapas.length}</span>
-    <button type="button" class="botao primario" data-nav="1" ${k === etapas.length - 1 ? 'disabled' : ''}>${k === etapas.length - 1 ? 'Fim' : `Próxima: ${escapar(etapas[k + 1].titulo)}`}</button>
-    <p class="texto-suave pequeno etapa-dica">Setas esquerda e direita do teclado também avançam e voltam.</p>`;
+    <button type="button" class="botao primario" data-nav="1" ${ultima ? 'disabled' : `title="Avançar para: ${escapar(etapas[k + 1].titulo)} (ou seta para a direita)"`}>Próxima</button>`;
 }
 
-/** Liga os botões de navegação, que ficam no fim do cartão da etapa. Depois de avançar, leva o início do cartão para a tela e mantém o foco no botão equivalente. */
+/** Liga os botões de navegação, que ficam numa barra de posição fixa (presa no topo, junto do placar, no desktop; no rodapé, no celular). Depois de avançar, leva o início do cartão para a tela e mantém o foco no botão equivalente. */
 export function ligarNavegacao(main, etapas, estado, redesenhar) {
   const nav = main.querySelector('#nav-etapas');
   nav.innerHTML = navegacao(etapas, estado.etapa);
@@ -131,14 +130,61 @@ export function ligarNavegacao(main, etapas, estado, redesenhar) {
   );
 }
 
-/** Põe ao lado do texto a figura que a etapa usa e deixa as demais na grade de baixo. figuras: [[chave, html da figure]]. */
-export function distribuirFiguras(main, figuras, destaque) {
-  const alvo = main.querySelector('#fig-etapa');
-  const escolhida = figuras.find(([k]) => k === destaque);
-  alvo.innerHTML = escolhida ? `<p class="fig-etapa-rotulo">Para acompanhar esta etapa</p>${escolhida[1]}` : '';
-  alvo.hidden = !escolhida;
-  const resto = figuras.filter(([k]) => k !== destaque);
-  main.querySelector('#figs-menores').innerHTML = resto.length ? `<h2 class="figuras-titulo">Outros diagramas</h2>${resto.map(([, h]) => h).join('')}` : '';
+/**
+ * Abas sobre o diagrama preso: cada aba é uma figura (diagrama principal, mercado de trabalho, séries no tempo...). construir() devolve [[id, nome, html interno da figure]] e é chamada de novo quando a aba ou a série em destaque mudam. A aba sugerida para a etapa ganha uma marca, e a escolha fica com quem estuda.
+ */
+export function mostrarFiguras(main, estado, sugerida, construir) {
+  const abas = construir();
+  if (!abas.some(([id]) => id === estado.aba)) estado.aba = abas[0][0];
+  const barra = main.querySelector('#abas-figura');
+  barra.hidden = abas.length < 2;
+  barra.innerHTML = abas
+    .map(([id, nome]) => {
+      const sel = id === estado.aba;
+      const sug = id === sugerida;
+      return `<button type="button" role="tab" id="aba-${id}" aria-controls="fig-principal" aria-selected="${sel}" tabindex="${sel ? 0 : -1}"${sug ? ' class="sugerida" title="Sugerida para esta etapa"' : ''}>${escapar(nome)}${sug ? '<span class="aba-marca" aria-hidden="true"></span><span class="visualmente-oculto"> (sugerida para esta etapa)</span>' : ''}</button>`;
+    })
+    .join('');
+  const fig = main.querySelector('#fig-principal');
+  fig.setAttribute('role', 'tabpanel');
+  fig.setAttribute('aria-labelledby', `aba-${estado.aba}`);
+  fig.innerHTML = abas.find(([id]) => id === estado.aba)[2];
+  const trocar = (id) => {
+    estado.aba = id;
+    mostrarFiguras(main, estado, sugerida, construir);
+    main.querySelector(`#aba-${id}`)?.focus({ preventScroll: true });
+  };
+  barra.querySelectorAll('[role="tab"]').forEach((b, k, todas) => {
+    b.addEventListener('click', () => trocar(b.id.slice(4)));
+    b.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      ev.stopPropagation(); // as setas, aqui, trocam de aba e não de etapa
+      const n = todas[(k + (ev.key === 'ArrowRight' ? 1 : todas.length - 1)) % todas.length];
+      trocar(n.id.slice(4));
+    });
+  });
+}
+
+/**
+ * Liga as fichas do placar às figuras: clicar numa variável abre a aba que a mostra e põe a série em destaque. alvos: chave do placar -> { aba, serie }.
+ */
+export function ligarPlacar(main, estado, alvos, sugerida, construir) {
+  main.querySelectorAll('#placar [data-var]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const a = alvos[b.dataset.var];
+      if (!a) return;
+      estado.destaque = a.serie ? { etapa: estado.etapa, chave: a.serie } : null;
+      estado.aba = a.aba;
+      mostrarFiguras(main, estado, sugerida, construir);
+      const fig = main.querySelector('.coluna-figura');
+      if (fig.getBoundingClientRect().top < 0 || fig.getBoundingClientRect().top > window.innerHeight * 0.6) fig.scrollIntoView({ block: 'start' });
+    }),
+  );
+}
+
+/** Série em destaque: a escolhida no placar nesta etapa ou, se não houver, a padrão da etapa. */
+export function serieEmDestaque(estado, padrao) {
+  return estado.destaque && estado.destaque.etapa === estado.etapa ? estado.destaque.chave : padrao;
 }
 
 /** Sentido de a em relação a b. */

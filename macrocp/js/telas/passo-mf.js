@@ -2,10 +2,10 @@
 
 import { md, num, pct, escapar } from '../texto.js';
 import { resolverMF, btMF, yBTmf, isxmY, lmY } from '../modelo.js';
-import { figuraISXMLM, figuraPDJ, figuraSerieMF, visibilidadeMF, pontosMF, horizonteMF } from '../figuras-mf.js';
+import { figuraISXMLM, figuraPDJ, figuraSeriesMF, trilha as trilhaMF, visibilidadeMF, pontosMF, horizonteMF } from '../figuras-mf.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
-import { ligarNavegacao, distribuirFiguras, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
+import { ligarNavegacao, mostrarFiguras, ligarPlacar, serieEmDestaque, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_MF = [
   { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
@@ -225,11 +225,15 @@ function placarMF(c, k) {
   const linhas = [['y', 'Produto (y)'], ['i', 'Juro (i)'], ['e', 'Câmbio (e)'], ['saldo', 'Saldo comercial'], ['moeda', 'Oferta de moeda'], ...(c.regime === 'fixo' ? [['reservas', 'Reservas do BC']] : [])];
   const agora = estadoEtapaMF(ETAPAS_MF[k].id, c);
   const antes = k > 0 ? estadoEtapaMF(ETAPAS_MF[k - 1].id, c).valores : null;
-  return placar({ pontos: ['A', B && 'B', C && 'C', 'Z'].filter(Boolean), ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
+  return placar({ pontos: ['A', B && 'B', C && 'C', 'Z'].filter(Boolean), ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR_MF });
 }
 
-/** Figura menor que acompanha o texto de cada etapa. */
-const FIGURA_DA_ETAPA_MF = { diagnostico: 'pdj', impacto: 'pdj', cambio: 'cambio', ajuste: 'y', equilibrio: 'bt' };
+/** Aba sugerida em cada etapa e, nas séries, a variável em destaque. */
+const SUGESTAO_MF = { diagnostico: { aba: 'pdj' }, impacto: { aba: 'pdj' }, ajuste: { aba: 'series', serie: 'y' }, equilibrio: { aba: 'series', serie: 'bt' } };
+
+/** O que cada ficha do placar abre. */
+const ALVOS_PLACAR_MF = { y: { aba: 'series', serie: 'y' }, i: { aba: 'series', serie: 'i' }, e: { aba: 'series', serie: 'e' }, saldo: { aba: 'series', serie: 'bt' }, reservas: { aba: 'series', serie: 'R' } };
+const DICAS_PLACAR_MF = Object.fromEntries(Object.keys(ALVOS_PLACAR_MF).map((k) => [k, 'Ver esta variável nas séries no tempo']));
 
 function lista(itens) {
   if (!itens || !itens.length) return '';
@@ -278,17 +282,19 @@ export async function render(main, params, dados, cabecalho) {
     <div id="aviso-choque"></div>
     <div id="faixa-choque"></div>
     <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
-    <div id="placar"></div>
+    <div class="barra-etapa" id="barra-etapa">
+      <div id="placar"></div>
+      <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
+    </div>
     <div class="passo-grade">
       <div class="coluna-figura">
+        <div class="abas-figura" id="abas-figura" role="tablist" aria-label="Figuras"></div>
         <figure class="figura" id="fig-principal"></figure>
       </div>
       <div class="coluna-texto">
         <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
-        <div class="fig-etapa" id="fig-etapa" hidden></div>
       </div>
     </div>
-    <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
 
   const sel = main.querySelector('#sel-choque');
@@ -386,7 +392,6 @@ function desenhar(main, dados, estado) {
   });
   main.querySelector('#placar').innerHTML = placarMF(c, estado.etapa);
   const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');
-  main.querySelector('#fig-principal').innerHTML = `${figuraISXMLM(c, vis)}<figcaption>${legenda(`Diagrama ISXM-LM, ${nomeRegime}. Reta horizontal: $i = i^* + \\rho$; reta vertical: produto com comércio equilibrado ($y_{BT}$). Curvas tracejadas: posição anterior. Seta laranja: trajetória da economia.`)}</figcaption>`;
 
   const texto = textoEtapaMF(def, estado.sinal, etapa.id, estado.regime, cond, c);
   const conf = fatosMF(etapa.id, c);
@@ -396,20 +401,26 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS_MF, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, estado.regime, opcoes)}` : ''}
-    ${conferencia(conf)}
-    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
+    ${conferencia(conf)}`;
   ligarConferencia(cartao);
 
   ligarNavegacao(main, ETAPAS_MF, estado, () => desenhar(main, dados, estado));
 
   const fixo = estado.regime === 'fixo' && !c.colapso;
-  const serieCambio = estado.regime === 'fixo' ? 'R' : 'e';
-  distribuirFiguras(main, [
-    ['pdj', `<figure class="figura">${figuraPDJ(c, vis)}<figcaption>${legenda(`PDJ no plano (e, i): $i = i^* + \\rho + (e^E - e)/e$. Acima da curva entra capital; abaixo, sai.${fixo ? ' Reta pontilhada: a paridade.' : ''}`)}</figcaption></figure>`],
-    ['y', `<figure class="figura">${figuraSerieMF(c, 'y', vis)}<figcaption>Produto ao longo do tempo.</figcaption></figure>`],
-    ['cambio', `<figure class="figura">${figuraSerieMF(c, serieCambio, vis)}<figcaption>${estado.regime === 'fixo' ? 'Reservas do banco central.' : 'Câmbio nominal ao longo do tempo.'}</figcaption></figure>`],
-    ['bt', `<figure class="figura">${figuraSerieMF(c, 'bt', vis)}<figcaption>Saldo comercial ao longo do tempo.</figcaption></figure>`],
-  ], FIGURA_DA_ETAPA_MF[etapa.id]);
+  // figuras em abas sobre o diagrama preso; a série em destaque e a aba sugerida dependem da etapa
+  const { B: pB, C: pC } = pontosMF(c);
+  const Tm = trilhaMF(c).length - 1;
+  const momentos = { partida: [0, 0], diagnostico: [0, 0], impacto: pB ? [1, 1] : [Tm, Tm], cambio: pC ? [2, 2] : pB ? [1, 1] : [Tm, Tm], ajuste: [pC ? 2 : 1, Tm], equilibrio: [Tm, Tm], politica: [Tm, Tm] };
+  const pontoAtual = estadoEtapaMF(etapa.id, c).ponto;
+  const marcos = [{ t: 0, rotulo: 'A' }, pB && { t: 1, rotulo: 'B' }, pC && { t: 2, rotulo: 'C' }, { t: Tm, rotulo: 'Z' }].filter(Boolean).map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
+  const sug = etapa.id === 'cambio' ? { aba: 'series', serie: estado.regime === 'fixo' ? 'R' : 'e' } : SUGESTAO_MF[etapa.id] ?? { aba: 'principal' };
+  const construir = () => [
+    ['principal', 'ISXM-LM', `${figuraISXMLM(c, vis)}<figcaption>${legenda(`Diagrama ISXM-LM, ${nomeRegime}. Reta horizontal: $i = i^* + \\rho$; reta vertical: produto com comércio equilibrado ($y_{BT}$). Curvas tracejadas: posição anterior. Seta laranja: trajetória da economia.`)}</figcaption>`],
+    ['pdj', 'PDJ', `${figuraPDJ(c, vis)}<figcaption>${legenda(`PDJ no plano (e, i): $i = i^* + \\rho + (e^E - e)/e$. Acima da curva entra capital; abaixo, sai.${fixo ? ' Reta pontilhada: a paridade.' : ''}`)}</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeriesMF(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A. As letras são os pontos do diagrama ISXM-LM, e a faixa laranja marca o momento desta etapa.</figcaption>`],
+  ];
+  mostrarFiguras(main, estado, sug.aba, construir);
+  ligarPlacar(main, estado, ALVOS_PLACAR_MF, sug.aba, construir);
 
   const nao = adLista(sinal.naoMuda);
   const ressalvas = adLista(sinal.ressalvas);
