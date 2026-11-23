@@ -1,0 +1,927 @@
+{
+  "introducao": "Respostas comentadas, escritas para este site, das questões de fim de capítulo de Carlin e Soskice (2006), caps. 9 a 11. Os enunciados estão no livro; aqui aparece só o tema de cada questão, as páginas para reler e onde ver o diagrama no site.",
+  "capitulos": [
+    {
+      "capitulo": 9,
+      "titulo": "A economia aberta no curto prazo",
+      "itens": [
+        {
+          "id": "c9-k1",
+          "tipo": "checklist",
+          "numero": "1",
+          "tema": "Câmbio nominal e real; termos de troca e competitividade",
+          "paginas": "pp. 296-302",
+          "resposta": "O câmbio nominal $e$ é quantas unidades da moeda doméstica compram uma unidade da estrangeira; o real, $\\theta = P^*e/P$, compara o preço dos bens estrangeiros, em moeda doméstica, com o dos bens domésticos. Um exemplo para leigos: se um mesmo produto custa 10 dólares lá fora, o dólar vale 5 reais e o produto custa 40 reais aqui, $\\theta = 10 \\times 5/40 = 1{,}25$: o produto estrangeiro sai 25% mais caro que o nacional, e o país é competitivo. Se os preços lá fora subirem 10% e nada mais mudar, o câmbio nominal fica igual, mas o real deprecia (θ sobe para 1,375).\n\nMelhora dos termos de troca não é o mesmo que melhora da competitividade. Com preços de exportação fixados pelo custo doméstico, os termos de troca são $P/(P^*e) = 1/\\theta$: uma depreciação real aumenta a competitividade e piora os termos de troca ao mesmo tempo. Pelo mesmo motivo, um aumento do custo real dos importados (θ maior) é uma piora dos termos de troca.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: câmbio e termos de troca",
+              "rota": "#/resumos?cap=2006-cap09&s=cambio"
+            },
+            {
+              "rotulo": "Glossário",
+              "rota": "#/glossario"
+            }
+          ]
+        },
+        {
+          "id": "c9-k2",
+          "tipo": "checklist",
+          "numero": "2",
+          "tema": "Duas medidas do câmbio real e a correlação entre elas",
+          "paginas": "pp. 296-300",
+          "resposta": "- **Pelos preços:** $\\theta = P^*e/P$, a competitividade-preço.\n- **Pelos custos:** o custo unitário do trabalho relativo, $(W^*/\\lambda^*)e/(W/\\lambda)$, a competitividade-custo.\n\nAs duas andam juntas quando as firmas fixam preços com margem estável sobre o custo unitário do trabalho, como na regra de preço pelo custo doméstico: aí preço relativo e custo relativo mudam na mesma proporção. Elas se descolam quando as firmas exportadoras acompanham o preço do mercado externo (preço mundial): um aumento de custo doméstico não muda o preço de exportação, então a competitividade-preço fica igual e a competitividade-custo piora, com a margem de lucro absorvendo a diferença. Pela evidência citada no livro, custos e salários são rígidos em moeda doméstica e o câmbio real acompanha de perto o nominal; com margens estáveis, as duas medidas tendem a andar juntas, e com preço mundial elas se afastam.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: preços e paridade do poder de compra",
+              "rota": "#/resumos?cap=2006-cap09&s=precos"
+            }
+          ]
+        },
+        {
+          "id": "c9-k3",
+          "tipo": "checklist",
+          "numero": "3",
+          "tema": "Competitividade-preço maior: coisa boa ou ruim?",
+          "paginas": "pp. 296-305 e 350-353",
+          "resposta": "**Coisa boa:** com preços dados e Marshall-Lerner valendo, mais competitividade aumenta as exportações líquidas, a demanda, o produto e o emprego, e melhora o saldo comercial.\n\n**Coisa ruim:** a mesma depreciação real piora os termos de troca e encarece os importados. O salário real de consumo cai, porque a PS na economia aberta é decrescente em θ: competitividade obtida por depreciação é, em parte, padrão de vida menor. E uma competitividade alta pode refletir moeda fraca, e não produtividade.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: câmbio e termos de troca",
+              "rota": "#/resumos?cap=2006-cap09&s=cambio"
+            },
+            {
+              "rotulo": "AD-BT-ERU: WS desce (competitividade com salário real menor)",
+              "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c9-k4",
+          "tipo": "checklist",
+          "numero": "4",
+          "tema": "O volume exportado como medida de competitividade",
+          "paginas": "pp. 297-305",
+          "resposta": "É insuficiente. O volume exportado depende da demanda mundial ($y^*$), da qualidade e de outros fatores além do preço, e reage com defasagem (curva J). Com preço mundial, uma piora de custos não aparece no preço nem no volume de imediato: aparece na margem de lucro, e só mais tarde na capacidade de investir, inovar e competir (competitividade fora do preço). Medidas de preço e de custo relativos (θ e o custo unitário do trabalho relativo), junto com a participação no mercado mundial, dizem mais.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: preços e paridade do poder de compra",
+              "rota": "#/resumos?cap=2006-cap09&s=precos"
+            }
+          ]
+        },
+        {
+          "id": "c9-k5",
+          "tipo": "checklist",
+          "numero": "5",
+          "tema": "Exemplo numérico de Marshall-Lerner; por que falha no curtíssimo prazo",
+          "paginas": "pp. 300-303",
+          "resposta": "Partindo de comércio equilibrado, com exportações e importações de 200, a moeda deprecia 2% (θ sobe 2%).\n\n- Elasticidades 0,6 (exportações) e 0,7 (importações): exportações $200 \\times 1{,}012 = 202{,}4$; volume importado $200 \\times 0{,}986 = 197{,}2$, que custa $197{,}2 \\times 1{,}02 = 201{,}144$ em moeda doméstica. Saldo $= 202{,}4 - 201{,}144 = 1{,}256 > 0$: a soma das elasticidades (1,3) passa de 1.\n- Elasticidades 0,2 e 0,3: exportações $200{,}8$; volume importado $198{,}8$, que custa $202{,}776$. Saldo $= -1{,}976$: a soma (0,5) fica abaixo de 1 e o efeito preço domina.\n\nNo curtíssimo prazo, as elasticidades são bem menores que as de longo prazo (contratos já fechados, hábitos), e a parte das exportações faturada em moeda doméstica não muda de valor enquanto a conta de importação sobe na hora. O saldo piora antes de melhorar: a curva J.",
+          "site": [
+            {
+              "rotulo": "Calculadora: Marshall-Lerner",
+              "rota": "#/calculadora?f=ml"
+            },
+            {
+              "rotulo": "Mundell-Fleming: desvalorização com curva J",
+              "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo&ml=curvaJ"
+            }
+          ]
+        },
+        {
+          "id": "c9-k6",
+          "tipo": "checklist",
+          "numero": "6",
+          "tema": "Marshall-Lerner com o produto constante; o que mais é preciso para o efeito total",
+          "paginas": "pp. 302-306",
+          "resposta": "A condição de Marshall-Lerner é o efeito parcial de θ sobre o saldo, $\\partial BT/\\partial\\theta$, com a renda doméstica e a mundial paradas: compara só o efeito volume e o efeito preço. Mas a depreciação também mexe no produto: as exportações líquidas maiores deslocam a ISXM para a direita, a renda sobe e puxa importações. O efeito total sobre o saldo é, portanto, menor que o efeito parcial.\n\nPara calculá-lo, além das elasticidades-preço, é preciso a propensão marginal a importar e o tamanho do multiplicador (propensões a poupar e a pagar impostos), e saber o que acontece com o juro (o regime cambial e a mobilidade de capital). Com juro dado, o produto sobe menos que o novo $y_{BT}$, e o saldo melhora (Fig. 9.3).",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: produto e saldo no curto prazo",
+              "rota": "#/resumos?cap=2006-cap09&s=produto-saldo"
+            },
+            {
+              "rotulo": "Calculadora: ISXM",
+              "rota": "#/calculadora?f=aberta"
+            }
+          ]
+        },
+        {
+          "id": "c9-k7",
+          "tipo": "checklist",
+          "numero": "7",
+          "tema": "Saldos setoriais e queda do consumo nos dois regimes",
+          "paginas": "pp. 295-296 e 319-328",
+          "resposta": "Pela identidade $(S - I) + (T - G) = X - M$: com superávit do governo ($T - G > 0$) e déficit comercial ($X - M < 0$), o setor privado tem de estar em déficit: $S - I = (X - M) - (T - G) < 0$.\n\nQueda súbita do consumo privado, a curto prazo:\n\n- **(a) Câmbio fixo:** a ISXM vai para a esquerda e o produto cai com o multiplicador aberto (o juro fica no mundial). As importações caem com a renda: o déficit comercial diminui. A arrecadação cai com a renda: o superávit do governo diminui. O setor privado passa a poupar mais.\n- **(b) Câmbio flexível, com mobilidade perfeita e moeda dada:** o juro tenderia a cair, o capital sai e a moeda deprecia; as exportações líquidas sobem até repor a demanda, e o produto fica igual (é a LM que fixa o produto). O saldo comercial melhora exatamente o que o consumo caiu; o saldo do governo fica igual, porque a renda não mudou.",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: contração da demanda no fixo (análoga)",
+              "rota": "#/passo?m=mf&c=fiscal&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?m=mf&c=fiscal&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "Calculadora: ISXM e saldos setoriais",
+              "rota": "#/calculadora?f=aberta"
+            }
+          ]
+        },
+        {
+          "id": "c9-k8",
+          "tipo": "checklist",
+          "numero": "8",
+          "tema": "Economia pequena com mobilidade imperfeita; economia grande com mobilidade perfeita",
+          "paginas": "pp. 328-334",
+          "resposta": "- **Pequena com mobilidade imperfeita:** o país não afeta o juro mundial, mas o capital não flui sem limite ao juro mundial (controles de capital, informação e instituições financeiras pouco desenvolvidas). O juro doméstico pode se afastar de $i^*$: um saldo comercial precisa de um fluxo de capital correspondente, e o fluxo depende do diferencial de juros. No lugar da reta $i = i^*$ entra a curva BP, positivamente inclinada.\n- **Grande com mobilidade perfeita:** o capital flui sem atrito, mas o país é grande o bastante para que a sua política mude o próprio juro mundial (o caso de um bloco como a zona do euro).\n\nNos dois casos, abre-se um canal do juro: a política monetária no flexível age também pelo juro, e não só pelo câmbio, e a política fiscal no flexível volta a ter algum efeito. O resultado fica entre o da economia fechada e o da economia pequena com mobilidade perfeita.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: mobilidade imperfeita e economia grande",
+              "rota": "#/resumos?cap=2006-cap09&s=extensoes"
+            },
+            {
+              "rotulo": "Mundell-Fleming: tabela de variações com mobilidade imperfeita",
+              "rota": "#/passo?m=mf&c=monetaria&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c9-k9",
+          "tipo": "checklist",
+          "numero": "9",
+          "tema": "Hipótese que permite escrever a demanda por moeda como na economia fechada",
+          "paginas": "p. 306",
+          "resposta": "A hipótese de que os residentes só retêm moeda doméstica: eles escolhem entre moeda doméstica, títulos domésticos e títulos estrangeiros, mas não guardam moeda estrangeira. Assim, a demanda por moeda continua sendo para transações em moeda doméstica, cresce com o produto doméstico e cai com o juro doméstico, que é o custo de oportunidade de reter essa moeda. Com mobilidade perfeita e títulos substitutos perfeitos, o rendimento dos títulos estrangeiros chega ao residente pela paridade de juros, sem entrar diretamente na demanda por moeda.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: PDJ",
+              "rota": "#/resumos?cap=2006-cap09&s=pdj"
+            }
+          ]
+        },
+        {
+          "id": "c9-k10",
+          "tipo": "checklist",
+          "numero": "10",
+          "tema": "Arbitragem; exemplo numérico das paridades coberta e descoberta",
+          "paginas": "pp. 306-309",
+          "resposta": "Arbitragem é aproveitar diferenças de retorno entre ativos equivalentes; com capital livre, ela elimina essas diferenças.\n\nExemplo: o câmbio à vista é 5,00 (unidades da moeda doméstica por dólar), o juro doméstico de um ano é 8% e o americano 3%.\n\n- **Paridade coberta:** quem aplica 5,00 no título doméstico recebe 5,40 em um ano. Quem compra 1 dólar e aplica nos EUA recebe 1,03 dólar e pode vender esses dólares hoje, no mercado futuro, ao câmbio $F$. Sem lucro sem risco, $5 \\times 1{,}08 = 1{,}03\\,F$, então $F \\approx 5{,}24$: o dólar futuro tem prêmio de cerca de 4,9%, aproximadamente o diferencial de juros.\n- **Paridade descoberta:** sem contratar o câmbio futuro, o investidor só fica indiferente se esperar que o dólar suba cerca de 5% em um ano, para perto de 5,24 a 5,25. Se o mercado espera o câmbio parado, o juro doméstico 5 pontos acima atrai capital e a moeda doméstica aprecia hoje até abrir essa expectativa de depreciação.\n\nA coberta vale por arbitragem; a descoberta depende das expectativas e da ausência de prêmio de risco.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: PDJ",
+              "rota": "#/resumos?cap=2006-cap09&s=pdj"
+            },
+            {
+              "rotulo": "Mundell-Fleming: expectativa de depreciação",
+              "rota": "#/passo?m=mf&c=expectativa-cambial&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c9-k11",
+          "tipo": "checklist",
+          "numero": "11",
+          "tema": "Hipóteses da paridade descoberta; alta da demanda por moeda",
+          "paginas": "pp. 306-315",
+          "resposta": "A paridade descoberta exige mobilidade perfeita de capital (sem controles, custos pequenos), títulos domésticos e estrangeiros substitutos perfeitos (mesmo risco de calote e investidores indiferentes à composição da carteira, isto é, sem prêmio de risco) e uma expectativa definida para o câmbio. O país pequeno toma o juro mundial como dado.\n\nAlta da demanda por moeda, com preços dados:\n\n- **Flexível, moeda dada:** para cada renda, o juro de equilíbrio sobe. Com $i > i^*$, entra capital e a moeda aprecia; pela paridade, a apreciação abre uma expectativa de depreciação que compensa o diferencial. A apreciação reduz as exportações líquidas e o produto cai até o juro voltar a $i^*$ com a demanda maior por moeda satisfeita a um produto menor.\n- **Fixo:** o juro tenderia a subir e o capital entraria; o banco central compra divisas para defender a paridade, a oferta de moeda acompanha a demanda, e produto, juro e câmbio ficam iguais (as reservas sobem).",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: aumento da demanda por moeda no flexível",
+              "rota": "#/passo?m=mf&c=demanda-moeda&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "no fixo",
+              "rota": "#/passo?m=mf&c=demanda-moeda&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c9-k12",
+          "tipo": "checklist",
+          "numero": "12",
+          "tema": "Curva BP com mobilidade imperfeita e por que ela se desloca com θ",
+          "paginas": "pp. 330-332",
+          "resposta": "Com mobilidade perfeita, qualquer saldo comercial é financiado ao juro mundial, e a condição de equilíbrio externo é a reta $i = i^*$. Com mobilidade imperfeita, o financiamento depende do juro: a entrada líquida de capital $F(i)$ cresce com o juro doméstico, e o balanço de pagamentos sem intervenção exige $BT(\\theta, y) + F(i) = 0$.\n\nA curva BP é positivamente inclinada no plano (y, i): com produto maior, as importações sobem, o saldo comercial piora e é preciso mais entrada de capital, o que pede juro maior. Ela se desloca com θ porque o saldo comercial depende do câmbio real: uma depreciação melhora o saldo para cada produto, reduz a entrada de capital necessária e desloca a BP para baixo (para a direita). O livro supõe a BP mais plana que a LM, para desvios pequenos da mobilidade perfeita.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: mobilidade imperfeita",
+              "rota": "#/resumos?cap=2006-cap09&s=extensoes"
+            }
+          ]
+        },
+        {
+          "id": "c9-k13",
+          "tipo": "checklist",
+          "numero": "13",
+          "tema": "Desvalorização e a identidade entre saldo comercial e poupança menos investimento",
+          "paginas": "pp. 295-296 e 305-306",
+          "resposta": "A identidade $X - M = (S - I) + (T - G)$ vale sempre, mas não diz o que causa o quê. Com preços rígidos, a desvalorização aumenta a competitividade, as exportações líquidas e o produto. A renda maior aumenta a poupança privada (e a arrecadação), e é assim que o lado direito da identidade se ajusta ao saldo comercial melhor. O erro do argumento está em tratar poupança e investimento como fixos: eles dependem da renda e do juro, e a renda muda com o câmbio. Só sem rigidez de preços (com a economia sempre no pleno emprego e o câmbio real voltando ao seu valor) o argumento faria sentido.",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: desvalorização",
+              "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 9: produto e saldo",
+              "rota": "#/resumos?cap=2006-cap09&s=produto-saldo"
+            }
+          ]
+        },
+        {
+          "id": "c9-k14",
+          "tipo": "checklist",
+          "numero": "14",
+          "tema": "Overshooting com choques do setor privado: um com apreciação, outro com depreciação",
+          "paginas": "pp. 323-326",
+          "resposta": "O overshooting aparece quando o câmbio, que se ajusta na hora, precisa compensar um diferencial de juros enquanto o mercado de bens ainda não se ajustou, com expectativas racionais sobre o câmbio de equilíbrio.\n\n- **Apreciação de equilíbrio:** uma alta da demanda por moeda (por exemplo, mais incerteza ou mudança nos hábitos de pagamento). Com a moeda dada, o juro sobe acima do mundial enquanto o produto não cai. O mercado sabe que no novo equilíbrio a moeda estará mais apreciada; para que se espere depreciação durante o período de juro alto, a moeda precisa apreciar além desse nível e depois depreciar até ele.\n- **Depreciação de equilíbrio:** uma queda da demanda por moeda (inovação financeira que reduz a necessidade de reter moeda). O juro cai abaixo do mundial, a moeda deprecia além do novo equilíbrio e depois aprecia até ele.\n\nO tamanho do overshooting cresce com o tempo que o mercado de bens leva para se ajustar (seção 5.1.4).",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: aumento da demanda por moeda com expectativas racionais",
+              "rota": "#/passo?m=mf&c=demanda-moeda&s=pos&r=flexivel&x=racionais"
+            },
+            {
+              "rotulo": "queda",
+              "rota": "#/passo?m=mf&c=demanda-moeda&s=neg&r=flexivel&x=racionais"
+            },
+            {
+              "rotulo": "Resumo do cap. 9: overshooting",
+              "rota": "#/resumos?cap=2006-cap09&s=overshooting"
+            }
+          ]
+        },
+        {
+          "id": "c9-pa",
+          "tipo": "problema",
+          "numero": "A",
+          "tema": "Corte de gasto e saldo comercial; orçamento equilibrado na economia aberta",
+          "paginas": "pp. 291-296",
+          "resposta": "Com salários, preços e câmbio fixos (e juro dado):\n\n**(a)** O corte de gasto reduz o produto pelo multiplicador aberto, e com ele as importações: o saldo comercial melhora. O déficit público cai menos que o corte, porque a arrecadação cai com a renda; se o corte recair sobre bens importados, ele melhora o saldo diretamente e quase não mexe no produto. Com a renda caindo, a poupança privada cai, e a identidade dos saldos fecha com um saldo privado menor, um déficit público menor e um saldo externo melhor.\n\n**(b)** Com imposto fixo e $\\Delta T = \\Delta G$, a demanda autônoma sobe $(1 - c)\\Delta G$, e o produto sobe $\\Delta y = \\frac{1 - c}{1 - c + m}\\Delta G < \\Delta G$: na economia fechada, o multiplicador do orçamento equilibrado seria 1. O saldo comercial piora $m\\,\\Delta y$. A poupança privada muda $(1 - c)(\\Delta y - \\Delta T) < 0$ e o investimento fica igual, então o saldo privado piora; o do governo fica igual. A conferência: a piora do saldo privado é igual à piora do saldo externo.",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: gasto financiado por imposto",
+              "rota": "#/passo?m=mf&c=orcamento-equilibrado&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Calculadora: ISXM e saldos setoriais",
+              "rota": "#/calculadora?f=aberta"
+            }
+          ]
+        },
+        {
+          "id": "c9-pb",
+          "tipo": "problema",
+          "numero": "B",
+          "tema": "Juros do Fed e do BCE e o câmbio dólar-euro depois de 11 de setembro de 2001",
+          "paginas": "pp. 306-311 e 329-330",
+          "resposta": "A questão pede para buscar os dados; o site não traz séries. O roteiro de análise:\n\n- Compare os juros básicos dos dois bancos centrais entre setembro e dezembro de 2001 e o câmbio no mesmo período.\n- Pela paridade descoberta, se o juro americano cai mais que o europeu e o mercado espera que o diferencial dure, o dólar deveria depreciar na hora e depois ser esperado apreciar enquanto o juro americano ficar abaixo do europeu.\n- Se o câmbio não se moveu como previsto, isso é consistente com o que o livro relata (seção 6.1): o diferencial de juros explica pouco do câmbio no curto prazo. Em períodos de crise, mudanças no prêmio de risco (busca de ativos considerados seguros) e nas expectativas sobre o futuro das duas economias podem dominar o efeito do juro.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: evidência sobre integração financeira",
+              "rota": "#/resumos?cap=2006-cap09&s=evidencia"
+            }
+          ]
+        },
+        {
+          "id": "c9-pc",
+          "tipo": "problema",
+          "numero": "C",
+          "tema": "Queda do juro mundial no Mundell-Fleming",
+          "paginas": "pp. 319-328",
+          "resposta": "Com mobilidade perfeita:\n\n- **Câmbio fixo:** o juro doméstico acompanha a queda do mundial. O banco central compra divisas para segurar a paridade (o capital entra porque, ao juro antigo, os títulos domésticos rendem mais), a moeda aumenta, o investimento sobe e o produto também: efeito **expansionista**. O saldo comercial **piora**, porque as importações sobem com a renda e o câmbio fica parado.\n- **Câmbio flexível, moeda dada:** a moeda aprecia. Com o juro menor, a demanda por moeda sobe para cada renda; com a moeda parada, o mercado monetário só se equilibra com produto **menor**. A apreciação reduz as exportações líquidas mais do que o investimento sobe. O saldo comercial **piora**. O resultado contraria a intuição de que juro mundial menor estimula a economia: no curto prazo com moeda dada, ele estimula no fixo e contrai no flexível.",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: queda do juro mundial no fixo",
+              "rota": "#/passo?m=mf&c=juro-mundial&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?m=mf&c=juro-mundial&s=neg&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c9-pd",
+          "tipo": "problema",
+          "numero": "D",
+          "tema": "Paridade descoberta entre a Noruega e os EUA em dois cenários",
+          "paginas": "pp. 306-311 e 329-330",
+          "resposta": "Paridade descoberta, com o mesmo risco nos dois países: $i_{NO} - i_{EUA} = (e^E - e)/e$, com $e$ em coroas por dólar.\n\n- **Cenário 1:** se o juro norueguês vai ficar acima do americano por um ano, a coroa aprecia na hora e, ao longo do ano, deprecia na taxa do diferencial, até voltar ao valor de longo prazo. Na média do ano, juro norueguês maior convive com coroa depreciando, como a paridade prevê.\n- **Cenário 2:** a expansão fiscal permanente pressiona o juro norueguês para cima; com câmbio flexível, a coroa aprecia, as exportações líquidas caem e, no fim do ano, os juros se igualam com a coroa apreciada e o produto onde a LM permite. Se as expectativas se ajustam aos poucos, ao longo do ano o juro norueguês fica acima do americano enquanto a coroa aprecia: o diferencial positivo convive com apreciação, o contrário do que a paridade preveria para a variação efetiva. (Com expectativas racionais, a coroa saltaria de uma vez para o novo valor, sem diferencial.)\n\nA lição: a paridade vale para a variação esperada, que nem sempre se realiza. Quando há choques e expectativas que se corrigem com atraso, o diferencial de juros é um mau previsor da variação efetiva do câmbio, como mostra a evidência da seção 6.1.",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: expansão fiscal no flexível, expectativas graduais",
+              "rota": "#/passo?m=mf&c=fiscal&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "expectativas racionais",
+              "rota": "#/passo?m=mf&c=fiscal&s=pos&r=flexivel&x=racionais"
+            }
+          ]
+        },
+        {
+          "id": "c9-pe",
+          "tipo": "problema",
+          "numero": "E",
+          "tema": "Governo novo e país menos arriscado",
+          "paginas": "pp. 334-336",
+          "resposta": "**(a)** Menos arriscado quer dizer prêmio de risco ρ menor: menor chance de calote dos títulos públicos ou menos incerteza sobre o câmbio, de modo que os investidores aceitam um retorno menor nos títulos domésticos.\n\n**(b)** Com mobilidade perfeita e preços dados: no **fixo**, a queda de ρ derruba o juro doméstico, o banco central compra divisas, a moeda aumenta e o produto **sobe**; no **flexível** com moeda dada, a moeda aprecia, as exportações líquidas caem e o produto **cai**.\n\n**(c)** O resultado do flexível é pouco plausível: uma boa notícia derrubando o produto. Para torná-lo mais realista: a confiança maior tende a aumentar investimento e consumo (a ISXM vai para a direita); a demanda por moeda como refúgio pode cair (a LM vai para a direita); e os juros de longo prazo e o custo do crédito privado caem junto com o prêmio. Essas forças compensam a apreciação e podem tornar o efeito positivo também no flexível. O livro faz o mesmo raciocínio, em sentido contrário, para o aumento do risco (pp. 335-336).",
+          "site": [
+            {
+              "rotulo": "Mundell-Fleming: queda do prêmio de risco no fixo",
+              "rota": "#/passo?m=mf&c=premio-risco&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?m=mf&c=premio-risco&s=neg&r=flexivel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capitulo": 10,
+      "titulo": "Inflação e desemprego na economia aberta",
+      "itens": [
+        {
+          "id": "c10-k1",
+          "tipo": "checklist",
+          "numero": "1",
+          "tema": "Contração fiscal no fixo e no flexível; comparação com a economia fechada",
+          "paginas": "pp. 344-350 e 380-383",
+          "resposta": "A AD se desloca para a esquerda e o novo médio prazo B (AD' e ERU) é o mesmo nos dois regimes: produto menor, θ maior, salário real menor e superávit comercial; a inflação volta à de referência.\n\n- **Fixo:** no curto prazo, o produto cai com θ parado (ponto C). C fica abaixo da ERU: a inflação cai abaixo da mundial, θ sobe aos poucos e a economia sobe pela AD' até B.\n- **Flexível:** no curto prazo, a moeda deprecia e o produto fica igual (ponto D, na vertical de A); a depreciação corta o salário real, D fica acima da ERU, a inflação passa da de referência, θ cai e a economia desce pela AD' até B.\n\nNa economia fechada, o desemprego de equilíbrio é único: a contração reduz o produto só temporariamente, e a economia volta a $y_e$: com o banco central cortando o juro ou, com a moeda dada, com a queda dos preços aumentando a moeda real e reduzindo o juro. Na aberta, a contração muda o produto de médio prazo.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: contração fiscal no fixo",
+              "rota": "#/passo?c=fiscal&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?c=fiscal&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "3 equações: queda permanente da demanda",
+              "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
+            }
+          ]
+        },
+        {
+          "id": "c10-k2",
+          "tipo": "checklist",
+          "numero": "2",
+          "tema": "WS e PS na economia aberta e na fechada",
+          "paginas": "pp. 350-353",
+          "resposta": "**WS:** a mesma relação da economia fechada entre emprego e salário real exigido. A diferença é que, na aberta, o salário real relevante para o trabalhador é o de consumo, $W/P_c$, com $P_c = (1 - \\varphi)P + \\varphi P^* e$.\n\n**PS:** na fechada, $w^{PS} = \\lambda(1 - \\mu)$, horizontal e independente do câmbio. Na aberta, as firmas continuam fixando o salário em termos do bem doméstico no mesmo nível, mas parte do consumo é importada: $w^{PS} = \\lambda(1 - \\mu)/(1 + \\varphi(\\theta - 1))$. Com θ maior (importados mais caros), o salário real de consumo da PS cai. Com $\\varphi = 0$, ou com θ = 1, volta ao valor da economia fechada.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 10: salários, preços e ERU",
+              "rota": "#/resumos?cap=2006-cap10&s=eru"
+            }
+          ]
+        },
+        {
+          "id": "c10-k3",
+          "tipo": "checklist",
+          "numero": "3",
+          "tema": "Faixa de desemprego com inflação constante e o que muda a inclinação da ERU",
+          "paginas": "pp. 353-356 e 374-376",
+          "resposta": "Como a PS cai com θ, cada câmbio real tem o seu emprego de equilíbrio: com θ menor, o salário real da PS é maior e comporta mais emprego na WS. A faixa é mais larga quanto mais aberta a economia (φ maior) e quanto menos o salário exigido reage ao emprego (WS mais plana).\n\n- **(a)** Preferência maior por bens estrangeiros: a parcela importada da cesta (φ) sobe e a ERU fica mais plana. A mesma mudança desloca AD e BT para a esquerda.\n- **(b)** Proteção ao emprego que torna o salário real menos sensível ao desemprego: a WS fica mais plana e a ERU também.\n- **(c)** Abertura comercial: mais importados na cesta, φ maior, ERU mais plana.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: inclinação da ERU",
+              "rota": "#/passo?c=estrutura-eru&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 10: ERU",
+              "rota": "#/resumos?cap=2006-cap10&s=eru"
+            }
+          ]
+        },
+        {
+          "id": "c10-k4",
+          "tipo": "checklist",
+          "numero": "4",
+          "tema": "Duas economias iguais, uma com consumo maior",
+          "paginas": "pp. 358-363",
+          "resposta": "A de consumo maior tem a AD mais à direita. No médio prazo (AD e ERU), ela tem mais produto e emprego, θ menor (câmbio real mais apreciado) e salário real maior (a PS não mudou, então o salário real se lê nela e sobe com θ menor). O saldo comercial é pior (déficit, se a outra está equilibrada). A inflação de médio prazo é a mesma nas duas: a mundial, no fixo, ou a escolhida pelo banco central, no flexível.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta da demanda privada",
+              "rota": "#/passo?c=demanda-privada&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 10",
+              "rota": "#/resumos?cap=2006-cap10&s=modelo"
+            }
+          ]
+        },
+        {
+          "id": "c10-k5",
+          "tipo": "checklist",
+          "numero": "5",
+          "tema": "Alta da inflação mundial nos dois regimes",
+          "paginas": "pp. 364-366",
+          "resposta": "- **Fixo:** a inflação doméstica de médio prazo sobe para a nova inflação mundial; produto, câmbio real e salário real do novo médio prazo são os mesmos. No caminho, a inflação doméstica fica um tempo abaixo da mundial e θ sobe; depois a inflação alcança a mundial.\n- **Flexível:** a inflação doméstica fica onde o banco central a quer (a meta ou o crescimento da moeda). O câmbio nominal passa a apreciar todo período na diferença, $\\Delta e/e = \\pi - \\pi^*$, e o câmbio real fica constante. Produto e emprego não mudam.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta da inflação mundial no fixo",
+              "rota": "#/passo?c=inflacao-mundial&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?c=inflacao-mundial&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c10-k6",
+          "tipo": "checklist",
+          "numero": "6",
+          "tema": "Militância sindical: economia fechada e aberta com câmbio fixo",
+          "paginas": "pp. 353-358 e 386-389",
+          "resposta": "A WS sobe.\n\n- **Fechada:** o emprego de equilíbrio cai. No emprego antigo, os trabalhadores exigem mais do que a PS entrega e a inflação sobe; com um banco central que mira a meta, a economia passa por uma recessão até o novo $y_e$, menor, com o mesmo salário real (PS horizontal).\n- **Aberta com câmbio fixo:** a ERU se desloca para a esquerda. No ponto inicial, a inflação passa da mundial; o câmbio real aprecia aos poucos e a economia desce pela AD até o novo médio prazo: produto menor, θ menor, salário real **maior** (lido na PS, que não se deslocou) e déficit comercial.\n\nNa aberta, os sindicatos conseguem salário real maior no médio prazo, mas com menos emprego e às custas da competitividade e do saldo comercial.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: WS sobe no fixo",
+              "rota": "#/passo?c=oferta-ws&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "3 equações: WS sobe",
+              "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
+            }
+          ]
+        },
+        {
+          "id": "c10-k7",
+          "tipo": "checklist",
+          "numero": "7",
+          "tema": "Salário real: contração fiscal contra contração monetária no flexível",
+          "paginas": "pp. 380-386",
+          "resposta": "Não é igual. A contração fiscal desloca a AD e leva a um novo médio prazo com θ maior e salário real **menor**. A contração monetária só move a economia ao longo da AD: no curto prazo a moeda aprecia e o salário real sobe; depois a inflação abaixo da de referência devolve o câmbio real ao inicial, e no médio prazo o salário real volta ao que era.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: contração fiscal no flexível",
+              "rota": "#/passo?c=fiscal&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "contração monetária",
+              "rota": "#/passo?c=monetaria&s=neg&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c10-k8",
+          "tipo": "checklist",
+          "numero": "8",
+          "tema": "AD mais plana com mobilidade imperfeita; AD igual à BT sem mobilidade",
+          "paginas": "pp. 330-332 e 358-361",
+          "resposta": "A AD reúne os pares (y, θ) com equilíbrio no mercado de bens. Com mobilidade perfeita, o juro real fica no mundial, e uma depreciação aumenta o produto só pelo aumento das exportações líquidas.\n\nCom mobilidade imperfeita, vale $BT(\\theta, y) + F(r) = 0$: a depreciação melhora o saldo comercial, o que exige saída de capital, e isso só acontece com juro doméstico menor. O juro menor aumenta o investimento, e o produto sobe mais para a mesma depreciação: a AD fica mais plana no plano (y, θ).\n\nSem mobilidade de capital, $F = 0$: o saldo comercial tem de ser zero em todo equilíbrio de curto prazo, e o juro se ajusta para isso. Os pontos da AD passam a ser os da BT, e as duas curvas coincidem.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 10: AD e BT",
+              "rota": "#/resumos?cap=2006-cap10&s=ad-bt"
+            },
+            {
+              "rotulo": "Resumo do cap. 9: mobilidade imperfeita",
+              "rota": "#/resumos?cap=2006-cap09&s=extensoes"
+            }
+          ]
+        },
+        {
+          "id": "c10-k9",
+          "tipo": "checklist",
+          "numero": "9",
+          "tema": "Expectativas cambiais orientadas pela balança comercial",
+          "paginas": "pp. 368-371",
+          "resposta": "Não. Com essas expectativas, a BT passa a ser condição de equilíbrio do mercado de câmbio, e a ERU continua sendo a de salários e preços. Fora do cruzamento das duas (Z), uma delas falha: com déficit, espera-se depreciação, e acima da ERU a inflação sobe; a economia fica num cabo de guerra entre câmbio e salários, com inflação crescente (zona III) ou decrescente (zona IV). Só Z tem inflação constante: a faixa vira um único desemprego de equilíbrio de longo prazo.",
+          "site": [
+            {
+              "rotulo": "Página explicativa: zonas entre BT e ERU",
+              "rota": "#/resumos?cap=zonas"
+            },
+            {
+              "rotulo": "Resumo do cap. 10: zonas",
+              "rota": "#/resumos?cap=2006-cap10&s=zonas"
+            }
+          ]
+        },
+        {
+          "id": "c10-pa",
+          "tipo": "problema",
+          "numero": "A",
+          "tema": "Fiscal muda o médio prazo, monetária não?",
+          "paginas": "pp. 347-350 e 380-386",
+          "resposta": "Concordo, nos dois regimes. A política fiscal desloca a AD, e o novo médio prazo (AD' e ERU) tem outro produto, com câmbio real e saldo diferentes. A política monetária (no flexível) e a mudança da paridade (no fixo) só movem a economia ao longo da AD: o ponto de curto prazo fica fora da ERU, a inflação se afasta da de referência e o câmbio real volta ao inicial. A diferença entre regimes está no caminho: no fixo, a política monetária nem chega a mudar o produto no curto prazo (só a desvalorização muda). A ressalva é o longo prazo: o médio prazo da expansão fiscal tem déficit comercial e só se sustenta enquanto ele puder ser financiado.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: expansão fiscal",
+              "rota": "#/passo?c=fiscal&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "expansão monetária",
+              "rota": "#/passo?c=monetaria&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "desvalorização",
+              "rota": "#/passo?c=peg&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c10-pb",
+          "tipo": "problema",
+          "numero": "B",
+          "tema": "Desvalorizar numa recessão funda com déficit em conta corrente?",
+          "paginas": "pp. 383-386 e 401-403",
+          "resposta": "Em geral, sim, com condições. Recessão com déficit indica falta de competitividade: o déficit persiste mesmo com a renda baixa. Uma expansão fiscal reduziria a recessão, mas aumentaria o déficit. A desvalorização move a economia ao longo da AD: mais produto e saldo melhor ao mesmo tempo.\n\nO ganho é duradouro se a economia estiver abaixo da ERU (desemprego acima do de equilíbrio): a desvalorização a leva até a ERU sem pressão inflacionária, e chega lá mais depressa do que pela deflação de salários e preços. Se a desvalorização levar a economia acima da ERU, a inflação corrói o ganho. Ajuda combinar com um acordo salarial, que desloca a ERU e evita a corrosão. Cuidados: a curva J (o saldo pode piorar antes de melhorar) e a credibilidade da nova paridade, para não abrir especulação com novas desvalorizações.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: desvalorização",
+              "rota": "#/passo?c=peg&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "acordo salarial com desvalorização",
+              "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 11: uniões monetárias e o valor do câmbio",
+              "rota": "#/resumos?cap=2006-cap11&s=uniao"
+            }
+          ]
+        },
+        {
+          "id": "c10-pc",
+          "tipo": "problema",
+          "numero": "C",
+          "tema": "Queda do juro mundial no médio prazo; comparação com o Mundell-Fleming",
+          "paginas": "pp. 358-366 e 391",
+          "resposta": "O juro real mundial menor aumenta o investimento e desloca a AD para a direita. O novo médio prazo (AD' e ERU) tem produto maior, θ menor, salário real maior e déficit comercial, nos dois regimes.\n\n- **Fixo:** no curto prazo, o produto sobe com θ parado (como no Mundell-Fleming); a inflação passa da mundial e o câmbio real aprecia até o médio prazo.\n- **Flexível:** no curto prazo, a economia anda ao longo da AD nova, com a moeda apreciando; com a moeda dada, o produto de curto prazo pode até cair, como no Mundell-Fleming (problema C do cap. 9). No médio prazo, a inflação abaixo da de referência deprecia o câmbio real em parte, e o produto termina maior.\n\nO contraste com o problema C do cap. 9: o resultado contracionista do flexível é de curto prazo, com preços dados; no médio prazo, o juro mundial menor é expansionista nos dois regimes.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: queda do juro mundial no fixo",
+              "rota": "#/passo?c=juro-mundial&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "no flexível",
+              "rota": "#/passo?c=juro-mundial&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "Mundell-Fleming: queda do juro mundial no flexível",
+              "rota": "#/passo?m=mf&c=juro-mundial&s=neg&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c10-pd",
+          "tipo": "problema",
+          "numero": "D",
+          "tema": "Médio prazo com déficit: conta corrente, longo prazo e expectativas",
+          "paginas": "pp. 366-371",
+          "resposta": "**(1)** O déficit comercial acumula dívida externa; os juros sobre a dívida entram na conta corrente, que piora a cada ano mesmo com o saldo comercial parado.\n\n**(2)** Efeito riqueza (as famílias percebem que a dívida terá de ser paga e reduzem o consumo), pressão do mercado (o financiamento fica mais caro ou seca se o déficit vier de consumo ou investimento ruim) e pressão política. Todas levam a AD para a esquerda, em direção a Z, mas são fracas.\n\n**(3)** Os operadores podem concluir que um déficit persistente não é sustentável e que o câmbio terá de depreciar para equilibrar o comércio. Com essa expectativa, a moeda deprecia, a economia sai da ERU em direção à BT, e a inflação começa a subir (cabo de guerra da zona III). O governo deve levar a economia a Z: contração fiscal, de preferência com a depreciação ajudando a competitividade, em vez de acomodar a inflação com mais moeda.",
+          "site": [
+            {
+              "rotulo": "Página explicativa: zonas entre BT e ERU",
+              "rota": "#/resumos?cap=zonas"
+            },
+            {
+              "rotulo": "AD-BT-ERU: contração fiscal com depreciação para chegar a Z",
+              "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capitulo": 11,
+      "titulo": "Choques e respostas de política na economia aberta",
+      "itens": [
+        {
+          "id": "c11-k1",
+          "tipo": "checklist",
+          "numero": "1",
+          "tema": "Queda da demanda dentro e fora de uma união monetária",
+          "paginas": "pp. 391-393 e 401-403",
+          "resposta": "**(a) Fora da união:** a política fiscal pode deslocar a AD de volta. A política monetária, ou a desvalorização no fixo, e a depreciação automática no flexível sustentam o produto no curto prazo e aceleram o ajuste, mas não mudam o médio prazo. Com câmbio flexível, a depreciação já amortece o choque no curto prazo.\n\n**(b) Dentro da união:** não há política monetária nem câmbio próprios. Sobra a política fiscal, limitada pelas regras da união e pela dívida. Sem ela, o ajuste vem da inflação abaixo da média da união (desvalorização interna), que é lenta e passa por desemprego. O juro real piora o problema: com inflação mais baixa, o juro real do país fica acima do dos outros membros.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: queda de demanda numa união monetária",
+              "rota": "#/passo?c=uniao-monetaria&s=neg&r=uniao"
+            },
+            {
+              "rotulo": "com moeda própria",
+              "rota": "#/passo?c=uniao-monetaria&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "queda da demanda privada no fixo",
+              "rota": "#/passo?c=demanda-privada&s=neg&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k2",
+          "tipo": "checklist",
+          "numero": "2",
+          "tema": "Acordo salarial com desvalorização para restaurar o comércio equilibrado",
+          "paginas": "pp. 386-390 e 402-403",
+          "resposta": "Partindo de um médio prazo com déficit no câmbio fixo:\n\n- **(a)** O acordo desloca a WS para baixo e a ERU para a direita: um câmbio real mais competitivo passa a ser compatível com inflação constante. A desvalorização leva a economia de uma vez a esse câmbio real. Juntos, eles chegam rápido a um ponto sobre a nova ERU com mais emprego e saldo melhor, sem passar por recessão.\n- **(b)** Só o acordo: a economia fica abaixo da nova ERU, a inflação fica abaixo da mundial e o câmbio real deprecia aos poucos. Chega ao mesmo destino, mas devagar.\n- **(c)** Só a desvalorização: o ponto fica acima da ERU (que não mudou), a inflação passa da mundial e corrói a competitividade; a economia volta ao déficit inicial.\n- **(d)** Sem desvalorizar nem negociar: contração fiscal, do tamanho que leva a AD a passar por Z. A recessão põe a inflação abaixo da mundial, o câmbio real deprecia aos poucos e a economia sobe pela nova AD até Z, com um custo alto em desemprego no caminho.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: acordo salarial com desvalorização",
+              "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "fiscal e câmbio para chegar a Z",
+              "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k3",
+          "tipo": "checklist",
+          "numero": "3",
+          "tema": "Choque externo de comércio contra choque de demanda",
+          "paginas": "pp. 391-396",
+          "resposta": "- **Choque de demanda** (desloca só a AD): queda da confiança das famílias, onda de investimento.\n- **Choque externo de comércio** (desloca AD e BT, a BT mais): recessão nos parceiros comerciais ($y^*$ menor), mudança de gosto no exterior contra os produtos do país (participação menor).\n\nOs dois podem levar ao mesmo médio prazo, mas o saldo comercial difere. Uma queda de demanda doméstica deixa superávit no novo médio prazo; um choque de comércio negativo deixa déficit, porque a BT anda mais que a AD. As políticas também: contra um choque de demanda, uma expansão fiscal repõe a AD e é a resposta natural; contra um choque de comércio, a expansão fiscal piora ainda mais o saldo, e o que resolve é um câmbio real mais competitivo (depreciação, acordo salarial) ou medidas de oferta.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: choque externo de comércio negativo",
+              "rota": "#/passo?c=comercio-externo&s=neg&r=fixo"
+            },
+            {
+              "rotulo": "queda da demanda privada",
+              "rota": "#/passo?c=demanda-privada&s=neg&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k4",
+          "tipo": "checklist",
+          "numero": "4",
+          "tema": "Combinação de políticas para andar sobre a ERU no flexível",
+          "paginas": "pp. 361-363 e 386-391",
+          "resposta": "Combinar política fiscal e monetária em sentidos opostos. Por exemplo, a partir de um médio prazo com déficit: contração fiscal (AD para a esquerda) com expansão monetária (depreciação, movimento ao longo da AD). Bem dosadas, elas levam a economia a outro ponto da ERU, com câmbio real mais competitivo e saldo melhor, sem passar pelo ajuste de salários e preços. A vantagem é evitar a recessão e a inflação do ajuste e chegar ao comércio equilibrado (Z) com inflação constante.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: fiscal e câmbio para chegar a Z",
+              "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k5",
+          "tipo": "checklist",
+          "numero": "5",
+          "tema": "Termos de troca mundiais entre manufaturas e matérias-primas",
+          "paginas": "pp. 396-398",
+          "resposta": "É o preço relativo das matérias-primas (petróleo, por exemplo) em termos de manufaturas, τ no modelo. Para um país importador de matéria-prima, uma alta de τ:\n\n- desloca a **AD** para a esquerda, porque a conta de importação sobe e drena demanda;\n- desloca a **BT** para a esquerda, porque o saldo piora para cada (y, θ);\n- desloca a **ERU** para a esquerda, porque o custo das firmas sobe e a PS cai para cada θ.\n\nA inflação sobe já no impacto. O efeito sobre θ e sobre o saldo do novo médio prazo depende do tamanho dos deslocamentos.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta do petróleo",
+              "rota": "#/passo?c=petroleo&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 11: choques externos",
+              "rota": "#/resumos?cap=2006-cap11&s=externos"
+            }
+          ]
+        },
+        {
+          "id": "c11-k6",
+          "tipo": "checklist",
+          "numero": "6",
+          "tema": "Guerra no exterior: ajuda a sair da recessão? E com energia mais cara?",
+          "paginas": "pp. 380-383 e 396-398",
+          "resposta": "Uma guerra no exterior aumenta a demanda externa pelos produtos do país (e talvez o gasto público, se houver envolvimento). A AD (e a BT, se a demanda externa subir) vai para a direita: no curto prazo, ajuda a sair da recessão.\n\nSe a guerra encarecer muito a energia, entra um choque externo de oferta: AD, BT e ERU vão para a esquerda. O produto de médio prazo cai, a inflação sobe e o salário real cai. O efeito líquido pode ser negativo: estímulo no curto prazo, perda no médio prazo.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: guerra no exterior com alta da energia",
+              "rota": "#/passo?c=guerra&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k7",
+          "tipo": "checklist",
+          "numero": "7",
+          "tema": "Choque externo de oferta: aperto monetário com acordo salarial contra expansão",
+          "paginas": "pp. 396-398",
+          "resposta": "Depois de uma alta do preço da matéria-prima, a ERU vai para a esquerda e o ponto inicial fica acima dela.\n\n- **Expansão fiscal e monetária** (resposta comum em 1973): a moeda deprecia, a economia fica ainda mais acima da nova ERU, e vem uma onda de inflação de salários e preços até o médio prazo, com desemprego maior no fim: estagflação.\n- **Aperto monetário com acordo salarial** (1979): o aperto evita a depreciação e a inflação importada, e a economia vai ao novo médio prazo pelo caminho com menos inflação. O acordo desloca a WS para baixo e compensa, ao menos em parte, o deslocamento da ERU, reduzindo o desemprego de equilíbrio.\n\nO destino de médio prazo depende do choque; a expansão só troca o caminho por um com mais inflação, enquanto o acordo melhora o próprio destino.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta do petróleo",
+              "rota": "#/passo?c=petroleo&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 11: choques externos",
+              "rota": "#/resumos?cap=2006-cap11&s=externos"
+            }
+          ]
+        },
+        {
+          "id": "c11-k8",
+          "tipo": "checklist",
+          "numero": "8",
+          "tema": "Ganhos de oferta ao entrar numa união monetária",
+          "paginas": "pp. 401-402",
+          "resposta": "No plano (y, θ):\n\n- **Mais concorrência no mercado de bens:** a margem cai, a PS sobe e a ERU vai para a direita. Motivo: sem custos de câmbio e com preços em moeda comum, fica mais fácil comparar preços e vender em outros países da união.\n- **Mais investimento:** sem incerteza cambial com os parceiros, o investimento sobe (a AD vai para a direita) e o capital é mais bem alocado.\n- **Produtividade maior:** a concorrência e o investimento estimulam a inovação; a PS sobe e a ERU vai para a direita.\n\nO médio prazo tem produto e emprego maiores; com a ERU andando, o câmbio real e o saldo dependem do tamanho dos deslocamentos de AD e ERU.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: PS sobe",
+              "rota": "#/passo?c=oferta-ps&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "Resumo do cap. 11: uniões monetárias",
+              "rota": "#/resumos?cap=2006-cap11&s=uniao"
+            }
+          ]
+        },
+        {
+          "id": "c11-k9",
+          "tipo": "checklist",
+          "numero": "9",
+          "tema": "Valor do câmbio nominal conforme a sensibilidade do salário real e a propensão a importar",
+          "paginas": "pp. 401-403",
+          "resposta": "O câmbio nominal vale pelo que economiza quando é preciso mudar o câmbio real e salários e preços demoram a se ajustar.\n\n- **Salário real muito sensível ao desemprego (WS inclinada, ERU inclinada):** depois de um choque externo de comércio, o novo médio prazo fica perto do produto antigo, mas exige uma grande depreciação real. Sem câmbio, a economia cai primeiro a um ponto de produto bem menor e só chega ao novo médio prazo por uma longa desinflação. Com câmbio, chega de uma vez. O câmbio é **mais** valioso.\n- **Salário real pouco sensível (ERU plana):** o choque reduz o produto de médio prazo de qualquer forma, e a distância entre o ponto de impacto e o novo médio prazo é pequena. O câmbio ajuda menos.\n- **Propensão a importar maior:** a ERU fica mais plana, como no caso anterior, e uma desvalorização passa mais depressa aos preços ao consumidor e aos salários, o que corrói o ganho. O câmbio é **menos** valioso numa economia muito aberta.\n\nSem rigidez nominal alguma, o regime é irrelevante (Fig. 11.17).",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 11: uniões monetárias",
+              "rota": "#/resumos?cap=2006-cap11&s=uniao"
+            },
+            {
+              "rotulo": "AD-BT-ERU: inclinação da ERU",
+              "rota": "#/passo?c=estrutura-eru&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-k10",
+          "tipo": "checklist",
+          "numero": "10",
+          "tema": "Entregar a política monetária a banqueiros centrais não eleitos ou a estrangeiros",
+          "paginas": "pp. 401 e cap. 5, pp. 160-169",
+          "resposta": "O motivo é a credibilidade. Um governo com meta de produto acima do equilíbrio sofre de viés inflacionário: os agentes antecipam as surpresas de inflação e o resultado é inflação maior sem produto maior. Delegar a um banco central independente, com meta de produto igual ao equilíbrio ou com peso maior na inflação, elimina ou reduz o viés e torna a desinflação mais barata. Entregar a política a \"estrangeiros\" (fixar o câmbio com uma moeda de banco central crível ou entrar numa união monetária) é uma forma de importar essa credibilidade, quando ela é difícil de construir internamente. O custo, no segundo caso, é perder a política monetária e o câmbio diante de choques específicos do país.",
+          "site": [
+            {
+              "rotulo": "3 equações: viés e delegação",
+              "rota": "#/passo?m=3eq&c=vies&s=neg"
+            },
+            {
+              "rotulo": "Resumo do cap. 5: soluções",
+              "rota": "#/resumos?cap=2006-cap05&s=solucoes"
+            },
+            {
+              "rotulo": "Resumo do cap. 11: uniões monetárias",
+              "rota": "#/resumos?cap=2006-cap11&s=uniao"
+            }
+          ]
+        },
+        {
+          "id": "c11-k11",
+          "tipo": "checklist",
+          "numero": "11",
+          "tema": "Mobilidade de capital e controle da inflação com câmbio flutuante",
+          "paginas": "pp. 364-366 e 403-407; cap. 9, pp. 328-329",
+          "resposta": "Não. Com câmbio flutuante, o banco central controla a própria política monetária, e a inflação de médio prazo é a que ele escolhe (meta ou crescimento da moeda); o câmbio nominal deprecia na diferença em relação à inflação mundial. A mobilidade de capital até fortalece um canal da política monetária: o juro maior aprecia a moeda e ajuda a conter a inflação. O que a mobilidade de capital impede é ter, ao mesmo tempo, câmbio fixo e política monetária própria (o trilema). Os riscos são outros: volatilidade do câmbio e mudanças no prêmio de risco.",
+          "site": [
+            {
+              "rotulo": "Resumo do cap. 9: regimes e trilema",
+              "rota": "#/resumos?cap=2006-cap09&s=regimes-bp"
+            },
+            {
+              "rotulo": "AD-BT-ERU com meta de inflação",
+              "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
+            }
+          ]
+        },
+        {
+          "id": "c11-k12",
+          "tipo": "checklist",
+          "numero": "12",
+          "tema": "Corte do imposto de renda no câmbio fixo; limites da política fiscal",
+          "paginas": "pp. 386-393",
+          "resposta": "O corte tem dois efeitos. Pela demanda, a renda disponível sobe e a AD vai para a direita: no curto prazo, o produto sobe com θ parado. Pela oferta, o salário líquido que as firmas podem pagar sobe (a PS medida em salário líquido sobe) e a ERU vai para a direita. No médio prazo, o produto é maior; o câmbio real e o saldo dependem do tamanho dos dois deslocamentos (com os números do site, o saldo piora).\n\nOs limites da política fiscal no câmbio fixo: renda alta sustentada pela demanda leva a déficit comercial, que precisa ser financiado. Na prática, a dívida externa cresce, o financiamento encarece, as reservas caem e surge especulação contra a paridade; o governo acaba obrigado a apertar a política. Os déficits públicos também acumulam dívida.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: corte do imposto de renda",
+              "rota": "#/passo?c=imposto-renda&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "corte do imposto com corte do gasto",
+              "rota": "#/passo?c=corte-ir-gasto&s=pos&r=fixo"
+            }
+          ]
+        },
+        {
+          "id": "c11-pa",
+          "tipo": "problema",
+          "numero": "A",
+          "tema": "Meta de desemprego abaixo do de equilíbrio sem piorar a inflação",
+          "paginas": "pp. 386-391",
+          "resposta": "Só com políticas de oferta, que deslocam a ERU para a direita:\n\n- WS para baixo: acordos salariais, coordenação da negociação, mudanças no seguro-desemprego, formação de mão de obra;\n- PS para cima: mais concorrência, produtividade maior, menos impostos sobre o trabalho, com corte de gasto para não mexer na AD.\n\nNa economia aberta, uma expansão da demanda também leva a um médio prazo com desemprego menor e inflação constante, mas com câmbio real apreciado e déficit comercial, que não se sustenta no longo prazo. O governo pode relutar porque essas reformas demoram, enfrentam resistência (sindicatos, beneficiários) e têm efeitos distributivos, e porque cortar impostos pede cortar gasto.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: WS desce",
+              "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "corte de IR com corte de gasto",
+              "rota": "#/passo?c=corte-ir-gasto&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "PS sobe",
+              "rota": "#/passo?c=oferta-ps&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c11-pb",
+          "tipo": "problema",
+          "numero": "B",
+          "tema": "Desemprego menor com inflação constante: choque de demanda ou reforma de oferta?",
+          "paginas": "pp. 380-393 e 398-401",
+          "resposta": "As duas hipóteses levam a um médio prazo sobre a ERU com desemprego menor e inflação constante, mas deixam rastros diferentes:\n\n- **Choque de demanda positivo:** a AD foi para a direita. Câmbio real apreciado, salário real maior, déficit comercial. No caminho (flexível), a moeda apreciou primeiro e a inflação ficou um tempo abaixo da de referência.\n- **Reforma de oferta:** a ERU foi para a direita com a AD parada. Câmbio real depreciado, superávit comercial (se a demanda não mudou). Se a reforma mexeu na WS, o salário real cai; se mexeu na PS, sobe. No caminho, a inflação ficou abaixo da de referência enquanto a economia estava abaixo da nova ERU.\n\nOlhar para o câmbio real e o saldo comercial é o jeito mais direto de separar as hipóteses.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta da demanda privada no flexível",
+              "rota": "#/passo?c=demanda-privada&s=pos&r=flexivel"
+            },
+            {
+              "rotulo": "WS desce",
+              "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
+            }
+          ]
+        },
+        {
+          "id": "c11-pc",
+          "tipo": "problema",
+          "numero": "C",
+          "tema": "Numa área monetária, um membro pode escolher qualquer desemprego?",
+          "paginas": "pp. 401-403",
+          "resposta": "Não. Sem câmbio próprio, a restrição externa continua valendo pelo câmbio real. Se o país levar o produto acima da sua ERU, a sua inflação passa da média da área, o câmbio real aprecia, a competitividade cai e aparece déficit comercial; a demanda externa cai e o produto acaba voltando. Enquanto isso, o juro real do país (juro nominal comum menos a sua inflação) fica menor que o dos outros e estimula ainda mais a demanda, o que pode prolongar o desequilíbrio. Para a área, isso significa inflações e saldos divergentes, pressão sobre o banco central comum e a necessidade de regras e de coordenação fiscal.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: boom de demanda numa união monetária",
+              "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
+            }
+          ]
+        },
+        {
+          "id": "c11-pd",
+          "tipo": "problema",
+          "numero": "D",
+          "tema": "Friedman: o petróleo já não traz inflação alta porque os bancos centrais mudaram",
+          "paginas": "pp. 396-398 e 403-407",
+          "resposta": "Nos anos 1970, muitos bancos centrais acomodaram o choque com moeda e juros baixos: a moeda depreciou, salários e preços correram atrás e a inflação subiu de forma persistente. Com metas de inflação críveis, as expectativas ficam ancoradas e o banco central não acomoda: o choque vira uma mudança de preço relativo, com inflação temporária, e não uma espiral. Mesmo assim, a alta do petróleo continua importando: é um choque de oferta que desloca a ERU para a esquerda, reduz o produto e o salário real de médio prazo, e obriga o banco central a escolher entre um pouco mais de inflação e um pouco mais de recessão no caminho.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: alta do petróleo",
+              "rota": "#/passo?c=petroleo&s=pos&r=fixo"
+            },
+            {
+              "rotulo": "3 equações: choque inflacionário com expectativas ancoradas",
+              "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&x=1"
+            }
+          ]
+        },
+        {
+          "id": "c11-pe",
+          "tipo": "problema",
+          "numero": "E",
+          "tema": "Separar choques de demanda e de oferta pela correlação entre produto e inflação",
+          "paginas": "cap. 3, pp. 84-87; cap. 11, pp. 391-398",
+          "resposta": "Discordo, como regra geral. No impacto, a afirmação funciona: um choque de demanda move produto e inflação no mesmo sentido; um choque de oferta adverso eleva a inflação e reduz o produto. Mas a resposta do banco central muda as correlações:\n\n- depois de um choque de demanda positivo, a economia desce pela MR com produto subindo de volta e inflação caindo (correlação negativa durante o ajuste);\n- depois de um choque inflacionário, a recessão e a queda da inflação andam juntas (correlação positiva durante o ajuste);\n- na economia aberta com câmbio flexível, um choque de demanda primeiro aprecia o câmbio, e o produto fica igual enquanto a inflação cai.\n\nÉ preciso olhar o momento, o regime de política e outras variáveis, como o juro, o câmbio real e o saldo comercial.",
+          "site": [
+            {
+              "rotulo": "Laboratório das 3 equações",
+              "rota": "#/laboratorio?m=3eq"
+            },
+            {
+              "rotulo": "3 equações: demanda temporária",
+              "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
+            },
+            {
+              "rotulo": "choque inflacionário",
+              "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
+            }
+          ]
+        },
+        {
+          "id": "c11-pf",
+          "tipo": "problema",
+          "numero": "F",
+          "tema": "Reduzir a dívida pública: gasto ou impostos? E o câmbio flutuante?",
+          "paginas": "pp. 386-393; cap. 6",
+          "resposta": "Os dois reduzem a AD, e com ela o produto no curto prazo (no fixo) e o produto de médio prazo, com depreciação real e superávit comercial. A diferença está na oferta: aumentar impostos sobre o trabalho ou o consumo desloca a ERU para a esquerda e reduz o produto de médio prazo além do efeito de demanda, o que também prejudica a arrecadação futura. Por isso, cortar gasto tende a ser mais eficaz no prazo mais longo.\n\nCom câmbio flutuante fica mais fácil: a política monetária pode compensar a queda da demanda (a moeda deprecia e a economia anda ao longo da AD), combinação que leva a economia a outro ponto da ERU com menos custo. No câmbio fixo ou numa união, o ajuste depende da desvalorização interna, lenta e cara. Outras políticas úteis: reformas de oferta que aumentam o produto de equilíbrio (e a arrecadação) e consolidação gradual e crível.",
+          "site": [
+            {
+              "rotulo": "AD-BT-ERU: contração fiscal no flexível",
+              "rota": "#/passo?c=fiscal&s=neg&r=flexivel"
+            },
+            {
+              "rotulo": "contração fiscal com depreciação para chegar a Z",
+              "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

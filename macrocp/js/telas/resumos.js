@@ -56,6 +56,7 @@ export async function render(main, params, dados) {
         <h1>${escapar(r.rotulo)}: ${escapar(r.titulo)}</h1>
         <p class="pequeno texto-suave">${meta.join('<br />')}</p>
         ${r.aviso ? `<div class="aviso-caixa">${md(r.aviso)}</div>` : ''}
+        ${r.exercicios ? `<p class="cartao chamada-exercicios"><a href="${escapar(r.exercicios)}">Respostas comentadas das questões de fim de capítulo</a> (checklist e problemas do livro).</p>` : ''}
         ${r.ideia ? `<div class="cartao ideia"><h2>Ideia central</h2>${md(r.ideia)}</div>` : ''}
         ${r.secoes.length > 2 ? `<nav class="sumario" aria-label="Seções deste resumo"><ol>${r.secoes.map((s) => `<li><a href="#/resumos?cap=${id}&amp;s=${s.id}">${escapar(s.titulo)}</a></li>`).join('')}</ol></nav>` : ''}
         ${secoes}

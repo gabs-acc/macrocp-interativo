@@ -3,6 +3,7 @@
 export const ARQUIVOS_ESTUDO = {
   questoes: 'dados/estudo/questoes.json',
   vf: 'dados/estudo/vf.json',
+  livro: 'dados/estudo/livro.json',
   resumos: 'dados/resumos/indice.json',
 };
 
@@ -69,6 +70,12 @@ export function validarRota(rota, d) {
     const q = params.get('q');
     if (q !== null && !d.questoes?.has(q)) return `questão inexistente: ${q}`;
     const i = params.get('i');
+    if (params.get('v') === 'livro') {
+      const cap = params.get('cap');
+      if (cap !== null && !['9', '10', '11'].includes(cap)) return `capítulo sem exercícios no site: ${cap}`;
+      if (i !== null && !d.livro?.has(i)) return `exercício do livro inexistente: ${i}`;
+      return null;
+    }
     if (i !== null && !d.vf?.has(i)) return `item de verdadeiro ou falso inexistente: ${i}`;
     return null;
   }

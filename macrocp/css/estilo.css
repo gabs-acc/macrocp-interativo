@@ -1092,3 +1092,19 @@ code {
   stroke: var(--c-caminho);
   stroke-width: 2;
 }
+
+/* exercícios do livro */
+.item-livro {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+}
+.item-livro summary {
+  cursor: pointer;
+  line-height: 1.45;
+}
+.item-livro[open] summary {
+  margin-bottom: 6px;
+}
+.chamada-exercicios {
+  margin: 12px 0;
+}

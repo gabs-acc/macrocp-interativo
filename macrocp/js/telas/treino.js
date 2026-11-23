@@ -1,4 +1,4 @@
-// Tela "Treino": questões próprias com resposta esperada (situação inicial, mecanismo, resultado, intuição e critérios de correção) e verdadeiro ou falso com justificativa.
+// Tela "Treino": questões próprias com resposta esperada (situação inicial, mecanismo, resultado, intuição e critérios de correção), verdadeiro ou falso com justificativa e respostas comentadas das questões de fim de capítulo do livro (C&S 2006, caps. 9 a 11).
 
 import { md, escapar } from '../texto.js';
 import { gravarRota } from '../rota.js';
@@ -41,27 +41,79 @@ function seletorTema(temas, atual, id) {
 }
 
 export async function render(main, params, dados) {
-  const [Q, V] = await Promise.all([dados.carregar(ARQUIVOS_ESTUDO.questoes), dados.carregar(ARQUIVOS_ESTUDO.vf)]);
+  const [Q, V, LV] = await Promise.all([dados.carregar(ARQUIVOS_ESTUDO.questoes), dados.carregar(ARQUIVOS_ESTUDO.vf), dados.carregar(ARQUIVOS_ESTUDO.livro)]);
   const temas = Q.temas;
-  const modo = params.get('v') === 'vf' ? 'vf' : 'questoes';
+  const modo = ['vf', 'livro'].includes(params.get('v')) ? params.get('v') : 'questoes';
+  const intro = { questoes: Q.introducao, vf: V.introducao, livro: LV.introducao }[modo];
   main.innerHTML = `
     <h1>Treino</h1>
-    <p class="texto-suave">${escapar(modo === 'vf' ? V.introducao : Q.introducao)}</p>
+    <p class="texto-suave">${escapar(intro)}</p>
     <div class="controles"><div class="controle"><span class="rotulo" id="rot-modo">Formato</span><div class="segmentado" role="group" aria-labelledby="rot-modo">
       <button type="button" data-modo="questoes" aria-pressed="${modo === 'questoes'}">Questões com resposta esperada</button>
       <button type="button" data-modo="vf" aria-pressed="${modo === 'vf'}">Verdadeiro ou falso</button>
+      <button type="button" data-modo="livro" aria-pressed="${modo === 'livro'}">Exercícios do livro</button>
     </div></div></div>
     <div id="treino-corpo"></div>`;
   main.querySelectorAll('[data-modo]').forEach((b) =>
     b.addEventListener('click', () => {
-      const p = new URLSearchParams(b.dataset.modo === 'vf' ? { v: 'vf' } : {});
+      const p = new URLSearchParams(b.dataset.modo === 'questoes' ? {} : { v: b.dataset.modo });
       gravarRota('treino', p);
       render(main, p, dados);
     }),
   );
   const corpo = main.querySelector('#treino-corpo');
   if (modo === 'vf') renderVF(corpo, params, V, temas);
+  else if (modo === 'livro') renderLivro(corpo, params, LV);
   else renderQuestoes(corpo, params, Q, temas);
+}
+
+// ---------------------------------------------------------------------------------------
+// Exercícios de fim de capítulo do livro, com respostas comentadas
+// ---------------------------------------------------------------------------------------
+
+function renderLivro(corpo, params, LV) {
+  const caps = LV.capitulos.map((c) => String(c.capitulo));
+  const alvo = params.get('i');
+  const doAlvo = alvo && LV.capitulos.find((c) => c.itens.some((x) => x.id === alvo));
+  const estado = { cap: doAlvo ? String(doAlvo.capitulo) : caps.includes(params.get('cap')) ? params.get('cap') : caps[0] };
+  corpo.innerHTML = `
+    <div class="controles">
+      <div class="controle"><span class="rotulo" id="rot-cap">Capítulo de C&amp;S 2006</span><div class="segmentado" role="group" aria-labelledby="rot-cap">
+        ${LV.capitulos.map((c) => `<button type="button" data-cap="${c.capitulo}" aria-pressed="${String(c.capitulo) === estado.cap}">Cap. ${c.capitulo}</button>`).join('')}
+      </div></div>
+      <div class="controle"><span class="rotulo" id="rot-abrir">Respostas</span><div class="segmentado" role="group" aria-labelledby="rot-abrir">
+        <button type="button" data-abrir="1">Abrir todas</button><button type="button" data-abrir="0">Fechar todas</button>
+      </div></div>
+    </div>
+    <div id="livro-lista"></div>`;
+  const desenhar = () => {
+    const c = LV.capitulos.find((x) => String(x.capitulo) === estado.cap);
+    gravarRota('treino', { v: 'livro', cap: estado.cap });
+    const grupo = (tipo, titulo) => {
+      const itens = c.itens.filter((x) => x.tipo === tipo);
+      return itens.length ? `<h2>${titulo}</h2>${itens.map(item).join('')}` : '';
+    };
+    corpo.querySelector('#livro-lista').innerHTML = `<p class="pequeno texto-suave">Cap. ${c.capitulo}: ${escapar(c.titulo)}.</p>${grupo('checklist', 'Questões de checklist')}${grupo('problema', 'Problemas e questões para discussão')}`;
+  };
+  const item = (x) => `<details class="cartao item-livro" id="li-${x.id}" ${x.id === alvo ? 'open' : ''}>
+      <summary><strong>${x.tipo === 'checklist' ? 'Checklist' : 'Problema'} ${escapar(x.numero)}</strong>: ${escapar(x.tema)}</summary>
+      <div class="resposta-esperada">${md(x.resposta)}
+        <p class="pequeno texto-suave">Para reler no livro: ${escapar(x.paginas)}.</p>
+        ${x.site?.length ? `<p class="pequeno"><strong>No site:</strong> ${x.site.map((l) => `<a href="${escapar(l.rota)}">${escapar(l.rotulo)}</a>`).join('; ')}.</p>` : ''}
+      </div>
+    </details>`;
+  corpo.querySelectorAll('[data-cap]').forEach((b) =>
+    b.addEventListener('click', () => {
+      estado.cap = b.dataset.cap;
+      corpo.querySelectorAll('[data-cap]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      desenhar();
+    }),
+  );
+  corpo.querySelectorAll('[data-abrir]').forEach((b) =>
+    b.addEventListener('click', () => corpo.querySelectorAll('details.item-livro').forEach((d) => (d.open = b.dataset.abrir === '1'))),
+  );
+  desenhar();
+  if (alvo && corpo.querySelector(`#li-${alvo}`)) corpo.querySelector(`#li-${alvo}`).scrollIntoView();
 }
 
 // ---------------------------------------------------------------------------------------

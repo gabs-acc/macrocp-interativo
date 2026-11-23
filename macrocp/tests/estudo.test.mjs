@@ -14,6 +14,7 @@ const perto = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol * Math.max(
 const carregarPasta = (indice, pasta) => new Map(ler(`dados/choques/${indice}`).grupos.flatMap((g) => g.choques).map((id) => [id, ler(`dados/choques/${pasta}/${id}.json`)]));
 const Q = ler('dados/estudo/questoes.json');
 const V = ler('dados/estudo/vf.json');
+const LV = ler('dados/estudo/livro.json');
 const indiceResumos = ler('dados/resumos/indice.json');
 const resumos = new Map([...indiceResumos.capitulos, ...indiceResumos.explicadores].map((id) => [id, ler(`dados/resumos/${id}.json`)]));
 const D = {
@@ -24,6 +25,7 @@ const D = {
   resumos,
   questoes: new Set(Q.questoes.map((q) => q.id)),
   vf: new Set(V.itens.map((v) => v.id)),
+  livro: new Set(LV.capitulos.flatMap((c) => c.itens.map((x) => x.id))),
 };
 const conferirRotas = (lista, onde) => {
   for (const l of lista ?? []) {
@@ -43,6 +45,8 @@ test('validarRota reconhece rotas boas e recusa as quebradas', () => {
   assert.match(validarRota('#/passo?m=mf&c=fiscal&e=9', D), /etapa/);
   assert.match(validarRota('#/resumos?cap=2006-cap10&s=nada', D), /seção/);
   assert.match(validarRota('#/calculadora?f=xyz', D), /ferramenta/);
+  assert.equal(validarRota('#/treino?v=livro&cap=10&i=c10-k9', D), null);
+  assert.match(validarRota('#/treino?v=livro&cap=10&i=c10-k99', D), /livro inexistente/);
 });
 
 test('conferirNumero aceita vírgula e respeita a tolerância; embaralhar é determinístico', () => {
@@ -139,6 +143,48 @@ test('verdadeiro ou falso: estrutura, justificativa em 2 a 4 passos e links', ()
   }
   const verdadeiras = V.itens.filter((v) => v.veredito).length;
   assert.ok(verdadeiras > V.itens.length * 0.3 && verdadeiras < V.itens.length * 0.7, 'proporção equilibrada de verdadeiras e falsas');
+});
+
+// ---------------------------------------------------------------------------------------
+// Exercícios de fim de capítulo do livro (C&S 2006, caps. 9 a 11)
+// ---------------------------------------------------------------------------------------
+
+test('exercícios do livro: todas as questões de checklist e problemas dos caps. 9, 10 e 11, com resposta, páginas e links', () => {
+  const esperado = {
+    9: { checklist: 14, problema: ['A', 'B', 'C', 'D', 'E'] },
+    10: { checklist: 9, problema: ['A', 'B', 'C', 'D'] },
+    11: { checklist: 12, problema: ['A', 'B', 'C', 'D', 'E', 'F'] },
+  };
+  assert.deepEqual(LV.capitulos.map((c) => c.capitulo), [9, 10, 11]);
+  unicos([...D.livro], 'exercícios do livro');
+  for (const c of LV.capitulos) {
+    const e = esperado[c.capitulo];
+    const numeros = (tipo) => c.itens.filter((x) => x.tipo === tipo).map((x) => x.numero);
+    assert.deepEqual(numeros('checklist'), Array.from({ length: e.checklist }, (_, k) => String(k + 1)), `cap. ${c.capitulo}: checklist`);
+    assert.deepEqual(numeros('problema'), e.problema, `cap. ${c.capitulo}: problemas`);
+    for (const x of c.itens) {
+      assert.equal(x.id, `c${c.capitulo}-${x.tipo === 'checklist' ? 'k' : 'p'}${x.numero.toLowerCase()}`);
+      assert.ok(x.tema && x.paginas && x.resposta.length > 250, `${x.id}: tema, páginas e resposta`);
+      assert.ok(x.site.length, `${x.id}: sem link no site`);
+      conferirRotas(x.site, x.id);
+    }
+  }
+});
+
+test('exercícios do livro: o exemplo numérico de Marshall-Lerner (cap. 9, checklist 5) confere com a calculadora', () => {
+  const txt = LV.capitulos[0].itens.find((x) => x.id === 'c9-k5').resposta;
+  const a = modelo.marshallLerner({ X0: 200, ex: 0.6, em: 0.7, d: 0.02 });
+  const b = modelo.marshallLerner({ X0: 200, ex: 0.2, em: 0.3, d: 0.02 });
+  perto(a.bt, 1.256);
+  perto(b.bt, -1.976);
+  for (const n of ['202{,}4', '201{,}144', '1{,}256', '200{,}8', '202{,}776', '-1{,}976']) assert.ok(txt.includes(n), `falta ${n} no texto`);
+});
+
+test('resumos dos caps. 9 a 11 apontam para as respostas comentadas', () => {
+  for (const [id, cap] of [['2006-cap09', '9'], ['2006-cap10', '10'], ['2006-cap11', '11']]) {
+    assert.equal(resumos.get(id).exercicios, `#/treino?v=livro&cap=${cap}`);
+    assert.equal(validarRota(resumos.get(id).exercicios, D), null);
+  }
 });
 
 // ---------------------------------------------------------------------------------------
