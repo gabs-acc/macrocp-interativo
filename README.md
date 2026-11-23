@@ -29,29 +29,22 @@ node --test tests/*.test.mjs
 - `tests/fechada.test.mjs`: economia fechada (regra de juros, ancoragem, choques do livro, razão de sacrifício, armadilha da deflação, viés, banco central que não percebe o novo equilíbrio, IS-LM e armadilha da liquidez) e, para cada choque, a coerência entre os dados e o modelo.
 - `tests/estudo.test.mjs`: material de estudo. Confere a estrutura das questões, do verdadeiro ou falso, dos resumos e do mapa; se todo link citado nos dados leva a um choque, regime, etapa, resumo ou questão que existe; se as contas das questões de cálculo batem com o modelo; se as respostas cobrem todas as questões de fim de capítulo dos caps. 9 a 11; e a classificação das zonas entre BT e ERU.
 
-## Como publicar no GitHub Pages
-
-1. Envie o repositório para o GitHub.
-2. No repositório, abra Settings, depois Pages.
-3. Em "Build and deployment", escolha "Deploy from a branch", a branch `main` e a pasta `/ (root)`.
-4. Depois da publicação, o site fica em `https://usuario.github.io/<repositorio>/`.
-
-O arquivo vazio `.nojekyll` na raiz diz ao Pages para servir os arquivos como estão, sem passar pelo Jekyll.
-
-Como não há build, qualquer alteração enviada para a branch publicada aparece no site depois da atualização do Pages.
-
 ## Estrutura
 
 - `index.html`: página única; as telas são trocadas pelo hash da URL (`#/passo`, `#/laboratorio` etc.).
 - `css/estilo.css`: estilos, com tokens de cor para os temas claro e escuro.
 - `js/modelo.js`: todas as equações e a simulação período a período. Nenhuma tela faz conta econômica por conta própria.
 - `js/diagramas.js`, `js/figuras.js` (AD-BT-ERU), `js/figuras-mf.js` (ISXM-LM e PDJ), `js/figuras-fechada.js` (IS sobre PC-MR, WS-PS, IS-LM, mercado monetário e cruz keynesiana) e `js/figuras-estudo.js` (zonas entre BT e ERU e elipses de perda): desenho dos diagramas em SVG a partir dos valores do modelo.
-- `js/telas/`: uma tela por aba (início, passo a passo, laboratório, calculadora, treino, resumos, mapa, glossário, fontes). O passo a passo de cada modelo fica em `passo.js` (AD-BT-ERU), `passo-mf.js`, `passo-3eq.js` e `passo-islm.js`, e as peças que os quatro compartilham (faixa com o gatilho, trilha das etapas agrupadas por fase, placar com o sentido de cada variável em relação ao ponto de partida, conferência recolhível, navegação em posição fixa e as abas de figuras), em `passo-comum.js`. As figuras de cada modelo ficam em abas sobre o diagrama preso (diagrama principal, mercado de trabalho ou PDJ, séries no tempo); cada modelo diz no mapa `SUGESTAO` qual aba e qual série convêm a cada etapa, e no mapa `ALVOS_PLACAR` o que cada ficha do placar abre. As séries no tempo saem de `js/figuras-series.js`: um painel por variável no mesmo eixo de tempo, com as letras dos pontos do diagrama principal e uma faixa no momento da etapa. Em tela larga, o placar, os botões Anterior e Próxima e o diagrama principal ficam presos no topo enquanto o texto rola; no celular, os botões ficam no rodapé. Os botões nunca mudam de lugar entre as etapas; O placar sai da tabela de resultado calculada pelo modelo, e não dos textos; o laboratório do modelo de 3 equações, em `lab-3eq.js`; as figuras interativas das páginas explicativas, em `interativos.js`.
+- `js/telas/`: uma tela por aba (início, passo a passo, laboratório, calculadora, treino, resumos, mapa, glossário, fontes). O laboratório do modelo de 3 equações fica em `lab-3eq.js`, e as figuras interativas das páginas explicativas, em `interativos.js`.
+- `js/telas/passo.js` (AD-BT-ERU), `passo-mf.js`, `passo-3eq.js` e `passo-islm.js`: o passo a passo de cada modelo. Cada um diz, no mapa `SUGESTAO`, qual aba de figura e qual série convêm a cada etapa e, no mapa `ALVOS_PLACAR`, o que cada ficha do placar abre.
+- `js/telas/passo-comum.js`: as peças que os quatro passo a passo compartilham. São a faixa com o gatilho, a trilha das etapas agrupadas por fase, o placar com o sentido de cada variável em relação ao ponto de partida (calculado da tabela de resultado do modelo, e não dos textos), a conferência recolhível, os botões Anterior e Próxima e as abas de figuras. Em tela larga, placar, botões e diagrama ficam presos no topo enquanto o texto rola; no celular, os botões ficam no rodapé. Em nenhum dos dois os botões mudam de lugar entre as etapas.
+- `js/figuras-series.js`: séries no tempo empilhadas, um painel por variável no mesmo eixo de tempo, com as letras dos pontos do diagrama principal e uma faixa no momento da etapa.
 - `js/estudo.js`: funções puras do material de estudo (conferência das rotas citadas nos dados, referências cruzadas entre exercícios, questões e resumos, correção das respostas numéricas).
 - `js/texto.js`: subconjunto de Markdown com fórmulas KaTeX, usado nos textos dos dados.
 - `dados/`: textos próprios em JSON (choques, regras de leitura, glossário, fontes, material de estudo). O material de estudo fica em `dados/estudo/` (questões, verdadeiro ou falso e respostas comentadas das questões de fim de capítulo do livro) e `dados/resumos/` (um arquivo por capítulo ou página explicativa, com `indice.json`). Os choques ficam em `dados/choques/aberta/` (AD-BT-ERU), `dados/choques/mf/` (Mundell-Fleming), `dados/choques/fechada/` (3 equações) e `dados/choques/islm/` (IS-LM), um arquivo por choque, com os dois sentidos; cada pasta tem um índice em `dados/choques/indice*.json`.
 - `docs/`: notas sobre o modelo e as escolhas que vão além do texto do livro.
 - `tests/`: testes em Node.
+- `.nojekyll`: arquivo vazio que faz o GitHub Pages servir os arquivos como estão, sem passar pelo Jekyll.
 
 ## Como acrescentar um choque
 
