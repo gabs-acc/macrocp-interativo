@@ -27,7 +27,7 @@ node --test tests/*.test.mjs
 - `tests/mf.test.mjs`: resultados clássicos do Mundell-Fleming (eficácia das políticas nos dois regimes, overshooting, curva J, parada súbita, esterilização) e, para cada choque, sinal, regime e opção de expectativas e de Marshall-Lerner, a coerência entre os dados e o modelo.
 - `tests/calculadora.test.mjs`: a calculadora resolve exemplos numéricos com resultados conhecidos.
 - `tests/fechada.test.mjs`: economia fechada (regra de juros, ancoragem, choques do livro, razão de sacrifício, armadilha da deflação, viés, banco central que não percebe o novo equilíbrio, IS-LM e armadilha da liquidez) e, para cada choque, a coerência entre os dados e o modelo.
-- `tests/estudo.test.mjs`: material de estudo. Confere a estrutura das questões, do verdadeiro ou falso, dos resumos e do mapa; se todo link citado nos dados leva a um choque, regime, etapa, resumo ou questão que existe; se as contas das questões de cálculo batem com o modelo; e a classificação das zonas entre BT e ERU.
+- `tests/estudo.test.mjs`: material de estudo. Confere a estrutura das questões, do verdadeiro ou falso, dos resumos e do mapa; se todo link citado nos dados leva a um choque, regime, etapa, resumo ou questão que existe; se as contas das questões de cálculo batem com o modelo; se as respostas cobrem todas as questões de fim de capítulo dos caps. 9 a 11; e a classificação das zonas entre BT e ERU.
 
 ## Como publicar no GitHub Pages
 
@@ -47,7 +47,7 @@ Como não há build, qualquer alteração enviada para a branch publicada aparec
 - `js/telas/`: uma tela por aba (início, passo a passo, laboratório, calculadora, treino, resumos, mapa, glossário, fontes). O passo a passo de cada modelo fica em `passo.js` (AD-BT-ERU), `passo-mf.js`, `passo-3eq.js` e `passo-islm.js`; o laboratório do modelo de 3 equações, em `lab-3eq.js`; as figuras interativas das páginas explicativas, em `interativos.js`.
 - `js/estudo.js`: funções puras do material de estudo (conferência das rotas citadas nos dados, referências cruzadas entre exercícios, questões e resumos, correção das respostas numéricas).
 - `js/texto.js`: subconjunto de Markdown com fórmulas KaTeX, usado nos textos dos dados.
-- `dados/`: textos próprios em JSON (choques, regras de leitura, glossário, fontes, material de estudo). O material de estudo fica em `dados/estudo/` (questões e verdadeiro ou falso) e `dados/resumos/` (um arquivo por capítulo ou página explicativa, com `indice.json`). Os choques ficam em `dados/choques/aberta/` (AD-BT-ERU), `dados/choques/mf/` (Mundell-Fleming), `dados/choques/fechada/` (3 equações) e `dados/choques/islm/` (IS-LM), um arquivo por choque, com os dois sentidos; cada pasta tem um índice em `dados/choques/indice*.json`.
+- `dados/`: textos próprios em JSON (choques, regras de leitura, glossário, fontes, material de estudo). O material de estudo fica em `dados/estudo/` (questões, verdadeiro ou falso e respostas comentadas das questões de fim de capítulo do livro) e `dados/resumos/` (um arquivo por capítulo ou página explicativa, com `indice.json`). Os choques ficam em `dados/choques/aberta/` (AD-BT-ERU), `dados/choques/mf/` (Mundell-Fleming), `dados/choques/fechada/` (3 equações) e `dados/choques/islm/` (IS-LM), um arquivo por choque, com os dois sentidos; cada pasta tem um índice em `dados/choques/indice*.json`.
 - `docs/`: notas sobre o modelo e as escolhas que vão além do texto do livro.
 - `tests/`: testes em Node.
 
@@ -65,6 +65,7 @@ No modelo de 3 equações, as etapas são sete (partida, choque, resposta, perí
 
 - **Questão** (`dados/estudo/questoes.json`): `tema` (um código de `temas`, no mesmo arquivo), `tipo` (`discursiva`, `calculo` ou `identificacao`), a pergunta escrita do zero, a `resposta` (situação inicial, mecanismo em passos, conta, resultado, o que não muda, intuição, ressalvas), os `criterios` de correção e os `diagramas` (rotas do site). Questões de cálculo trazem `campos` com o valor esperado e uma `verificacao` que diz qual função de `js/modelo.js` refaz cada conta; o teste falha se os números não baterem.
 - **Verdadeiro ou falso** (`dados/estudo/vf.json`): afirmação própria, `veredito`, justificativa em 2 a 4 passos e diagramas.
+- **Exercício do livro** (`dados/estudo/livro.json`): para cada questão de fim de capítulo dos caps. 9 a 11 de C&S 2006, o número, o tema em uma linha (sem copiar o enunciado), a resposta comentada, as páginas para reler e os links do site. O teste confere que nenhuma questão desses capítulos ficou de fora.
 - **Resumo** (`dados/resumos/<id>.json` e `indice.json`): cabeçalho com as páginas das duas edições, seções com páginas, texto próprio e links do site. Uma seção pode trazer `interativo` (`zonas` ou `perda`).
 
 Nas fórmulas, a vírgula decimal vai como `0{,}5`: escrita como `0,5`, o KaTeX põe um espaço depois da vírgula.
