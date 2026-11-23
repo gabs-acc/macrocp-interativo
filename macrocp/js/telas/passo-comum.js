@@ -9,12 +9,10 @@ export function nomeVar(s) {
   return escapar(s).replace(/_\{?([A-Za-z0-9*]+)\}?/g, '<sub>$1</sub>');
 }
 
-/** Faixa no topo: qual choque, em que regime e o gatilho, visível em todas as etapas. */
+/** Faixa logo abaixo dos seletores com o gatilho do choque, visível em todas as etapas (o nome e o regime já aparecem nos seletores). */
 export function faixaChoque(nome, contexto, gatilho) {
-  return `<div class="faixa-choque">
-    <p class="faixa-titulo"><strong>${escapar(nome)}</strong>${contexto ? `<span class="faixa-contexto">${escapar(contexto)}</span>` : ''}</p>
-    ${gatilho ? `<p class="faixa-gatilho">${semP(md(gatilho))}</p>` : ''}
-  </div>`;
+  if (!gatilho) return '';
+  return `<div class="faixa-choque" aria-label="${escapar(nome)}${contexto ? `, ${escapar(contexto)}` : ''}"><p class="faixa-gatilho">${semP(md(gatilho))}</p></div>`;
 }
 
 /** Trilha das etapas, agrupadas por fase (cada etapa traz `fase`). Os botões levam data-k com o índice da etapa. */
@@ -37,8 +35,22 @@ export function trilha(etapas, atual) {
 }
 
 /** Liga os botões da trilha. */
+/** Em tela larga, depois de trocar de etapa, rola até o diagrama e o texto quando eles estão longe da vista (abaixo de um terço da tela ou já acima do topo). */
+function levarAoPasso() {
+  if (!window.matchMedia?.('(min-width: 901px)').matches) return;
+  const grade = document.querySelector('.passo-grade');
+  if (!grade) return;
+  const topo = grade.getBoundingClientRect().top;
+  if (topo > window.innerHeight * 0.3 || topo < -grade.offsetHeight + 200) grade.scrollIntoView({ block: 'start' });
+}
+
 export function ligarTrilha(el, aoEscolher) {
-  el.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => aoEscolher(parseInt(b.dataset.k, 10))));
+  el.querySelectorAll('button[data-k]').forEach((b) =>
+    b.addEventListener('click', () => {
+      aoEscolher(parseInt(b.dataset.k, 10));
+      levarAoPasso();
+    }),
+  );
   // no celular a trilha rola na horizontal: centraliza a etapa atual
   const atual = el.querySelector('[aria-current="step"]');
   if (atual && el.scrollWidth > el.clientWidth) {
@@ -98,6 +110,35 @@ export function navegacao(etapas, k) {
     <span class="etapa-indicador" aria-live="polite">${k + 1} de ${etapas.length}</span>
     <button type="button" class="botao primario" data-nav="1" ${k === etapas.length - 1 ? 'disabled' : ''}>${k === etapas.length - 1 ? 'Fim' : `Próxima: ${escapar(etapas[k + 1].titulo)}`}</button>
     <p class="texto-suave pequeno etapa-dica">Setas esquerda e direita do teclado também avançam e voltam.</p>`;
+}
+
+/** Liga os botões de navegação, que ficam no fim do cartão da etapa. Depois de avançar, leva o início do cartão para a tela e mantém o foco no botão equivalente. */
+export function ligarNavegacao(main, etapas, estado, redesenhar) {
+  const nav = main.querySelector('#nav-etapas');
+  nav.innerHTML = navegacao(etapas, estado.etapa);
+  nav.querySelectorAll('[data-nav]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const d = parseInt(b.dataset.nav, 10);
+      estado.etapa += d;
+      redesenhar();
+      const cartao = main.querySelector('#cartao');
+      if (cartao.getBoundingClientRect().top < 0) cartao.scrollIntoView({ block: 'start' });
+      else levarAoPasso();
+      const novo = main.querySelector('#nav-etapas');
+      const alvo = novo.querySelector(`[data-nav="${d}"]`);
+      (alvo && !alvo.disabled ? alvo : novo.querySelector('[data-nav]:not([disabled])'))?.focus({ preventScroll: true });
+    }),
+  );
+}
+
+/** Põe ao lado do texto a figura que a etapa usa e deixa as demais na grade de baixo. figuras: [[chave, html da figure]]. */
+export function distribuirFiguras(main, figuras, destaque) {
+  const alvo = main.querySelector('#fig-etapa');
+  const escolhida = figuras.find(([k]) => k === destaque);
+  alvo.innerHTML = escolhida ? `<p class="fig-etapa-rotulo">Para acompanhar esta etapa</p>${escolhida[1]}` : '';
+  alvo.hidden = !escolhida;
+  const resto = figuras.filter(([k]) => k !== destaque);
+  main.querySelector('#figs-menores').innerHTML = resto.length ? `<h2 class="figuras-titulo">Outros diagramas</h2>${resto.map(([, h]) => h).join('')}` : '';
 }
 
 /** Sentido de a em relação a b. */

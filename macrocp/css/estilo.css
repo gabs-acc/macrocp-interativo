@@ -366,32 +366,12 @@ select {
 
 /* passo a passo */
 .faixa-choque {
-  border: 1px solid var(--borda);
-  border-left: 5px solid var(--c-caminho);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  padding: 10px 14px;
-  margin: 6px 0 12px;
-}
-.faixa-choque p {
-  margin: 0;
-}
-.faixa-titulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  font-size: 1.05rem;
-}
-.faixa-contexto {
-  font-size: 0.85rem;
-  color: var(--texto-suave);
-  border: 1px solid var(--borda);
-  border-radius: 999px;
-  padding: 0 8px;
+  border-left: 4px solid var(--c-caminho);
+  padding: 2px 12px;
+  margin: 2px 0 12px;
 }
 .faixa-gatilho {
-  margin-top: 4px !important;
+  margin: 0;
   font-size: 0.92rem;
   color: var(--texto-suave);
 }
@@ -680,11 +660,97 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* em telas largas, o diagrama e os botões de navegação ficam visíveis enquanto o texto rola */
+.coluna-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.fig-etapa-rotulo {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+.figuras-titulo {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+}
+.etapa-cartao {
+  scroll-margin-top: 170px;
+}
+/* o cartão recebe foco por script, para leitores de tela; quem usa mouse não precisa do contorno */
+.etapa-cartao:focus:not(:focus-visible) {
+  outline: none;
+}
+.etapa-cartao .etapa-nav {
+  margin: 14px -4px -4px;
+  background: var(--superficie-2);
+}
+/* em telas largas, o placar fica preso logo abaixo do cabeçalho e o diagrama logo abaixo do placar, enquanto o texto rola */
 @media (min-width: 901px) {
+  #placar {
+    position: sticky;
+    top: 95px;
+    z-index: 3;
+  }
+  .placar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    box-shadow: var(--sombra);
+  }
+  .placar-onde {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding-right: 12px;
+  }
+  .placar-onde .placar-rotulo,
+  .placar-onde .placar-legenda {
+    display: none;
+  }
+  .placar-itens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .placar-itens li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .placar-nome {
+    font-size: 0.82rem;
+  }
+  .placar-valor {
+    font-size: 1.05rem;
+  }
+  .placar-valor.texto {
+    font-size: 0.85rem;
+  }
+  .placar-marca {
+    display: none;
+  }
   .coluna-figura {
     position: sticky;
-    top: 104px;
+    top: 160px;
+  }
+  .passo-grade {
+    scroll-margin-top: 150px;
+  }
+  .coluna-figura .figura svg {
+    max-height: calc(100vh - 250px);
+  }
+  .coluna-figura .pilha-diagramas svg {
+    max-height: calc((100vh - 270px) / 2);
   }
 }
 

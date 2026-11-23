@@ -4,7 +4,7 @@ import { md, num, pct, escapar } from '../texto.js';
 import { resolverChoque, adY, btY, eruY, wPS, wWS, saldo } from '../modelo.js';
 import { figuraADBTERU, figuraWSPS, figuraSerie, visibilidade, curvasDeslocadas } from '../figuras.js';
 import { gravarRota } from '../rota.js';
-import { nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
+import { ligarNavegacao, distribuirFiguras, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
 import * as passoMF from './passo-mf.js';
 import * as passo3eq from './passo-3eq.js';
 import * as passoISLM from './passo-islm.js';
@@ -221,6 +221,9 @@ function placarADBTERU(c, rot, k) {
   return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
+/** Figura menor que acompanha o texto de cada etapa. */
+const FIGURA_DA_ETAPA = { diagnostico: 'wsps', curto: 'y', pressao: 'wsps', ajuste: 'pi', medio: 'w', longo: 'y', politica: 'pi' };
+
 function lista(itens) {
   if (!itens || !itens.length) return '';
   return `<ul class="lista-compacta">${itens.map((i) => `<li>${md(i).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
@@ -312,9 +315,11 @@ export async function render(main, params, dados) {
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
-        <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
       </div>
-      <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+      <div class="coluna-texto">
+        <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+        <div class="fig-etapa" id="fig-etapa" hidden></div>
+      </div>
     </div>
     <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
@@ -429,27 +434,18 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS, estado.etapa)}
     <div>${md(texto)}</div>
     ${regras ? `<div class="fichas">${regras}</div>` : ''}
-    ${conferencia(conf)}`;
+    ${conferencia(conf)}
+    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
   ligarConferencia(cartao);
 
-  // navegação logo abaixo do diagrama, numa posição que independe do tamanho do texto
-  const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = navegacao(ETAPAS, estado.etapa);
-  nav.querySelectorAll('[data-nav]').forEach((b) =>
-    b.addEventListener('click', () => {
-      estado.etapa += parseInt(b.dataset.nav, 10);
-      desenhar(main, dados, estado);
-      // mantém o foco no botão equivalente, para quem navega pelo teclado
-      const alvo = nav.querySelector(`[data-nav="${b.dataset.nav}"]`);
-      (alvo && !alvo.disabled ? alvo : nav.querySelector('[data-nav]:not([disabled])'))?.focus();
-    }),
-  );
+  ligarNavegacao(main, ETAPAS, estado, () => desenhar(main, dados, estado));
 
-  main.querySelector('#figs-menores').innerHTML = `
-    <figure class="figura">${figuraWSPS(c, vis, rot)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption></figure>
-    <figure class="figura">${figuraSerie(c, 'w', vis)}<figcaption>Salário real de consumo ao longo do tempo.</figcaption></figure>
-    <figure class="figura">${figuraSerie(c, 'pi', vis)}<figcaption>Inflação doméstica ao longo do tempo; tracejado: ${estado.regime === 'flexivel' ? 'meta' : estado.regime === 'uniao' ? 'inflação da união' : 'π*'}.</figcaption></figure>
-    <figure class="figura">${figuraSerie(c, 'y', vis)}<figcaption>Produto ao longo do tempo.</figcaption></figure>`;
+  distribuirFiguras(main, [
+    ['wsps', `<figure class="figura">${figuraWSPS(c, vis, rot)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption></figure>`],
+    ['w', `<figure class="figura">${figuraSerie(c, 'w', vis)}<figcaption>Salário real de consumo ao longo do tempo.</figcaption></figure>`],
+    ['pi', `<figure class="figura">${figuraSerie(c, 'pi', vis)}<figcaption>Inflação doméstica ao longo do tempo; tracejado: ${estado.regime === 'flexivel' ? 'meta' : estado.regime === 'uniao' ? 'inflação da união' : 'π*'}.</figcaption></figure>`],
+    ['y', `<figure class="figura">${figuraSerie(c, 'y', vis)}<figcaption>Produto ao longo do tempo.</figcaption></figure>`],
+  ], FIGURA_DA_ETAPA[etapa.id]);
 
   const nao = adLista(sinal.naoMuda);
   const ressalvas = adLista(sinal.ressalvas);

@@ -5,7 +5,7 @@ import { resolver3eq, coeficienteRegra } from '../modelo.js';
 import { figuraISPCMR, figuraSerie3eq, figuraWSPSfechada, visibilidade3eq, horizonte3eq } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
-import { nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
+import { ligarNavegacao, distribuirFiguras, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_3EQ = [
   { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
@@ -192,6 +192,9 @@ function placar3eq(c, k) {
   return placar({ pontos: ['A', 'B', 'C', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
+/** Figura menor que acompanha o texto de cada etapa. */
+const FIGURA_DA_ETAPA_3EQ = { choque: 'pi', resposta: 'r', periodo1: 'y', ajuste: 'pi', equilibrio: 'y' };
+
 function lista(itens) {
   if (!itens || !itens.length) return '';
   return `<ul class="lista-compacta">${itens.map((i) => `<li>${md(i).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
@@ -242,9 +245,11 @@ export async function render(main, params, dados, cabecalho) {
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
-        <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
       </div>
-      <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+      <div class="coluna-texto">
+        <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+        <div class="fig-etapa" id="fig-etapa" hidden></div>
+      </div>
     </div>
     <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
@@ -332,25 +337,19 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS_3EQ, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, opcoes)}` : ''}
-    ${conferencia(conf)}`;
+    ${conferencia(conf)}
+    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
   ligarConferencia(cartao);
 
-  const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = navegacao(ETAPAS_3EQ, estado.etapa);
-  nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
-    estado.etapa += parseInt(b.dataset.nav, 10);
-    desenhar(main, dados, estado);
-    const alvo = nav.querySelector(`[data-nav="${b.dataset.nav}"]`);
-    (alvo && !alvo.disabled ? alvo : nav.querySelector('[data-nav]:not([disabled])'))?.focus();
-  }));
+  ligarNavegacao(main, ETAPAS_3EQ, estado, () => desenhar(main, dados, estado));
 
   const oferta = !perto(c.p0.ye, c.p1.ye);
-  main.querySelector('#figs-menores').innerHTML = `
-    <figure class="figura">${figuraSerie3eq(c, 'pi', vis)}<figcaption>Inflação ao longo do tempo; tracejado: a meta. O período -1 é o ponto A.</figcaption></figure>
-    <figure class="figura">${figuraSerie3eq(c, 'y', vis)}<figcaption>Produto ao longo do tempo; tracejado: o produto de equilíbrio.</figcaption></figure>
-    <figure class="figura">${figuraSerie3eq(c, 'r', vis)}<figcaption>Juro real fixado pelo banco central em cada período; tracejado: $r_S$ inicial.</figcaption></figure>
-    ${oferta ? `<figure class="figura">${figuraWSPSfechada(c, vis)}<figcaption>Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).</figcaption></figure>` : `<figure class="figura">${figuraSerie3eq(c, 'i', vis)}<figcaption>Juro nominal, $i = r + \\pi^E$.</figcaption></figure>`}`;
-  main.querySelectorAll('#figs-menores figcaption').forEach((fc) => (fc.innerHTML = legenda(fc.innerHTML)));
+  distribuirFiguras(main, [
+    ['pi', `<figure class="figura">${figuraSerie3eq(c, 'pi', vis)}<figcaption>Inflação ao longo do tempo; tracejado: a meta. O período -1 é o ponto A.</figcaption></figure>`],
+    ['y', `<figure class="figura">${figuraSerie3eq(c, 'y', vis)}<figcaption>Produto ao longo do tempo; tracejado: o produto de equilíbrio.</figcaption></figure>`],
+    ['r', `<figure class="figura">${figuraSerie3eq(c, 'r', vis)}<figcaption>${legenda('Juro real fixado pelo banco central em cada período; tracejado: $r_S$ inicial.')}</figcaption></figure>`],
+    oferta ? ['wsps', `<figure class="figura">${figuraWSPSfechada(c, vis)}<figcaption>${legenda('Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).')}</figcaption></figure>`] : ['i', `<figure class="figura">${figuraSerie3eq(c, 'i', vis)}<figcaption>${legenda('Juro nominal, $i = r + \\pi^E$.')}</figcaption></figure>`],
+  ], etapa.id === 'equilibrio' && oferta ? 'wsps' : FIGURA_DA_ETAPA_3EQ[etapa.id]);
 
   const nao = adLista(sinal.naoMuda);
   const ressalvas = adLista(sinal.ressalvas);

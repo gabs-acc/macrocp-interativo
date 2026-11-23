@@ -5,7 +5,7 @@ import { resolverISLM, isY, lmJuro } from '../modelo.js';
 import { figuraISLM, figuraMercadoMonetario, figuraCruz, visibilidadeISLM } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
-import { faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
+import { ligarNavegacao, distribuirFiguras, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_ISLM = [
   { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
@@ -108,6 +108,9 @@ function placarISLM(c, k) {
   return placar({ pontos: ['A', 'B', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
+/** Figura menor que acompanha o texto de cada etapa. */
+const FIGURA_DA_ETAPA_ISLM = { diagnostico: 'cruz', impacto: 'moeda', ajuste: 'cruz', equilibrio: 'moeda' };
+
 function lista(itens) {
   if (!itens || !itens.length) return '';
   return `<ul class="lista-compacta">${itens.map((i) => `<li>${md(i).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
@@ -146,9 +149,11 @@ export async function render(main, params, dados, cabecalho) {
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
-        <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>
       </div>
-      <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+      <div class="coluna-texto">
+        <section class="cartao etapa-cartao" id="cartao" aria-live="polite"></section>
+        <div class="fig-etapa" id="fig-etapa" hidden></div>
+      </div>
     </div>
     <div class="figuras-menores" id="figs-menores"></div>
     <div class="blocos-resultado" id="resultado"></div>`;
@@ -211,21 +216,16 @@ function desenhar(main, dados, estado) {
     ${cabecalhoEtapa(ETAPAS_ISLM, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Os dois regimes lado a lado</h3>${comparacao(def, estado.sinal)}` : ''}
-    ${conferencia(conf)}`;
+    ${conferencia(conf)}
+    <nav class="etapa-nav" id="nav-etapas" aria-label="Navegação entre etapas"></nav>`;
   ligarConferencia(cartao);
 
-  const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = navegacao(ETAPAS_ISLM, estado.etapa);
-  nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
-    estado.etapa += parseInt(b.dataset.nav, 10);
-    desenhar(main, dados, estado);
-    const alvo = nav.querySelector(`[data-nav="${b.dataset.nav}"]`);
-    (alvo && !alvo.disabled ? alvo : nav.querySelector('[data-nav]:not([disabled])'))?.focus();
-  }));
+  ligarNavegacao(main, ETAPAS_ISLM, estado, () => desenhar(main, dados, estado));
 
-  main.querySelector('#figs-menores').innerHTML = `
-    <figure class="figura">${figuraMercadoMonetario(c, vis)}<figcaption>Mercado monetário: demanda por moeda para cada renda e oferta ${estado.regime === 'moeda' ? 'vertical (moeda fixada)' : 'horizontal no juro fixado (moeda endógena)'}.</figcaption></figure>
-    <figure class="figura">${figuraCruz(c, vis)}<figcaption>Cruz keynesiana: o mercado de bens equilibra onde a demanda planejada cruza a reta de 45 graus, com o juro de cada equilíbrio.</figcaption></figure>`;
+  distribuirFiguras(main, [
+    ['moeda', `<figure class="figura">${figuraMercadoMonetario(c, vis)}<figcaption>Mercado monetário: demanda por moeda para cada renda e oferta ${estado.regime === 'moeda' ? 'vertical (moeda fixada)' : 'horizontal no juro fixado (moeda endógena)'}.</figcaption></figure>`],
+    ['cruz', `<figure class="figura">${figuraCruz(c, vis)}<figcaption>Cruz keynesiana: o mercado de bens equilibra onde a demanda planejada cruza a reta de 45 graus, com o juro de cada equilíbrio.</figcaption></figure>`],
+  ], FIGURA_DA_ETAPA_ISLM[etapa.id]);
 
   const refs = def.refs ?? {};
   const nao = adLista(sinal.naoMuda);
