@@ -8,6 +8,12 @@
   "ideia": "O capítulo usa o AD-BT-ERU para analisar choques e políticas. Choques de demanda e política fiscal mudam o médio prazo (nova AD sobre a ERU); política monetária e mudança da paridade só andam ao longo da AD e não mudam o médio prazo; choques de oferta deslocam a ERU. O regime cambial muda o caminho: no fixo o ajuste vem por inflação diferente da mundial, devagar; no flexível vem pelo câmbio nominal, depressa. O saldo comercial do médio prazo diz para onde vai o longo prazo.",
   "secoes": [
     {
+      "id": "horizontes",
+      "titulo": "Os três horizontes, no detalhe",
+      "p2006": "seção 1.1, pp. 378-380",
+      "texto": "- **Curto prazo:** o mercado de bens se equilibra e a arbitragem financeira iguala o juro real ao mundial. Mudam o juro nominal, o câmbio nominal, o produto e o emprego; salários e preços ficam parados. Termina num ponto da AD.\n- **Médio prazo:** começa quando quem fixa salários e preços reage à mudança da atividade e à mudança do salário real causada pelo câmbio. Os salários são reajustados de tempos em tempos e os preços logo depois, de modo que o salário real efetivo fica sobre a PS. Termina no cruzamento de AD e ERU, com inflação constante.\n- **Longo prazo:** um saldo em conta corrente diferente de zero pode deslocar a AD (efeito riqueza, pressão do mercado ou política fiscal) ou mudar as expectativas cambiais, até a economia chegar a Z.\n\nTrês resultados organizam o capítulo: a política fiscal desloca a AD e muda o médio prazo, com caminhos diferentes nos dois regimes; a política monetária e a mudança da paridade movem a economia ao longo da AD e não mudam o médio prazo; as políticas de oferta deslocam a ERU e mudam o médio e o longo prazo."
+    },
+    {
       "id": "fiscal",
       "titulo": "Política fiscal: novo médio prazo nos dois regimes",
       "p2006": "seção 1.2, pp. 380-383 (Figs. 11.1 a 11.3)",
@@ -44,7 +50,7 @@
     {
       "id": "oferta",
       "titulo": "Políticas e choques de oferta",
-      "p2006": "seções 1.4 e 3, pp. 386-394 (Figs. 11.7 a 11.11)",
+      "p2006": "seção 1.4, pp. 386-391 (Figs. 11.7 a 11.9)",
       "p2024": "Fig. 12.9a e Tabela 12.2 (pp. 572-574)",
       "texto": "Políticas que deslocam a WS para baixo (seguro-desemprego menor, acordo salarial) ou a PS para cima (mais concorrência, mais produtividade, menos impostos sobre o trabalho) deslocam a ERU para a direita: o emprego de médio prazo sobe, com depreciação real e superávit, se a AD não mudar (Figs. 11.7 a 11.9). O salário real segue a regra de leitura: se só a WS se moveu, ele se lê na PS e cai com a depreciação real; se a PS se moveu, ele se lê na WS e sobe com o emprego. Um corte de imposto de renda com gasto cortado para manter a AD é uma política de oferta pura (seção 1.4.4).",
       "site": [
@@ -59,6 +65,34 @@
         {
           "rotulo": "corte de IR com corte de gasto",
           "rota": "#/passo?c=corte-ir-gasto&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "choques-demanda",
+      "titulo": "Choques de demanda e as respostas de política",
+      "p2006": "seção 2, pp. 391-393 (Fig. 11.10)",
+      "texto": "Uma queda do consumo ou do investimento autônomos desloca a AD para a esquerda (Fig. 11.10). No flexível, a moeda deprecia e o produto fica igual no curto prazo (D); a depreciação corta o salário real, a inflação passa da mundial e a economia desce até B. No fixo, o produto cai (C), a inflação fica abaixo da mundial e a economia sobe até B. Nos dois casos, B tem menos produto e emprego, câmbio real mais competitivo, salário real menor e saldo melhor.\n\nNa economia fechada, a pergunta é com que rapidez a economia volta ao único desemprego de equilíbrio. Na aberta, B já é um equilíbrio de médio prazo: nada leva a economia de volta, a não ser forças lentas de longo prazo. Se o governo identifica o choque a tempo, a resposta natural é fiscal, para deslocar a AD de volta. Os problemas: com dívida alta, ele reluta em aumentar o déficit; cortes de impostos são difíceis de reverter depois; e um aumento de gasto financiado por impostos maiores desloca a ERU para a esquerda. A política monetária (ou a desvalorização, no fixo) leva a economia de B a D, mas D não é médio prazo, e a economia volta a B.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: queda da demanda privada no fixo",
+          "rota": "#/passo?c=demanda-privada&s=neg&r=fixo"
+        },
+        {
+          "rotulo": "no flexível",
+          "rota": "#/passo?c=demanda-privada&s=neg&r=flexivel"
+        }
+      ]
+    },
+    {
+      "id": "oferta-domestica",
+      "titulo": "Choques de oferta domésticos",
+      "p2006": "seção 3, pp. 393-394 (Fig. 11.11)",
+      "texto": "Mudanças no comportamento dos sindicatos, na concorrência, na coordenação das negociações ou na tendência da produtividade deslocam a WS ou a PS, e com elas a ERU. Exemplo do livro: um acordo salarial desmorona. A ERU vai para a esquerda; o novo médio prazo tem desemprego maior, competitividade menor e déficit comercial, e a economia chega lá por uma onda de inflação de salários e preços (Fig. 11.11).\n\nSó uma melhora do lado da oferta desfaz o choque. A expansão fiscal recupera o emprego, mas aumenta o déficit comercial. A desvalorização (ou a política monetária frouxa) recupera emprego e saldo no curto prazo, mas corta o salário real e deixa a economia acima da nova ERU: os reajustes seguintes corroem o ganho, e a economia volta ao novo médio prazo.",
+      "site": [
+        {
+          "rotulo": "AD-BT-ERU: WS sobe (fim de acordo salarial)",
+          "rota": "#/passo?c=oferta-ws&s=neg&r=fixo"
         }
       ]
     },
@@ -149,11 +183,14 @@
     "Figs. 11.7 a 11.9 (pp. 389-390): políticas de oferta.",
     "Figs. 11.12 a 11.14 (pp. 395-398): choques externos de comércio e de oferta.",
     "Figs. 11.15 e 11.16 (p. 400): salário real aberto e fechado.",
-    "Fig. 11.18 (p. 405): regra monetária na economia aberta."
+    "Fig. 11.18 (p. 405): regra monetária na economia aberta.",
+    "Fig. 11.10 (p. 392): choque negativo de demanda.",
+    "Fig. 11.11 (p. 394): choque de oferta doméstico (fim de um acordo salarial)."
   ],
   "pegadinhas": [
     "Os rótulos do livro: no fixo A, C, B; no flexível A, D, B; Z é o longo prazo.",
     "Política monetária não muda o médio prazo; política fiscal muda.",
     "Choque de comércio e choque de demanda podem ter o mesmo B, mas só o de comércio desloca a BT, então o saldo e Z são diferentes."
-  ]
+  ],
+  "exercicios": "#/treino?v=livro&cap=11"
 }

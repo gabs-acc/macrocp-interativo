@@ -29,7 +29,7 @@
       "titulo": "Salários, preços e a curva ERU",
       "p2006": "seção 2, pp. 350-358 (Figs. 10.3 a 10.5) e apêndice, pp. 374-376 (Figs. 10.14 a 10.16)",
       "p2024": "seção 12.2.2 (pp. 564-569, Fig. 12.6)",
-      "texto": "O trabalhador se importa com o salário em termos da cesta de consumo, que inclui importados. Quando θ sobe (depreciação real), os importados ficam mais caros e o salário real de consumo que as firmas podem pagar cai: a PS desce. Com peso φ dos importados na cesta, $w^{PS} = \\lambda(1 - \\mu)/(1 + \\varphi(\\theta - 1))$, aproximadamente. Como a WS não depende de θ, cada câmbio real tem o seu emprego de equilíbrio: θ maior, emprego menor. A ERU é negativamente inclinada no plano (y, θ) e reúne os pontos com inflação constante (Figs. 10.3 e 10.4).\n\nA ERU é mais plana quando a economia é mais aberta (φ maior: θ mexe mais no salário real) e quando a WS é pouco inclinada; numa economia fechada ela fica vertical (Figs. 10.14 a 10.16). Fora da ERU, a inflação doméstica se afasta da mundial: à direita (acima), π > π* e θ cai; à esquerda, π < π* e θ sobe (Fig. 10.5). Ao longo da ERU, constante é a inflação, e não o desemprego.",
+      "texto": "O trabalhador se importa com o salário em termos da cesta de consumo, que inclui importados. Quando θ sobe (depreciação real), os importados ficam mais caros e o salário real de consumo que as firmas podem pagar cai: a PS desce. Com peso φ dos importados na cesta, $w^{PS} = \\lambda(1 - \\mu)/(1 + \\varphi(\\theta - 1))$, aproximadamente. Como a WS não depende de θ, cada câmbio real tem o seu emprego de equilíbrio: θ maior, emprego menor. A ERU é negativamente inclinada no plano (y, θ) e reúne os pontos com inflação constante (Figs. 10.3 e 10.4).\n\nA ERU é mais plana quando a economia é mais aberta (φ maior: θ mexe mais no salário real) e quando a WS é pouco inclinada; numa economia fechada ela fica vertical (Figs. 10.14 a 10.16). Fora da ERU, a inflação doméstica se afasta da mundial: à direita (acima), π > π* e θ cai; à esquerda, π < π* e θ sobe (Fig. 10.5). Ao longo da ERU, constante é a inflação, e não o desemprego.\n\nO apêndice do capítulo dá a forma explícita. Com a WS linear no produto, $w^{WS} = a\\,y$, e a PS aberta, a ERU é\n$$y = \\frac{1}{a}\\,\\frac{\\lambda(1 - \\mu)}{1 + \\varphi(\\theta - 1)}$$\nCom θ = 1, o produto é o da economia fechada, $\\lambda(1 - \\mu)/a$, qualquer que seja φ. Com θ = 0, o produto é $\\lambda(1 - \\mu)/(a(1 - \\varphi))$, tanto maior quanto mais aberta a economia; quando θ cresce sem limite, o produto tende a zero. Por isso a ERU gira em torno do ponto de θ = 1: φ maior a deixa mais plana, e $a$ maior (salário exigido mais sensível ao emprego) a deixa mais inclinada (Figs. 10.14 a 10.16).",
       "site": [
         {
           "rotulo": "AD-BT-ERU: inclinação da ERU",
@@ -144,5 +144,6 @@
     "Ao longo da ERU, a inflação é constante; o desemprego muda de um ponto para outro, e não o contrário.",
     "A ERU não é vertical: política de demanda muda o produto de médio prazo na economia aberta, pagando com câmbio real e saldo.",
     "Só ERU e BT definem Z; a AD só decide onde fica o médio prazo."
-  ]
+  ],
+  "exercicios": "#/treino?v=livro&cap=10"
 }

@@ -42,6 +42,34 @@
       ]
     },
     {
+      "id": "precos",
+      "titulo": "Preços na economia aberta, competitividade e paridade do poder de compra",
+      "p2006": "seções 1.4 e 1.5, pp. 297-300",
+      "texto": "As firmas fixam o preço no mercado doméstico pelo custo doméstico. Para o preço de exportação, há duas regras extremas:\n\n- **pelo custo doméstico:** o preço de exportação segue o custo de casa. Um aumento de custo doméstico encarece as exportações e é uma apreciação real; uma depreciação nominal barateia as exportações em moeda estrangeira e deprecia o câmbio real junto;\n- **pelo preço mundial:** o exportador cobra o preço dos concorrentes no mercado externo. Um aumento de custo doméstico não muda o preço, mas aperta a margem de lucro e, com ela, a capacidade de investir e competir fora do preço; uma depreciação nominal não muda a competitividade-preço, mas aumenta a margem.\n\nNo segundo caso, a medida certa de competitividade é a de custos: o custo unitário do trabalho relativo, $(W^*/\\lambda^*)e/(W/\\lambda)$, que sobe quando o país ganha competitividade.\n\nA lei do preço único diz que um bem comerciável custa o mesmo em todo lugar, convertido à mesma moeda; se valesse para todos os bens de uma cesta comum, teríamos a paridade absoluta do poder de compra ($\\theta = 1$ sempre). A versão relativa só pede θ constante. Nenhuma das duas vale na prática: os mercados de bens são segmentados, as firmas diferenciam os produtos e cobram preços diferentes em cada mercado, e o repasse do câmbio aos preços é incompleto. O fato marcante desde 1973 é que o câmbio real oscila quase tanto quanto o nominal. O modelo usa a regra do custo doméstico: o preço das exportações é $P$ e o dos importados é $P^*e$.",
+      "site": [
+        {
+          "rotulo": "Glossário",
+          "rota": "#/glossario"
+        }
+      ]
+    },
+    {
+      "id": "produto-saldo",
+      "titulo": "Produto e saldo comercial no curto prazo",
+      "p2006": "seção 1.7, pp. 304-306 (Fig. 9.3)",
+      "texto": "A ISXM é mais inclinada que a IS da economia fechada: parte de cada aumento de renda vaza para importações, e o multiplicador é menor. Uma depreciação real (com Marshall-Lerner) ou uma alta da renda mundial deslocam para a direita a ISXM e a reta $y_{BT}$.\n\nCom o juro dado, uma depreciação aumenta as exportações líquidas e o produto sobe até que a poupança, os impostos e as importações induzidos igualem a injeção nova. O produto de comércio equilibrado sobe mais, porque só as importações fecham o saldo: o novo equilíbrio fica à esquerda da nova $y_{BT}$, com superávit (Fig. 9.3). Por isso a condição de Marshall-Lerner, que mantém o produto constante, superestima a melhora do saldo: com a renda subindo, parte do ganho vai embora em importações.",
+      "site": [
+        {
+          "rotulo": "Calculadora: ISXM",
+          "rota": "#/calculadora?f=aberta"
+        },
+        {
+          "rotulo": "Mundell-Fleming: desvalorização",
+          "rota": "#/passo?m=mf&c=peg&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
       "id": "pdj",
       "titulo": "Mercado financeiro: paridade descoberta de juros",
       "p2006": "seção 2, pp. 306-311 (Tabela 9.3, Figs. 9.4 a 9.6); seção 6.4, pp. 334-335",
@@ -61,9 +89,9 @@
     {
       "id": "regimes-bp",
       "titulo": "Regimes de câmbio, balanço do banco central e balanço de pagamentos",
-      "p2006": "seções 3 e 4, pp. 312-319 (Figs. 9.7 e 9.8, Tabela 9.4)",
+      "p2006": "seções 3 e 4, pp. 312-319 (Figs. 9.7 e 9.8, Tabela 9.4); seção 6, pp. 328-329",
       "p2024": "seção 12.1.1 (pp. 545-549)",
-      "texto": "No câmbio flexível, o câmbio equilibra o mercado de divisas e o banco central controla a oferta de moeda. No fixo, o banco central compra ou vende divisas para manter a paridade; como as reservas fazem parte do ativo que lastreia a base monetária, a oferta de moeda fica endógena (Tabela 9.4). Uma queda da demanda por moeda, por exemplo, leva à depreciação no flexível e à perda de reservas no fixo (Fig. 9.8).\n\nO balanço de pagamentos soma conta corrente (saldo comercial mais renda líquida do exterior, $X - M + INT$) e conta financeira, com a variação de reservas fechando a conta: o total é zero por construção. Um déficit em conta corrente é financiado por entrada de capital ou por perda de reservas e acumula passivos externos, sobre os quais o país passa a pagar juros.",
+      "texto": "No câmbio flexível, o câmbio equilibra o mercado de divisas e o banco central controla a oferta de moeda. No fixo, o banco central compra ou vende divisas para manter a paridade; como as reservas fazem parte do ativo que lastreia a base monetária, a oferta de moeda fica endógena (Tabela 9.4). Uma queda da demanda por moeda, por exemplo, leva à depreciação no flexível e à perda de reservas no fixo (Fig. 9.8).\n\nO balanço de pagamentos soma conta corrente (saldo comercial mais renda líquida do exterior, $X - M + INT$) e conta financeira, com a variação de reservas fechando a conta: o total é zero por construção. Um déficit em conta corrente é financiado por entrada de capital ou por perda de reservas e acumula passivos externos, sobre os quais o país passa a pagar juros.\n\nCom mobilidade perfeita de capital, o país precisa escolher: ou fixa o câmbio, e a política monetária deixa de perseguir objetivos domésticos, ou usa a política monetária para objetivos domésticos e deixa o câmbio flutuar. Câmbio fixo, mobilidade de capital e política monetária própria não cabem juntos. Com a integração financeira crescente, há quem argumente que os países são empurrados para os extremos: câmbio rigidamente fixo ou flutuação livre (a visão bipolar).",
       "site": [
         {
           "rotulo": "Calculadora: balanço de pagamentos",
@@ -72,6 +100,22 @@
         {
           "rotulo": "Mundell-Fleming: queda da demanda por moeda",
           "rota": "#/passo?m=mf&c=demanda-moeda&s=neg&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "conta-corrente",
+      "titulo": "Desequilíbrios externos e crises de balanço de pagamentos",
+      "p2006": "seções 4.2 e 4.3, pp. 317-319",
+      "texto": "Um saldo em conta corrente diferente de zero muda a riqueza do país: com superávit, ele empresta ao exterior; com déficit, toma emprestado e terá de pagar com juros. Isso não é necessariamente ruim. Um déficit que financia investimento rentável (como o da Noruega nos anos 1970, para desenvolver o petróleo) aumenta a riqueza futura, e um país com poucas oportunidades de investimento faz bem em aplicar a poupança no exterior. Mas um déficit persistente que reflete consumo alto ou investimento ruim pode ficar difícil de financiar: no flexível, a moeda deprecia; no fixo, o banco central perde reservas e pode restringir o acesso a divisas, e a política doméstica acaba tendo de mudar. Há uma assimetria: os estrangeiros podem parar de emprestar ao país, mas não podem impedi-lo de emprestar.\n\nQuando se fala em \"déficit\" ou \"crise\" do balanço de pagamentos, o que se mede é a conta corrente mais a conta de capital privada: um déficit nesse sentido significa reservas caindo, e a crise vem quando elas ameaçam acabar.",
+      "site": [
+        {
+          "rotulo": "Mundell-Fleming: parada súbita",
+          "rota": "#/passo?m=mf&c=sudden-stop&s=pos&r=fixo"
+        },
+        {
+          "rotulo": "Calculadora: balanço de pagamentos",
+          "rota": "#/calculadora?f=bp"
         }
       ]
     },
@@ -101,7 +145,7 @@
       "titulo": "Expectativas racionais e overshooting",
       "p2006": "seções 5.1.3 e 5.1.4, pp. 323-326 (Fig. 9.12)",
       "p2024": "seção 11.3.2 (pp. 519-524)",
-      "texto": "Com expectativas racionais, o mercado já sabe para onde o câmbio vai no novo equilíbrio. Numa contração monetária com preços rígidos, o juro doméstico sobe; pela PDJ, isso exige uma apreciação esperada daqui em diante, de modo que o câmbio de hoje precisa apreciar além do seu novo valor de equilíbrio e depois depreciar aos poucos até ele. É o overshooting (Fig. 9.12). Sem rigidez no mercado de bens, o câmbio vai direto ao novo valor, sem passar dele.",
+      "texto": "Com expectativas racionais, o mercado já sabe para onde o câmbio vai no novo equilíbrio. Numa contração monetária com preços rígidos, o juro doméstico sobe; pela PDJ, isso exige uma depreciação esperada daqui em diante, e o câmbio de hoje precisa apreciar além do seu novo valor de equilíbrio para depois depreciar aos poucos até ele. É o overshooting (Fig. 9.12). Sem rigidez no mercado de bens, o câmbio vai direto ao novo valor, sem passar dele.\n\nO modelo explícito (seção 5.1.4) mostra quanto: se o produto leva N períodos para se ajustar e, nesse tempo, o juro doméstico fica $i_B - i^*$ acima do mundial, o câmbio precisa depreciar $i_B - i^*$ por período. Para terminar com a apreciação de equilíbrio, ele aprecia no impacto a apreciação de equilíbrio mais $N(i_B - i^*)$: $\\log e_1 = \\log e_0 - (\\text{apreciação de equilíbrio}) - N(i_B - i^*)$. Exemplo: apreciação de equilíbrio de 5%, diferencial de 2 pontos durante 3 períodos. A moeda aprecia 11% no impacto e depois deprecia 2% por período até ficar 5% mais apreciada que no início. Quanto mais lento o mercado de bens, maior o overshooting.",
       "site": [
         {
           "rotulo": "Contração monetária com expectativas racionais",
@@ -118,7 +162,7 @@
       "titulo": "Extensões: mobilidade imperfeita, economia grande, risco e esterilização",
       "p2006": "seção 6, pp. 328-337 (Figs. 9.15 a 9.17, Tabela 9.5)",
       "p2024": "seção 11.1.3 (p. 495); seção 12.1.1 (p. 548)",
-      "texto": "Com mobilidade imperfeita, o juro doméstico pode se afastar do mundial e a política monetária ganha algum efeito mesmo no fixo (Fig. 9.15). Numa economia grande, a política doméstica muda o juro mundial (Fig. 9.16). Um aumento do prêmio de risco eleva o juro doméstico que o mercado exige: no fixo o banco central perde reservas e a moeda encolhe, com recessão; no flexível o câmbio deprecia e o produto pode até subir, se o aumento do risco não vier acompanhado de fuga da moeda (Fig. 9.17). A intervenção esterilizada troca reservas por títulos domésticos no balanço do banco central e deixa a base monetária igual; com ativos substitutos perfeitos, ela não consegue sustentar um juro diferente do da PDJ por muito tempo (Tabela 9.5).",
+      "texto": "Com mobilidade imperfeita (controles de capital, informação e instituições financeiras limitadas), o juro doméstico pode se afastar do mundial. No fixo, a política monetária ganha algum efeito enquanto o vazamento de reservas permitir. No flexível, a reta $i = i^*$ dá lugar à curva BP, $BT(\\theta, y) + F(i) = 0$, positivamente inclinada (produto maior piora o saldo e pede mais entrada de capital, com juro maior) e deslocada para baixo por uma depreciação; uma expansão monetária age pelo câmbio e também pelo juro, e o resultado fica entre o da economia fechada e o da pequena com mobilidade perfeita (Fig. 9.15). Numa economia grande, a política doméstica muda o juro mundial: a expansão monetária reduz o juro mundial e age pelo câmbio e pelo juro, com efeito menor que na economia pequena; a expansão fiscal no flexível eleva o juro mundial e passa a aumentar o produto, embora menos que na economia fechada (Fig. 9.16). Um aumento do prêmio de risco eleva o juro doméstico que o mercado exige: no fixo o banco central perde reservas e a moeda encolhe, com recessão; no flexível o câmbio deprecia e o produto pode até subir, se o aumento do risco não vier acompanhado de fuga da moeda (Fig. 9.17). A intervenção esterilizada troca reservas por títulos domésticos no balanço do banco central e deixa a base monetária igual; com ativos substitutos perfeitos, ela não consegue sustentar um juro diferente do da PDJ por muito tempo (Tabela 9.5).",
       "site": [
         {
           "rotulo": "Mundell-Fleming: prêmio de risco",
@@ -131,6 +175,28 @@
         {
           "rotulo": "intervenção esterilizada",
           "rota": "#/passo?m=mf&c=esterilizacao&s=pos&r=fixo"
+        }
+      ]
+    },
+    {
+      "id": "evidencia",
+      "titulo": "Evidência sobre integração financeira",
+      "p2006": "seção 6.1, pp. 329-330",
+      "texto": "Dois fatos questionam as hipóteses do modelo. Primeiro, poupança e investimento nacionais andam juntos: a correlação entre as duas taxas, como proporção do PIB, foi de 0,89 nos países estudados por Feldstein e Horioka (1960-74) e ainda era de cerca de 0,6 na OCDE nos anos 1990. Com mobilidade perfeita, a poupança iria para os melhores projetos onde quer que estivessem, como acontece entre regiões de um mesmo país; as fronteiras nacionais ainda pesam. Segundo, o diferencial de juros prevê mal a variação do câmbio: em horizontes de até um ano, a previsão da PDJ muitas vezes tem o sinal errado, e em horizontes longos acerta melhor, mas explica pouco da variação."
+    },
+    {
+      "id": "apendice",
+      "titulo": "Apêndice: prova de Marshall-Lerner e Mundell-Fleming de bolso",
+      "p2006": "apêndice, pp. 341-342",
+      "texto": "**Marshall-Lerner.** Com $BT = \\sigma(\\theta)y^* - \\theta m_y(\\theta) y$ e preços de exportação e importação que não mudam com o volume:\n$$\\frac{\\partial BT}{\\partial \\theta} = \\sigma'(\\theta)y^* - m_y y - \\theta m_y'(\\theta) y$$\nPartindo de comércio equilibrado ($\\sigma y^* = \\theta m_y y$) e dividindo por $m_y y$:\n$$\\frac{1}{m_y y}\\frac{\\partial BT}{\\partial \\theta} = \\frac{\\theta\\sigma'}{\\sigma} - 1 - \\frac{\\theta m_y'}{m_y}$$\nO saldo melhora se, e só se, a soma das elasticidades (em valor absoluto) das exportações, $\\theta\\sigma'/\\sigma$, e das importações, $-\\theta m_y'/m_y$, passa de 1.\n\n**Mundell-Fleming de bolso.** Em variações, com $a = c = 1$: ISXM $\\Delta y = \\Delta g - b\\,\\Delta i + \\Delta e$; LM $\\Delta i = \\lambda\\Delta y - \\mu(\\Delta M^D + \\Delta M^I)$, onde $M^D$ é a criação de moeda pelo banco central e $M^I$ a entrada de moeda pela intervenção cambial. Com mobilidade perfeita e expectativas paradas, $\\Delta i = 0$; no flexível, $\\Delta M^I = 0$; no fixo, $\\Delta e = 0$.\n\n- Fiscal no flexível: $\\lambda\\Delta y = 0$, então $\\Delta y = 0$ e $\\Delta e = -\\Delta g$ (apreciação que anula o gasto).\n- Fiscal no fixo: $\\Delta y = \\Delta g$, com entrada de moeda $\\Delta M^I = (\\lambda/\\mu)\\Delta g$.\n- Monetária no flexível: $\\Delta y = \\Delta e = (\\mu/\\lambda)\\Delta M^D$.\n- Monetária no fixo: $\\Delta y = 0$ e $\\Delta M^I = -\\Delta M^D$ (a moeda criada sai pelas reservas).",
+      "site": [
+        {
+          "rotulo": "Calculadora: Marshall-Lerner",
+          "rota": "#/calculadora?f=ml"
+        },
+        {
+          "rotulo": "Mundell-Fleming: expansão fiscal no flexível",
+          "rota": "#/passo?m=mf&c=fiscal&s=pos&r=flexivel"
         }
       ]
     }
@@ -155,6 +221,18 @@
     {
       "nome": "Balanço de pagamentos",
       "tex": "\\underbrace{X - M + INT}_{\\text{conta corrente}} + \\text{conta financeira} + \\text{variação de reservas} = 0"
+    },
+    {
+      "nome": "Paridade coberta de juros",
+      "tex": "e(1 + i) = (1 + i^*)F \\;\\Rightarrow\\; i - i^* \\approx \\frac{F - e}{e}"
+    },
+    {
+      "nome": "Custo unitário do trabalho relativo",
+      "tex": "\\frac{(W^*/\\lambda^*)\\,e}{W/\\lambda}"
+    },
+    {
+      "nome": "Curva BP com mobilidade imperfeita",
+      "tex": "BT(\\theta, y) + F(i) = 0"
     }
   ],
   "figuras": [
@@ -163,11 +241,15 @@
     "Figs. 9.9 a 9.11 (pp. 320-322): política monetária nos dois regimes.",
     "Fig. 9.12 (p. 323): overshooting.",
     "Fig. 9.14 (p. 328): política fiscal no flexível.",
-    "Fig. 9.17 (p. 335): prêmio de risco nos dois regimes."
+    "Fig. 9.17 (p. 335): prêmio de risco nos dois regimes.",
+    "Fig. 9.3 (p. 305): depreciação real, produto e saldo comercial.",
+    "Fig. 9.15 (p. 332): mobilidade imperfeita e a curva BP.",
+    "Fig. 9.16 (p. 333): economia grande com câmbio flexível."
   ],
   "pegadinhas": [
     "$e$ maior é depreciação da moeda doméstica, e $\\theta$ maior é ganho de competitividade.",
     "No câmbio fixo, a oferta de moeda acompanha as reservas: quem decide a moeda é o mercado de câmbio.",
     "Na expansão fiscal com câmbio flexível, o produto não muda, mas a composição muda: mais gasto, menos exportações líquidas."
-  ]
+  ],
+  "exercicios": "#/treino?v=livro&cap=9"
 }
