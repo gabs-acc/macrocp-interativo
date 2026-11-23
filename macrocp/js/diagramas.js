@@ -4,6 +4,9 @@ import { escapar } from './texto.js';
 
 let contador = 0;
 
+/** Espaço acima da área do gráfico, para o rótulo do eixo vertical não ser cortado. */
+export const FOLGA_TOPO = 14;
+
 /**
  * Converte a marcação ASCII de índices em tspans do SVG: "y_0" vira y com 0 subscrito; "π^E_t" vira π com E sobrescrito e t subscrito. Índices com mais de um caractere vão entre chaves: "θ_{B}".
  */
@@ -147,8 +150,8 @@ export class Plano {
     const eixos = `
       <line class="eixo" x1="${x0}" y1="${y0}" x2="${W - m.r + 24}" y2="${y0}" marker-end="url(#${this.id}-eixo)"/>
       <line class="eixo" x1="${x0}" y1="${y0}" x2="${x0}" y2="${m.t - 6}" marker-end="url(#${this.id}-eixo)"/>
-      <text class="rotulo-eixo" x="${W - m.r + 30}" y="${y0 + 4}">${escapar(this.rotuloX)}</text>
-      <text class="rotulo-eixo" x="${x0 - 8}" y="${m.t - 10}" text-anchor="middle">${escapar(this.rotuloY)}</text>`;
+      <text class="rotulo-eixo" x="${W - m.r + 30}" y="${y0 + 4}">${indices(this.rotuloX)}</text>
+      <text class="rotulo-eixo" x="${x0 - 7}" y="${m.t - 4}" text-anchor="end">${indices(this.rotuloY)}</text>`;
     const defs = `<defs>
       <clipPath id="${this.id}-clip"><rect x="${x0}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath>
       <marker id="${this.id}-ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -158,7 +161,7 @@ export class Plano {
       <marker id="${this.id}-eixo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path style="fill: var(--texto)" d="M0,0 L10,5 L0,10 z"/></marker>
     </defs>`;
     const c = this.camadas;
-    return `<svg class="diag" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${this.id}-t ${this.id}-d" xmlns="http://www.w3.org/2000/svg">
+    return `<svg class="diag" viewBox="0 -${FOLGA_TOPO} ${W} ${H + FOLGA_TOPO}" role="img" aria-labelledby="${this.id}-t ${this.id}-d" xmlns="http://www.w3.org/2000/svg">
       <title id="${this.id}-t">${escapar(this.titulo)}</title>
       <desc id="${this.id}-d">${escapar(this.descricao)}</desc>
       ${defs}

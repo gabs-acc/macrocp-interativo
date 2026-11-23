@@ -171,7 +171,7 @@ export function figuraWSPS(c, vis, rot = {}) {
     x: xr,
     y: yr,
     rotuloX: 'E',
-    rotuloY: 'W/Pc',
+    rotuloY: 'W/P_c',
     titulo: 'Mercado de trabalho: WS e PS',
     descricao: '',
   });
@@ -248,7 +248,7 @@ export function figuraLabWSPS(c, t) {
   const xr = faixa([EA, Et, EB], { minimo: 16, folga: 0.25 });
   const yr = faixa([wA, wt, wB], { minimo: 0.06, folga: 0.35 });
   const desl = curvasDeslocadas(c);
-  const P = new Plano({ largura: 520, altura: 340, x: xr, y: yr, rotuloX: 'E', rotuloY: 'W/Pc', titulo: 'Laboratório: WS e PS', descricao: '' });
+  const P = new Plano({ largura: 520, altura: 340, x: xr, y: yr, rotuloX: 'E', rotuloY: 'W/P_c', titulo: 'Laboratório: WS e PS', descricao: '' });
   const ws = (p) => [xr[0] - 2, xr[1] + 2].map((E) => [E, wWS(E, p)]);
   P.curva(ws(c.p0), { classe: 'c-ws', velha: desl.WS, rotulo: 'WS', classeRotulo: 't-ws' });
   if (desl.WS) P.curva(ws(c.p1), { classe: 'c-ws', rotulo: 'WS' + LINHA, classeRotulo: 't-ws' });
@@ -261,7 +261,7 @@ export function figuraLabWSPS(c, t) {
 }
 
 const SERIES = {
-  w: { rotulo: 'W/Pc', titulo: 'Salário real de consumo', casas: 3 },
+  w: { rotulo: 'W/P_c', titulo: 'Salário real de consumo', casas: 3 },
   pi: { rotulo: 'π', titulo: 'Inflação doméstica (tracejado: referência)', pct: true },
   y: { rotulo: 'y', titulo: 'Produto', casas: 1 },
   theta: { rotulo: 'θ', titulo: 'Câmbio real', casas: 3 },

@@ -1,5 +1,6 @@
 // Figuras interativas das páginas explicativas: zonas entre BT e ERU e elipses de perda do banco central.
 
+import { FOLGA_TOPO } from '../diagramas.js';
 import { md, num, escapar } from '../texto.js';
 import { BASE, aplicarChoque, calibrar3eq, PARAMETROS_3EQ, thetaNaBT, thetaNaERU, inflacaoMR } from '../modelo.js';
 import { figuraZonas, dominioZonas, figuraPerda } from '../figuras-estudo.js';
@@ -78,7 +79,8 @@ function zonas(el, resumo) {
     svgEl.addEventListener('click', (ev) => {
       const caixa = svgEl.getBoundingClientRect();
       const X = ((ev.clientX - caixa.left) / caixa.width) * plano.largura;
-      const Y = ((ev.clientY - caixa.top) / caixa.height) * plano.altura;
+      // o viewBox começa em y = -FOLGA_TOPO, para caber o rótulo do eixo vertical
+      const Y = ((ev.clientY - caixa.top) / caixa.height) * (plano.altura + FOLGA_TOPO) - FOLGA_TOPO;
       const [y, th] = plano.valor(X, Y);
       if (!plano.dentro(y, th)) return;
       estado.pt = { y, theta: th };

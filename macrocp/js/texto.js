@@ -23,6 +23,13 @@ export function formula(tex, bloco = false) {
   return bloco ? `<div class="tex-cru"><code>${escapar(tex)}</code></div>` : `<code>${escapar(tex)}</code>`;
 }
 
+/** Índices no texto corrido: y_0 e π^E_t viram subscrito e sobrescrito, quando vêm logo depois de uma letra. */
+function indicesTexto(t) {
+  return t
+    .replace(/(?<=[A-Za-z\u0370-\u03ff)*'])\^(\{[^}]+\}|[A-Za-z0-9*]+)/g, (_, c) => `<sup>${c.replace(/^\{|\}$/g, '')}</sup>`)
+    .replace(/(?<=[A-Za-z\u0370-\u03ff)*'>])_(\{[^}]+\}|[A-Za-z0-9*]+)/g, (_, c) => `<sub>${c.replace(/^\{|\}$/g, '')}</sub>`);
+}
+
 function emLinha(s) {
   // separa fórmulas antes de escapar o resto
   const partes = [];
@@ -42,7 +49,9 @@ function emLinha(s) {
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         // itálico só com *palavra* separada por espaço, para não pegar P*, π* e i*
         .replace(/(^|[\s(])\*([^*\s](?:[^*]*[^*\s])?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>');
+        .split(/(`[^`]+`)/)
+        .map((t, k) => (k % 2 ? `<code>${t.slice(1, -1)}</code>` : indicesTexto(t)))
+        .join('');
     })
     .join('');
 }
