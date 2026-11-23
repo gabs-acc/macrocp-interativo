@@ -161,14 +161,48 @@ a {
   color: var(--texto-suave);
 }
 .botao-tema {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
   background: transparent;
   border: 1px solid var(--borda);
   border-radius: 999px;
   color: var(--texto);
   width: 36px;
   height: 36px;
-  font-size: 1.1rem;
+  padding: 0;
   cursor: pointer;
+}
+.botao-tema:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+.botao-tema svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* lua no tema claro (clicar escurece), sol no escuro (clicar clareia) */
+.icone-sol {
+  display: none;
+}
+:root[data-tema="escuro"] .icone-sol {
+  display: block;
+}
+:root[data-tema="escuro"] .icone-lua {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .icone-sol {
+    display: block;
+  }
+  :root:not([data-tema="claro"]) .icone-lua {
+    display: none;
+  }
 }
 .abas {
   display: flex;

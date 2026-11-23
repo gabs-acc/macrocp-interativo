@@ -92,15 +92,22 @@ document.querySelector('.pular')?.addEventListener('click', (ev) => {
 
 function iniciarTema() {
   const botao = document.getElementById('botao-tema');
+  const raiz = document.documentElement;
+  const escuroAgora = () => raiz.dataset.tema === 'escuro' || (!raiz.dataset.tema && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  // o rótulo diz para qual tema o botão muda
+  const rotular = () => {
+    const t = escuroAgora() ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
+    botao.setAttribute('aria-label', t);
+    botao.title = t;
+  };
+  rotular();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', rotular);
   botao.addEventListener('click', () => {
-    const raiz = document.documentElement;
-    const escuroAgora =
-      raiz.dataset.tema === 'escuro' ||
-      (!raiz.dataset.tema && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    raiz.dataset.tema = escuroAgora ? 'claro' : 'escuro';
+    raiz.dataset.tema = escuroAgora() ? 'claro' : 'escuro';
     try {
       localStorage.setItem('macrocp-tema', raiz.dataset.tema);
     } catch (_) {}
+    rotular();
   });
 }
 
