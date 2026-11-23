@@ -3,16 +3,16 @@
   "tipo": "capitulo",
   "rotulo": "Cap. 1",
   "titulo": "Motivação para os modelos macroeconômicos",
-  "paginas2006": "pp. 1-24 (o curso usa a seção 1, pp. 2-13)",
+  "paginas2006": "pp. 1-24 (seção 1, pp. 2-13)",
   "cs2024": "cap. 1, seção 1.1 (pp. 13-23); cap. 2, seção 2.1 (pp. 63-79)",
-  "ideia": "O capítulo apresenta o mapa do curso inteiro. No curto prazo, a demanda agregada fixa o produto e o emprego, porque salários e preços ainda não reagiram. No médio prazo, quem fixa salários e quem fixa preços precisa estar satisfeito com o salário real, e isso só acontece num nível de emprego: o desemprego de equilíbrio, com inflação constante. O banco central com meta de inflação fecha o modelo: quando a demanda leva a economia para fora desse equilíbrio e a inflação se afasta da meta, ele muda o juro e traz a economia de volta. As três peças viram as três equações do modelo IS-PC-MR.",
+  "ideia": "O capítulo apresenta o mapa do livro inteiro. No curto prazo, a demanda agregada fixa o produto e o emprego, porque salários e preços ainda não reagiram. No médio prazo, quem fixa salários e quem fixa preços precisa estar satisfeito com o salário real, e isso só acontece num nível de emprego: o desemprego de equilíbrio, com inflação constante. O banco central com meta de inflação fecha o modelo: quando a demanda leva a economia para fora desse equilíbrio e a inflação se afasta da meta, ele muda o juro e traz a economia de volta. As três peças viram as três equações do modelo IS-PC-MR.",
   "secoes": [
     {
       "id": "horizontes",
       "titulo": "Curto, médio e longo prazo",
       "p2006": "seção 1.1, pp. 4-5",
       "p2024": "seção 1.1 (pp. 13-23)",
-      "texto": "O livro separa as decisões por horizonte, sem datas rígidas.\n\n- **Curto prazo** (meses): produto e emprego mudam, mas salários e preços estão dados. \"Dados\" pode ser fixo ou crescendo a uma taxa constante: o que importa é que não reagem ao produto. Então quem determina o produto é a demanda.\n- **Médio prazo**: salários e preços reagem ao emprego, e a economia vai para um equilíbrio em que a inflação volta a ser constante. Capital, força de trabalho e tecnologia continuam fixos, de modo que o lado da oferta é o mercado de trabalho.\n- **Longo prazo**: entram crescimento da população, acumulação de capital e progresso técnico. Fica fora deste curso.\n\nNa economia aberta (caps. 10 e 11), \"longo prazo\" ganha outro sentido: o equilíbrio em que, além da inflação constante, a balança comercial está equilibrada.",
+      "texto": "O livro separa as decisões por horizonte, sem datas rígidas.\n\n- **Curto prazo** (meses): produto e emprego mudam, mas salários e preços estão dados. \"Dados\" pode ser fixo ou crescendo a uma taxa constante: o que importa é que não reagem ao produto. Então quem determina o produto é a demanda.\n- **Médio prazo**: salários e preços reagem ao emprego, e a economia vai para um equilíbrio em que a inflação volta a ser constante. Capital, força de trabalho e tecnologia continuam fixos, de modo que o lado da oferta é o mercado de trabalho.\n- **Longo prazo**: entram crescimento da população, acumulação de capital e progresso técnico. Fica fora deste site.\n\nNa economia aberta (caps. 10 e 11), \"longo prazo\" ganha outro sentido: o equilíbrio em que, além da inflação constante, a balança comercial está equilibrada.",
       "site": [
         {
           "rotulo": "Início: os três horizontes",
@@ -68,7 +68,7 @@
     },
     {
       "id": "resultados",
-      "titulo": "Os cinco resultados que o curso demonstra",
+      "titulo": "Os cinco resultados que o livro demonstra",
       "p2006": "seção 1.7, p. 13",
       "texto": "1. No curto prazo, a demanda agregada determina produto e emprego.\n2. Existe um único desemprego de equilíbrio de médio prazo, com inflação constante, em que o salário real que sai da fixação de salários é igual ao que sai da fixação de preços. Instituições e estrutura do lado da oferta determinam esse nível.\n3. Em geral há desemprego involuntário no equilíbrio; com mercados perfeitamente competitivos, não. Nos dois casos, uma queda da demanda gera desemprego involuntário.\n4. Desemprego abaixo do de equilíbrio faz a inflação subir; acima, faz a inflação cair.\n5. Com um banco central que persegue meta de inflação, a economia volta ao desemprego de equilíbrio depois de um choque de demanda; a velocidade depende das instituições e das escolhas de política."
     }

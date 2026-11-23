@@ -7,7 +7,7 @@ export async function render(main, params, dados) {
   main.innerHTML = `
     <div class="prosa">
       <h1>Macroeconomia de Curto Prazo, passo a passo</h1>
-      <p>Este site acompanha o curso de Macroeconomia de Curto Prazo do Insper e segue Carlin e Soskice (2006, com remissões à edição de 2024). Cada choque ou política vem com o diagrama, as etapas encadeadas e o resultado em cada horizonte, no formato de uma resposta discursiva completa: causa, efeito, sentido de cada variável e a condição que justifica cada passo.</p>
+      <p>Este site segue Carlin e Soskice (2006, com remissões à edição de 2024). Cada choque ou política vem com o diagrama, as etapas encadeadas e o resultado em cada horizonte, no formato de uma resposta discursiva completa: causa, efeito, sentido de cada variável e a condição que justifica cada passo.</p>
       <h2>Como usar</h2>
       <ul>
         <li><a href="#/passo">Passo a passo</a>: escolha o modelo (IS-LM e 3 equações para a economia fechada; Mundell-Fleming e AD-BT-ERU para a aberta), o choque (o sentido já vem no nome) e as hipóteses, e avance pelas etapas. Em cada etapa há uma conferência numérica feita pelo modelo.</li>

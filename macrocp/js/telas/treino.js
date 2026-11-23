@@ -278,7 +278,7 @@ function renderVF(corpo, params, V, temas) {
     <div class="controles">
       ${seletorTema(temas, estado.tema, 'vf-tema')}
       <div class="controle"><span class="rotulo" id="rot-ordem">Ordem</span><div class="segmentado" role="group" aria-labelledby="rot-ordem">
-        <button type="button" data-ordem="curso" aria-pressed="true">Do curso</button><button type="button" data-ordem="sorteio" aria-pressed="false">Embaralhada</button>
+        <button type="button" data-ordem="curso" aria-pressed="true">Em ordem</button><button type="button" data-ordem="sorteio" aria-pressed="false">Embaralhada</button>
       </div></div>
     </div>
     <p class="placar" id="vf-placar" aria-live="polite"></p>
