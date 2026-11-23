@@ -5,14 +5,15 @@ import { resolverISLM, isY, lmJuro } from '../modelo.js';
 import { figuraISLM, figuraMercadoMonetario, figuraCruz, visibilidadeISLM } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
+import { faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_ISLM = [
-  { id: 'partida', titulo: 'Ponto de partida' },
-  { id: 'diagnostico', titulo: 'Diagnóstico' },
-  { id: 'impacto', titulo: 'Mercado monetário' },
-  { id: 'ajuste', titulo: 'Mercado de bens' },
-  { id: 'equilibrio', titulo: 'Novo equilíbrio' },
-  { id: 'politica', titulo: 'Política e comparação' },
+  { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
+  { id: 'diagnostico', titulo: 'Diagnóstico', fase: 'Antes do choque' },
+  { id: 'impacto', titulo: 'Mercado monetário', fase: 'Ajuste' },
+  { id: 'ajuste', titulo: 'Mercado de bens', fase: 'Ajuste' },
+  { id: 'equilibrio', titulo: 'Novo equilíbrio', fase: 'Ajuste' },
+  { id: 'politica', titulo: 'Política e comparação', fase: 'Política' },
 ];
 
 const NOME_REGIME = { moeda: 'banco central fixa a moeda', juro: 'banco central fixa o juro' };
@@ -91,6 +92,22 @@ function comparacao(def, sinal) {
     <thead><tr><th>Regime</th><th>ΔY</th><th>Δi</th><th>ΔM</th></tr></thead><tbody>${linhas.join('')}</tbody></table></div>`;
 }
 
+/** Estado das variáveis em cada etapa: B é o ajuste imediato do mercado monetário; Z, o novo equilíbrio. */
+export function estadoEtapaISLM(id, c) {
+  const { A, B, tabela: T } = c;
+  if (id === 'partida' || id === 'diagnostico') return { ponto: 'A', valores: { Y: '=', i: '=', M: '=' } };
+  if (id === 'impacto') return { ponto: 'B', valores: { Y: sentido(B.Y, A.Y), i: sentido(B.i, A.i), M: sentido(B.M, A.M) } };
+  if (id === 'ajuste') return { ponto: 'Z', legenda: 'a caminho de Z', valores: T };
+  return { ponto: 'Z', valores: T };
+}
+
+function placarISLM(c, k) {
+  const linhas = [['Y', 'Produto (Y)'], ['i', 'Juro (i = r)'], ['M', 'Oferta de moeda']];
+  const agora = estadoEtapaISLM(ETAPAS_ISLM[k].id, c);
+  const antes = k > 0 ? estadoEtapaISLM(ETAPAS_ISLM[k - 1].id, c).valores : null;
+  return placar({ pontos: ['A', 'B', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
+}
+
 function lista(itens) {
   if (!itens || !itens.length) return '';
   return `<ul class="lista-compacta">${itens.map((i) => `<li>${md(i).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
@@ -123,7 +140,9 @@ export async function render(main, params, dados, cabecalho) {
         <button type="button" data-regime="moeda">Fixa a moeda (LM)</button><button type="button" data-regime="juro">Fixa o juro</button></div></div>
     </div>
     <div id="aviso-choque"></div>
-    <ol class="etapas" id="etapas" aria-label="Etapas"></ol>
+    <div id="faixa-choque"></div>
+    <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
+    <div id="placar"></div>
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
@@ -172,33 +191,31 @@ function desenhar(main, dados, estado) {
   const vis = visibilidadeISLM(etapa.id);
   gravarRota('passo', { m: 'islm', c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, e: String(estado.etapa) });
 
-  const ol = main.querySelector('#etapas');
-  ol.innerHTML = ETAPAS_ISLM.map((e, k) => `<li><button type="button" data-k="${k}" ${k === estado.etapa ? 'aria-current="step"' : ''} class="${k < estado.etapa ? 'feita' : ''}">${k + 1}. ${escapar(e.titulo)}</button></li>`).join('');
-  ol.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    estado.etapa = parseInt(b.dataset.k, 10);
-    desenhar(main, dados, estado);
-    main.querySelector('#cartao').focus?.();
-  }));
 
   const sinal = def.sinais[estado.sinal];
+  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, NOME_REGIME[estado.regime], sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
+  const ol = main.querySelector('#etapas');
+  ol.innerHTML = trilha(ETAPAS_ISLM, estado.etapa);
+  ligarTrilha(ol, (k) => {
+    estado.etapa = k;
+    desenhar(main, dados, estado);
+    main.querySelector('#cartao').focus?.();
+  });
+  main.querySelector('#placar').innerHTML = placarISLM(c, estado.etapa);
   main.querySelector('#fig-principal').innerHTML = `${figuraISLM(c, vis)}<figcaption>Diagrama IS-LM, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição anterior. Seta laranja: o mercado monetário se ajusta na hora (A para B) e o de bens devagar (B para Z), como na Fig. 2.5 de 2006.</figcaption>`;
   const texto = textoEtapaISLM(def, estado.sinal, etapa.id, estado.regime, cond);
   const conf = fatosISLM(etapa.id, c);
   const cartao = main.querySelector('#cartao');
   cartao.setAttribute('tabindex', '-1');
   cartao.innerHTML = `
-    <h2>${estado.etapa + 1}. ${escapar(etapa.titulo)} <span class="texto-suave pequeno">(${escapar(sinal.nome)}, ${NOME_REGIME[estado.regime]})</span></h2>
-    ${estado.etapa === 0 && sinal.gatilho ? `<p><strong>Gatilho:</strong> ${md(ad(sinal.gatilho)).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+    ${cabecalhoEtapa(ETAPAS_ISLM, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Os dois regimes lado a lado</h3>${comparacao(def, estado.sinal)}` : ''}
-    ${conf.length ? `<div class="calculado"><h3>Conferência pelo modelo</h3><ul>${conf.map((x) => `<li>${md(x).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul></div>` : ''}`;
+    ${conferencia(conf)}`;
+  ligarConferencia(cartao);
 
   const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = `
-    <button type="button" class="botao" data-nav="-1" ${estado.etapa === 0 ? 'disabled' : ''}>Etapa anterior</button>
-    <span class="etapa-indicador" aria-live="polite">Etapa ${estado.etapa + 1} de ${ETAPAS_ISLM.length}: ${escapar(etapa.titulo)}</span>
-    <button type="button" class="botao primario" data-nav="1" ${estado.etapa === ETAPAS_ISLM.length - 1 ? 'disabled' : ''}>Próxima etapa</button>
-    <p class="texto-suave pequeno etapa-dica">Também dá para usar as setas esquerda e direita do teclado.</p>`;
+  nav.innerHTML = navegacao(ETAPAS_ISLM, estado.etapa);
   nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
     estado.etapa += parseInt(b.dataset.nav, 10);
     desenhar(main, dados, estado);

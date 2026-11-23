@@ -5,15 +5,16 @@ import { resolverMF, btMF, yBTmf, isxmY, lmY } from '../modelo.js';
 import { figuraISXMLM, figuraPDJ, figuraSerieMF, visibilidadeMF, pontosMF, horizonteMF } from '../figuras-mf.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
+import { nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_MF = [
-  { id: 'partida', titulo: 'Ponto de partida' },
-  { id: 'diagnostico', titulo: 'Diagnóstico' },
-  { id: 'impacto', titulo: 'Impacto no juro' },
-  { id: 'cambio', titulo: 'Mercado de câmbio' },
-  { id: 'ajuste', titulo: 'Ajuste' },
-  { id: 'equilibrio', titulo: 'Novo equilíbrio' },
-  { id: 'politica', titulo: 'Política e variações' },
+  { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
+  { id: 'diagnostico', titulo: 'Diagnóstico', fase: 'Antes do choque' },
+  { id: 'impacto', titulo: 'Impacto no juro', fase: 'Impacto' },
+  { id: 'cambio', titulo: 'Mercado de câmbio', fase: 'Impacto' },
+  { id: 'ajuste', titulo: 'Ajuste', fase: 'Ajuste' },
+  { id: 'equilibrio', titulo: 'Novo equilíbrio', fase: 'Ajuste' },
+  { id: 'politica', titulo: 'Política e variações', fase: 'Política' },
 ];
 
 const NOME_REGIME = { fixo: 'câmbio fixo', flexivel: 'câmbio flexível' };
@@ -179,7 +180,7 @@ const rotulo = (bt) => (Math.abs(bt) <= 1e-6 ? 'zero' : bt > 0 ? 'superávit' : 
 export function tabelaMF(c) {
   const T = c.tabela;
   const imp = sinaisImpacto(c);
-  const linhas = LINHAS.filter(([k]) => !(c.regime === 'flexivel' && k === 'reservas')).map(([k, nome]) => `<tr><th scope="row">${escapar(nome)}</th><td class="seta">${escapar(imp ? imp[k] : T[k])}</td><td class="seta">${escapar(T[k])}</td></tr>`);
+  const linhas = LINHAS.filter(([k]) => !(c.regime === 'flexivel' && k === 'reservas')).map(([k, nome]) => `<tr><th scope="row">${nomeVar(nome)}</th><td class="seta">${escapar(imp ? imp[k] : T[k])}</td><td class="seta">${escapar(T[k])}</td></tr>`);
   return `<div class="tabela-rolagem"><table>
     <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Impacto: ponto B contra A (${c.regime === 'fixo' ? 'antes de a intervenção mudar as reservas' : 'primeiro período'}). Novo equilíbrio: Z contra A. Preços e salários estão dados: este é o curto prazo do cap. 9. Os sinais vêm do modelo.</caption>
     <thead><tr><th>Variável</th><th>Impacto (B)</th><th>Novo equilíbrio (Z)</th></tr></thead>
@@ -198,12 +199,33 @@ function variacoes(def, sinal, regime, base) {
     const c = resolverMF(def, sinal, regime, { ...base, ...o });
     if (c.indisponivel) return '';
     const T = c.tabela;
-    return `<tr><th scope="row">${escapar(nome)}</th><td class="seta">${T.y}</td><td class="seta">${T.i}</td><td class="seta">${T.e}</td><td>${escapar(T.saldo)}</td>${regime === 'fixo' ? `<td class="seta">${T.reservas}</td>` : ''}</tr>`;
+    return `<tr><th scope="row">${nomeVar(nome)}</th><td class="seta">${T.y}</td><td class="seta">${T.i}</td><td class="seta">${T.e}</td><td>${escapar(T.saldo)}</td>${regime === 'fixo' ? `<td class="seta">${T.reservas}</td>` : ''}</tr>`;
   });
   return `<div class="tabela-rolagem"><table>
     <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Z contra A em cada variação, calculado pelo modelo (C&S 2006, cap. 9, seção 6.2, para a mobilidade imperfeita, e seção 1.6, para Marshall-Lerner).</caption>
     <thead><tr><th>Variação</th><th>y</th><th>i</th><th>e</th><th>Saldo</th>${regime === 'fixo' ? '<th>Reservas</th>' : ''}</tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>`;
+}
+
+/** Estado das variáveis em cada etapa: o ponto da trajetória e o sentido de cada variável em relação a A. */
+export function estadoEtapaMF(id, c) {
+  const { A, B, C } = pontosMF(c);
+  const T = c.tabela;
+  const deP = (q) => ({ y: sentido(q.y, A.y), i: sentido(q.i, A.i), e: sentido(q.e, A.e), saldo: rotulo(btMF(q.y, q.e, c.p1, q.n)), moeda: sentido(q.M, A.M), reservas: sentido(q.R, A.R) });
+  const Z = { y: T.y, i: T.i, e: T.e, saldo: T.saldo, moeda: T.moeda, reservas: T.reservas };
+  if (id === 'partida' || id === 'diagnostico') return { ponto: 'A', valores: { y: '=', i: '=', e: '=', saldo: rotulo(btMF(A.y, A.e, c.p0)), moeda: '=', reservas: '=' } };
+  if (id === 'impacto') return B ? { ponto: 'B', valores: deP(B) } : { ponto: 'Z', valores: Z };
+  if (id === 'cambio') return C ? { ponto: 'C', valores: deP(C) } : B ? { ponto: 'B', valores: deP(B) } : { ponto: 'Z', valores: Z };
+  if (id === 'ajuste') return { ponto: 'Z', legenda: 'a caminho de Z', valores: Z };
+  return { ponto: 'Z', valores: Z };
+}
+
+function placarMF(c, k) {
+  const { B, C } = pontosMF(c);
+  const linhas = [['y', 'Produto (y)'], ['i', 'Juro (i)'], ['e', 'Câmbio (e)'], ['saldo', 'Saldo comercial'], ['moeda', 'Oferta de moeda'], ...(c.regime === 'fixo' ? [['reservas', 'Reservas do BC']] : [])];
+  const agora = estadoEtapaMF(ETAPAS_MF[k].id, c);
+  const antes = k > 0 ? estadoEtapaMF(ETAPAS_MF[k - 1].id, c).valores : null;
+  return placar({ pontos: ['A', B && 'B', C && 'C', 'Z'].filter(Boolean), ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
 function lista(itens) {
@@ -251,7 +273,9 @@ export async function render(main, params, dados, cabecalho) {
       <div class="controle" id="controles-extra"></div>
     </div>
     <div id="aviso-choque"></div>
-    <ol class="etapas" id="etapas" aria-label="Etapas"></ol>
+    <div id="faixa-choque"></div>
+    <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
+    <div id="placar"></div>
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
@@ -344,16 +368,18 @@ function desenhar(main, dados, estado) {
     ...(estado.reservas !== undefined ? { R: String(estado.reservas) } : {}),
   });
 
-  const ol = main.querySelector('#etapas');
-  ol.innerHTML = ETAPAS_MF.map((e, k) => `<li><button type="button" data-k="${k}" ${k === estado.etapa ? 'aria-current="step"' : ''} class="${k < estado.etapa ? 'feita' : ''}">${k + 1}. ${escapar(e.titulo)}</button></li>`).join('');
-  ol.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    estado.etapa = parseInt(b.dataset.k, 10);
-    desenhar(main, dados, estado);
-    main.querySelector('#cartao').focus?.();
-  }));
 
   const sinal = def.sinais[estado.sinal];
   const nomeRegime = c.colapso ? 'câmbio fixo que passa a flutuar' : NOME_REGIME[estado.regime];
+  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, nomeRegime, sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
+  const ol = main.querySelector('#etapas');
+  ol.innerHTML = trilha(ETAPAS_MF, estado.etapa);
+  ligarTrilha(ol, (k) => {
+    estado.etapa = k;
+    desenhar(main, dados, estado);
+    main.querySelector('#cartao').focus?.();
+  });
+  main.querySelector('#placar').innerHTML = placarMF(c, estado.etapa);
   const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');
   main.querySelector('#fig-principal').innerHTML = `${figuraISXMLM(c, vis)}<figcaption>${legenda(`Diagrama ISXM-LM, ${nomeRegime}. Reta horizontal: $i = i^* + \\rho$; reta vertical: produto com comércio equilibrado ($y_{BT}$). Curvas tracejadas: posição anterior. Seta laranja: trajetória da economia.`)}</figcaption>`;
 
@@ -362,18 +388,14 @@ function desenhar(main, dados, estado) {
   const cartao = main.querySelector('#cartao');
   cartao.setAttribute('tabindex', '-1');
   cartao.innerHTML = `
-    <h2>${estado.etapa + 1}. ${escapar(etapa.titulo)} <span class="texto-suave pequeno">(${escapar(sinal.nome)}, ${nomeRegime})</span></h2>
-    ${estado.etapa === 0 && sinal.gatilho ? `<p><strong>Gatilho:</strong> ${md(ad(sinal.gatilho)).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+    ${cabecalhoEtapa(ETAPAS_MF, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, estado.regime, opcoes)}` : ''}
-    ${conf.length ? `<div class="calculado"><h3>Conferência pelo modelo</h3><ul>${conf.map((f) => `<li>${md(f).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul></div>` : ''}`;
+    ${conferencia(conf)}`;
+  ligarConferencia(cartao);
 
   const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = `
-    <button type="button" class="botao" data-nav="-1" ${estado.etapa === 0 ? 'disabled' : ''}>Etapa anterior</button>
-    <span class="etapa-indicador" aria-live="polite">Etapa ${estado.etapa + 1} de ${ETAPAS_MF.length}: ${escapar(etapa.titulo)}</span>
-    <button type="button" class="botao primario" data-nav="1" ${estado.etapa === ETAPAS_MF.length - 1 ? 'disabled' : ''}>Próxima etapa</button>
-    <p class="texto-suave pequeno etapa-dica">Também dá para usar as setas esquerda e direita do teclado.</p>`;
+  nav.innerHTML = navegacao(ETAPAS_MF, estado.etapa);
   nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
     estado.etapa += parseInt(b.dataset.nav, 10);
     desenhar(main, dados, estado);

@@ -365,32 +365,308 @@ select {
 }
 
 /* passo a passo */
-.etapas {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 4px 0 14px;
-  padding: 0;
-  list-style: none;
+.faixa-choque {
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--c-caminho);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  padding: 10px 14px;
+  margin: 6px 0 12px;
 }
-.etapas button {
+.faixa-choque p {
+  margin: 0;
+}
+.faixa-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 1.05rem;
+}
+.faixa-contexto {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+.faixa-gatilho {
+  margin-top: 4px !important;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.trilha {
+  margin: 0 0 12px;
+}
+.trilha ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.trilha-fases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trilha-fase {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px 8px;
+  border-radius: var(--raio);
+  background: var(--superficie-2);
+  border: 1px solid transparent;
+}
+.trilha-fase.atual {
+  background: color-mix(in srgb, var(--destaque) 10%, var(--superficie));
+  border-color: color-mix(in srgb, var(--destaque) 35%, var(--borda));
+}
+.trilha-fase-nome {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  padding-left: 2px;
+}
+.trilha-fase.atual .trilha-fase-nome {
+  color: var(--destaque);
+}
+.trilha-passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.trilha button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   background: var(--superficie);
   color: var(--texto-suave);
   border: 1px solid var(--borda);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 3px 11px 3px 4px;
   cursor: pointer;
 }
-.etapas button[aria-current="step"] {
-  background: var(--destaque);
-  color: var(--destaque-texto);
+.trilha button:hover {
   border-color: var(--destaque);
+}
+.trilha-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+}
+.trilha button.feita {
+  color: var(--texto);
+}
+.trilha button.feita .trilha-num {
+  background: color-mix(in srgb, var(--destaque) 18%, var(--superficie));
+  color: var(--destaque);
+}
+.trilha button[aria-current="step"] {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--destaque-texto);
   font-weight: 600;
 }
-.etapas button.feita {
+.trilha button[aria-current="step"] .trilha-num {
+  background: var(--destaque-texto);
+  color: var(--destaque);
+}
+
+.placar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  padding: 10px 14px;
+  margin: 0 0 14px;
+}
+.placar-onde {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 16px;
+  border-right: 1px solid var(--borda);
+  min-width: 150px;
+}
+.placar-rotulo {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+.placar-trajeto {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.placar-trajeto li {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--borda);
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.placar-trajeto li + li {
+  margin-left: 18px;
+  position: relative;
+}
+.placar-trajeto li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 18px;
+  border-top: 2px dotted var(--borda);
+}
+.placar-trajeto li.feito {
+  border-color: var(--c-caminho);
   color: var(--texto);
+}
+.placar-trajeto li.feito + li::before,
+.placar-trajeto li.atual::before {
+  border-top: 2px solid var(--c-caminho);
+}
+.placar-trajeto li.atual {
+  background: var(--c-caminho);
+  border-color: var(--c-caminho);
+  color: #1d1f23;
+}
+.placar-legenda {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+.placar-itens {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.placar-itens li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "nome nome" "valor marca";
+  align-items: end;
+  gap: 2px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: var(--superficie-2);
+}
+.placar-itens li.mudou {
+  border-color: var(--destaque);
+  background: color-mix(in srgb, var(--destaque) 9%, var(--superficie));
+}
+.placar-nome {
+  grid-area: nome;
+  align-self: start;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  line-height: 1.25;
+}
+.placar-valor {
+  grid-area: valor;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.placar-valor.igual,
+.placar-valor.na {
+  color: var(--texto-suave);
+}
+.placar-valor.na {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.placar-valor.texto {
+  font-size: 0.95rem;
+}
+.placar-valor.sobe,
+.placar-valor.desce {
+  color: var(--destaque);
+}
+.placar-marca {
+  grid-area: marca;
+  padding-bottom: 3px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--destaque);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .placar-itens li.mudou .placar-valor {
+    animation: pulsar 0.5s ease-out;
+  }
+  @keyframes pulsar {
+    from {
+      transform: scale(1.35);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+@media (max-width: 640px) {
+  .trilha {
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    scrollbar-width: thin;
+  }
+  .trilha-fases,
+  .trilha-passos {
+    flex-wrap: nowrap;
+  }
+  .trilha button {
+    white-space: nowrap;
+  }
+  .etapa-nav {
+    flex-wrap: nowrap;
+  }
+  .etapa-dica {
+    display: none;
+  }
+  .etapa-nav .botao.primario {
+    flex: 1;
+  }
+  .etapa-indicador {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .placar-onde {
+    border-right: 0;
+    border-bottom: 1px solid var(--borda);
+    padding: 0 0 8px;
+    width: 100%;
+  }
+  .placar-itens {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
 }
 
 .passo-grade {
@@ -413,6 +689,7 @@ select {
 }
 
 .figura {
+  margin: 0;
   background: var(--superficie);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
@@ -430,13 +707,22 @@ select {
 }
 .figuras-menores {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .etapa-cartao h2 {
   margin-top: 0;
+}
+.etapa-sobre {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--destaque);
 }
 .etapa-nav {
   display: flex;
@@ -462,6 +748,11 @@ select {
   margin: 0;
   text-align: center;
 }
+@media (pointer: coarse) {
+  .etapa-dica {
+    display: none;
+  }
+}
 .condicao {
   border-left: 4px solid var(--destaque);
   background: var(--superficie-2);
@@ -476,15 +767,21 @@ select {
   padding: 8px 12px;
   margin-top: 12px;
 }
-.calculado h3 {
-  margin: 0 0 4px;
+.calculado summary {
+  cursor: pointer;
   font-size: 0.85rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--texto-suave);
 }
+.calculado summary .texto-suave {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
 .calculado ul {
-  margin: 0;
+  margin: 6px 0 0;
   padding-left: 18px;
 }
 .fichas {
@@ -541,6 +838,26 @@ td.seta {
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
+}
+thead th + th {
+  text-align: center;
+}
+td.celula-junta {
+  text-align: center;
+  color: var(--texto-suave);
+}
+.nota-celula {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+  white-space: normal;
+}
+.tabela-horizontes th[scope="row"] {
+  width: 32%;
+}
+.tabela-horizontes td {
+  width: 22%;
 }
 
 .blocos-resultado {
@@ -865,6 +1182,24 @@ code {
 
 .segmentado.modelos {
   flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .segmentado {
+    display: flex;
+  }
+  .segmentado button {
+    flex: 1;
+  }
+  .segmentado.modelos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .segmentado.modelos button:nth-child(3) {
+    border-left: 0;
+  }
+  .segmentado.modelos button:nth-child(n + 3) {
+    border-top: 1px solid var(--borda);
+  }
 }
 
 /* treino: questões e verdadeiro ou falso */

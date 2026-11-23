@@ -5,15 +5,16 @@ import { resolver3eq, coeficienteRegra } from '../modelo.js';
 import { figuraISPCMR, figuraSerie3eq, figuraWSPSfechada, visibilidade3eq, horizonte3eq } from '../figuras-fechada.js';
 import { adaptar } from './passo.js';
 import { gravarRota } from '../rota.js';
+import { nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao, sentido } from './passo-comum.js';
 
 export const ETAPAS_3EQ = [
-  { id: 'partida', titulo: 'Ponto de partida' },
-  { id: 'choque', titulo: 'Choque (período 0)' },
-  { id: 'resposta', titulo: 'Resposta do banco central' },
-  { id: 'periodo1', titulo: 'Período 1' },
-  { id: 'ajuste', titulo: 'Ajuste ao longo da MR' },
-  { id: 'equilibrio', titulo: 'Novo equilíbrio' },
-  { id: 'politica', titulo: 'Política e variações' },
+  { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque' },
+  { id: 'choque', titulo: 'Choque', fase: 'Período 0' },
+  { id: 'resposta', titulo: 'Resposta do banco central', fase: 'Período 0' },
+  { id: 'periodo1', titulo: 'Período 1', fase: 'Ajuste' },
+  { id: 'ajuste', titulo: 'Ajuste ao longo da MR', fase: 'Ajuste' },
+  { id: 'equilibrio', titulo: 'Novo equilíbrio', fase: 'Ajuste' },
+  { id: 'politica', titulo: 'Política e variações', fase: 'Política' },
 ];
 
 const ROT = ['B', 'C', 'D', 'E', 'F'];
@@ -139,9 +140,9 @@ const LINHAS = [
 
 export function tabela3eq(c) {
   const T = c.tabela;
-  const linhas = LINHAS.map(([k, nome]) => `<tr><th scope="row">${escapar(nome)}</th><td class="seta">${T.impacto[k]}</td><td class="seta">${T.seguinte[k]}</td><td class="seta">${c.converge ? T.final[k] : 'n/a'}</td></tr>`);
+  const linhas = LINHAS.map(([k, nome]) => `<tr><th scope="row">${nomeVar(nome)}</th><td class="seta">${T.impacto[k]}</td><td class="seta">${T.seguinte[k]}</td><td class="seta">${c.converge ? T.final[k] : 'n/a'}</td></tr>`);
   if (!perto(c.p0.ye, c.p1.ye)) {
-    linhas.push(`<tr><th scope="row">Emprego de equilíbrio (N_e)</th><td class="seta">=</td><td class="seta">=</td><td class="seta">${T.final.N}</td></tr>`);
+    linhas.push(`<tr><th scope="row">Emprego de equilíbrio (N<sub>e</sub>)</th><td class="seta">=</td><td class="seta">=</td><td class="seta">${T.final.N}</td></tr>`);
     linhas.push(`<tr><th scope="row">Salário real (na PS)</th><td class="seta">=</td><td class="seta">=</td><td class="seta">${T.final.w}</td></tr>`);
   }
   return `<div class="tabela-rolagem"><table>
@@ -164,12 +165,31 @@ function variacoes(def, sinal, base) {
     const c = resolver3eq(def, sinal, { ...base, ...o });
     const q0 = c.caminho[0];
     const q1 = c.caminho[1];
-    return `<tr><th scope="row">${escapar(nome)}</th><td>${f(q0.r)}</td><td>${f(q1.y)}</td><td>${f(q1.pi)}</td><td>${c.converge ? horizonte3eq(c) : 'não converge'}</td></tr>`;
+    return `<tr><th scope="row">${nomeVar(nome)}</th><td>${f(q0.r)}</td><td>${f(q1.y)}</td><td>${f(q1.pi)}</td><td>${c.converge ? horizonte3eq(c) : 'não converge'}</td></tr>`;
   });
   return `<div class="tabela-rolagem"><table>
     <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Calculado pelo modelo. β: peso da inflação na perda (C&S 2006, seção 5.3.3). χ: ancoragem (C&S 2024, seção 4.4.1). Defasagem: C&S 2024, seção 3.3.2.</caption>
     <thead><tr><th>Variação</th><th>r_0</th><th>y_1</th><th>π_1</th><th>Períodos até Z</th></tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>`;
+}
+
+/** Estado das variáveis em cada etapa, a partir da tabela de resultado do modelo. No choque, o juro ainda é o de antes; na resposta, entra o juro que o banco central fixa no período 0. */
+export function estadoEtapa3eq(id, c) {
+  const T = c.tabela;
+  const fim = c.converge ? T.final : { y: 'n/a', pi: 'n/a', r: 'n/a' };
+  if (id === 'partida') return { ponto: 'A', valores: { y: '=', pi: '=', r: '=' } };
+  if (id === 'choque') return { ponto: 'B', valores: { y: T.impacto.y, pi: T.impacto.pi, r: '=' } };
+  if (id === 'resposta') return { ponto: 'B', valores: T.impacto };
+  if (id === 'periodo1') return { ponto: 'C', valores: T.seguinte };
+  if (id === 'ajuste') return { ponto: 'Z', legenda: 'a caminho de Z', valores: fim };
+  return { ponto: 'Z', valores: fim };
+}
+
+function placar3eq(c, k) {
+  const linhas = [['y', 'Produto (y)'], ['pi', 'Inflação (π)'], ['r', 'Juro real (r)']];
+  const agora = estadoEtapa3eq(ETAPAS_3EQ[k].id, c);
+  const antes = k > 0 ? estadoEtapa3eq(ETAPAS_3EQ[k - 1].id, c).valores : null;
+  return placar({ pontos: ['A', 'B', 'C', 'Z'], ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
 function lista(itens) {
@@ -216,7 +236,9 @@ export async function render(main, params, dados, cabecalho) {
       <div class="controle" id="controles-extra"></div>
     </div>
     <div id="aviso-choque"></div>
-    <ol class="etapas" id="etapas" aria-label="Etapas"></ol>
+    <div id="faixa-choque"></div>
+    <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
+    <div id="placar"></div>
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
@@ -288,15 +310,17 @@ function desenhar(main, dados, estado) {
     ...(temPiso && estado.resgate ? { f: '1' } : {}), ...(temPiso && !estado.zlb ? { z: '0' } : {}), ...(temPercepcao && estado.percepcao === 'nao-percebe' ? { v: 'n' } : {}),
   });
 
-  const ol = main.querySelector('#etapas');
-  ol.innerHTML = ETAPAS_3EQ.map((e, k) => `<li><button type="button" data-k="${k}" ${k === estado.etapa ? 'aria-current="step"' : ''} class="${k < estado.etapa ? 'feita' : ''}">${k + 1}. ${escapar(e.titulo)}</button></li>`).join('');
-  ol.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    estado.etapa = parseInt(b.dataset.k, 10);
-    desenhar(main, dados, estado);
-    main.querySelector('#cartao').focus?.();
-  }));
 
   const sinal = def.sinais[estado.sinal];
+  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, '', sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
+  const ol = main.querySelector('#etapas');
+  ol.innerHTML = trilha(ETAPAS_3EQ, estado.etapa);
+  ligarTrilha(ol, (k) => {
+    estado.etapa = k;
+    desenhar(main, dados, estado);
+    main.querySelector('#cartao').focus?.();
+  });
+  main.querySelector('#placar').innerHTML = placar3eq(c, estado.etapa);
   const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');
   main.querySelector('#fig-principal').innerHTML = `${figuraISPCMR(c, vis)}<figcaption>${legenda('Em cima, a IS no plano (y, r); embaixo, as curvas de Phillips e a MR no plano (y, π), com o mesmo eixo de produto. Os pontos B, C, D, ... são os períodos 0, 1, 2, ... Curvas tracejadas: posição anterior.')}</figcaption>`;
 
@@ -305,18 +329,14 @@ function desenhar(main, dados, estado) {
   const cartao = main.querySelector('#cartao');
   cartao.setAttribute('tabindex', '-1');
   cartao.innerHTML = `
-    <h2>${estado.etapa + 1}. ${escapar(etapa.titulo)} <span class="texto-suave pequeno">(${escapar(sinal.nome)})</span></h2>
-    ${estado.etapa === 0 && sinal.gatilho ? `<p><strong>Gatilho:</strong> ${md(ad(sinal.gatilho)).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+    ${cabecalhoEtapa(ETAPAS_3EQ, estado.etapa)}
     <div>${md(texto)}</div>
     ${etapa.id === 'politica' ? `<h3>Variações do modelo</h3>${variacoes(def, estado.sinal, opcoes)}` : ''}
-    ${conf.length ? `<div class="calculado"><h3>Conferência pelo modelo</h3><ul>${conf.map((x) => `<li>${md(x).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul></div>` : ''}`;
+    ${conferencia(conf)}`;
+  ligarConferencia(cartao);
 
   const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = `
-    <button type="button" class="botao" data-nav="-1" ${estado.etapa === 0 ? 'disabled' : ''}>Etapa anterior</button>
-    <span class="etapa-indicador" aria-live="polite">Etapa ${estado.etapa + 1} de ${ETAPAS_3EQ.length}: ${escapar(etapa.titulo)}</span>
-    <button type="button" class="botao primario" data-nav="1" ${estado.etapa === ETAPAS_3EQ.length - 1 ? 'disabled' : ''}>Próxima etapa</button>
-    <p class="texto-suave pequeno etapa-dica">Também dá para usar as setas esquerda e direita do teclado.</p>`;
+  nav.innerHTML = navegacao(ETAPAS_3EQ, estado.etapa);
   nav.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
     estado.etapa += parseInt(b.dataset.nav, 10);
     desenhar(main, dados, estado);

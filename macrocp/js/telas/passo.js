@@ -4,19 +4,20 @@ import { md, num, pct, escapar } from '../texto.js';
 import { resolverChoque, adY, btY, eruY, wPS, wWS, saldo } from '../modelo.js';
 import { figuraADBTERU, figuraWSPS, figuraSerie, visibilidade, curvasDeslocadas } from '../figuras.js';
 import { gravarRota } from '../rota.js';
+import { nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
 import * as passoMF from './passo-mf.js';
 import * as passo3eq from './passo-3eq.js';
 import * as passoISLM from './passo-islm.js';
 
 export const ETAPAS = [
-  { id: 'partida', titulo: 'Ponto de partida', regras: [] },
-  { id: 'diagnostico', titulo: 'Diagnóstico', regras: [] },
-  { id: 'curto', titulo: 'Curto prazo', regras: [] },
-  { id: 'pressao', titulo: 'Pressão sobre salários', regras: [1] },
-  { id: 'ajuste', titulo: 'Ajuste', regras: [2] },
-  { id: 'medio', titulo: 'Médio prazo', regras: [3, 4] },
-  { id: 'longo', titulo: 'Longo prazo', regras: [4, 5] },
-  { id: 'politica', titulo: 'Política', regras: [] },
+  { id: 'partida', titulo: 'Ponto de partida', fase: 'Antes do choque', regras: [] },
+  { id: 'diagnostico', titulo: 'Diagnóstico', fase: 'Antes do choque', regras: [] },
+  { id: 'curto', titulo: 'Impacto', fase: 'Curto prazo', regras: [] },
+  { id: 'pressao', titulo: 'Pressão sobre salários', fase: 'Médio prazo', regras: [1] },
+  { id: 'ajuste', titulo: 'Ajuste', fase: 'Médio prazo', regras: [2] },
+  { id: 'medio', titulo: 'Novo médio prazo', fase: 'Médio prazo', regras: [3, 4] },
+  { id: 'longo', titulo: 'Longo prazo', fase: 'Longo prazo', regras: [4, 5] },
+  { id: 'politica', titulo: 'Política', fase: 'Política', regras: [] },
 ];
 
 const NOME_REGIME = { fixo: 'câmbio fixo', flexivel: 'câmbio flexível', uniao: 'união monetária', mr: 'câmbio flexível com meta de inflação' };
@@ -182,15 +183,42 @@ export function tabelaResultado(c) {
   const T = c.tabela;
   const linhas = LINHAS_TABELA.filter(([k]) => !((c.regime === 'flexivel' || c.regime === 'mr') && k === 'reservas')).map(([k, nome]) => {
     const longo = T.longo && ['y', 'E', 'theta', 'w'].includes(k) ? T.longo[k] : k === 'saldo' ? 'zero' : undefined;
-    return `<tr><th scope="row">${escapar(nome)}</th>${celula(T.curto[k])}${celula(T.medio[k])}${celula(longo)}</tr>`;
+    return `<tr><th scope="row">${nomeVar(nome)}</th>${celula(T.curto[k])}${celula(T.medio[k])}${celula(longo)}</tr>`;
   });
-  const infl = T.inflacao === 'igual' ? 'igual à referência' : `transitória, ${T.inflacao} da referência`;
-  linhas.push(`<tr><th scope="row">Inflação</th><td class="seta">=</td><td>${escapar(infl)}; volta à referência</td><td class="seta">=</td></tr>`);
-  linhas.push(c.regime === 'mr' ? `<tr><th scope="row">Juro real (r)</th><td colspan="3">${c.tabela.inflacao === 'igual' ? 'igual ao mundial em todos os horizontes' : `${c.tabela.inflacao === 'acima' ? 'acima' : 'abaixo'} do mundial durante o ajuste; volta a r* + ρ no médio prazo`}</td></tr>` : `<tr><th scope="row">Juro nominal (i)</th><td colspan="3">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
-  return `<div class="tabela-rolagem"><table>
+  const setaInfl = T.inflacao === 'acima' ? '↑' : T.inflacao === 'abaixo' ? '↓' : '=';
+  linhas.push(`<tr><th scope="row">Inflação</th><td class="seta">=</td><td class="seta">${setaInfl}${setaInfl === '=' ? '' : '<span class="nota-celula">durante o ajuste; volta à referência</span>'}</td><td class="seta">=</td></tr>`);
+  linhas.push(c.regime === 'mr' ? `<tr><th scope="row">Juro real (r)</th><td colspan="3" class="celula-junta">${c.tabela.inflacao === 'igual' ? 'igual ao mundial em todos os horizontes' : `${c.tabela.inflacao === 'acima' ? 'acima' : 'abaixo'} do mundial durante o ajuste; volta a r* + ρ no médio prazo`}</td></tr>` : `<tr><th scope="row">Juro nominal (i)</th><td colspan="3" class="celula-junta">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
+  return `<div class="tabela-rolagem"><table class="tabela-horizontes">
     <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Curto prazo: comparação com A. Médio prazo: B contra A. Longo prazo: Z contra A. Câmbio nominal, preços relativos e reservas no médio prazo: valor acumulado ao fim do ajuste. Os sinais vêm do modelo.</caption>
     <thead><tr><th>Variável</th><th>Curto prazo</th><th>Médio prazo</th><th>Longo prazo</th></tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>`;
+}
+
+const SETA_INFL = { acima: '↑', abaixo: '↓', igual: '=' };
+
+/** Estado das variáveis em cada etapa, a partir da tabela de resultado do modelo. */
+export function estadoEtapa(id, c, rot) {
+  const T = c.tabela;
+  const saldoA = saldo(c.A.y, c.A.theta, c.p0);
+  const base = { y: '=', theta: '=', w: '=', pi: '=', saldo: Math.abs(saldoA) < 1e-6 ? 'zero' : saldoA < 0 ? 'déficit' : 'superávit', e: '=' };
+  const curtoIgualA = T.curto.y === '=' && T.curto.theta === '=';
+  const pi = SETA_INFL[T.inflacao] ?? '=';
+  const doH = (h) => ({ y: h.y, theta: h.theta, w: h.w, saldo: h.saldo, e: h.e });
+  if (id === 'partida' || id === 'diagnostico') return { ponto: 'A', valores: base };
+  if (id === 'curto') return { ponto: curtoIgualA ? 'A' : rot.curto, valores: { ...doH(T.curto), pi: '=' } };
+  if (id === 'pressao') return { ponto: curtoIgualA ? 'A' : rot.curto, valores: { ...doH(T.curto), pi } };
+  if (id === 'ajuste') return { ponto: rot.medio, legenda: `a caminho de ${rot.medio}`, valores: { ...doH(T.medio), pi } };
+  if (id === 'medio') return { ponto: rot.medio, valores: { ...doH(T.medio), pi: '=' } };
+  const L = T.longo ?? T.medio;
+  return { ponto: rot.longo, valores: { y: L.y, theta: L.theta, w: L.w, pi: '=', saldo: 'zero', e: 'n/a' } };
+}
+
+function placarADBTERU(c, rot, k) {
+  const linhas = [['y', 'Produto (y)'], ['theta', 'Câmbio real (θ)'], ['w', 'Salário real (W/P_c)'], ['pi', 'Inflação (π)'], ['saldo', 'Saldo comercial'], ...(c.regime === 'flexivel' || c.regime === 'mr' ? [['e', 'Câmbio nominal (e)']] : [])];
+  const agora = estadoEtapa(ETAPAS[k].id, c, rot);
+  const antes = k > 0 ? estadoEtapa(ETAPAS[k - 1].id, c, rot).valores : null;
+  const pontos = ['A', rot.curto, rot.medio, rot.longo].filter((p, i, arr) => p && arr.indexOf(p) === i);
+  return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes });
 }
 
 function lista(itens) {
@@ -278,7 +306,9 @@ export async function render(main, params, dados) {
       <div class="controle" id="controles-extra"></div>
     </div>
     <div id="aviso-choque"></div>
-    <ol class="etapas" id="etapas" aria-label="Etapas"></ol>
+    <div id="faixa-choque"></div>
+    <nav class="trilha" id="etapas" aria-label="Etapas"></nav>
+    <div id="placar"></div>
     <div class="passo-grade">
       <div class="coluna-figura">
         <figure class="figura" id="fig-principal"></figure>
@@ -377,18 +407,17 @@ function desenhar(main, dados, estado) {
 
   gravarRota('passo', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, e: String(estado.etapa), ...(opcoes.dYcurto !== undefined && estado.dY !== undefined ? { dy: String(estado.dY) } : {}), ...(ctrlCR && estado.cambioRacional ? { cr: '1' } : {}) });
 
-  // etapas
-  const ol = main.querySelector('#etapas');
-  ol.innerHTML = ETAPAS.map((e, k) => `<li><button type="button" data-k="${k}" ${k === estado.etapa ? 'aria-current="step"' : ''} class="${k < estado.etapa ? 'feita' : ''}">${k + 1}. ${escapar(e.titulo)}</button></li>`).join('');
-  ol.querySelectorAll('button').forEach((b) =>
-    b.addEventListener('click', () => {
-      estado.etapa = parseInt(b.dataset.k, 10);
-      desenhar(main, dados, estado);
-      main.querySelector('#cartao').focus?.();
-    }),
-  );
-
   const sinal = def.sinais[estado.sinal];
+  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, NOME_REGIME[estado.regime], sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
+  const ol = main.querySelector('#etapas');
+  ol.innerHTML = trilha(ETAPAS, estado.etapa);
+  ligarTrilha(ol, (k) => {
+    estado.etapa = k;
+    desenhar(main, dados, estado);
+    main.querySelector('#cartao').focus?.();
+  });
+  main.querySelector('#placar').innerHTML = placarADBTERU(c, rot, estado.etapa);
+
   main.querySelector('#fig-principal').innerHTML = `${figuraADBTERU(c, vis, rot)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição original. Seta laranja: trajetória da economia.</figcaption>`;
 
   const texto = textoEtapa(def, estado.sinal, etapa.id, estado.regime, cond);
@@ -397,19 +426,15 @@ function desenhar(main, dados, estado) {
   const cartao = main.querySelector('#cartao');
   cartao.setAttribute('tabindex', '-1');
   cartao.innerHTML = `
-    <h2>${estado.etapa + 1}. ${escapar(etapa.titulo)} <span class="texto-suave pequeno">(${escapar(sinal.nome)}, ${NOME_REGIME[estado.regime]})</span></h2>
-    ${estado.etapa === 0 && sinal.gatilho ? `<p><strong>Gatilho:</strong> ${md(ad(sinal.gatilho)).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
+    ${cabecalhoEtapa(ETAPAS, estado.etapa)}
     <div>${md(texto)}</div>
-    ${conf.length ? `<div class="calculado"><h3>Conferência pelo modelo</h3><ul>${conf.map((f) => `<li>${md(f).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul></div>` : ''}
-    ${regras ? `<div class="fichas">${regras}</div>` : ''}`;
+    ${regras ? `<div class="fichas">${regras}</div>` : ''}
+    ${conferencia(conf)}`;
+  ligarConferencia(cartao);
 
   // navegação logo abaixo do diagrama, numa posição que independe do tamanho do texto
   const nav = main.querySelector('#nav-etapas');
-  nav.innerHTML = `
-    <button type="button" class="botao" data-nav="-1" ${estado.etapa === 0 ? 'disabled' : ''}>Etapa anterior</button>
-    <span class="etapa-indicador" aria-live="polite">Etapa ${estado.etapa + 1} de ${ETAPAS.length}: ${escapar(etapa.titulo)}</span>
-    <button type="button" class="botao primario" data-nav="1" ${estado.etapa === ETAPAS.length - 1 ? 'disabled' : ''}>Próxima etapa</button>
-    <p class="texto-suave pequeno etapa-dica">Também dá para usar as setas esquerda e direita do teclado.</p>`;
+  nav.innerHTML = navegacao(ETAPAS, estado.etapa);
   nav.querySelectorAll('[data-nav]').forEach((b) =>
     b.addEventListener('click', () => {
       estado.etapa += parseInt(b.dataset.nav, 10);
