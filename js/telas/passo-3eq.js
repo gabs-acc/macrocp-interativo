@@ -34,7 +34,7 @@ const seta = (s) => (s === '↑' ? '↑' : s === '↓' ? '↓' : '=');
 export function condicoes3eq(c) {
   const s = new Set();
   if (!c) return s;
-  s.add(c.opcoes.defasagem ? 'com-defasagem' : 'sem-defasagem');
+  s.add(c.opcoes.defasagem === 'dupla' ? 'dupla-defasagem' : c.opcoes.defasagem ? 'com-defasagem' : 'sem-defasagem');
   s.add(c.opcoes.politica === 'juro-fixo' ? 'juro-fixo' : 'mr');
   s.add(c.p1.chi >= 1 ? 'ancoradas' : c.p1.chi > 0 ? 'parciais' : 'adaptativas');
   s.add(c.p1.beta > 1 ? 'beta-alto' : c.p1.beta < 1 ? 'beta-baixo' : 'beta-1');
@@ -53,6 +53,7 @@ export function textoEtapa3eq(def, sinal, etapa, cond, c) {
   if (cond.has('nao-percebe') && ['resposta', 'periodo1', 'ajuste', 'equilibrio'].includes(etapa) && !t.includes('[[nao-percebe') && !cond.has('juro-fixo')) t = textoNaoPercebe(etapa, c);
   else if (meio && cond.has('juro-fixo') && !t.includes('[[juro-fixo')) t = textoJuroFixo(etapa, c);
   else if (meio && cond.has('sem-defasagem') && !t.includes('[[sem-defasagem')) t = textoSemDefasagem(etapa, c);
+  else if (cond.has('dupla-defasagem') && ['choque', 'resposta', 'periodo1', 'ajuste'].includes(etapa) && !t.includes('[[dupla-defasagem')) t = textoDuplaDefasagem(etapa, c);
   return adaptar(t, cond);
 }
 
@@ -81,6 +82,17 @@ function textoSemDefasagem(etapa, c) {
   return 'A economia desce pela MR até Z, sem o período de espera que a defasagem impõe.\nCondição: sem defasagem, o banco central chega à MR um período antes.';
 }
 
+function textoDuplaDefasagem(etapa, c) {
+  const { A, B, C, p1 } = c;
+  const D = c.caminho[2];
+  const q = c.caminho[0];
+  const dy = B.y - A.y;
+  if (etapa === 'choque') return `Com dupla defasagem, o juro de ontem fixa o produto de hoje e o produto de ontem fixa a inflação de hoje. No período 0, a economia vai de A para B: $y_0 = ${N(B.y)}$ e $\\pi_0 = ${N(B.pi)}$. ${Math.abs(c.caminho[0].eps) > 1e-9 || !perto(c.p0.ye, p1.ye) ? 'A inflação já sente o choque no período 0 porque ele entra direto na curva de Phillips.' : Math.abs(dy) > 1e-9 ? 'A inflação ainda não se mexeu: o aumento do produto só chega à curva de Phillips no período 1.' : 'Nada muda ainda.'}\nCondição: IS, $y_t = A - a\\,r_{t-1}$, e PC com o produto defasado, $\\pi_t = \\pi^E_t + \\alpha(y_{t-1} - y_e) + \\varepsilon_t$ (C&S 2006, cap. 5, seção 4).`;
+  if (etapa === 'resposta') return `Em 0, o banco central já conhece a inflação do período 1, que depende do produto de 0: $\\pi_1 = ${N(C.pi)}$. O juro de hoje só afeta o produto de 1, e este só afeta a inflação de 2. Por isso ele escolhe $y_1 = ${N(C.y)}$ sobre a MR, de modo que $\\pi_2 = ${N(D.pi)}$, e fixa $r_0 = ${N(q.r)}$.\nCondição: MR entre $y_1$ e $\\pi_2$, $y_1 - y_e = -\\alpha\\beta(\\pi_2 - \\pi^T)$. O produto de hoje entra na regra do juro porque prevê a inflação de amanhã.`;
+  if (etapa === 'periodo1') return `No período 1, a economia está em C: $y_1 = ${N(C.y)}$ e $\\pi_1 = ${N(C.pi)}$, a inflação que o banco central já esperava. Agora ele fixa $r_1 = ${N(C.r)}$ para levar o produto de 2 a $y_2 = ${N(D.y)}$ e a inflação de 2 já é $\\pi_2 = ${N(D.pi)}$.\nCondição: PC com o produto de $t-1$ e MR entre $y_{t+1}$ e $\\pi_{t+2}$.`;
+  return `A economia desce pela MR até Z, mas o ajuste é mais lento que com uma defasagem só, porque cada decisão do banco central leva dois períodos para chegar à inflação. A cada período, a inflação de amanhã já está dada e o juro de hoje escolhe o ponto da MR que vale para depois de amanhã.\nCondição: a regra de juros inclui o produto, $r_t - r_S = k\\left[(1 - \\chi)(\\pi_t - \\pi^T) + \\alpha(y_t - y_e)\\right]$, porque o produto de hoje prevê a inflação de amanhã.`;
+}
+
 function fatos3eq(etapa, c) {
   const L = [];
   const { p0, p1, A, B, C, Z } = c;
@@ -97,13 +109,21 @@ function fatos3eq(etapa, c) {
     if (!perto(p0.ye, p1.ye)) L.push(`O equilíbrio do mercado de trabalho muda: $y_e$ passa de ${f(p0.ye)} para ${f(p1.ye)}, e a PC e a MR passam a cortar o eixo do produto em $y_e' = ${N(p1.ye)}$.`);
     if (!perto(p0.piT, p1.piT)) L.push(`A meta passa de ${f(p0.piT)}% para ${f(p1.piT)}%: a MR se desloca ${p1.piT < p0.piT ? 'para baixo' : 'para cima'}.`);
     if (!perto(p0.yT, p1.yT)) L.push(`A meta de produto passa a ser $y^T = ${N(p1.yT)}$, acima de $y_e = ${N(p1.ye)}$: a MR se desloca para a direita.`);
-    if (c.opcoes.defasagem) L.push(`B (período 0): $y_0 = A - a\\,r_S = ${N(pts[0].A)} - ${N(p1.a)} \\times ${N(pts[0].rAnterior)} = ${N(B.y)}$ e $\\pi_0 = \\pi^E_0 + \\alpha(y_0 - y_e)${Math.abs(pts[0].eps) > 1e-9 ? ' + \\varepsilon_0' : ''} = ${N(B.pi)}$.`);
+    if (c.opcoes.defasagem === 'dupla') L.push(`B (período 0): $y_0 = A - a\\,r_{-1} = ${N(pts[0].A)} - ${N(p1.a)} \\times ${N(pts[0].rAnterior)} = ${N(B.y)}$ e $\\pi_0 = \\pi^E_0 + \\alpha(y_{-1} - y_e)${Math.abs(pts[0].eps) > 1e-9 ? ' + \\varepsilon_0' : ''} = ${N(B.pi)}$, com $y_{-1} = ${N(A.y)}$.`);
+    else if (c.opcoes.defasagem) L.push(`B (período 0): $y_0 = A - a\\,r_S = ${N(pts[0].A)} - ${N(p1.a)} \\times ${N(pts[0].rAnterior)} = ${N(B.y)}$ e $\\pi_0 = \\pi^E_0 + \\alpha(y_0 - y_e)${Math.abs(pts[0].eps) > 1e-9 ? ' + \\varepsilon_0' : ''} = ${N(B.pi)}$.`);
     else L.push(`B (período 0): $r_0 = ${N(B.r)}$, $y_0 = ${N(B.y)}$, $\\pi_0 = ${N(B.pi)}$.`);
   } else if (etapa === 'resposta') {
     const q = pts[0];
     const piE1 = pts[1]?.piE;
     if (c.opcoes.politica === 'juro-fixo') L.push(`Juro real mantido em $r_S = ${N(p0.rS)}$.`);
-    else if (c.opcoes.defasagem) {
+    else if (c.opcoes.defasagem === 'dupla') {
+      const D = pts[2];
+      L.push(`Inflação já determinada para o período 1: $\\pi_1 = \\pi^E_1 + \\alpha(y_0 - y_e) = ${N(C.pi)}$.`);
+      L.push(`Curva de Phillips esperada para o período 2: $\\pi^E_2 = \\chi\\pi^T + (1 - \\chi)\\pi_1 = ${N(D.piE)}$. Ponto escolhido na MR: $y_1 = ${N(C.y)}$ e $\\pi_2 = ${N(D.pi)}$.`);
+      L.push(`Juro pela IS do período 1: $r_0 = (A_1 - y_1)/a = (${N(pts[1].A - (pts[1].fiscal ?? 0))}${pts[1].fiscal ? ` + ${N(pts[1].fiscal)}` : ''} - ${N(C.y)})/${N(p1.a)} = ${N(q.r)}$; juro nominal $i_0 = r_0 + \\pi^E_1 = ${N(q.i)}$.`);
+      if (q.noPiso) L.push(`O juro nominal bateria abaixo de zero: o banco central para no piso, $r_0 = -\\pi^E_1 = ${N(q.r)}$, e não alcança a MR.`);
+      if (!c.opcoes.temporario && perto(p0.A, p1.A) && perto(p0.ye, p1.ye) && perto(p0.yT, p1.yT) && !q.noPiso && perto(p0.piT, p1.piT)) L.push(`Regra de Taylor: $r_0 - r_S = k\\left[(1 - \\chi)(\\pi_0 - \\pi^T) + \\alpha(y_0 - y_e)\\right] = ${N(k, 3)} \\times ${N((1 - p1.chi) * (B.pi - p1.piT) + p1.alpha * (B.y - p1.ye))} = ${N(q.r - p1.rS)}$.`);
+    } else if (c.opcoes.defasagem) {
       L.push(`Curva de Phillips que o banco central espera para o período 1: $\\pi^E_1 = \\chi\\pi^T + (1 - \\chi)\\pi_0 = ${N(piE1)}$.`);
       L.push(`Ponto C escolhido na MR: $y_1 - y_e = -\\dfrac{\\alpha\\beta(\\pi^E_1 - \\pi^T)}{1 + \\alpha^2\\beta}${perto(p1.yT, p1.ye) ? '' : ' + \\dfrac{y^T - y_e}{1 + \\alpha^2\\beta}'} = ${N(C.y - p1.ye)}$, logo $y_1 = ${N(C.y)}$ e $\\pi_1 = ${N(C.pi)}$.`);
       L.push(`Juro pela IS do período 1: $r_0 = (A_1 - y_1)/a = (${N(pts[1].A - (pts[1].fiscal ?? 0))}${pts[1].fiscal ? ` + ${N(pts[1].fiscal)}` : ''} - ${N(C.y)})/${N(p1.a)} = ${N(q.r)}$; juro nominal $i_0 = r_0 + \\pi^E_1 = ${N(q.i)}$.`);
@@ -112,7 +132,8 @@ function fatos3eq(etapa, c) {
       if (!c.opcoes.temporario && perto(p0.A, p1.A) && perto(p0.ye, p1.ye) && perto(p0.yT, p1.yT) && !q.noPiso && perto(p0.piT, p1.piT)) L.push(`Regra de juros: $r_0 - r_S = \\dfrac{\\alpha\\beta(1 - \\chi)}{a(1 + \\alpha^2\\beta)}(\\pi_0 - \\pi^T) = ${N(k, 3)} \\times ${N(B.pi - p1.piT)} = ${N(q.r - p1.rS)}$.`);
     } else L.push(`Sem defasagem, o juro já reagiu no período 0: $r_0 = ${N(q.r)}$.`);
   } else if (etapa === 'periodo1') {
-    L.push(`C (período 1): $y_1 = A - a\\,r_0 = ${N(C.y)}$, $\\pi_1 = ${N(C.pi)}$; ${c.opcoes.politica === 'juro-fixo' ? `o juro continua em ${f(C.r)}.` : `o banco central fixa $r_1 = ${N(C.r)}$ para chegar a D.`}`);
+    if (c.opcoes.defasagem === 'dupla') L.push(`C (período 1): $y_1 = A - a\\,r_0 = ${N(C.y)}$, $\\pi_1 = \\pi^E_1 + \\alpha(y_0 - y_e) = ${N(C.pi)}$ (já conhecida em 0).`);
+    else L.push(`C (período 1): $y_1 = A - a\\,r_0 = ${N(C.y)}$, $\\pi_1 = ${N(C.pi)}$; ${c.opcoes.politica === 'juro-fixo' ? `o juro continua em ${f(C.r)}.` : `o banco central fixa $r_1 = ${N(C.r)}$ para chegar a D.`}`);
     if (pts[2]) L.push(`D (período 2): $y_2 = ${N(pts[2].y)}$, $\\pi_2 = ${N(pts[2].pi)}$.`);
   } else if (etapa === 'ajuste') {
     if (c.converge) {
@@ -160,6 +181,7 @@ function variacoes(def, sinal, base) {
     ['Expectativas parcialmente ancoradas (χ = 0,5)', { chi: 0.5 }],
     ['Expectativas ancoradas na meta (χ = 1)', { chi: 1 }],
     ['Sem defasagem do juro', { defasagem: false }],
+    ['Dupla defasagem (o produto também age com atraso na inflação)', { defasagem: 'dupla' }],
   ];
   const linhas = casos.map(([nome, o]) => {
     const c = resolver3eq(def, sinal, { ...base, ...o });
@@ -168,7 +190,7 @@ function variacoes(def, sinal, base) {
     return `<tr><th scope="row">${nomeVar(nome)}</th><td>${f(q0.r)}</td><td>${f(q1.y)}</td><td>${f(q1.pi)}</td><td>${c.converge ? horizonte3eq(c) : 'não converge'}</td></tr>`;
   });
   return `<div class="tabela-rolagem"><table>
-    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Calculado pelo modelo. β: peso da inflação na perda (C&S 2006, seção 5.3.3). χ: ancoragem (C&S 2024, seção 4.4.1). Defasagem: C&S 2024, seção 3.3.2.</caption>
+    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Calculado pelo modelo. β: peso da inflação na perda (C&S 2006, seção 5.3.3). χ: ancoragem (C&S 2024, seção 4.4.1). Defasagem: C&S 2024, seção 3.3.2. Dupla defasagem: C&S 2006, cap. 5, seção 4.</caption>
     <thead><tr><th>Variação</th><th>r_0</th><th>y_1</th><th>π_1</th><th>Períodos até Z</th></tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>`;
 }
@@ -226,7 +248,7 @@ export async function render(main, params, dados, cabecalho) {
     etapa: Math.min(Math.max(parseInt(params.get('e') ?? '0', 10) || 0, 0), ETAPAS_3EQ.length - 1),
     beta: lerNum('b', 1, ['0.5', '1', '2']),
     chi: lerNum('x', 0, ['0', '0.5', '1']),
-    defasagem: params.get('d') !== '0',
+    defasagem: params.get('d') === '0' ? false : params.get('d') === '2' ? 'dupla' : true,
     politica: params.get('p') === 'juro-fixo' ? 'juro-fixo' : 'mr',
     resgate: params.get('f') === '1',
     zlb: params.get('z') !== '0',
@@ -238,7 +260,7 @@ export async function render(main, params, dados, cabecalho) {
       <div class="controle"><label for="sel-choque">Choque ou política</label><select id="sel-choque">${opcoesSelect(dados)}</select></div>
       ${segmento('beta', 'Banco central (β)', [['0.5', 'Menos avesso à inflação'], ['1', 'β = 1'], ['2', 'Mais avesso à inflação']])}
       ${segmento('chi', 'Expectativas (χ)', [['0', 'Adaptativas'], ['0.5', 'Parciais'], ['1', 'Ancoradas']])}
-      ${segmento('defasagem', 'Efeito do juro', [['1', 'Com defasagem'], ['0', 'Sem defasagem']])}
+      ${segmento('defasagem', 'Efeito do juro', [['1', 'Uma defasagem'], ['2', 'Dupla defasagem'], ['0', 'Sem defasagem']])}
       ${segmento('politica', 'Política', [['mr', 'Banco central com MR'], ['juro-fixo', 'Juro real fixo']])}
       <div class="controle" id="controles-extra"></div>
     </div>
@@ -270,7 +292,7 @@ export async function render(main, params, dados, cabecalho) {
   const liga = (nome, fn) => main.querySelectorAll(`[data-${nome}]`).forEach((b) => b.addEventListener('click', () => { fn(b.dataset[nome]); atualizar(); }));
   liga('beta', (v) => (estado.beta = parseFloat(v)));
   liga('chi', (v) => (estado.chi = parseFloat(v)));
-  liga('defasagem', (v) => (estado.defasagem = v === '1'));
+  liga('defasagem', (v) => (estado.defasagem = v === '0' ? false : v === '2' ? 'dupla' : true));
   liga('politica', (v) => (estado.politica = v));
   main.addEventListener('keydown', (ev) => {
     if (ev.target.closest('select, input, textarea')) return;
@@ -293,7 +315,7 @@ function desenhar(main, dados, estado) {
   const def = dados.choques3eq.get(estado.id);
   marcar(main, 'beta', String(estado.beta));
   marcar(main, 'chi', String(estado.chi));
-  marcar(main, 'defasagem', estado.defasagem ? '1' : '0');
+  marcar(main, 'defasagem', estado.defasagem === 'dupla' ? '2' : estado.defasagem ? '1' : '0');
   marcar(main, 'politica', estado.politica);
 
   // controles próprios do choque: piso do juro e resgate fiscal na armadilha da deflação
@@ -317,7 +339,7 @@ function desenhar(main, dados, estado) {
   gravarRota('passo', {
     m: '3eq', c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', e: String(estado.etapa),
     ...(estado.beta !== 1 ? { b: String(estado.beta) } : {}), ...(estado.chi !== 0 ? { x: String(estado.chi) } : {}),
-    ...(estado.defasagem ? {} : { d: '0' }), ...(estado.politica === 'mr' ? {} : { p: estado.politica }),
+    ...(estado.defasagem === true ? {} : { d: estado.defasagem === 'dupla' ? '2' : '0' }), ...(estado.politica === 'mr' ? {} : { p: estado.politica }),
     ...(temPiso && estado.resgate ? { f: '1' } : {}), ...(temPiso && !estado.zlb ? { z: '0' } : {}), ...(temPercepcao && estado.percepcao === 'nao-percebe' ? { v: 'n' } : {}),
   });
 

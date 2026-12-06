@@ -59,6 +59,37 @@ test('demanda permanente: novo juro de estabilização maior e salto inicial mai
   perto(semLag.B.pi, 2);
 });
 
+test('dupla defasagem: regra de Taylor r_0 - r_S = k[(1 - χ)(π_0 - π^T) + α(y_0 - y_e)] (C&S 2006, cap. 5, seção 4)', () => {
+  const c = resolver3eq({ modelo: { variacoes: { eps: 2 } } }, '+', { defasagem: 'dupla' });
+  // o choque entra direto na PC: π_0 = 4 com y_0 = y_e; a inflação de 1 ainda é 4 e a de 2 já cai
+  perto(c.B.y, 100);
+  perto(c.B.pi, 4);
+  perto(c.B.r - c.p0.rS, 0.5 * 2);
+  perto(c.C.pi, 4);
+  perto(c.C.y, 99);
+  perto(c.caminho[2].pi, 3);
+  assert.ok(c.converge);
+  // com α = β = a = 1, os dois coeficientes da regra são 0,5
+  const d = resolver3eq({ modelo: { variacoes: { A: 2 } } }, '+', { defasagem: 'dupla' });
+  perto(d.B.y, 102);
+  perto(d.B.pi, 2);
+  const k = coeficienteRegra(d.p1);
+  perto(d.B.r - d.p1.rS, k * (d.B.pi - d.p1.piT) + k * d.p1.alpha * (d.B.y - d.p1.ye));
+  // para qualquer χ, a regra vale em todos os períodos e a economia chega ao mesmo equilíbrio que com uma defasagem
+  for (const chi of [0, 0.5]) {
+    const e = resolver3eq({ modelo: { variacoes: { A: 2 } } }, '+', { defasagem: 'dupla', chi });
+    const ref = resolver3eq({ modelo: { variacoes: { A: 2 } } }, '+', { chi });
+    const kk = coeficienteRegra(e.p1);
+    for (const q of e.caminho.slice(0, 8)) perto(q.r - e.p1.rS, kk * ((1 - chi) * (q.pi - e.p1.piT) + e.p1.alpha * (q.y - e.p1.ye)), 1e-6);
+    assert.ok(e.converge);
+    perto(e.Z.pi, ref.Z.pi);
+    perto(e.Z.r, ref.Z.r);
+  }
+  // sem defasagem, uma e dupla: a dupla leva mais períodos para estabilizar
+  const T = (o) => resolver3eq({ modelo: { variacoes: { eps: 2 } } }, '+', o).caminho.findIndex((q, i, v) => v.slice(i).every((w) => Math.abs(w.pi - 2) < 0.05));
+  assert.ok(T({ defasagem: 'dupla' }) > T({ defasagem: true }));
+});
+
 test('choque de oferta: novo y_e pela WS-PS, MR deslocada e inflação de volta à meta (C&S 2024, Fig. 3.14)', () => {
   const c = resolver3eq({ modelo: { variacoes: { zw: -0.008 } } }, '+');
   perto(c.p1.ye, 102);
@@ -145,7 +176,7 @@ const ler = (caminho) => JSON.parse(readFileSync(new URL(caminho, raiz), 'utf8')
 const semMarcacao = (t, onde) => assert.ok(!t.includes('[[') && !t.includes(']]'), `${onde}: marcação sobrando`);
 const camposExtras = (def, s) => [def.sinais[s].intuicao, def.espelho, def.aviso, ...(def.sinais[s].naoMuda ?? []), ...(def.sinais[s].ressalvas ?? []), ...(def.sinais[s].pegadinhas ?? [])].filter(Boolean);
 
-const OPCOES_3EQ = [{}, { beta: 0.5 }, { beta: 2 }, { chi: 0.5 }, { chi: 1 }, { defasagem: false }, { politica: 'juro-fixo' }, { resgateFiscal: true }, { zlb: false }, { percepcao: 'nao-percebe' }];
+const OPCOES_3EQ = [{}, { beta: 0.5 }, { beta: 2 }, { chi: 0.5 }, { chi: 1 }, { defasagem: false }, { defasagem: 'dupla' }, { politica: 'juro-fixo' }, { resgateFiscal: true }, { zlb: false }, { percepcao: 'nao-percebe' }];
 for (const id of ler('indice-3eq.json').grupos.flatMap((g) => g.choques)) {
   const def = ler(`fechada/${id}.json`);
   test(`3 equações ${id}: estrutura e referências`, () => {

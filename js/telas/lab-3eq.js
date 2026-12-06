@@ -48,7 +48,7 @@ export async function render(main, params, dados, cabecalho) {
       <section class="cartao">
         <h2 style="margin-top:0">Choque e hipóteses</h2>
         ${deslizante('lab-escala', 'Intensidade do choque (1 = padrão do passo a passo)', 0, 3, 0.25, 1, 2)}
-        <label class="caixa-marcar"><input type="checkbox" id="lab-defasagem" checked /> O juro afeta o produto com um período de defasagem</label>
+        <div class="controle"><label for="lab-defasagem">Defasagens</label><select id="lab-defasagem"><option value="1">Uma: o juro afeta o produto no período seguinte</option><option value="2">Dupla: o produto também afeta a inflação no período seguinte</option><option value="0">Nenhuma</option></select></div>
         <label class="caixa-marcar"><input type="checkbox" id="lab-zlb" checked /> Juro nominal não pode ser negativo</label>
         <label class="caixa-marcar"><input type="checkbox" id="lab-resgate" /> Política fiscal ajuda quando o juro está no piso</label>
         <label class="caixa-marcar"><input type="checkbox" id="lab-juro-fixo" /> Sem banco central estabilizador (juro real fixo)</label>
@@ -88,7 +88,7 @@ export async function render(main, params, dados, cabecalho) {
   ligarDeslizante('#lab-escala', (v) => (estado.escala = v), 2);
   ligarDeslizante('#lab-t', (v) => (estado.t = v), 0);
   PARAMS.forEach((x) => ligarDeslizante(`#lab-${x.k}`, (v) => (estado.p[x.k] = v), x.casas));
-  $('#lab-defasagem').addEventListener('change', (ev) => { estado.defasagem = ev.target.checked; desenhar(); });
+  $('#lab-defasagem').addEventListener('change', (ev) => { estado.defasagem = ev.target.value === '0' ? false : ev.target.value === '2' ? 'dupla' : true; desenhar(); });
   $('#lab-zlb').addEventListener('change', (ev) => { estado.zlb = ev.target.checked; desenhar(); });
   $('#lab-resgate').addEventListener('change', (ev) => { estado.resgate = ev.target.checked; desenhar(); });
   $('#lab-juro-fixo').addEventListener('change', (ev) => { estado.juroFixo = ev.target.checked; desenhar(); });

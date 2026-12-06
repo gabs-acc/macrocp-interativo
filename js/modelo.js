@@ -918,6 +918,7 @@ export function wsFechada(N, p) {
 // ---------------------------------------------------------------------------------------
 //   IS:  y_t = A_t - a*r_{t-1}          (sem defasagem: r_t)
 //   PC:  π_t = π^E_t + α(y_t - y_e) + ε_t,  com π^E_t = χ*π^T + (1 - χ)*π_{t-1}  (C&S 2024, p. 182)
+//        (dupla defasagem: o produto também age com atraso, π_t = π^E_t + α(y_{t-1} - y_e) + ε_t; C&S 2006, cap. 5, seção 4)
 //   MR:  y_t - y^T = -αβ(π_t - π^T)     (sem viés, y^T = y_e)
 //   ZLB: i_t = r_t + π^E_{t+1} >= 0, logo r_t >= -π^E_{t+1}  (C&S 2024, seção 3.3.3)
 // Unidades: π, r e i em pontos percentuais; y em nível (y_e = 100 na calibração).
@@ -980,7 +981,9 @@ export function equilibrio3eq(p) {
 /**
  * Simulação período a período. p0: economia antes do choque; p1: depois. opcoes:
  *   temporario: o deslocamento de A dura só o período 0 (o banco central sabe disso);
- *   defasagem (padrão true): o juro afeta o produto no período seguinte;
+ *   defasagem (padrão true): o juro afeta o produto no período seguinte; false: sem defasagem; 'dupla': além disso, o produto
+ *     afeta a inflação no período seguinte (C&S 2006, cap. 5, seção 4), de modo que o banco central, ao fixar r_t, escolhe y_{t+1}
+ *     sobre a MR com a inflação π_{t+1} já determinada;
  *   zlb (padrão true): juro nominal não negativo;
  *   politica: 'mr' (padrão) ou 'juro-fixo' (sem banco central estabilizador: juro real parado em r_S inicial);
  *   resgateFiscal: a partir do período 1, a política fiscal desloca a IS para a direita o bastante para o banco central alcançar a MR mesmo com o juro no piso (C&S 2024, seção 3.3.3, ponto G);
@@ -988,7 +991,9 @@ export function equilibrio3eq(p) {
  *   percepcao: 'percebe' (padrão) ou 'nao-percebe' (o banco central continua usando o y_e antigo na MR e na previsão da curva de Phillips; C&S 2006, seção 11.7.1).
  */
 export function simular3eq(p0, p1, opcoes = {}, T = 30) {
-  const { temporario = false, defasagem = true, zlb = true, politica = 'mr', resgateFiscal = false, percepcao = 'percebe' } = opcoes;
+  const { temporario = false, defasagem: modoLag = true, zlb = true, politica = 'mr', resgateFiscal = false, percepcao = 'percebe' } = opcoes;
+  const dupla = modoLag === 'dupla';
+  const defasagem = modoLag !== false;
   // o que o banco central acredita: y_e (e a meta de produto, que guarda a mesma distância de y_e)
   const yeBC = percepcao === 'nao-percebe' ? p0.ye : p1.ye;
   const pBC = { ...p1, ye: yeBC, yT: yeBC + (p1.yT - p1.ye) };
@@ -999,6 +1004,7 @@ export function simular3eq(p0, p1, opcoes = {}, T = 30) {
   const pts = [];
   let piAnt = ini.pi;
   let rAnt = ini.r;
+  let yAnt = ini.y;
   let piso = false;
   for (let t = 0; t <= T; t++) {
     const eps = t === 0 ? p1.eps : 0;
@@ -1017,12 +1023,15 @@ export function simular3eq(p0, p1, opcoes = {}, T = 30) {
       }
       y = A(t) - p1.a * r;
     }
-    const pi = inflacaoPC(y, piE, p1, eps);
+    // dupla defasagem: a curva de Phillips usa o produto do período anterior
+    const pi = inflacaoPC(dupla ? yAnt : y, piE, p1, eps);
     if (defasagem) {
       const piE1 = inflacaoEsperada(pi, p1);
+      // com dupla defasagem, π_{t+1} já está determinado (depende de y_t) e o juro de hoje escolhe y_{t+1}, que só afeta π_{t+2}
+      const piProx = dupla ? inflacaoPC(y, piE1, p1) : null;
       if (politica === 'juro-fixo') r = p0.rS;
       else {
-        const yAlvo = produtoMR(piE1, pBC);
+        const yAlvo = produtoMR(dupla ? inflacaoEsperada(piProx, p1) : piE1, pBC);
         r = (A(t + 1) - yAlvo) / p1.a;
         if (zlb && r < -piE1) {
           if (resgateFiscal) {
@@ -1041,6 +1050,7 @@ export function simular3eq(p0, p1, opcoes = {}, T = 30) {
     piso = piso || noPiso;
     piAnt = pi;
     rAnt = r;
+    yAnt = y;
   }
   const Afinal = temporario ? p0.A : p1.A;
   // no equilíbrio, a inflação para (y = y_e verdadeiro) e o banco central escolhe y pela MR com a curva de Phillips que ele prevê;
