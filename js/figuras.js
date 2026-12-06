@@ -106,8 +106,9 @@ export function figuraADBTERU(c, vis, rot = {}) {
   // ponto A
   P.projecao(c.A.y, c.A.theta, { rotX: 'y_0', rotY: 'θ_0' });
   const zIgualA = c.Z && iguais(c.Z, c.A);
-  P.ponto(c.A.y, c.A.theta, vis.longo && zIgualA ? 'A = Z' : 'A', { pos: 'se' });
-  descr.push(`Ponto A: y = ${num(c.A.y, 1)}, θ = ${num(c.A.theta, 3)}.`);
+  const nomeA = rot.inicio ?? 'A';
+  P.ponto(c.A.y, c.A.theta, vis.longo && zIgualA ? `${nomeA} = Z` : nomeA, { pos: 'se' });
+  descr.push(`Ponto ${nomeA}: y = ${num(c.A.y, 1)}, θ = ${num(c.A.theta, 3)}.`);
 
   const temCurto = c.curto && !iguais(c.curto, c.A);
   if (vis.curto && temCurto) {
@@ -187,7 +188,7 @@ export function figuraWSPS(c, vis, rot = {}) {
   P.curva(ps(c.A.theta, c.p0), { classe: 'c-ps', velha: velhaPS, rotulo: 'PS(θ_0)', classeRotulo: 't-ps' });
   if (vis.novas && desl.PS) P.curva(ps(c.A.theta, c.p1), { classe: 'c-ps', velha: vis.curto && temCurto, rotulo: `PS${LINHA}(θ_0)`, classeRotulo: 't-ps', dy: -2 });
   P.projecao(EA, wA, { rotX: 'E_0', rotY: 'w_0' });
-  P.ponto(EA, wA, 'A', { pos: 'se' });
+  P.ponto(EA, wA, rot.inicio ?? 'A', { pos: 'se' });
   if (vis.curto && temCurto) {
     if (Math.abs(c.curto.theta - c.A.theta) > 1e-9) P.curva(ps(c.curto.theta, c.p1), { classe: 'c-ps', velha: vis.medio, rotulo: `PS(θ ${rot.curto ?? ''})`, classeRotulo: 't-ps' });
     P.seta([[EA, wA], [Ec, wc]]);

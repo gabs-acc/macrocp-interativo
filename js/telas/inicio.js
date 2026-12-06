@@ -1,4 +1,4 @@
-// Tela inicial: o que o site faz, como usar, as cinco regras de leitura e os três horizontes.
+// Tela inicial: o que o site faz, como usar, as seis regras de leitura e os três horizontes.
 
 import { md, escapar } from '../texto.js';
 
@@ -18,7 +18,7 @@ export async function render(main, params, dados) {
         <li><a href="#/mapa">Mapa</a>: onde cada tópico está nas duas edições do livro e no site.</li>
         <li><a href="#/glossario">Glossário e notação</a>: símbolos e diferenças de notação entre as duas edições do livro.</li>
       </ul>
-      <h2 id="regras">As cinco regras de leitura</h2>
+      <h2 id="regras">As seis regras de leitura</h2>
       <ol class="regras">${regras.map((r) => `<li><strong>${escapar(r.titulo)}.</strong> ${md(r.texto).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ol>
       <p class="texto-suave pequeno">Base: ${escapar(fonte)}</p>
       <h2>Os três horizontes</h2>

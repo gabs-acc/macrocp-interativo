@@ -22,6 +22,15 @@ Zonas entre BT e ERU (cap. 10, seção 5.2): com expectativas cambiais orientada
 
 Reservas e moeda no câmbio fixo: a oferta de moeda é igual à demanda $L = l_y y - l_i i + m_d$; crédito doméstico criado pelo banco central sai como perda de reservas.
 
+### Choques temporários
+
+`resolverChoque(def, sinal, regime, { duracao: 'curto' | 'medio' })` acrescenta ao cenário a volta do choque (`c.volta`), resolvida como um segundo choque entre os mesmos conjuntos de parâmetros, de $p_1$ para $p_0$, a partir de onde a economia está (regra 6 do guia de choques; método da disciplina, não do livro). As hipóteses são as do guia: as curvas são retas e voltam exatamente ao lugar original, e os efeitos de riqueza durante o episódio (o saldo acumulado) são ignorados.
+
+- Volta no curto prazo (`'curto'`): a volta parte do ponto de impacto, antes de salários e preços reagirem. A economia vai de A ao impacto e volta a A, sem inflação transitória.
+- Volta no médio prazo (`'medio'`): a volta parte de B. No câmbio fixo, o produto ajusta de imediato à AD original com θ parado. No câmbio flexível, o produto não muda no impacto e θ salta até a AD original; a inflação transitória tem o sinal da posição de E em relação à ERU original.
+- Choques de moeda (`dM`, `md`) são desfeitos como um choque oposto a partir de B, com o nível de preços já mais alto: a desvalorização desfeita é uma revalorização, e a expansão monetária desfeita é uma contração.
+- Ficam de fora os choques que já são episódicos (inflacionário), os que mudam a inflação de referência (π* ou $\pi^T$) e os montados a partir do equilíbrio (combinação com Z e acordo com desvalorização): `choqueTemporavel(def)` é falso para eles.
+
 ## Curto prazo com preços dados: Mundell-Fleming
 
 Plano (y, i) e plano (e, i), com $P = P^* = 1$, de modo que θ = e (C&S 2006, cap. 9, seções 2 a 6).

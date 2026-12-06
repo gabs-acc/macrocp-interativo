@@ -104,7 +104,7 @@ test('questões de cálculo: cada valor esperado é refeito pelo modelo', () => 
 });
 
 test('questões de identificação: a alternativa certa bate com o choque do modelo', () => {
-  // as trajetórias descritas nos enunciados, conferidas no modelo de 3 equações
+  // as trajetórias descritas nos enunciados, conferidas no modelo IS-PC-MR
   const def = (id) => D.choques3eq.get(id);
   const inf = modelo.resolver3eq(def('choque-inflacionario'), '+');
   assert.ok(inf.caminho[0].pi > inf.p0.piT && Math.abs(inf.caminho[0].y - inf.p0.ye) < 1e-9 && inf.caminho[1].y < inf.p0.ye);

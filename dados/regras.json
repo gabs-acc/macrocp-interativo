@@ -20,6 +20,10 @@
     {
       "titulo": "O saldo dá o longo prazo",
       "texto": "Déficits acumulam dívida externa, reduzem a riqueza e deslocam a AD para a esquerda; superávits fazem o contrário. O processo termina quando a AD passa por Z, a interseção de ERU e BT. Só ERU e BT mudam Z: choques que deslocam apenas a AD deixam Z onde estava. As pressões sobre países deficitários costumam ser mais fortes que sobre superavitários (C&S 2006, p. 368)."
+    },
+    {
+      "titulo": "Choque temporário são dois choques em sequência",
+      "texto": "Um choque temporário é o choque original seguido do choque oposto, que desfaz o deslocamento das curvas. O segundo choque se resolve com as regras 1 a 5, mas o ponto de partida é onde a economia está quando as curvas voltam, e não A. Se a volta ocorre no curto prazo, antes de salários e preços responderem, a economia vai de A ao ponto de impacto e volta a A. Se ocorre no médio prazo, a volta parte de B: no câmbio fixo, o produto ajusta de imediato e θ fica parado; no flexível, o produto não muda no impacto e θ salta até a AD original. A inflação transitória da volta costuma ter o sinal oposto ao da ida. Se o enunciado não diz quando o choque acaba, declare a hipótese (guia de choques da disciplina; método próprio, não é do livro)."
     }
   ],
   "horizontes": [

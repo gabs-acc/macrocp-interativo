@@ -5,7 +5,7 @@
   "modelo": { "variacoes": { "g": 3 } },
   "refs": {
     "cs2006": "cap. 9, seção 5.2 (pp. 326-328): câmbio fixo na seção 5.2.1, câmbio flexível na seção 5.2.2 (Fig. 9.14); saldos setoriais na seção 1.2 (pp. 295-296)",
-    "cs2024": "a edição de 2024 analisa a política fiscal no modelo IS-PC-MR (cap. 11) e no câmbio fixo e na união monetária (seção 14.3.2, p. 659), sem o Mundell-Fleming com preços dados"
+    "cs2024": "a edição de 2024 analisa a política fiscal na economia aberta com regra monetária (cap. 11) e no câmbio fixo e na união monetária (seção 14.3.2, p. 659), sem o Mundell-Fleming com preços dados"
   },
   "comum": {
     "etapas": {

@@ -1,4 +1,4 @@
-// Economia fechada: propriedades do modelo de 3 equações, do mercado de trabalho e do IS-LM (C&S 2024, caps. 1 a 4; C&S 2006, caps. 2, 3 e 5).
+// Economia fechada: propriedades do modelo IS-PC-MR, do mercado de trabalho e do IS-LM (C&S 2024, caps. 1 a 4; C&S 2006, caps. 2, 3 e 5).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolver3eq, calibrar3eq, coeficienteRegra, produtoMR, inflacaoMR, regraMonetaria, trabalhoFechada, calibrarISLM, equilibrioISLM, resolverISLM, isY, lmJuro } from '../js/modelo.js';
@@ -179,7 +179,7 @@ const camposExtras = (def, s) => [def.sinais[s].intuicao, def.espelho, def.aviso
 const OPCOES_3EQ = [{}, { beta: 0.5 }, { beta: 2 }, { chi: 0.5 }, { chi: 1 }, { defasagem: false }, { defasagem: 'dupla' }, { politica: 'juro-fixo' }, { resgateFiscal: true }, { zlb: false }, { percepcao: 'nao-percebe' }];
 for (const id of ler('indice-3eq.json').grupos.flatMap((g) => g.choques)) {
   const def = ler(`fechada/${id}.json`);
-  test(`3 equações ${id}: estrutura e referências`, () => {
+  test(`IS-PC-MR ${id}: estrutura e referências`, () => {
     assert.equal(def.id, id);
     assert.ok(def.refs?.cs2024 && def.refs?.cs2006);
     for (const s of ['+', '-']) {
@@ -189,11 +189,11 @@ for (const id of ler('indice-3eq.json').grupos.flatMap((g) => g.choques)) {
     }
   });
   for (const s of ['+', '-']) {
-    test(`3 equações ${id} ${s}: resultado declarado = modelo`, () => {
+    test(`IS-PC-MR ${id} ${s}: resultado declarado = modelo`, () => {
       const c = resolver3eq(def, s);
       for (const [fase, vals] of Object.entries(def.sinais[s].resultado)) for (const [k, v] of Object.entries(vals)) assert.equal(c.tabela[fase][k], v, `${fase}.${k}`);
     });
-    test(`3 equações ${id} ${s}: textos sem marcação sobrando`, () => {
+    test(`IS-PC-MR ${id} ${s}: textos sem marcação sobrando`, () => {
       for (const o of OPCOES_3EQ) {
         const c = resolver3eq(def, s, o);
         const cond = condicoes3eq(c);

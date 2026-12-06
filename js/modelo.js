@@ -456,7 +456,59 @@ export function resolverChoque(def, sinal, regime, opcoes = {}) {
   }
   const dY = opcoes.dYcurto ?? m.dYcurto;
   if (regime === 'flexivel' && dY !== undefined) extra.yCurto = A.y + s * escala * dY;
-  const sim = simular(p0, p1, regime, extra, opcoes.periodos ?? 60);
+  const periodos = opcoes.periodos ?? 60;
+  const c = cenarioAberta(p0, p1, regime, extra, s, periodos);
+  // choque temporário (C&S 2006, p. 391 e guia de choques, regra 6): o choque oposto, a partir de onde a economia está
+  const quando = opcoes.duracao === 'curto' || opcoes.duracao === 'medio' ? opcoes.duracao : null;
+  if (quando && choqueTemporavel(def) && !c.indisponivel && c.curto) {
+    c.duracao = quando;
+    c.volta = cenarioVolta(c, m, extra, quando, periodos);
+  }
+  return c;
+}
+
+/** Quais choques admitem a versão temporária: os que deslocam curvas ou parâmetros (a paridade também), não os que já são episódicos, mudam a inflação de referência ou são montados a partir do equilíbrio. */
+export function choqueTemporavel(def) {
+  const tipo = def.modelo?.tipo ?? 'parametro';
+  // uma mudança na inflação de referência (π* ou π^T) não é um episódio que passa: muda o nível em que a inflação se estabiliza
+  const referencia = Object.keys({ ...(def.modelo?.variacoes ?? {}), ...(def.modelo?.relativas ?? {}) }).some((k) => k === 'piStar' || k === 'piT');
+  return (tipo === 'parametro' || tipo === 'peg') && !referencia;
+}
+
+const CHAVES_MOEDA = ['dM', 'md'];
+
+/**
+ * Volta de um choque temporário, resolvida como um segundo choque (regra 6 do guia de choques): as curvas voltam aos lugares originais e o ponto de partida é onde a economia está.
+ *   quando 'curto': a volta ocorre antes de salários e preços responderem, então a economia parte do ponto de impacto;
+ *   quando 'medio': a volta ocorre depois de a economia chegar ao médio prazo B. No câmbio flexível, o produto não muda no impacto da volta e θ salta até a AD original; choques de moeda (dM, md) são desfeitos como um choque oposto a partir de B, com o nível de preços já mais alto; a mudança de paridade é desfeita como revalorização.
+ */
+function cenarioVolta(c, m, extra, quando, periodos) {
+  const { p0, p1, regime } = c;
+  const inicio = quando === 'curto' ? { theta: c.curto.theta, y: c.curto.y } : { theta: c.B.theta, y: c.B.y };
+  let q0 = p1;
+  let q1 = p0;
+  const ex = { expectativas: extra.expectativas, canalJuroReal: extra.canalJuroReal, cambioRacional: extra.cambioRacional, inicio };
+  const chavesMoeda = Object.keys(m.variacoes ?? {}).filter((k) => CHAVES_MOEDA.includes(k));
+  if (quando === 'medio' && chavesMoeda.length) {
+    q0 = { ...p1 };
+    q1 = { ...p0 };
+    for (const k of chavesMoeda) {
+      q0[k] = p0[k];
+      q1[k] = p0[k] - (p1[k] - p0[k]);
+    }
+    q0 = Object.freeze(q0);
+    q1 = Object.freeze(q1);
+  } else if (quando === 'medio' && regime === 'flexivel') ex.yCurto = c.B.y;
+  if (m.tipo === 'peg') ex.desvalorizacao = 1 / (1 + extra.desvalorizacao) - 1;
+  const v = cenarioAberta(q0, q1, regime, ex, -c.sinal, periodos, inicio);
+  v.quando = quando;
+  return v;
+}
+
+/** Resolve um cenário entre dois conjuntos de parâmetros, a partir de A (ou de um ponto qualquer, em inicio). */
+function cenarioAberta(p0, p1, regime, extra, s, periodos, inicio) {
+  const A = inicio ?? equilibrioMedio(p0);
+  const sim = simular(p0, p1, regime, { ...extra, inicio: A }, periodos);
   const curto = sim.curto;
   const B = equilibrioMedio(p1);
   const Z0 = equilibrioLongo(p0);

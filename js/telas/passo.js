@@ -1,10 +1,11 @@
 // Tela "Passo a passo": escolhe choque e sinal no mesmo controle, regime cambial e percorre as oito etapas.
 
 import { md, num, pct, escapar } from '../texto.js';
-import { resolverChoque, adY, btY, eruY, wPS, wWS, saldo } from '../modelo.js';
+import { resolverChoque, choqueTemporavel, adY, btY, eruY, wPS, wWS, saldo } from '../modelo.js';
 import { figuraADBTERU, figuraWSPS, figuraSeriesADBTERU, tempoMedio, horizonte, visibilidade, curvasDeslocadas } from '../figuras.js';
 import { gravarRota } from '../rota.js';
 import { ligarNavegacao, mostrarFiguras, ligarPlacar, serieEmDestaque, nomeVar, faixaChoque, trilha, ligarTrilha, placar, cabecalhoEtapa, conferencia, ligarConferencia, navegacao } from './passo-comum.js';
+import { DURACOES, ETAPA_COMUM, etapasTemporario, rotulosVolta, textoVolta, fatosVolta, cartaoTemporario } from './passo-volta.js';
 import * as passoMF from './passo-mf.js';
 import * as passo3eq from './passo-3eq.js';
 import * as passoISLM from './passo-islm.js';
@@ -159,7 +160,7 @@ export function fatos(etapa, c, rot) {
       L.push(igual ? `Z coincide com A (y = ${num(Z.y, 1)}, θ = ${num(Z.theta, 3)}): só ERU e BT mudam Z, e as duas ficaram paradas.` : `Novo Z: y = ${num(Z.y, 1)} (${fmtSeta(c.tabela.longo.y)}), θ = ${num(Z.theta, 3)} (${fmtSeta(c.tabela.longo.theta)}), porque a ${curvasDeslocadas(c).ERU ? 'ERU' : 'BT'}${curvasDeslocadas(c).ERU && curvasDeslocadas(c).BT ? ' e a BT' : ''} mudaram de lugar.`);
     }
   }
-  return L;
+  return L.map((x) => x.replace(/ de a (meta|inflação)/g, ' da $1'));
 }
 
 const LINHAS_TABELA = [
@@ -179,18 +180,20 @@ function celula(v) {
   return `<td class="seta">${escapar(v)}</td>`;
 }
 
-export function tabelaResultado(c) {
+export function tabelaResultado(c, o = {}) {
   const T = c.tabela;
+  const cols = o.colunas ?? ['Curto prazo', 'Médio prazo', 'Longo prazo'];
+  const ini = o.inicio ?? 'A';
   const linhas = LINHAS_TABELA.filter(([k]) => !((c.regime === 'flexivel' || c.regime === 'mr') && k === 'reservas')).map(([k, nome]) => {
     const longo = T.longo && ['y', 'E', 'theta', 'w'].includes(k) ? T.longo[k] : k === 'saldo' ? 'zero' : undefined;
-    return `<tr><th scope="row">${nomeVar(nome)}</th>${celula(T.curto[k])}${celula(T.medio[k])}${celula(longo)}</tr>`;
+    return `<tr><th scope="row">${nomeVar(nome)}</th>${celula(T.curto[k])}${o.soCurto ? '' : `${celula(T.medio[k])}${celula(longo)}`}</tr>`;
   });
   const setaInfl = T.inflacao === 'acima' ? '↑' : T.inflacao === 'abaixo' ? '↓' : '=';
-  linhas.push(`<tr><th scope="row">Inflação</th><td class="seta">=</td><td class="seta">${setaInfl}${setaInfl === '=' ? '' : '<span class="nota-celula">durante o ajuste; volta à referência</span>'}</td><td class="seta">=</td></tr>`);
-  linhas.push(c.regime === 'mr' ? `<tr><th scope="row">Juro real (r)</th><td colspan="3" class="celula-junta">${c.tabela.inflacao === 'igual' ? 'igual ao mundial em todos os horizontes' : `${c.tabela.inflacao === 'acima' ? 'acima' : 'abaixo'} do mundial durante o ajuste; volta a r* + ρ no médio prazo`}</td></tr>` : `<tr><th scope="row">Juro nominal (i)</th><td colspan="3" class="celula-junta">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
+  linhas.push(`<tr><th scope="row">Inflação</th><td class="seta">=</td>${o.soCurto ? '' : `<td class="seta">${setaInfl}${setaInfl === '=' ? '' : '<span class="nota-celula">durante o ajuste; volta à referência</span>'}</td><td class="seta">=</td>`}</tr>`);
+  linhas.push(c.regime === 'mr' ? `<tr><th scope="row">Juro real (r)</th><td colspan="${o.soCurto ? 1 : 3}" class="celula-junta">${c.tabela.inflacao === 'igual' ? 'igual ao mundial em todos os horizontes' : `${c.tabela.inflacao === 'acima' ? 'acima' : 'abaixo'} do mundial durante o ajuste; volta a r* + ρ no médio prazo`}</td></tr>` : `<tr><th scope="row">Juro nominal (i)</th><td colspan="${o.soCurto ? 1 : 3}" class="celula-junta">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
   return `<div class="tabela-rolagem"><table class="tabela-horizontes">
-    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">Curto prazo: comparação com A. Médio prazo: B contra A. Longo prazo: Z contra A. Câmbio nominal, preços relativos e reservas no médio prazo: valor acumulado ao fim do ajuste. Os sinais vêm do modelo.</caption>
-    <thead><tr><th>Variável</th><th>Curto prazo</th><th>Médio prazo</th><th>Longo prazo</th></tr></thead>
+    <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">${o.legenda ?? 'Curto prazo: comparação com A. Médio prazo: B contra A. Longo prazo: Z contra A. Câmbio nominal, preços relativos e reservas no médio prazo: valor acumulado ao fim do ajuste. Os sinais vêm do modelo.'}</caption>
+    <thead><tr><th>Variável</th>${(o.soCurto ? cols.slice(0, 1) : cols).map((t) => `<th>${t}</th>`).join('')}</tr></thead>
     <tbody>${linhas.join('')}</tbody></table></div>`;
 }
 
@@ -204,21 +207,23 @@ export function estadoEtapa(id, c, rot) {
   const curtoIgualA = T.curto.y === '=' && T.curto.theta === '=';
   const pi = SETA_INFL[T.inflacao] ?? '=';
   const doH = (h) => ({ y: h.y, theta: h.theta, w: h.w, saldo: h.saldo, e: h.e });
-  if (id === 'partida' || id === 'diagnostico') return { ponto: 'A', valores: base };
-  if (id === 'curto') return { ponto: curtoIgualA ? 'A' : rot.curto, valores: { ...doH(T.curto), pi: '=' } };
-  if (id === 'pressao') return { ponto: curtoIgualA ? 'A' : rot.curto, valores: { ...doH(T.curto), pi } };
+  const ini = rot.inicio ?? 'A';
+  if (id === 'partida' || id === 'diagnostico') return { ponto: ini, valores: base };
+  if (id === 'curto') return { ponto: curtoIgualA ? ini : rot.curto, valores: { ...doH(T.curto), pi: '=' } };
+  if (id === 'pressao') return { ponto: curtoIgualA ? ini : rot.curto, valores: { ...doH(T.curto), pi } };
   if (id === 'ajuste') return { ponto: rot.medio, legenda: `a caminho de ${rot.medio}`, valores: { ...doH(T.medio), pi } };
   if (id === 'medio') return { ponto: rot.medio, valores: { ...doH(T.medio), pi: '=' } };
   const L = T.longo ?? T.medio;
   return { ponto: rot.longo, valores: { y: L.y, theta: L.theta, w: L.w, pi: '=', saldo: 'zero', e: 'n/a' } };
 }
 
-function placarADBTERU(c, rot, k) {
+function placarADBTERU(c, rot, k, lista = ETAPAS, mapa = (id) => id, nomeInicio = 'A') {
   const linhas = [['y', 'Produto (y)'], ['theta', 'Câmbio real (θ)'], ['w', 'Salário real (W/P_c)'], ['pi', 'Inflação (π)'], ['saldo', 'Saldo comercial'], ...(c.regime === 'flexivel' || c.regime === 'mr' ? [['e', 'Câmbio nominal (e)']] : [])];
-  const agora = estadoEtapa(ETAPAS[k].id, c, rot);
-  const antes = k > 0 ? estadoEtapa(ETAPAS[k - 1].id, c, rot).valores : null;
-  const pontos = ['A', rot.curto, rot.medio, rot.longo].filter((p, i, arr) => p && arr.indexOf(p) === i);
-  return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? 'sentido de cada variável em relação a A', linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR });
+  const agora = estadoEtapa(mapa(lista[k].id), c, rot);
+  // a primeira etapa da volta não se compara com a anterior, que está medida contra A
+  const antes = k > 0 && lista[k].id !== 'volta-curto' ? estadoEtapa(mapa(lista[k - 1].id), c, rot).valores : null;
+  const pontos = [nomeInicio, rot.curto, rot.medio, rot.longo].filter((p, i, arr) => p && arr.indexOf(p) === i);
+  return placar({ pontos, ponto: agora.ponto, legenda: agora.legenda ?? `sentido de cada variável em relação a ${nomeInicio}`, linhas, atual: agora.valores, anterior: antes, clicaveis: DICAS_PLACAR });
 }
 
 /** Aba sugerida em cada etapa e, nas séries, a variável em destaque. */
@@ -290,7 +295,8 @@ export async function render(main, params, dados) {
     sinal: params.get('s') === 'neg' ? '-' : '+',
     regime: ['flexivel', 'uniao', 'mr'].includes(params.get('r')) ? params.get('r') : 'fixo',
     cambioRacional: params.get('cr') === '1',
-    etapa: Math.min(Math.max(parseInt(params.get('e') ?? '0', 10) || 0, 0), ETAPAS.length - 1),
+    duracao: ['curto', 'medio'].includes(params.get('du')) ? params.get('du') : 'perm',
+    etapa: Math.max(parseInt(params.get('e') ?? '0', 10) || 0, 0),
     dY: params.has('dy') ? parseFloat(params.get('dy')) : undefined,
   };
 
@@ -308,6 +314,12 @@ export async function render(main, params, dados) {
           <button type="button" data-regime="flexivel">Flexível</button>
           <button type="button" data-regime="uniao" hidden>União monetária</button>
           <button type="button" data-regime="mr" hidden>Flexível com meta de inflação</button>
+        </div>
+      </div>
+      <div class="controle" id="ctl-duracao">
+        <span class="rotulo" id="rot-duracao">Duração do choque</span>
+        <div class="segmentado" role="group" aria-labelledby="rot-duracao">
+          ${DURACOES.map(([v, t]) => `<button type="button" data-duracao="${v}">${t}</button>`).join('')}
         </div>
       </div>
       <div class="controle" id="controles-extra"></div>
@@ -349,9 +361,15 @@ export async function render(main, params, dados) {
       atualizar();
     }),
   );
+  main.querySelectorAll('[data-duracao]').forEach((b) =>
+    b.addEventListener('click', () => {
+      estado.duracao = b.dataset.duracao;
+      atualizar();
+    }),
+  );
   main.addEventListener('keydown', (ev) => {
     if (ev.target.closest('select, input, textarea')) return;
-    if (ev.key === 'ArrowRight' && estado.etapa < ETAPAS.length - 1) {
+    if (ev.key === 'ArrowRight' && estado.etapa < estado.nEtapas - 1) {
       estado.etapa++;
       atualizar();
     } else if (ev.key === 'ArrowLeft' && estado.etapa > 0) {
@@ -397,7 +415,15 @@ function desenhar(main, dados, estado) {
     });
   }
 
+  // duração do choque: só os choques que deslocam curvas ou parâmetros têm versão temporária
+  const temporavel = choqueTemporavel(def);
+  const ctlDur = main.querySelector('#ctl-duracao');
+  ctlDur.hidden = !temporavel;
+  if (!temporavel) estado.duracao = 'perm';
+  ctlDur.querySelectorAll('[data-duracao]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.duracao === estado.duracao)));
+
   const opcoes = {};
+  if (estado.duracao !== 'perm') opcoes.duracao = estado.duracao;
   if (ctrlCR) opcoes.cambioRacional = estado.cambioRacional;
   if (ctrl && estado.regime === 'flexivel') opcoes.dYcurto = estado.dY ?? ctrl.padrao;
   const c = resolverChoque(def, estado.sinal, estado.regime, opcoes);
@@ -413,60 +439,74 @@ function desenhar(main, dados, estado) {
   aviso.innerHTML = def.aviso ? `<div class="aviso-caixa">${md(ad(def.aviso))}</div>` : '';
 
   const rot = rotulos(def, estado.regime, estado.sinal);
-  const etapa = ETAPAS[estado.etapa];
-  const vis = visibilidade(etapa.id);
+  // choque temporário: a trilha termina na volta, resolvida como um segundo choque a partir de onde a economia está
+  const temp = !!c.volta;
+  const trilhaEtapas = temp ? etapasTemporario(c.duracao) : ETAPAS;
+  estado.nEtapas = trilhaEtapas.length;
+  estado.etapa = Math.min(estado.etapa, trilhaEtapas.length - 1);
+  const etapa = trilhaEtapas[estado.etapa];
+  const naVolta = temp && etapa.id.startsWith('volta');
+  const idX = naVolta ? ETAPA_COMUM[etapa.id] : etapa.id;
+  const rotV = naVolta ? rotulosVolta(c, rot) : null;
+  const cx = naVolta ? c.volta : c;
+  const rx = naVolta ? rotV : rot;
+  const vis = visibilidade(idX);
 
-  gravarRota('passo', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, e: String(estado.etapa), ...(opcoes.dYcurto !== undefined && estado.dY !== undefined ? { dy: String(estado.dY) } : {}), ...(ctrlCR && estado.cambioRacional ? { cr: '1' } : {}) });
+  gravarRota('passo', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, ...(temp ? { du: c.duracao } : {}), e: String(estado.etapa), ...(opcoes.dYcurto !== undefined && estado.dY !== undefined ? { dy: String(estado.dY) } : {}), ...(ctrlCR && estado.cambioRacional ? { cr: '1' } : {}) });
 
   const sinal = def.sinais[estado.sinal];
-  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, NOME_REGIME[estado.regime], sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
+  main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, `${NOME_REGIME[estado.regime]}${temp ? (c.duracao === 'curto' ? ', temporário (volta no curto prazo)' : ', temporário (volta no médio prazo)') : ''}`, sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
   const ol = main.querySelector('#etapas');
-  ol.innerHTML = trilha(ETAPAS, estado.etapa);
+  ol.innerHTML = trilha(trilhaEtapas, estado.etapa);
   ligarTrilha(ol, (k) => {
     estado.etapa = k;
     desenhar(main, dados, estado);
     main.querySelector('#cartao').focus?.();
   });
-  main.querySelector('#placar').innerHTML = placarADBTERU(c, rot, estado.etapa);
+  main.querySelector('#placar').innerHTML = naVolta ? placarADBTERU(cx, rx, estado.etapa, trilhaEtapas, (id) => ETAPA_COMUM[id] ?? id, rotV.inicio) : placarADBTERU(c, rot, estado.etapa, trilhaEtapas);
 
 
-  const texto = textoEtapa(def, estado.sinal, etapa.id, estado.regime, cond);
-  const conf = fatos(etapa.id, c, rot);
+  const texto = naVolta ? textoVolta(etapa.id, c, rot, rotV) : textoEtapa(def, estado.sinal, etapa.id, estado.regime, cond);
+  const conf = naVolta ? [...fatos(idX, cx, rx), ...(etapa.id === 'volta-curto' ? fatosVolta(c, rot, rotV) : [])] : fatos(etapa.id, c, rot);
   const regras = etapa.regras.map((n) => `<a class="ficha" href="#/inicio?secao=regras">Regra ${n}: ${escapar(dados.regras.regras[n - 1].titulo)}</a>`).join('');
   const cartao = main.querySelector('#cartao');
   cartao.setAttribute('tabindex', '-1');
   cartao.innerHTML = `
-    ${cabecalhoEtapa(ETAPAS, estado.etapa)}
+    ${cabecalhoEtapa(trilhaEtapas, estado.etapa)}
     <div>${md(texto)}</div>
     ${regras ? `<div class="fichas">${regras}</div>` : ''}
     ${conferencia(conf)}`;
   ligarConferencia(cartao);
 
-  ligarNavegacao(main, ETAPAS, estado, () => desenhar(main, dados, estado));
+  ligarNavegacao(main, trilhaEtapas, estado, () => desenhar(main, dados, estado));
 
   // figuras em abas sobre o diagrama preso; a série em destaque e a aba sugerida dependem da etapa
-  const tB = tempoMedio(c);
+  const tB = tempoMedio(cx);
   const momentos = { partida: [0, 0], diagnostico: [0, 0], curto: [1, 1], pressao: [1, 1], ajuste: [1, tB], medio: [tB, tB] };
-  const pontoAtual = estadoEtapa(etapa.id, c, rot).ponto;
-  const curtoMudou = c.tabela.curto.y !== '=' || c.tabela.curto.theta !== '=';
-  const marcos = [{ t: 0, rotulo: 'A' }, ...(curtoMudou ? [{ t: 1, rotulo: rot.curto }] : []), ...(tB > 1 ? [{ t: tB, rotulo: rot.medio }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
-  const desl = curvasDeslocadas(c);
-  const sug = etapa.id === 'diagnostico' ? { aba: desl.WS || desl.PS ? 'trabalho' : 'principal' } : SUGESTAO[etapa.id] ?? { aba: 'principal' };
+  const pontoAtual = estadoEtapa(idX, cx, rx).ponto;
+  const nomeInicio = rx.inicio ?? 'A';
+  const curtoMudou = cx.tabela.curto.y !== '=' || cx.tabela.curto.theta !== '=';
+  const marcos = [{ t: 0, rotulo: nomeInicio }, ...(curtoMudou ? [{ t: 1, rotulo: rx.curto }] : []), ...(tB > 1 ? [{ t: tB, rotulo: rx.medio }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
+  const desl = curvasDeslocadas(cx);
+  const sug = idX === 'diagnostico' ? { aba: desl.WS || desl.PS ? 'trabalho' : 'principal' } : SUGESTAO[idX] ?? { aba: 'principal' };
   const refPi = estado.regime === 'flexivel' ? 'a meta' : estado.regime === 'uniao' ? 'a inflação da união' : 'π*';
   const construir = () => [
-    ['principal', 'AD-BT-ERU', `${figuraADBTERU(c, vis, rot)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}. Curvas tracejadas: posição original. Seta laranja: trajetória da economia.</figcaption>`],
-    ['trabalho', 'Mercado de trabalho', `${figuraWSPS(c, vis, rot)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption>`],
-    ['series', 'Séries no tempo', `${figuraSeriesADBTERU(c, vis, { momento: momentos[etapa.id] ?? null, marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A (na inflação, ${refPi}). As letras são os pontos do diagrama AD-BT-ERU, e a faixa laranja marca o momento desta etapa. As séries vão até o médio prazo; o ajuste de longo prazo até Z, pela riqueza externa, fica fora da simulação.</figcaption>`],
+    ['principal', 'AD-BT-ERU', `${figuraADBTERU(cx, vis, rx)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}${naVolta ? ', volta do choque temporário' : ''}. Curvas tracejadas: posição ${naVolta ? 'durante o choque' : 'original'}. Seta laranja: trajetória da economia.</figcaption>`],
+    ['trabalho', 'Mercado de trabalho', `${figuraWSPS(cx, vis, rx)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeriesADBTERU(cx, vis, { momento: momentos[idX] ?? null, marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A (na inflação, ${refPi}). As letras são os pontos do diagrama AD-BT-ERU, e a faixa laranja marca o momento desta etapa. As séries vão até o médio prazo; o ajuste de longo prazo até Z, pela riqueza externa, fica fora da simulação.</figcaption>`],
   ];
   mostrarFiguras(main, estado, sug.aba, construir);
   ligarPlacar(main, estado, ALVOS_PLACAR, sug.aba, construir);
 
-  const nao = adLista(sinal.naoMuda);
-  const ressalvas = adLista(sinal.ressalvas);
-  const pegadinhas = adLista(sinal.pegadinhas);
+  // no choque temporário, o que a economia deixa de ter no longo prazo é diferente; os avisos escritos para o choque permanente saem
+  const nao = temp ? [] : adLista(sinal.naoMuda);
+  const ressalvas = temp ? [] : adLista(sinal.ressalvas);
+  const pegadinhas = temp ? [] : adLista(sinal.pegadinhas);
   const refs = def.refs ?? {};
   main.querySelector('#resultado').innerHTML = `
-    <section class="cartao largo"><h2>Resultado (${NOME_REGIME[estado.regime]})</h2>${tabelaResultado(c)}</section>
+    <section class="cartao largo"><h2>${temp ? 'Resultado da ida' : 'Resultado'} (${NOME_REGIME[estado.regime]})</h2>${temp ? tabelaResultado(c, { soCurto: c.duracao === 'curto', legenda: c.duracao === 'curto' ? 'Só o impacto aparece: o choque acaba antes de salários e preços reagirem. Comparação com A.' : 'Ida, enquanto o choque dura. Curto prazo: comparação com A. Médio prazo: B contra A. Longo prazo: Z contra A (se o choque fosse permanente). Os sinais vêm do modelo.' }) : tabelaResultado(c)}</section>
+    ${temp ? `<section class="cartao largo"><h2>Resultado da volta</h2>${tabelaResultado(c.volta, { colunas: ['Impacto da volta', 'Ajuste da volta', 'Final'], inicio: rotV?.inicio, legenda: `Cada coluna compara com ${c.duracao === 'curto' ? 'o ponto de impacto' : 'o médio prazo B'}, de onde a volta parte. No fim, a economia está em A.` })}</section>
+    <section class="cartao"><h2>Choque temporário</h2>${lista(cartaoTemporario(c, estado.regime))}</section>` : ''}
     ${nao.length ? `<section class="cartao"><h2>O que não muda</h2>${lista(nao)}</section>` : ''}
     ${sinal.intuicao ? `<section class="cartao"><h2>Intuição</h2>${md(ad(sinal.intuicao))}</section>` : ''}
     ${ressalvas.length ? `<section class="cartao"><h2>Ressalvas</h2>${lista(ressalvas)}</section>` : ''}
