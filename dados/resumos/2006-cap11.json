@@ -125,7 +125,7 @@
           "rota": "#/passo?c=oferta-ws&s=pos&r=fixo"
         },
         {
-          "rotulo": "3 equações: WS desce (economia fechada)",
+          "rotulo": "IS-PC-MR: WS desce (economia fechada)",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
         }
       ]
@@ -159,7 +159,7 @@
           "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
         },
         {
-          "rotulo": "3 equações: banco central que não percebe o novo equilíbrio",
+          "rotulo": "IS-PC-MR: banco central que não percebe o novo equilíbrio",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos&v=n"
         }
       ]

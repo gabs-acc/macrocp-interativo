@@ -6,7 +6,7 @@
     "F3": "Mercado de trabalho (WS-PS)",
     "F4": "Curva de Phillips sem banco central",
     "F5": "Função perda, MR e regra de juros",
-    "F6": "Modelo de 3 equações",
+    "F6": "Modelo IS-PC-MR",
     "F7": "Desinflação, meta e razão de sacrifício",
     "F8": "Credibilidade, viés e Lucas",
     "A1": "Câmbio real, Marshall-Lerner e curva J",
@@ -234,7 +234,7 @@
           "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
         },
         {
-          "rotulo": "3 equações: demanda permanente negativa",
+          "rotulo": "IS-PC-MR: demanda permanente negativa",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
         }
       ],
@@ -309,7 +309,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: PS sobe",
+          "rotulo": "IS-PC-MR: PS sobe",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
         },
         {
@@ -327,7 +327,7 @@
       "tema": "F3",
       "tipo": "discursiva",
       "titulo": "Sindicatos mais fracos na economia fechada",
-      "pergunta": "O poder de barganha dos sindicatos cai de forma duradoura. Mostre o efeito no mercado de trabalho (emprego, salário real, produto de equilíbrio) e descreva o caminho de produto, inflação e juro no modelo de 3 equações.",
+      "pergunta": "O poder de barganha dos sindicatos cai de forma duradoura. Mostre o efeito no mercado de trabalho (emprego, salário real, produto de equilíbrio) e descreva o caminho de produto, inflação e juro no modelo IS-PC-MR.",
       "resposta": {
         "situacao": "Economia em A: $y = y_e$, inflação na meta, juro em $r_S$; WS e PS se cruzam em $N_e$.",
         "mecanismo": [
@@ -351,7 +351,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: WS desce",
+          "rotulo": "IS-PC-MR: WS desce",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
         }
       ],
@@ -365,7 +365,7 @@
       "tema": "F5",
       "tipo": "calculo",
       "titulo": "Regra de juros com outra calibração",
-      "pergunta": "No modelo de 3 equações com defasagem, $\\alpha = 0{,}5$, $\\beta = 2$, $a = 1$, expectativas adaptativas ($\\chi = 0$), meta de 2% e $r_S = 3\\%$. A inflação observada hoje é 5%. Calcule o coeficiente da regra de juros, o juro real que o banco central fixa hoje, o hiato do produto que ele escolhe para o próximo período e a inflação desse período.",
+      "pergunta": "No modelo IS-PC-MR com defasagem, $\\alpha = 0{,}5$, $\\beta = 2$, $a = 1$, expectativas adaptativas ($\\chi = 0$), meta de 2% e $r_S = 3\\%$. A inflação observada hoje é 5%. Calcule o coeficiente da regra de juros, o juro real que o banco central fixa hoje, o hiato do produto que ele escolhe para o próximo período e a inflação desse período.",
       "campos": [
         {
           "id": "k",
@@ -514,7 +514,7 @@
       "tema": "F6",
       "tipo": "identificacao",
       "titulo": "Identifique o choque pelas trajetórias (1)",
-      "pergunta": "No modelo de 3 equações com expectativas adaptativas, observa-se: no período 0, a inflação sobe acima da meta e o produto fica no equilíbrio; nos períodos seguintes, o produto fica abaixo do equilíbrio e vai voltando, a inflação cai devagar até a meta, e o juro real, que subiu no período 0, volta ao valor inicial. Que choque é esse?",
+      "pergunta": "No modelo IS-PC-MR com expectativas adaptativas, observa-se: no período 0, a inflação sobe acima da meta e o produto fica no equilíbrio; nos períodos seguintes, o produto fica abaixo do equilíbrio e vai voltando, a inflação cai devagar até a meta, e o juro real, que subiu no período 0, volta ao valor inicial. Que choque é esse?",
       "opcoes": [
         "Choque de demanda temporário positivo",
         "Choque inflacionário positivo",
@@ -540,11 +540,11 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: choque inflacionário",
+          "rotulo": "IS-PC-MR: choque inflacionário",
           "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
         },
         {
-          "rotulo": "Laboratório das 3 equações",
+          "rotulo": "Laboratório do IS-PC-MR",
           "rota": "#/laboratorio?m=3eq&c=choque-inflacionario&s=pos"
         }
       ],
@@ -558,7 +558,7 @@
       "tema": "F6",
       "tipo": "identificacao",
       "titulo": "Identifique o choque pelas trajetórias (2)",
-      "pergunta": "No modelo de 3 equações com defasagem, observa-se: no período 0, produto e inflação sobem; no período 1, o produto fica abaixo do equilíbrio enquanto a inflação começa a cair; depois tudo volta, e o juro real termina no valor inicial. Que choque é esse?",
+      "pergunta": "No modelo IS-PC-MR com defasagem, observa-se: no período 0, produto e inflação sobem; no período 1, o produto fica abaixo do equilíbrio enquanto a inflação começa a cair; depois tudo volta, e o juro real termina no valor inicial. Que choque é esse?",
       "opcoes": [
         "Choque inflacionário positivo",
         "Choque de demanda permanente positivo",
@@ -584,7 +584,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: demanda temporária",
+          "rotulo": "IS-PC-MR: demanda temporária",
           "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
         }
       ],
@@ -598,7 +598,7 @@
       "tema": "F6",
       "tipo": "identificacao",
       "titulo": "Identifique o choque pelas trajetórias (3)",
-      "pergunta": "No modelo de 3 equações, observa-se: no período 0, produto e inflação sobem; o juro real sobe e, no fim, fica permanentemente acima do inicial; o produto volta ao nível inicial e a inflação volta à meta. Que choque é esse?",
+      "pergunta": "No modelo IS-PC-MR, observa-se: no período 0, produto e inflação sobem; o juro real sobe e, no fim, fica permanentemente acima do inicial; o produto volta ao nível inicial e a inflação volta à meta. Que choque é esse?",
       "opcoes": [
         "Choque de demanda permanente positivo",
         "Choque de demanda temporário positivo",
@@ -624,7 +624,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: demanda permanente",
+          "rotulo": "IS-PC-MR: demanda permanente",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos"
         }
       ],
@@ -637,7 +637,7 @@
       "tema": "F6",
       "tipo": "identificacao",
       "titulo": "Identifique o choque pelas trajetórias (4)",
-      "pergunta": "No modelo de 3 equações, observa-se: no período 0, a inflação sobe acima da meta com o produto no nível antigo; o banco central sobe o juro, o produto cai e termina abaixo do nível inicial; a inflação volta à meta; o juro real termina acima do inicial. Que choque é esse?",
+      "pergunta": "No modelo IS-PC-MR, observa-se: no período 0, a inflação sobe acima da meta com o produto no nível antigo; o banco central sobe o juro, o produto cai e termina abaixo do nível inicial; a inflação volta à meta; o juro real termina acima do inicial. Que choque é esse?",
       "opcoes": [
         "Choque inflacionário positivo",
         "Choque de oferta negativo e permanente",
@@ -663,7 +663,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: PS desce",
+          "rotulo": "IS-PC-MR: PS desce",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
         },
         {
@@ -680,7 +680,7 @@
       "tema": "F6",
       "tipo": "discursiva",
       "titulo": "Choque de demanda temporário, com e sem defasagem",
-      "pergunta": "Uma onda de otimismo eleva o consumo por um período só. Descreva, período a período, produto, inflação e juro real no modelo de 3 equações com a defasagem usual do juro. Depois, diga o que muda se o juro afetasse o produto no mesmo período.",
+      "pergunta": "Uma onda de otimismo eleva o consumo por um período só. Descreva, período a período, produto, inflação e juro real no modelo IS-PC-MR com a defasagem usual do juro. Depois, diga o que muda se o juro afetasse o produto no mesmo período.",
       "resposta": {
         "situacao": "Economia em A, com $y = y_e$, $\\pi = \\pi^T$, $r = r_S$; expectativas adaptativas.",
         "mecanismo": [
@@ -720,7 +720,7 @@
       "tema": "F6",
       "tipo": "discursiva",
       "titulo": "Queda permanente da demanda, período a período",
-      "pergunta": "As empresas revisam para baixo, de forma duradoura, suas expectativas de lucro, e o investimento autônomo cai. Descreva a trajetória no modelo de 3 equações e diga como ficam no fim o juro real e o juro nominal.",
+      "pergunta": "As empresas revisam para baixo, de forma duradoura, suas expectativas de lucro, e o investimento autônomo cai. Descreva a trajetória no modelo IS-PC-MR e diga como ficam no fim o juro real e o juro nominal.",
       "resposta": {
         "situacao": "Economia em A; IS com intercepto A, juro de estabilização $r_S$.",
         "mecanismo": [
@@ -742,7 +742,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: queda permanente da demanda",
+          "rotulo": "IS-PC-MR: queda permanente da demanda",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
         },
         {
@@ -760,7 +760,7 @@
       "tema": "F6",
       "tipo": "discursiva",
       "titulo": "Choque de oferta permanente junto com um choque inflacionário",
-      "pergunta": "Uma reforma reduz de forma duradoura o valor e a duração do seguro-desemprego e, no mesmo período, uma alta pontual de custos provoca um choque inflacionário temporário. Descreva o que acontece no mercado de trabalho e, no modelo de 3 equações, a trajetória de produto, inflação e juro real até o novo equilíbrio.",
+      "pergunta": "Uma reforma reduz de forma duradoura o valor e a duração do seguro-desemprego e, no mesmo período, uma alta pontual de custos provoca um choque inflacionário temporário. Descreva o que acontece no mercado de trabalho e, no modelo IS-PC-MR, a trajetória de produto, inflação e juro real até o novo equilíbrio.",
       "resposta": {
         "situacao": "Economia em A. Dois choques no período 0: a WS desce (permanente) e ε > 0 (só no período 0).",
         "mecanismo": [
@@ -783,7 +783,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: WS desce com choque inflacionário",
+          "rotulo": "IS-PC-MR: WS desce com choque inflacionário",
           "rota": "#/passo?m=3eq&c=oferta-inflacionario&s=pos"
         },
         {
@@ -805,7 +805,7 @@
       "tema": "F7",
       "tipo": "discursiva",
       "titulo": "Redução da meta e razão de sacrifício",
-      "pergunta": "O governo reduz a meta de inflação de 4% para 2%. Descreva o ajuste no modelo de 3 equações com expectativas adaptativas, explique por que a perda total de produto não depende de β e diga o que muda com expectativas ancoradas na nova meta.",
+      "pergunta": "O governo reduz a meta de inflação de 4% para 2%. Descreva o ajuste no modelo IS-PC-MR com expectativas adaptativas, explique por que a perda total de produto não depende de β e diga o que muda com expectativas ancoradas na nova meta.",
       "resposta": {
         "situacao": "Economia em equilíbrio com π = 4% (meta antiga) e y = y_e.",
         "mecanismo": [
@@ -828,7 +828,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: redução da meta",
+          "rotulo": "IS-PC-MR: redução da meta",
           "rota": "#/passo?m=3eq&c=meta&s=pos"
         },
         {
@@ -907,7 +907,7 @@
           "rota": "#/calculadora?f=vies"
         },
         {
-          "rotulo": "3 equações: viés",
+          "rotulo": "IS-PC-MR: viés",
           "rota": "#/passo?m=3eq&c=vies&s=pos"
         }
       ],
@@ -942,7 +942,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rotulo": "IS-PC-MR: meta de produto acima do equilíbrio",
           "rota": "#/passo?m=3eq&c=vies&s=pos"
         },
         {
@@ -981,7 +981,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: armadilha da deflação",
+          "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
         },
         {

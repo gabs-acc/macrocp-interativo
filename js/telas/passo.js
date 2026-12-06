@@ -251,7 +251,7 @@ function opcoesSelect(dados) {
 /** Cabeçalho comum às duas versões do passo a passo, com o seletor de modelo. */
 const MODELOS = [
   ['islm', 'IS-LM', 'Economia fechada com preços dados: mercado de bens (IS) e mercado monetário (LM), com o banco central fixando a quantidade de moeda ou o juro (C&S 2006, cap. 2).'],
-  ['3eq', '3 equações (IS-PC-MR)', 'Economia fechada com banco central que segue meta de inflação: IS com defasagem, curva de Phillips e regra monetária (C&S 2024, cap. 3). Escolha o choque e as hipóteses sobre o banco central e as expectativas, e avance período a período.'],
+  ['3eq', 'IS-PC-MR', 'Economia fechada com banco central que segue meta de inflação: IS com defasagem, curva de Phillips e regra monetária (C&S 2024, cap. 3). Escolha o choque e as hipóteses sobre o banco central e as expectativas, e avance período a período.'],
   ['mf', 'Mundell-Fleming', 'Economia aberta no curto prazo do cap. 9 de 2006: preços e salários dados, mercado de bens (ISXM), mercado monetário (LM) e mercado de câmbio (PDJ). Escolha o choque, o regime e as hipóteses sobre expectativas, e avance pelas etapas.'],
   ['adbteru', 'AD-BT-ERU', 'Economia aberta no médio e no longo prazo (C&S 2006, caps. 10 e 11). Escolha o choque (já com o sentido), o regime cambial e avance pelas etapas. Cada etapa traz a explicação, o diagrama correspondente e uma conferência numérica feita pelo modelo.'],
 ];

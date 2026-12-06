@@ -13,7 +13,7 @@ const amostrar = (a, b, n = 41) => Array.from({ length: n }, (_, k) => a + ((b -
 const perto = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const fmt = (x) => num(x, Math.abs(x - Math.round(x)) < 1e-9 ? 0 : 1);
 
-/** Estado de exibição de cada etapa do modelo de 3 equações. */
+/** Estado de exibição de cada etapa do modelo IS-PC-MR. */
 export function visibilidade3eq(etapa) {
   const k = ORDEM_3EQ.indexOf(etapa);
   return { novas: k >= 1, deslocamento: k === 1, B: k >= 1, alvoC: k >= 2, C: k >= 3, alvoD: k >= 3, ajuste: k >= 4, final: k >= 5, tMax: k <= 0 ? -1 : k === 1 ? 0 : k === 2 ? 0 : k === 3 ? 1 : Infinity };
@@ -301,7 +301,7 @@ export function figuraCruz(c, vis) {
 }
 
 
-/** Séries do modelo de 3 equações empilhadas no mesmo eixo de tempo; o período -1 é o ponto A. opcoes: { momento, marcos, destaque }. */
+/** Séries do modelo IS-PC-MR empilhadas no mesmo eixo de tempo; o período -1 é o ponto A. opcoes: { momento, marcos, destaque }. */
 export function figuraSeries3eq(c, vis, opcoes = {}) {
   const pts = pontos3eq(c);
   const T = pts.length - 1;

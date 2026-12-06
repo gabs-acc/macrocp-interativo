@@ -12,14 +12,14 @@
       "titulo": "Choques de oferta mudam o equilíbrio",
       "p2006": "seção 1, pp. 104-106 (Figs. 4.1 a 4.3)",
       "p2024": "seção 3.3.4 (pp. 145-148, Fig. 3.14)",
-      "texto": "Um choque de oferta desloca WS ou PS e muda o emprego e o produto de equilíbrio. Se a WS sobe (trabalhadores exigem mais em cada nível de emprego), o novo equilíbrio tem menos emprego e o mesmo salário real, porque a PS horizontal fixa o salário. Se a PS desce, o salário real e o emprego caem juntos. No modelo de 3 equações, o banco central percebe o novo $y_e$ e leva a economia até ele com a inflação na meta; insistir no produto antigo só traria inflação crescente.",
+      "texto": "Um choque de oferta desloca WS ou PS e muda o emprego e o produto de equilíbrio. Se a WS sobe (trabalhadores exigem mais em cada nível de emprego), o novo equilíbrio tem menos emprego e o mesmo salário real, porque a PS horizontal fixa o salário. Se a PS desce, o salário real e o emprego caem juntos. No modelo IS-PC-MR, o banco central percebe o novo $y_e$ e leva a economia até ele com a inflação na meta; insistir no produto antigo só traria inflação crescente.",
       "site": [
         {
-          "rotulo": "3 equações: WS sobe",
+          "rotulo": "IS-PC-MR: WS sobe",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
         },
         {
-          "rotulo": "3 equações: PS desce",
+          "rotulo": "IS-PC-MR: PS desce",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
         }
       ]
@@ -45,11 +45,11 @@
       "texto": "**Fatores de preço** (deslocam a PS): o grau de concorrência no mercado de bens e, com ele, a margem; a produtividade do trabalho; impostos sobre o trabalho e indiretos; e, na versão mais completa, o juro real como custo do capital.\n\n**Fatores de salário** (deslocam a WS): seguro-desemprego (valor e duração), poder dos sindicatos e cobertura da negociação coletiva, proteção ao emprego, e acordos salariais ou políticas de renda que moderam os pedidos. Mudanças na legislação trabalhista e na organização das negociações entram aqui.",
       "site": [
         {
-          "rotulo": "3 equações: WS desce",
+          "rotulo": "IS-PC-MR: WS desce",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
         },
         {
-          "rotulo": "3 equações: PS sobe",
+          "rotulo": "IS-PC-MR: PS sobe",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
         }
       ]

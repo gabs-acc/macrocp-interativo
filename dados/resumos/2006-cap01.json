@@ -48,7 +48,7 @@
       "texto": "Partindo do equilíbrio, uma alta da demanda eleva produto e emprego e reduz o desemprego abaixo do de equilíbrio. Com menos desempregados, os trabalhadores negociam com mais força e passam a exigir um salário real maior que o vigente. Quem fixa salários sobe o salário nominal; as firmas, para manter a margem, sobem os preços; a inflação aumenta. Na rodada seguinte, o salário real ainda está abaixo do que os trabalhadores aceitam com o mercado aquecido, e a inflação sobe de novo. Por isso não há troca duradoura entre inflação e desemprego: manter o desemprego abaixo do equilíbrio exige inflação cada vez maior.",
       "site": [
         {
-          "rotulo": "3 equações sem banco central: alta permanente da demanda",
+          "rotulo": "IS-PC-MR sem banco central: alta permanente da demanda",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&p=juro-fixo"
         }
       ]
@@ -61,7 +61,7 @@
       "texto": "Com meta de inflação, o banco central sobe o juro quando a inflação passa da meta. O juro maior reduz o investimento, a demanda e o produto; o desemprego sobe e a pressão sobre salários e preços diminui. Quando a inflação cai abaixo da meta, ele faz o contrário. A Fig. 1.5 resume o modelo: a demanda determina o produto de curto prazo, a oferta determina o desemprego de equilíbrio, a distância entre os dois diz se a inflação sobe ou cai, e a regra do banco central devolve a economia ao equilíbrio.",
       "site": [
         {
-          "rotulo": "3 equações: choque inflacionário",
+          "rotulo": "IS-PC-MR: choque inflacionário",
           "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
         }
       ]

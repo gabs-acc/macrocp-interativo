@@ -52,7 +52,7 @@ Regime "câmbio flexível com meta de inflação" do AD-BT-ERU (C&S 2006, cap. 1
 
 Mercado de trabalho (C&S 2024, seção 2.2.1): WS $w = z_w + bN$ e PS horizontal $w = \lambda(1 - \mu)$; $N_e = (\lambda(1 - \mu) - z_w)/b$ e $y_e = \lambda N_e$. Calibração: $\lambda = 1$, $\mu = 0{,}4$, $z_w = 0{,}2$, $b = 0{,}004$, o que dá $N_e = y_e = 100$.
 
-Modelo de 3 equações (C&S 2024, cap. 3 e seções 4.3 e 4.4; C&S 2006, caps. 3 e 5), com inflação e juros em pontos percentuais:
+Modelo IS-PC-MR (C&S 2024, cap. 3 e seções 4.3 e 4.4; C&S 2006, caps. 3 e 5), com inflação e juros em pontos percentuais:
 
 - IS: $y_t = A_t - a\,r_{t-1}$ (sem defasagem, $r_t$), com $A = 104$ e $a = 1$, o que dá $r_S = 4$.
 - PC: $\pi_t = \pi^E_t + \alpha(y_t - y_e) + \varepsilon_t$, com $\pi^E_t = \chi\pi^T + (1 - \chi)\pi_{t-1}$ e $\pi^T = 2$.
@@ -83,5 +83,5 @@ Cada choque define, em `dados/choques/aberta/<id>.json`, a variação de parâme
 - Com os números padrão, choques que deslocam duas curvas no mesmo sentido (imposto de renda sem compensação, petróleo) dão um sentido definido para θ e para o saldo, que no livro depende das magnitudes. Os textos dizem isso explicitamente.
 - O modelo supõe Marshall-Lerner. Com elasticidades somando 1 ou menos, a AD pode deixar de ser crescente; o laboratório avisa.
 - No flexível, os choques seguem os caps. 10 e 11 de 2006 (moeda dada e câmbio nominal parado depois do salto). A regra de juros na economia aberta (cap. 11, seção 7) é um regime à parte, usado no choque de demanda com meta de inflação.
-- No modelo de 3 equações, a armadilha da deflação é explosiva com os parâmetros padrão: a deflação dobra a cada período. Serve para mostrar a direção; o passo a passo mostra só os primeiros períodos.
+- No modelo IS-PC-MR, a armadilha da deflação é explosiva com os parâmetros padrão: a deflação dobra a cada período. Serve para mostrar a direção; o passo a passo mostra só os primeiros períodos.
 - No Mundell-Fleming, as velocidades de ajuste (expectativas graduais e produto com rigidez) são ilustrativas: o livro descreve o caminho sem fixar um ritmo. O fluxo de capital por período, usado na esterilização e na mobilidade imperfeita, depende do parâmetro f, que o livro deixa em aberto.

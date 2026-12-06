@@ -3,7 +3,7 @@
   "titulo": "Mudança da meta de inflação (desinflação)",
   "modelo": { "variacoes": { "piT": -2 } },
   "refs": {
-    "cs2024": "seção 4.2.3 (pp. 171-174, expectativas racionais e adaptativas no modelo de 3 equações); seção 4.4.1 (pp. 182-185, ancoragem e credibilidade)",
+    "cs2024": "seção 4.2.3 (pp. 171-174, expectativas racionais e adaptativas no modelo IS-PC-MR); seção 4.4.1 (pp. 182-185, ancoragem e credibilidade)",
     "cs2006": "cap. 3, seções 1.5 a 1.7 (pp. 76-80, Figs. 3.5 e 3.6: desinflação custosa, preferências do banco central e desinflação sem custo com expectativas racionais) e seção 2.6 (pp. 88-90, Figs. 3.11 e 3.12: razão de sacrifício, choque de uma vez contra gradualismo, curva de Phillips convexa); cap. 5, seção 6.1 (pp. 160-161, Fig. 5.12: nova meta anunciada e credibilidade)"
   },
   "comum": {

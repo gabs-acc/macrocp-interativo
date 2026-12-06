@@ -1,4 +1,4 @@
-// Passo a passo do modelo de 3 equações (IS-PC-MR) da economia fechada, com banco central que segue meta de inflação.
+// Passo a passo do modelo IS-PC-MR da economia fechada, com banco central que segue meta de inflação.
 
 import { md, escapar } from '../texto.js';
 import { resolver3eq, coeficienteRegra } from '../modelo.js';

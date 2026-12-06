@@ -9,7 +9,7 @@
   "aviso": "Neste choque, o banco central segue meta de inflação (igual à inflação mundial) e fixa o juro real com uma regra monetária, em vez de fixar a oferta de moeda como nos demais choques do câmbio flexível. O equilíbrio de médio prazo é o mesmo; muda o caminho (C&S 2006, p. 404).",
   "refs": {
     "cs2006": "cap. 11, seção 7 (pp. 403-407, Fig. 11.18: regra monetária na economia aberta, ajuste com inércia da inflação e do câmbio, e o caso de expectativas cambiais racionais); seção 7.1 (pp. 406-407: banco central que não sabe que o equilíbrio mudou)",
-    "cs2024": "cap. 11 (o modelo de 3 equações na economia aberta), seções 11.2.3 (p. 507, estabilização com câmbio flexível) e 11.3.1 (p. 515, choques de demanda e de oferta)"
+    "cs2024": "cap. 11 (o modelo IS-PC-MR na economia aberta), seções 11.2.3 (p. 507, estabilização com câmbio flexível) e 11.3.1 (p. 515, choques de demanda e de oferta)"
   },
   "questoes": [
     "C&S 2006, cap. 11, checklist 10: regras monetárias e delegação na economia aberta."
@@ -18,7 +18,7 @@
     "etapas": {
       "partida": "A economia está em A, sobre AD, BT e ERU, com câmbio flexível e inflação igual à mundial. O banco central tem meta de inflação igual à inflação mundial e usa o juro real como instrumento: segue a MR, como na economia fechada.\nCondição: em A valem AD, ERU e BT, com $r = r^* + \\rho$.",
       "longo": "O longo prazo não depende do regime monetário: com saldo comercial diferente de zero em D, a riqueza externa muda e a AD se desloca até passar por Z, o cruzamento de ERU e BT (regra 5).\nCondição: regra 5.",
-      "politica": "Comparação com a moeda dada (C&S 2006, p. 404): com meta monetária, o choque passa primeiro pelo curto prazo do Mundell-Fleming, com apreciação forte e produto parado, e depois o câmbio real volta devagar, por salários e preços; o câmbio real oscila muito. Com a MR, a economia anda pela MR até o novo equilíbrio e o câmbio real se ajusta sem ir além do necessário. [[cambio-inercial|Com expectativas cambiais racionais, a economia iria direto para D, sem inflação e sem mudança de juro: o câmbio faz o trabalho que salários e preços fariam (C&S 2006, p. 406).]][[cambio-racional|Com expectativas cambiais inerciais, o caminho passaria por B e pela MR, com juro acima do mundial durante o ajuste.]] Na seção 7.1, o livro mostra que mesmo um banco central sem modelo do equilíbrio consegue inferir o novo produto de equilíbrio pelos dados de inflação (veja a opção no modelo de 3 equações, choques de oferta).\nCondição: o médio prazo é AD' e ERU nos dois regimes monetários."
+      "politica": "Comparação com a moeda dada (C&S 2006, p. 404): com meta monetária, o choque passa primeiro pelo curto prazo do Mundell-Fleming, com apreciação forte e produto parado, e depois o câmbio real volta devagar, por salários e preços; o câmbio real oscila muito. Com a MR, a economia anda pela MR até o novo equilíbrio e o câmbio real se ajusta sem ir além do necessário. [[cambio-inercial|Com expectativas cambiais racionais, a economia iria direto para D, sem inflação e sem mudança de juro: o câmbio faz o trabalho que salários e preços fariam (C&S 2006, p. 406).]][[cambio-racional|Com expectativas cambiais inerciais, o caminho passaria por B e pela MR, com juro acima do mundial durante o ajuste.]] Na seção 7.1, o livro mostra que mesmo um banco central sem modelo do equilíbrio consegue inferir o novo produto de equilíbrio pelos dados de inflação (veja a opção no modelo IS-PC-MR, choques de oferta).\nCondição: o médio prazo é AD' e ERU nos dois regimes monetários."
     }
   },
   "sinais": {
@@ -67,7 +67,7 @@
       },
       "naoMuda": ["ERU e BT.", "O equilíbrio de médio prazo e o de longo prazo."],
       "intuicao": "O banco central corta o juro assim que vê o produto abaixo do equilíbrio; o juro baixo deprecia o câmbio aos poucos e devolve a economia ao equilíbrio de médio prazo.",
-      "ressalvas": ["Se o corte de juro necessário levar o juro nominal a zero, o banco central perde o instrumento (veja a armadilha da deflação, no modelo de 3 equações)."],
+      "ressalvas": ["Se o corte de juro necessário levar o juro nominal a zero, o banco central perde o instrumento (veja a armadilha da deflação, no modelo IS-PC-MR)."],
       "pegadinhas": ["O câmbio deprecia durante o ajuste, mesmo sem intervenção, porque o juro fica abaixo do mundial."]
     }
   },

@@ -4,8 +4,8 @@
   "rotulo": "Cap. 3",
   "titulo": "Inflação, desemprego e regras monetárias",
   "paginas2006": "pp. 67-102",
-  "cs2024": "cap. 2, seção 2.2.3 (pp. 90-97: curva de Phillips); cap. 3 (pp. 115-158: modelo de 3 equações)",
-  "ideia": "A curva de Phillips liga o hiato do produto à variação da inflação: com expectativas adaptativas, produto acima do equilíbrio faz a inflação subir período após período. O banco central escolhe o produto que minimiza a sua perda, dada a curva de Phillips que vai enfrentar: essa escolha é a MR. Com a IS, que diz que juro leva a esse produto, o modelo de 3 equações (IS, PC e MR) explica como a economia reage a choques de inflação, de demanda e de oferta e quanto custa reduzir a inflação.",
+  "cs2024": "cap. 2, seção 2.2.3 (pp. 90-97: curva de Phillips); cap. 3 (pp. 115-158: modelo IS-PC-MR)",
+  "ideia": "A curva de Phillips liga o hiato do produto à variação da inflação: com expectativas adaptativas, produto acima do equilíbrio faz a inflação subir período após período. O banco central escolhe o produto que minimiza a sua perda, dada a curva de Phillips que vai enfrentar: essa escolha é a MR. Com a IS, que diz que juro leva a esse produto, o modelo IS-PC-MR (IS, PC e MR) explica como a economia reage a choques de inflação, de demanda e de oferta e quanto custa reduzir a inflação.",
   "secoes": [
     {
       "id": "phillips",
@@ -15,7 +15,7 @@
       "texto": "Fora do equilíbrio, quem fixa salários quer um salário real diferente do que a PS entrega: é o hiato de barganha. Com expectativas adaptativas ($\\pi^E_t = \\pi_{t-1}$), os salários nominais sobem a inflação passada mais um ajuste proporcional ao hiato, e as firmas repassam aos preços. Daí $\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)$: no equilíbrio a inflação fica constante, acima dele acelera, abaixo desacelera. Cada curva de Phillips é desenhada para uma inflação esperada e passa por ($y_e$, $\\pi^E$); quando a inflação muda, a curva se desloca no período seguinte.\n\nA curva de Phillips original (inflação contra desemprego, sem expectativas) pode aparecer nos dados enquanto a inflação esperada fica parada, mas não pode ser explorada: tentar manter o desemprego baixo faz as expectativas subirem e a curva se desloca.",
       "site": [
         {
-          "rotulo": "3 equações sem banco central (juro real fixo)",
+          "rotulo": "IS-PC-MR sem banco central (juro real fixo)",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&p=juro-fixo"
         }
       ]
@@ -28,7 +28,7 @@
       "texto": "Com expectativas adaptativas, reduzir a inflação exige manter o produto abaixo do equilíbrio por um tempo: é a única forma de fazer a inflação cair, e com ela a inflação esperada. O banco central escolhe o caminho conforme suas preferências: um mais avesso à inflação aceita recessão mais funda e curta. Se as expectativas fossem racionais e o anúncio de uma meta menor fosse crível, a curva de Phillips desceria de imediato e a desinflação sairia sem custo (seção 1.7). Na prática a credibilidade é parcial, e o custo fica entre esses extremos.",
       "site": [
         {
-          "rotulo": "3 equações: redução da meta",
+          "rotulo": "IS-PC-MR: redução da meta",
           "rota": "#/passo?m=3eq&c=meta&s=pos"
         },
         {
@@ -39,17 +39,17 @@
     },
     {
       "id": "tres-equacoes",
-      "titulo": "O modelo de 3 equações",
+      "titulo": "O modelo IS-PC-MR",
       "p2006": "seção 2.1, pp. 81-84 (Fig. 3.7)",
       "p2024": "seção 3.2.1 (pp. 128-134)",
       "texto": "As três equações são:\n\n- **IS**: $y_t = A - a r_{t-1}$. O juro afeta o produto com um período de defasagem.\n- **PC**: $\\pi_t = \\pi_{t-1} + \\alpha(y_t - y_e)$. A inflação depende da inflação passada e do hiato.\n- **MR**: $y_t - y_e = -\\alpha\\beta(\\pi_t - \\pi^T)$. É o conjunto de pontos que o banco central escolhe: para cada curva de Phillips, o ponto de tangência com a menor elipse de perda.\n\nO raciocínio do banco central em cada período: ele vê a inflação de hoje, prevê a curva de Phillips de amanhã (que passa pela inflação de hoje), escolhe nela o ponto da MR e lê na IS o juro que leva o produto até lá. Por causa da defasagem, o juro fixado hoje só age no período seguinte.",
       "site": [
         {
-          "rotulo": "Passo a passo das 3 equações",
+          "rotulo": "Passo a passo do IS-PC-MR",
           "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
         },
         {
-          "rotulo": "Laboratório das 3 equações",
+          "rotulo": "Laboratório do IS-PC-MR",
           "rota": "#/laboratorio?m=3eq"
         },
         {
@@ -137,7 +137,7 @@
     }
   ],
   "figuras": [
-    "Fig. 3.7 (p. 83): IS sobre PC-MR, o diagrama do modelo de 3 equações.",
+    "Fig. 3.7 (p. 83): IS sobre PC-MR, o diagrama do modelo IS-PC-MR.",
     "Figs. 3.8 a 3.10 (pp. 84-87): choque inflacionário, demanda temporária e demanda permanente.",
     "Figs. 3.11 e 3.12 (pp. 88-90): razão de sacrifício e estratégias de desinflação."
   ],

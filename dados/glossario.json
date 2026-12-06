@@ -9,9 +9,9 @@
   ],
   "grupos": [
     {
-      "nome": "Economia fechada: IS-LM e modelo de 3 equações",
+      "nome": "Economia fechada: IS-LM e modelo IS-PC-MR",
       "termos": [
-        { "termo": "IS (economia fechada)", "definicao": "Pares (y, r) em que o mercado de bens está em equilíbrio: $y = A - a\\,r$, com A juntando a demanda autônoma e o multiplicador. No modelo de 3 equações, o juro age com um período de defasagem: $y_t = A - a\\,r_{t-1}$. C&S 2024, seção 1.2.3." },
+        { "termo": "IS (economia fechada)", "definicao": "Pares (y, r) em que o mercado de bens está em equilíbrio: $y = A - a\\,r$, com A juntando a demanda autônoma e o multiplicador. No modelo IS-PC-MR, o juro age com um período de defasagem: $y_t = A - a\\,r_{t-1}$. C&S 2024, seção 1.2.3." },
         { "termo": "LM", "definicao": "Pares (Y, i) em que a demanda por moeda é igual à oferta, quando o banco central fixa a quantidade de moeda. Se ele fixa o juro, a LM vira uma reta horizontal e a moeda passa a ser endógena. C&S 2006, cap. 2, seção 3, e cap. 3, seção 3.1." },
         { "termo": "Curva de Phillips (PC)", "definicao": "$\\pi_t = \\pi^E_t + \\alpha(y_t - y_e)$: a inflação sobe acima da esperada quando o produto passa do equilíbrio (hiato de barganha positivo). O site escreve PC($\\pi^E = x$) para a curva que corta $y_e$ na inflação esperada x. C&S 2024, seção 2.2.3." },
         { "termo": "MR (regra monetária)", "definicao": "Melhores pontos para o banco central em cada curva de Phillips: $y - y_e = -\\alpha\\beta(\\pi - \\pi^T)$. Sai da minimização da perda $(y - y_e)^2 + \\beta(\\pi - \\pi^T)^2$ sujeita à PC. Inclinação $-1/(\\alpha\\beta)$ no plano (y, π). C&S 2024, seção 3.2.1." },

@@ -8,7 +8,7 @@ import * as lab3eq from './lab-3eq.js';
 
 /** Seletor de modelo comum às duas versões do laboratório. */
 function seletor(modelo) {
-  return `<div class="controles"><div class="controle"><span class="rotulo" id="lab-rot-modelo">Modelo</span><div class="segmentado" role="group" aria-labelledby="lab-rot-modelo"><button type="button" data-lab-modelo="3eq" aria-pressed="${modelo === '3eq'}">3 equações (economia fechada)</button><button type="button" data-lab-modelo="adbteru" aria-pressed="${modelo !== '3eq'}">AD-BT-ERU (economia aberta)</button></div></div></div>`;
+  return `<div class="controles"><div class="controle"><span class="rotulo" id="lab-rot-modelo">Modelo</span><div class="segmentado" role="group" aria-labelledby="lab-rot-modelo"><button type="button" data-lab-modelo="3eq" aria-pressed="${modelo === '3eq'}">IS-PC-MR (economia fechada)</button><button type="button" data-lab-modelo="adbteru" aria-pressed="${modelo !== '3eq'}">AD-BT-ERU (economia aberta)</button></div></div></div>`;
 }
 
 function ligarSeletor(main, dados) {
@@ -44,7 +44,7 @@ function deslizante(id, rotulo, min, max, passo, valor, casas) {
 
 export async function render(main, params, dados) {
   if (params.get('m') === '3eq') {
-    await lab3eq.render(main, params, dados, `<h1>Laboratório do modelo de 3 equações</h1>${seletor('3eq')}<p class="texto-suave">Mude a intensidade do choque, os parâmetros e as hipóteses e acompanhe a economia período a período. Serve também de treino para identificar um choque pelas trajetórias de produto, inflação e juro.</p>`);
+    await lab3eq.render(main, params, dados, `<h1>Laboratório do modelo IS-PC-MR</h1>${seletor('3eq')}<p class="texto-suave">Mude a intensidade do choque, os parâmetros e as hipóteses e acompanhe a economia período a período. Serve também de treino para identificar um choque pelas trajetórias de produto, inflação e juro.</p>`);
     ligarSeletor(main, dados);
     return;
   }

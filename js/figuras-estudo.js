@@ -100,7 +100,7 @@ export function figuraZonas(p, pt, { mostrarAD = true } = {}) {
 }
 
 /**
- * Elipses de perda do banco central, curva de Phillips e MR (C&S 2006, Figs. 5.1 e 5.2; C&S 2024, Fig. 3.4). p: parâmetros do modelo de 3 equações (com β); piE: inflação esperada da curva de Phillips que o banco central enfrenta.
+ * Elipses de perda do banco central, curva de Phillips e MR (C&S 2006, Figs. 5.1 e 5.2; C&S 2024, Fig. 3.4). p: parâmetros do modelo IS-PC-MR (com β); piE: inflação esperada da curva de Phillips que o banco central enfrenta.
  */
 export function figuraPerda(p, piE) {
   const C = escolhaBC(piE, p);

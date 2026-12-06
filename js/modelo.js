@@ -19,7 +19,7 @@
 //
 // Longo prazo (cap. 10, seção 5): com expectativas cambiais orientadas pela balança comercial, a BT vira condição de equilíbrio do mercado de câmbio e o plano se divide em quatro zonas (zonaBTERU).
 //
-// Curto prazo com preços dados (Mundell-Fleming) e a calculadora ficam no meio do arquivo; a economia fechada (IS-LM, WS-PS e o modelo de 3 equações IS-PC-MR) fica no fim.
+// Curto prazo com preços dados (Mundell-Fleming) e a calculadora ficam no meio do arquivo; a economia fechada (IS-LM, WS-PS e o modelo IS-PC-MR) fica no fim.
 
 // ---------------------------------------------------------------------------------------
 // Parâmetros e calibração
@@ -914,7 +914,7 @@ export function wsFechada(N, p) {
 }
 
 // ---------------------------------------------------------------------------------------
-// Economia fechada: modelo de 3 equações IS-PC-MR (C&S 2024, cap. 3 e seções 4.3 e 4.4; C&S 2006, cap. 3, seção 2, e cap. 5)
+// Economia fechada: modelo IS-PC-MR (C&S 2024, cap. 3 e seções 4.3 e 4.4; C&S 2006, cap. 3, seção 2, e cap. 5)
 // ---------------------------------------------------------------------------------------
 //   IS:  y_t = A_t - a*r_{t-1}          (sem defasagem: r_t)
 //   PC:  π_t = π^E_t + α(y_t - y_e) + ε_t,  com π^E_t = χ*π^T + (1 - χ)*π_{t-1}  (C&S 2024, p. 182)
@@ -1072,7 +1072,7 @@ export function razaoSacrificio(pts, ye, quedaInflacao) {
   return { perda, razao: quedaInflacao ? perda / quedaInflacao : 0 };
 }
 
-/** Resolve um choque do modelo de 3 equações definido nos dados (dados/choques/fechada). */
+/** Resolve um choque do modelo IS-PC-MR definido nos dados (dados/choques/fechada). */
 export function resolver3eq(def, sinal, opcoes = {}) {
   const s = sinal === '-' || sinal === -1 ? -1 : 1;
   const m = def.modelo ?? {};

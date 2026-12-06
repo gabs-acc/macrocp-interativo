@@ -21,7 +21,7 @@
   "comum": {
     "etapas": {
       "partida": "A economia está em A, com juro zero: a moeda ofertada é maior que a demandada a juro zero, e o público fica indiferente entre moeda e títulos. A LM é horizontal em $i = 0$ até a renda em que a moeda extra acaba, e só então volta a subir (C&S 2006, Fig. 2.6).\nCondição: $i = 0$ e $M/P \\ge l_y Y$.",
-      "politica": "Na armadilha da liquidez, a política monetária convencional perde força para baixo, e a política fiscal ganha força, porque o juro não sobe para provocar crowding out. É a versão IS-LM do piso do juro do modelo de 3 equações (veja a armadilha da deflação).\nCondição: LM horizontal em $i = 0$."
+      "politica": "Na armadilha da liquidez, a política monetária convencional perde força para baixo, e a política fiscal ganha força, porque o juro não sobe para provocar crowding out. É a versão IS-LM do piso do juro do modelo IS-PC-MR (veja a armadilha da deflação).\nCondição: LM horizontal em $i = 0$."
     }
   },
   "sinais": {

@@ -358,7 +358,7 @@
               "rota": "#/passo?c=fiscal&s=neg&r=flexivel"
             },
             {
-              "rotulo": "3 equações: queda permanente da demanda",
+              "rotulo": "IS-PC-MR: queda permanente da demanda",
               "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg"
             }
           ]
@@ -444,7 +444,7 @@
               "rota": "#/passo?c=oferta-ws&s=neg&r=fixo"
             },
             {
-              "rotulo": "3 equações: WS sobe",
+              "rotulo": "IS-PC-MR: WS sobe",
               "rota": "#/passo?m=3eq&c=oferta-ws&s=neg"
             }
           ]
@@ -760,7 +760,7 @@
           "resposta": "O motivo é a credibilidade. Um governo com meta de produto acima do equilíbrio sofre de viés inflacionário: os agentes antecipam as surpresas de inflação e o resultado é inflação maior sem produto maior. Delegar a um banco central independente, com meta de produto igual ao equilíbrio ou com peso maior na inflação, elimina ou reduz o viés e torna a desinflação mais barata. Entregar a política a \"estrangeiros\" (fixar o câmbio com uma moeda de banco central crível ou entrar numa união monetária) é uma forma de importar essa credibilidade, quando ela é difícil de construir internamente. O custo, no segundo caso, é perder a política monetária e o câmbio diante de choques específicos do país.",
           "site": [
             {
-              "rotulo": "3 equações: viés e delegação",
+              "rotulo": "IS-PC-MR: viés e delegação",
               "rota": "#/passo?m=3eq&c=vies&s=neg"
             },
             {
@@ -876,7 +876,7 @@
               "rota": "#/passo?c=petroleo&s=pos&r=fixo"
             },
             {
-              "rotulo": "3 equações: choque inflacionário com expectativas ancoradas",
+              "rotulo": "IS-PC-MR: choque inflacionário com expectativas ancoradas",
               "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos&x=1"
             }
           ]
@@ -890,11 +890,11 @@
           "resposta": "Discordo, como regra geral. No impacto, a afirmação funciona: um choque de demanda move produto e inflação no mesmo sentido; um choque de oferta adverso eleva a inflação e reduz o produto. Mas a resposta do banco central muda as correlações:\n\n- depois de um choque de demanda positivo, a economia desce pela MR com produto subindo de volta e inflação caindo (correlação negativa durante o ajuste);\n- depois de um choque inflacionário, a recessão e a queda da inflação andam juntas (correlação positiva durante o ajuste);\n- na economia aberta com câmbio flexível, um choque de demanda primeiro aprecia o câmbio, e o produto fica igual enquanto a inflação cai.\n\nÉ preciso olhar o momento, o regime de política e outras variáveis, como o juro, o câmbio real e o saldo comercial.",
           "site": [
             {
-              "rotulo": "Laboratório das 3 equações",
+              "rotulo": "Laboratório do IS-PC-MR",
               "rota": "#/laboratorio?m=3eq"
             },
             {
-              "rotulo": "3 equações: demanda temporária",
+              "rotulo": "IS-PC-MR: demanda temporária",
               "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
             },
             {

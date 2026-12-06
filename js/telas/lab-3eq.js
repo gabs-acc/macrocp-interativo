@@ -1,4 +1,4 @@
-// Laboratório do modelo de 3 equações: intensidade do choque, parâmetros, hipóteses e um cursor de tempo.
+// Laboratório do modelo IS-PC-MR: intensidade do choque, parâmetros, hipóteses e um cursor de tempo.
 
 import { num, escapar } from '../texto.js';
 import { resolver3eq, coeficienteRegra } from '../modelo.js';

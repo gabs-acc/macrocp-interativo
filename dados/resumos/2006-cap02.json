@@ -87,11 +87,11 @@
       "texto": "A **WS** dá o salário real que quem fixa salários consegue impor para cada nível de emprego. Ela sobe com o emprego: com menos desempregados, perder o emprego custa menos, e sindicatos ou empresas (por salário de eficiência) fixam salários maiores. Fatores como seguro-desemprego mais generoso ou sindicatos mais fortes a deslocam para cima.\n\nA **PS** dá o salário real que sobra depois que as firmas fixam o preço com margem sobre o custo. Com produtividade constante $\\lambda$ e margem constante, ela é horizontal: as firmas fixam $P = W/(\\lambda(1 - \\mu))$, então $W/P = \\lambda(1 - \\mu)$. A produção por trabalhador se divide em lucro por trabalhador, $\\mu\\lambda$, e salário real, $\\lambda(1 - \\mu)$.\n\nO equilíbrio do mercado de trabalho é o cruzamento de WS e PS: o emprego $N_e$ e o produto $y_e$ em que os dois lados aceitam o salário real. Como as firmas reajustam preços logo depois de cada reajuste de salários, a economia está sempre sobre a PS; fora do equilíbrio, quem fica insatisfeito é quem fixa salários, e é isso que move a inflação.",
       "site": [
         {
-          "rotulo": "3 equações: WS desce",
+          "rotulo": "IS-PC-MR: WS desce",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
         },
         {
-          "rotulo": "3 equações: PS sobe",
+          "rotulo": "IS-PC-MR: PS sobe",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
         },
         {
@@ -108,7 +108,7 @@
       "texto": "Com concorrência perfeita, a firma iguala preço ao custo marginal, e o salário real é o produto marginal do trabalho. Com poder de mercado e elasticidade da demanda $\\varepsilon$ constante, o preço é $P = \\frac{\\varepsilon}{\\varepsilon - 1} CMg$ e o salário real fica numa fração $(\\varepsilon - 1)/\\varepsilon$ do produto marginal (Fig. 2.9): a PS fica abaixo da demanda de trabalho competitiva, e a diferença é o lucro extraordinário por trabalhador. Quanto maior a concorrência (maior $\\varepsilon$), menor a margem.\n\nPara a PS ser horizontal, o livro supõe produto marginal constante (igual a $\\lambda$) e margem constante. Escrevendo a regra de preço como $P = (1 + \\hat\\mu)W/\\lambda$ e definindo $\\mu = \\hat\\mu/(1 + \\hat\\mu)$, chega-se a $W/P = \\lambda(1 - \\mu)$. A parcela dos salários na renda é $\\frac{W N}{P y} = \\frac{W/P}{\\lambda} = 1 - \\mu$, e a dos lucros é $\\mu$: margem maior desloca a PS para baixo e transfere renda dos salários para os lucros, além de reduzir o emprego de equilíbrio.",
       "site": [
         {
-          "rotulo": "3 equações: PS desce (margem maior)",
+          "rotulo": "IS-PC-MR: PS desce (margem maior)",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
         }
       ]

@@ -171,7 +171,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: WS desce",
+          "rotulo": "IS-PC-MR: WS desce",
           "rota": "#/passo?m=3eq&c=oferta-ws&s=pos"
         },
         {
@@ -196,7 +196,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: PS desce",
+          "rotulo": "IS-PC-MR: PS desce",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
         },
         {
@@ -242,7 +242,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: PS sobe",
+          "rotulo": "IS-PC-MR: PS sobe",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=pos"
         }
       ],
@@ -262,7 +262,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações com juro real fixo",
+          "rotulo": "IS-PC-MR com juro real fixo",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&p=juro-fixo"
         }
       ],
@@ -283,7 +283,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações sem banco central: queda permanente da demanda",
+          "rotulo": "IS-PC-MR sem banco central: queda permanente da demanda",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=neg&p=juro-fixo"
         }
       ],
@@ -391,7 +391,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: demanda temporária",
+          "rotulo": "IS-PC-MR: demanda temporária",
           "rota": "#/passo?m=3eq&c=demanda-temporaria&s=pos"
         },
         {
@@ -415,7 +415,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: demanda temporária negativa",
+          "rotulo": "IS-PC-MR: demanda temporária negativa",
           "rota": "#/passo?m=3eq&c=demanda-temporaria&s=neg"
         }
       ],
@@ -435,7 +435,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: demanda permanente",
+          "rotulo": "IS-PC-MR: demanda permanente",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos"
         }
       ],
@@ -455,7 +455,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: PS desce",
+          "rotulo": "IS-PC-MR: PS desce",
           "rota": "#/passo?m=3eq&c=oferta-ps&s=neg"
         },
         {
@@ -479,7 +479,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: choque inflacionário",
+          "rotulo": "IS-PC-MR: choque inflacionário",
           "rota": "#/passo?m=3eq&c=choque-inflacionario&s=pos"
         }
       ],
@@ -499,7 +499,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações sem defasagem",
+          "rotulo": "IS-PC-MR sem defasagem",
           "rota": "#/passo?m=3eq&c=demanda-permanente&s=pos&d=0"
         }
       ],
@@ -563,7 +563,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: armadilha da deflação",
+          "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
         }
       ],
@@ -604,7 +604,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rotulo": "IS-PC-MR: meta de produto acima do equilíbrio",
           "rota": "#/passo?m=3eq&c=vies&s=pos"
         },
         {
@@ -629,7 +629,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: delegação",
+          "rotulo": "IS-PC-MR: delegação",
           "rota": "#/passo?m=3eq&c=vies&s=neg"
         }
       ],
@@ -669,7 +669,7 @@
       ],
       "diagramas": [
         {
-          "rotulo": "3 equações: armadilha da deflação",
+          "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
         },
         {

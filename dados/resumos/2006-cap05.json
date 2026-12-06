@@ -56,7 +56,7 @@
       "texto": "O juro nominal não cai abaixo de zero (na prática, pouco abaixo), então o menor juro real possível é $-\\pi^E$. Depois de um choque de demanda negativo grande, o juro real de que o banco central precisaria pode estar abaixo desse piso. Com a inflação caindo, $-\\pi^E$ sobe, o juro real mínimo aumenta, a demanda cai mais, e a inflação cai mais ainda: é a armadilha da deflação. Saídas: política fiscal expansionista que desloca a IS, metas de inflação mais altas antes da crise e políticas não convencionais (como a flexibilização quantitativa).",
       "site": [
         {
-          "rotulo": "3 equações: armadilha da deflação",
+          "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
         }
       ]
@@ -69,7 +69,7 @@
       "texto": "Se o governo quer um produto acima do de equilíbrio ($y^T > y_e$), sua perda tem centro em ($y^T$, $\\pi^T$). Depois que as expectativas estão fixadas, vale a pena gerar uma surpresa de inflação para elevar o produto. Mas os agentes sabem disso: só há equilíbrio quando o produto está em $y_e$ e a inflação é alta o bastante para que o governo não queira mais surpreender. O resultado é inflação $\\pi^T + (y^T - y_e)/(\\alpha\\beta)$, acima da meta, com o mesmo produto $y_e$: o viés inflacionário. Anunciar a meta e cumprir é inconsistente no tempo: depois do anúncio, o governo prefere descumprir.\n\nNa equação de oferta de Lucas, só a inflação não antecipada afeta o produto; com expectativas racionais, a política sistemática não muda o produto, e a crítica de Lucas lembra que parâmetros estimados mudam quando a política muda.",
       "site": [
         {
-          "rotulo": "3 equações: meta de produto acima do equilíbrio",
+          "rotulo": "IS-PC-MR: meta de produto acima do equilíbrio",
           "rota": "#/passo?m=3eq&c=vies&s=pos"
         },
         {
@@ -86,7 +86,7 @@
       "texto": "- **Regra com compromisso**: amarrar a política a uma regra que não pode ser revista (difícil de garantir).\n- **Delegação**: entregar a política a um banco central independente, com meta de produto igual a $y_e$ ou com peso maior na inflação (banqueiro central conservador). A inflação de equilíbrio cai sem perda de produto de médio prazo.\n- **Reputação**: num jogo repetido, o governo que surpreende perde credibilidade e paga com expectativas maiores no futuro; se o futuro pesa o bastante, ele prefere não surpreender.\n\nO livro questiona se $y^T > y_e$ descreve bem os bancos centrais modernos e lembra que, na prática, regras e discricionariedade se misturam: o banco central segue uma regra, mas aprende e se adapta.",
       "site": [
         {
-          "rotulo": "3 equações: delegação a um banco central independente",
+          "rotulo": "IS-PC-MR: delegação a um banco central independente",
           "rota": "#/passo?m=3eq&c=vies&s=neg"
         }
       ]

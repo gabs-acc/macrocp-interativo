@@ -4,7 +4,7 @@
   "modelo": { "variacoes": { "zw": -0.008 } },
   "controles": ["percepcao"],
   "refs": {
-    "cs2024": "seção 2.2.1 (pp. 80-88, Figs. 2.7 e 2.14: deslocamentos da WS); seção 2.3.3 (p. 103, sindicatos); seção 3.3.4 (pp. 145-148, Fig. 3.14: choque de oferta no modelo de 3 equações)",
+    "cs2024": "seção 2.2.1 (pp. 80-88, Figs. 2.7 e 2.14: deslocamentos da WS); seção 2.3.3 (p. 103, sindicatos); seção 3.3.4 (pp. 145-148, Fig. 3.14: choque de oferta no modelo IS-PC-MR)",
     "cs2006": "cap. 4, seção 1 (pp. 104-106, Figs. 4.1 a 4.3); seção 2.3 (pp. 109-112, fatores que empurram salários)"
   },
   "comum": {
