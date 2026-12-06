@@ -106,10 +106,6 @@
         {
           "rotulo": "IS-LM: moeda fixa ou juro fixo",
           "rota": "#/passo?m=islm&c=confianca&s=neg&r=moeda"
-        },
-        {
-          "rotulo": "Regra monetária na economia aberta",
-          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
         }
       ]
     }

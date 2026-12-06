@@ -40,7 +40,7 @@ export function validarRota(rota, d) {
     const def = c ? mapa.get(c) : null;
     const r = params.get('r');
     if (r !== null) {
-      const validos = { aberta: ['fixo', 'flexivel', 'uniao', 'mr'], mf: ['fixo', 'flexivel'], '3eq': [], islm: ['moeda', 'juro'] }[m];
+      const validos = { aberta: ['fixo', 'flexivel'], mf: ['fixo', 'flexivel'], '3eq': [], islm: ['moeda', 'juro'] }[m];
       if (!validos.includes(r)) return `regime inválido para ${m}: ${r}`;
       if (def?.regimes && !def.regimes.includes(r)) return `o choque ${c} não tem o regime ${r}`;
     }

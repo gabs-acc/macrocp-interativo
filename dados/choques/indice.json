@@ -4,11 +4,9 @@
     { "nome": "Demanda doméstica (desloca a AD)", "choques": ["fiscal", "demanda-privada"] },
     { "nome": "Impostos (deslocam AD, ERU ou as duas)", "choques": ["imposto-renda", "corte-ir-gasto"] },
     { "nome": "Monetários e cambiais (ao longo da AD)", "choques": ["monetaria", "peg", "demanda-moeda"] },
-    { "nome": "Oferta doméstica (desloca a ERU)", "choques": ["oferta-ws", "oferta-ps", "choque-inflacionario"] },
+    { "nome": "Oferta doméstica (desloca a ERU)", "choques": ["oferta-ws", "oferta-ps"] },
     { "nome": "Mundo", "choques": ["juro-mundial", "comercio-externo", "petroleo", "estrangeira", "inflacao-mundial"] },
     { "nome": "Estrutura (inclinação da ERU)", "choques": ["estrutura-eru"] },
-    { "nome": "Combinações e aplicações do livro", "choques": ["combinacao-z", "acordo-desvalorizacao", "guerra", "clima-pandemia"] },
-    { "nome": "União monetária", "choques": ["uniao-monetaria"] },
-    { "nome": "Meta de inflação (regra monetária)", "choques": ["demanda-mr"] }
+    { "nome": "Combinações e aplicações do livro", "choques": ["combinacao-z", "guerra"] }
   ]
 }

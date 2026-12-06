@@ -17,8 +17,6 @@ No AD-BT-ERU, o site usa os rótulos do livro: no câmbio fixo, A -> C -> B; no 
 ## Extensões além do livro
 
 1. Expansão fiscal de uma grande economia estrangeira: o site trata o caso de uma economia pequena, com y* e i* exógenos e a AD' à direita, como extensão coerente com o modelo. O livro trata os efeitos entre dois blocos no cap. 12 (seções 1.2 e 3.3 a 3.4, pp. 419-438): no modelo de dois blocos simétricos, a expansão de um bloco reduz o produto de médio prazo do outro. O site cita o cap. 12 como contraste.
-2. Desastre climático ou pandemia: combina choques de demanda, de oferta e externos do cap. 11 de 2006, a partir da C&S 2024, seção 13.3.
-3. Banco central que não percebe o novo produto de equilíbrio: o livro (C&S 2006, seção 11.7.1) conclui que, sem erros de medida, o banco central consegue inferir o novo equilíbrio; o site mostra também o caso em que ele não infere, como contraste.
 
 ## Escolhas de notação
 

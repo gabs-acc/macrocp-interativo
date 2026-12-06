@@ -60,8 +60,6 @@ export function figuraISPCMR(c, vis) {
   const Amudou = !perto(p0.A, p1.A);
   I.curva(isLinha(p0.A), { classe: 'c-is', velha: vis.novas && Amudou && !(temporario && vis.ajuste), rotulo: 'IS', classeRotulo: 't-is', lado: 'inicio', dx: 4, dy: 14 });
   if (vis.novas && Amudou) I.curva(isLinha(p1.A), { classe: 'c-is', velha: temporario && vis.C, rotulo: `IS${LINHA}`, classeRotulo: 't-is', lado: 'inicio', dx: 4, dy: 14 });
-  const fiscal = pts.find((q) => q.t >= 1 && q.fiscal > 1e-6);
-  if (vis.alvoC && fiscal) I.curva(isLinha(p1.A + fiscal.fiscal), { classe: 'c-is', longo: true, rotulo: `IS${LINHA}${LINHA} (fiscal)`, classeRotulo: 't-is', lado: 'inicio', dx: 4, dy: 14 });
   I.projecao(c.A.y, c.A.r, { rotX: '', rotY: 'r_S' });
   I.ponto(c.A.y, c.A.r, vis.final && perto(c.Z.y, c.A.y) && perto(c.Z.r, c.A.r) ? 'A = Z' : 'A', { pos: 'nw' });
   // no IS, o ponto do período t é (y_t, r_{t-1})
@@ -97,8 +95,7 @@ export function figuraISPCMR(c, vis) {
   // painel PC-MR
   const P = new Plano({ largura: 560, altura: 340, margem, x: xr, y: yrP, rotuloX: 'y', rotuloY: 'π', titulo: 'Curvas de Phillips e MR', descricao: '' });
   const mr = (p) => amostrar(xr[0] - 4, xr[1] + 4, 81).map((y) => [y, inflacaoMR(y, p)]);
-  // o banco central que não percebe o novo y_e continua com a MR antiga
-  const mrMudou = (!perto(p0.ye, p1.ye) && c.opcoes.percepcao !== 'nao-percebe') || !perto(p0.piT, p1.piT) || !perto(p0.yT, p1.yT) || !perto(p0.beta, p1.beta);
+  const mrMudou = !perto(p0.ye, p1.ye) || !perto(p0.piT, p1.piT) || !perto(p0.yT, p1.yT) || !perto(p0.beta, p1.beta);
   P.curva(mr(p0), { classe: 'c-mr', velha: vis.novas && mrMudou, rotulo: 'MR', classeRotulo: 't-mr', lado: 'fim', dx: 6, dy: 4 });
   if (vis.novas && mrMudou) P.curva(mr(p1), { classe: 'c-mr', rotulo: `MR${LINHA}`, classeRotulo: 't-mr', lado: 'fim', dx: 6, dy: 4 });
   const pc = (piE, ye, eps = 0) => amostrar(xr[0] - 4, xr[1] + 4, 81).map((y) => [y, piE + p1.alpha * (y - ye) + eps]);

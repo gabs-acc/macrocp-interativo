@@ -2,7 +2,6 @@
   "id": "oferta-ps",
   "titulo": "Choque de oferta permanente: PS",
   "modelo": { "variacoes": { "mu": -0.008 } },
-  "controles": ["percepcao"],
   "refs": {
     "cs2024": "seção 2.2.1 (pp. 80-88, Fig. 2.7: deslocamentos da PS); seção 2.3.2 (pp. 100-102, Fig. 2.19: margens e concorrência); seção 3.3.4 (pp. 145-148, Fig. 3.14)",
     "cs2006": "cap. 4, seção 2.2 (p. 108, fatores que empurram preços); cap. 2, seção 6.2 (pp. 48-50, PS)"

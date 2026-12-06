@@ -49,10 +49,7 @@ export function rotulosVolta(c, rot) {
 const verbo = (s, nome) => (s === '↑' ? `${nome} sobe` : s === '↓' ? `${nome} cai` : `${nome} não muda`);
 /** Inflação de referência do regime, em duas formas: depois de "de" e depois de "a". */
 const refPiDe = (regime) =>
-  regime === 'flexivel' ? { de: 'da meta $\\pi^T$', a: 'à meta $\\pi^T$' }
-    : regime === 'uniao' ? { de: 'da inflação da união', a: 'à inflação da união' }
-      : regime === 'mr' ? { de: 'da meta (igual a $\\pi^*$)', a: 'à meta (igual a $\\pi^*$)' }
-        : { de: 'de $\\pi^*$', a: 'a $\\pi^*$' };
+  regime === 'flexivel' ? { de: 'da meta $\\pi^T$', a: 'à meta $\\pi^T$' } : { de: 'de $\\pi^*$', a: 'a $\\pi^*$' };
 const rotuloPos = (p) => (p === 'acima' ? 'acima' : p === 'abaixo' ? 'abaixo' : 'sobre');
 
 /** Texto de cada etapa da volta, gerado a partir do modelo. */
@@ -62,16 +59,14 @@ export function textoVolta(id, c, rot, rotV) {
   const ref = refPiDe(c.regime);
   const E = rotV.curto;
   const ini = rotV.inicio;
-  const regimeFixo = c.regime === 'fixo' || c.regime === 'uniao';
+  const regimeFixo = c.regime === 'fixo';
   if (id === 'volta-curto') {
     const quando = v.quando === 'curto'
       ? `O choque dura só o período de impacto: antes de salários e preços reagirem, as curvas voltam aos lugares originais. A economia parte de ${ini}, o ponto de impacto.`
       : `Depois de chegar a ${ini}, no médio prazo, o choque se desfaz e as curvas voltam aos lugares originais. É um novo choque, de sinal oposto, e ele parte de ${ini}, e não de A (regra 6).`;
     const como = regimeFixo
       ? `Com o câmbio nominal fixo e P e P* parados, θ não muda: ${verbo(T.y, 'o produto')}, indo para ${num(v.curto.y, 1)}, e o salário real ${T.w === '=' ? 'fica igual' : T.w === '↑' ? 'sobe' : 'cai'}.`
-      : c.regime === 'mr'
-        ? `O juro continua no mundial e o câmbio nominal não reage no impacto: ${verbo(T.y, 'o produto')}, indo para ${num(v.curto.y, 1)}, com θ ${T.theta === '=' ? 'igual' : T.theta === '↑' ? 'maior' : 'menor'}.`
-        : `Com câmbio flexível, ${T.y === '=' ? 'o produto não muda no impacto e θ salta até a AD original' : `${verbo(T.y, 'o produto')} e θ vai até a AD original`}: ${verbo(T.theta, 'θ')}, indo para ${num(v.curto.theta, 3)}, e o salário real ${T.w === '=' ? 'fica igual' : T.w === '↑' ? 'sobe' : 'cai'}.`;
+      : `Com câmbio flexível, ${T.y === '=' ? 'o produto não muda no impacto e θ salta até a AD original' : `${verbo(T.y, 'o produto')} e θ vai até a AD original`}: ${verbo(T.theta, 'θ')}, indo para ${num(v.curto.theta, 3)}, e o salário real ${T.w === '=' ? 'fica igual' : T.w === '↑' ? 'sobe' : 'cai'}.`;
     const fim = v.quando === 'curto' ? ' Como nada mais se moveu, a economia volta a A.' : ` O ponto ${E} fica sobre a AD original e ${rotuloPos(v.posicaoCurto) === 'sobre' ? 'sobre a ERU' : `${rotuloPos(v.posicaoCurto)} da ERU`}.`;
     return `${quando}\n${como}${fim}`;
   }

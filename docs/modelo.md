@@ -29,7 +29,7 @@ Reservas e moeda no câmbio fixo: a oferta de moeda é igual à demanda $L = l_y
 - Volta no curto prazo (`'curto'`): a volta parte do ponto de impacto, antes de salários e preços reagirem. A economia vai de A ao impacto e volta a A, sem inflação transitória.
 - Volta no médio prazo (`'medio'`): a volta parte de B. No câmbio fixo, o produto ajusta de imediato à AD original com θ parado. No câmbio flexível, o produto não muda no impacto e θ salta até a AD original; a inflação transitória tem o sinal da posição de E em relação à ERU original.
 - Choques de moeda (`dM`, `md`) são desfeitos como um choque oposto a partir de B, com o nível de preços já mais alto: a desvalorização desfeita é uma revalorização, e a expansão monetária desfeita é uma contração.
-- Ficam de fora os choques que já são episódicos (inflacionário), os que mudam a inflação de referência (π* ou $\pi^T$) e os montados a partir do equilíbrio (combinação com Z e acordo com desvalorização): `choqueTemporavel(def)` é falso para eles.
+- Ficam de fora os que mudam a inflação de referência (π* ou $\pi^T$) e os montados a partir do equilíbrio (combinação com Z e acordo com desvalorização): `choqueTemporavel(def)` é falso para eles.
 
 ## Curto prazo com preços dados: Mundell-Fleming
 
@@ -53,10 +53,6 @@ Extensões. Parada súbita: um aumento grande de ρ no câmbio fixo; se a perda 
 
 Calibração: `calibrarMF()` põe A = (y, i, e) = (100; 0,05; 1) sobre ISXM, LM e PDJ, com comércio equilibrado, ajustando $x_0$, $g$ e $M$. Reservas iniciais 20 (10 no choque de parada súbita), crédito doméstico igual a $M$ menos as reservas.
 
-## Regra monetária na economia aberta
-
-Regime "câmbio flexível com meta de inflação" do AD-BT-ERU (C&S 2006, cap. 11, seção 7). Meta igual à inflação mundial. No impacto, o banco central ainda não reagiu: o juro é o mundial e o câmbio fica parado, e o ponto de curto prazo é o do câmbio fixo. Depois, a cada período, ele escolhe o prêmio de juro $x_t = r_t - (r^* + \rho)$ que minimiza $(y_{t+1} - y_B)^2 + \beta(\pi_{t+2} - \pi^*)^2$, com $y_B$ o novo médio prazo (AD' e ERU) e $\beta = 1/\alpha^2$, onde $\alpha = \kappa b/(\lambda w_0)$ é a inclinação da curva de Phillips em termos de produto. A AD usa o juro $r^* + \rho + x_t$. Com expectativas cambiais inerciais, pela PDJ o câmbio nominal varia $-x_t$ por período; com expectativas racionais, o câmbio salta para o do novo equilíbrio e a economia vai direto para lá (p. 406).
-
 ## Economia fechada
 
 Mercado de trabalho (C&S 2024, seção 2.2.1): WS $w = z_w + bN$ e PS horizontal $w = \lambda(1 - \mu)$; $N_e = (\lambda(1 - \mu) - z_w)/b$ e $y_e = \lambda N_e$. Calibração: $\lambda = 1$, $\mu = 0{,}4$, $z_w = 0{,}2$, $b = 0{,}004$, o que dá $N_e = y_e = 100$.
@@ -67,9 +63,8 @@ Modelo IS-PC-MR (C&S 2024, cap. 3 e seções 4.3 e 4.4; C&S 2006, caps. 3 e 5), 
 - PC: $\pi_t = \pi^E_t + \alpha(y_t - y_e) + \varepsilon_t$, com $\pi^E_t = \chi\pi^T + (1 - \chi)\pi_{t-1}$ e $\pi^T = 2$.
 - MR: o banco central escolhe $y_{t+1}$ minimizando $(y - y^T)^2 + \beta(\pi - \pi^T)^2$ sobre a PC que prevê para $t + 1$, o que dá $y = [y^T + \alpha^2\beta y_e - \alpha\beta(\pi^E_{t+1} - \pi^T)]/(1 + \alpha^2\beta)$; o juro sai da IS prevista: $r_t = (A_{t+1} - y_{t+1})/a$. Com $y^T = y_e$, isso é a regra $r_t - r_S = \alpha\beta(1 - \chi)(\pi_t - \pi^T)/[a(1 + \alpha^2\beta)]$.
 - Dupla defasagem (opção `defasagem: 'dupla'`, C&S 2006, cap. 5, seção 4): além da IS defasada, a PC usa o produto do período anterior, $\pi_t = \pi^E_t + \alpha(y_{t-1} - y_e) + \varepsilon_t$. Em $t$, o banco central já conhece $\pi_{t+1}$ e, ao fixar $r_t$, escolhe $y_{t+1}$ sobre a MR com a PC esperada de $t + 2$. A regra de juros passa a ser $r_t - r_S = k\,[(1 - \chi)(\pi_t - \pi^T) + \alpha(y_t - y_e)]$, com $k = \alpha\beta/[a(1 + \alpha^2\beta)]$, que é a regra de Taylor com $0{,}5$ e $0{,}5$ quando $a = \alpha = \beta = 1$ e $\chi = 0$. O produto aparece na regra porque prevê a inflação seguinte, não porque o banco central o valorize. Em $t = 0$, o produto defasado é o de A (o equilíbrio inicial) contra o novo $y_e$.
-- Piso: $i_t = r_t + \pi^E_{t+1} \ge 0$. Com a opção de resgate fiscal, quando o piso prende o banco central, a política fiscal desloca a IS do período seguinte o bastante para o produto desejado caber no juro mínimo.
+- Piso: $i_t = r_t + \pi^E_{t+1} \ge 0$.
 - Sem banco central estabilizador: $r_t = r_S$ inicial em todos os períodos.
-- Banco central que não percebe o novo $y_e$: usa o $y_e$ antigo na MR e na previsão da PC; no equilíbrio, o produto vai ao $y_e$ verdadeiro e a inflação fica em $\pi^T + (y^T_{BC} - y_e)/(\alpha\beta) - \alpha(y_e - y_{e,BC})$.
 
 Choques: inflacionário ($\varepsilon_0$), demanda temporária ou permanente (A), oferta pela WS ($z_w$) ou pela PS ($\mu$), oferta pela WS junto com um choque inflacionário ($z_w$ e $\varepsilon_0$ no mesmo período), meta de inflação ($\pi^T$), meta de produto acima de $y_e$ (viés) e um choque grande de demanda para a armadilha da deflação.
 
@@ -91,6 +86,6 @@ Cada choque define, em `dados/choques/aberta/<id>.json`, a variação de parâme
 
 - Com os números padrão, choques que deslocam duas curvas no mesmo sentido (imposto de renda sem compensação, petróleo) dão um sentido definido para θ e para o saldo, que no livro depende das magnitudes. Os textos dizem isso explicitamente.
 - O modelo supõe Marshall-Lerner. Com elasticidades somando 1 ou menos, a AD pode deixar de ser crescente; o laboratório avisa.
-- No flexível, os choques seguem os caps. 10 e 11 de 2006 (moeda dada e câmbio nominal parado depois do salto). A regra de juros na economia aberta (cap. 11, seção 7) é um regime à parte, usado no choque de demanda com meta de inflação.
+- No flexível, os choques seguem os caps. 10 e 11 de 2006 (moeda dada e câmbio nominal parado depois do salto).
 - No modelo IS-PC-MR, a armadilha da deflação é explosiva com os parâmetros padrão: a deflação dobra a cada período. Serve para mostrar a direção; o passo a passo mostra só os primeiros períodos.
 - No Mundell-Fleming, as velocidades de ajuste (expectativas graduais e produto com rigidez) são ilustrativas: o livro descreve o caminho sem fixar um ritmo. O fluxo de capital por período, usado na esterilização e na mobilidade imperfeita, depende do parâmetro f, que o livro deixa em aberto.

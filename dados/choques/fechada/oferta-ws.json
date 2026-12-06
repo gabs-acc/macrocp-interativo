@@ -2,7 +2,6 @@
   "id": "oferta-ws",
   "titulo": "Choque de oferta permanente: WS",
   "modelo": { "variacoes": { "zw": -0.008 } },
-  "controles": ["percepcao"],
   "refs": {
     "cs2024": "seção 2.2.1 (pp. 80-88, Figs. 2.7 e 2.14: deslocamentos da WS); seção 2.3.3 (p. 103, sindicatos); seção 3.3.4 (pp. 145-148, Fig. 3.14: choque de oferta no modelo IS-PC-MR)",
     "cs2006": "cap. 4, seção 1 (pp. 104-106, Figs. 4.1 a 4.3); seção 2.3 (pp. 109-112, fatores que empurram salários)"
@@ -10,7 +9,7 @@
   "comum": {
     "etapas": {
       "partida": "A economia está em A: produto no equilíbrio $y_e$, inflação na meta e juro em $r_S$. No mercado de trabalho, $y_e$ vem do cruzamento da WS com a PS: com emprego $N_e$, o salário que os trabalhadores exigem é igual ao que as firmas pagam depois de fixar a margem.\nCondição: $w^{WS}(N_e) = w^{PS}$ e $y_e = \\lambda N_e$.",
-      "politica": "Um choque de oferta muda o equilíbrio da economia: o banco central não o desfaz, ele conduz a economia até o novo $y_e$. O caminho depende de o banco central perceber a mudança: aqui ele percebe na hora e desloca a MR. Políticas de oferta (seguro-desemprego, legislação trabalhista, formação) são o meio de mudar $y_e$; a política monetária só escolhe o caminho.\nCondição: a MR passa por ($y_e'$, $\\pi^T$)."
+      "politica": "Um choque de oferta muda o equilíbrio da economia: o banco central não o desfaz, ele conduz a economia até o novo $y_e$. O banco central percebe a mudança na hora e desloca a MR. Políticas de oferta (seguro-desemprego, legislação trabalhista, formação) são o meio de mudar $y_e$; a política monetária só escolhe o caminho.\nCondição: a MR passa por ($y_e'$, $\\pi^T$)."
     }
   },
   "sinais": {
@@ -32,8 +31,7 @@
       "naoMuda": ["A IS e a meta de inflação.", "O salário real de equilíbrio, com a PS horizontal: quem fixa o salário real é a margem das firmas."],
       "intuicao": "Trabalhadores com menos poder de barganha aceitam o salário real de equilíbrio com mais emprego. A inflação cai primeiro, porque a economia está abaixo do novo equilíbrio, e o banco central baixa o juro para levar a demanda até o novo $y_e$.",
       "ressalvas": [
-        "Se a PS fosse decrescente, o salário real de equilíbrio cairia com a WS mais baixa (C&S 2024, seção 2.2.1).",
-        "Se o banco central demorasse a perceber a mudança de $y_e$, a inflação ficaria abaixo da meta por mais tempo."
+        "Se a PS fosse decrescente, o salário real de equilíbrio cairia com a WS mais baixa (C&S 2024, seção 2.2.1)."
       ],
       "pegadinhas": [
         "Choque de oferta favorável começa com inflação abaixo da meta e produto parado: o primeiro movimento é na curva de Phillips, e não no produto.",

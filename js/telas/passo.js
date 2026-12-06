@@ -21,10 +21,10 @@ export const ETAPAS = [
   { id: 'politica', titulo: 'Política', fase: 'Política', regras: [] },
 ];
 
-const NOME_REGIME = { fixo: 'câmbio fixo', flexivel: 'câmbio flexível', uniao: 'união monetária', mr: 'câmbio flexível com meta de inflação' };
+const NOME_REGIME = { fixo: 'câmbio fixo', flexivel: 'câmbio flexível' };
 
 /**
- * Adapta um texto às opções escolhidas. Trechos marcados como [[fixo|...]], [[flexivel|...]], [[uniao|...]] ou [[pos-acima|...]] (posição do ponto de curto prazo em relação à ERU: pos-acima, pos-abaixo, pos-sobre) só aparecem quando a condição vale. Vários testes separados por vírgula valem como "ou": [[fixo,uniao|...]].
+ * Adapta um texto às opções escolhidas. Trechos marcados como [[fixo|...]], [[flexivel|...]] ou [[pos-acima|...]] (posição do ponto de curto prazo em relação à ERU: pos-acima, pos-abaixo, pos-sobre) só aparecem quando a condição vale. Vários testes separados por vírgula valem como "ou": [[fixo,uniao|...]].
  */
 export function adaptar(texto, condicoes) {
   if (typeof texto !== 'string' || !texto.includes('[[')) return texto ?? '';
@@ -97,7 +97,7 @@ export function fatos(etapa, c, rot) {
   const L = [];
   const A = c.A;
   const desl = curvasDeslocadas(c);
-  const refPi = c.regime === 'flexivel' ? 'a meta $\\pi^T$' : c.regime === 'uniao' ? 'a inflação da união' : c.regime === 'mr' ? 'a meta (igual a π*)' : 'π*';
+  const refPi = c.regime === 'flexivel' ? 'a meta $\\pi^T$' : 'π*';
   if (etapa === 'partida') {
     const bt0 = saldo(A.y, A.theta, c.p0);
     L.push(`A: y = ${num(A.y, 1)}, θ = ${num(A.theta, 3)}, saldo comercial = ${num(bt0, 2)}.`);
@@ -120,8 +120,6 @@ export function fatos(etapa, c, rot) {
     }
     if (c.regime === 'flexivel' && T.e !== '=') L.push(`Câmbio nominal: ${T.e === '↑' ? 'deprecia' : 'aprecia'} ${pct(Math.abs(s.theta / A.theta - 1))} no impacto (P e P* parados).`);
     if (c.regime === 'fixo') L.push(`Reservas ${fmtSeta(T.reservas)} e oferta de moeda ${fmtSeta(T.moeda)}: o banco central acomoda a demanda por moeda para manter i = i* + ρ.`);
-    if (c.regime === 'uniao') L.push('Na união monetária, o juro nominal é o do banco central da união e o câmbio com os parceiros é fixo por construção: o país perde os dois instrumentos.');
-    if (c.regime === 'mr' && c.caminho[2]?.premio !== undefined) L.push(c.caminho[2].premio === 0 && c.caminho[1].theta !== c.A.theta ? 'Com expectativas cambiais racionais, o câmbio salta para o do novo equilíbrio e o banco central não precisa mexer no juro.' : 'O banco central ainda não reagiu: o juro é o mundial e o câmbio fica parado. O ponto de curto prazo é o mesmo do câmbio fixo (C&S 2006, p. 404).');
   } else if (etapa === 'pressao') {
     const s = c.curto;
     const E = s.y / c.p1.lambda;
@@ -140,7 +138,6 @@ export function fatos(etapa, c, rot) {
     else if (c.tabela.inflacao !== 'igual') L.push(`θ se afasta de ${num(ini.theta, 3)} e depois volta ao mesmo valor: a inflação ${c.tabela.inflacao} de ${refPi} é compensada mais tarde (regra 2).`);
     else L.push('θ fica parado: a inflação permanece igual à de referência.');
     L.push(`Inflação durante o ajuste: ${c.tabela.inflacao === 'igual' ? 'igual à de referência' : `${c.tabela.inflacao} de ${refPi}`}.`);
-    if (c.regime === 'mr' && Math.abs(c.caminho[2]?.premio ?? 0) > 1e-9) L.push(`Juro real fixado pelo banco central acima do mundial: ${c.caminho.slice(2, 6).map((q) => pct(q.juro)).join('; ')} nos períodos 2 a 5. Pela PDJ, com expectativas inerciais, o câmbio nominal ${c.caminho[2].premio > 0 ? 'aprecia' : 'deprecia'} a cada período em que o juro fica ${c.caminho[2].premio > 0 ? 'acima' : 'abaixo'} do mundial.`);
   } else if (etapa === 'medio') {
     const B = c.B;
     const T = c.tabela.medio;
@@ -184,13 +181,13 @@ export function tabelaResultado(c, o = {}) {
   const T = c.tabela;
   const cols = o.colunas ?? ['Curto prazo', 'Médio prazo', 'Longo prazo'];
   const ini = o.inicio ?? 'A';
-  const linhas = LINHAS_TABELA.filter(([k]) => !((c.regime === 'flexivel' || c.regime === 'mr') && k === 'reservas')).map(([k, nome]) => {
+  const linhas = LINHAS_TABELA.filter(([k]) => !(c.regime === 'flexivel' && k === 'reservas')).map(([k, nome]) => {
     const longo = T.longo && ['y', 'E', 'theta', 'w'].includes(k) ? T.longo[k] : k === 'saldo' ? 'zero' : undefined;
     return `<tr><th scope="row">${nomeVar(nome)}</th>${celula(T.curto[k])}${o.soCurto ? '' : `${celula(T.medio[k])}${celula(longo)}`}</tr>`;
   });
   const setaInfl = T.inflacao === 'acima' ? '↑' : T.inflacao === 'abaixo' ? '↓' : '=';
   linhas.push(`<tr><th scope="row">Inflação</th><td class="seta">=</td>${o.soCurto ? '' : `<td class="seta">${setaInfl}${setaInfl === '=' ? '' : '<span class="nota-celula">durante o ajuste; volta à referência</span>'}</td><td class="seta">=</td>`}</tr>`);
-  linhas.push(c.regime === 'mr' ? `<tr><th scope="row">Juro real (r)</th><td colspan="${o.soCurto ? 1 : 3}" class="celula-junta">${c.tabela.inflacao === 'igual' ? 'igual ao mundial em todos os horizontes' : `${c.tabela.inflacao === 'acima' ? 'acima' : 'abaixo'} do mundial durante o ajuste; volta a r* + ρ no médio prazo`}</td></tr>` : `<tr><th scope="row">Juro nominal (i)</th><td colspan="${o.soCurto ? 1 : 3}" class="celula-junta">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
+  linhas.push(`<tr><th scope="row">Juro nominal (i)</th><td colspan="${o.soCurto ? 1 : 3}" class="celula-junta">i = i* + ρ em todos os horizontes (PDJ com mobilidade perfeita)</td></tr>`);
   return `<div class="tabela-rolagem"><table class="tabela-horizontes">
     <caption class="texto-suave pequeno" style="caption-side: bottom; text-align: left; padding-top: 6px">${o.legenda ?? 'Curto prazo: comparação com A. Médio prazo: B contra A. Longo prazo: Z contra A. Câmbio nominal, preços relativos e reservas no médio prazo: valor acumulado ao fim do ajuste. Os sinais vêm do modelo.'}</caption>
     <thead><tr><th>Variável</th>${(o.soCurto ? cols.slice(0, 1) : cols).map((t) => `<th>${t}</th>`).join('')}</tr></thead>
@@ -218,7 +215,7 @@ export function estadoEtapa(id, c, rot) {
 }
 
 function placarADBTERU(c, rot, k, lista = ETAPAS, mapa = (id) => id, nomeInicio = 'A') {
-  const linhas = [['y', 'Produto (y)'], ['theta', 'Câmbio real (θ)'], ['w', 'Salário real (W/P_c)'], ['pi', 'Inflação (π)'], ['saldo', 'Saldo comercial'], ...(c.regime === 'flexivel' || c.regime === 'mr' ? [['e', 'Câmbio nominal (e)']] : [])];
+  const linhas = [['y', 'Produto (y)'], ['theta', 'Câmbio real (θ)'], ['w', 'Salário real (W/P_c)'], ['pi', 'Inflação (π)'], ['saldo', 'Saldo comercial'], ...(c.regime === 'flexivel' ? [['e', 'Câmbio nominal (e)']] : [])];
   const agora = estadoEtapa(mapa(lista[k].id), c, rot);
   // a primeira etapa da volta não se compara com a anterior, que está medida contra A
   const antes = k > 0 && lista[k].id !== 'volta-curto' ? estadoEtapa(mapa(lista[k - 1].id), c, rot).valores : null;
@@ -293,8 +290,7 @@ export async function render(main, params, dados) {
   const estado = {
     id: dados.choques.has(params.get('c')) ? params.get('c') : primeiro,
     sinal: params.get('s') === 'neg' ? '-' : '+',
-    regime: ['flexivel', 'uniao', 'mr'].includes(params.get('r')) ? params.get('r') : 'fixo',
-    cambioRacional: params.get('cr') === '1',
+    regime: params.get('r') === 'flexivel' ? 'flexivel' : 'fixo',
     duracao: ['curto', 'medio'].includes(params.get('du')) ? params.get('du') : 'perm',
     etapa: Math.max(parseInt(params.get('e') ?? '0', 10) || 0, 0),
     dY: params.has('dy') ? parseFloat(params.get('dy')) : undefined,
@@ -312,8 +308,6 @@ export async function render(main, params, dados) {
         <div class="segmentado" role="group" aria-labelledby="rot-regime">
           <button type="button" data-regime="fixo">Fixo</button>
           <button type="button" data-regime="flexivel">Flexível</button>
-          <button type="button" data-regime="uniao" hidden>União monetária</button>
-          <button type="button" data-regime="mr" hidden>Flexível com meta de inflação</button>
         </div>
       </div>
       <div class="controle" id="ctl-duracao">
@@ -387,7 +381,6 @@ function desenhar(main, dados, estado) {
   main.querySelectorAll('[data-regime]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.regime === estado.regime));
     b.disabled = !regimes.includes(b.dataset.regime);
-    if (b.dataset.regime === 'uniao' || b.dataset.regime === 'mr') b.hidden = !regimes.includes(b.dataset.regime);
   });
 
   // controles específicos do choque (por exemplo, a posição do ponto de curto prazo)
@@ -406,15 +399,6 @@ function desenhar(main, dados, estado) {
       desenhar(main, dados, estado);
     });
   } else extra.innerHTML = '';
-  const ctrlCR = (def.controles ?? []).find((k) => k.tipo === 'cambioRacional');
-  if (ctrlCR) {
-    extra.innerHTML = `<span class="rotulo">Expectativas cambiais</span><label class="caixa-marcar"><input type="checkbox" id="ctl-cr" ${estado.cambioRacional ? 'checked' : ''}/> ${escapar(ctrlCR.rotulo)}</label>`;
-    extra.querySelector('#ctl-cr').addEventListener('change', (ev) => {
-      estado.cambioRacional = ev.target.checked;
-      desenhar(main, dados, estado);
-    });
-  }
-
   // duração do choque: só os choques que deslocam curvas ou parâmetros têm versão temporária
   const temporavel = choqueTemporavel(def);
   const ctlDur = main.querySelector('#ctl-duracao');
@@ -424,7 +408,6 @@ function desenhar(main, dados, estado) {
 
   const opcoes = {};
   if (estado.duracao !== 'perm') opcoes.duracao = estado.duracao;
-  if (ctrlCR) opcoes.cambioRacional = estado.cambioRacional;
   if (ctrl && estado.regime === 'flexivel') opcoes.dYcurto = estado.dY ?? ctrl.padrao;
   const c = resolverChoque(def, estado.sinal, estado.regime, opcoes);
   const aviso = main.querySelector('#aviso-choque');
@@ -433,7 +416,6 @@ function desenhar(main, dados, estado) {
     return;
   }
   const cond = condicoes(estado.regime, c);
-  cond.add(estado.cambioRacional && ctrlCR ? 'cambio-racional' : 'cambio-inercial');
   const ad = (t) => adaptar(t, cond);
   const adLista = (itens) => (itens ?? []).map(ad).filter((t) => t && t.trim());
   aviso.innerHTML = def.aviso ? `<div class="aviso-caixa">${md(ad(def.aviso))}</div>` : '';
@@ -452,7 +434,7 @@ function desenhar(main, dados, estado) {
   const rx = naVolta ? rotV : rot;
   const vis = visibilidade(idX);
 
-  gravarRota('passo', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, ...(temp ? { du: c.duracao } : {}), e: String(estado.etapa), ...(opcoes.dYcurto !== undefined && estado.dY !== undefined ? { dy: String(estado.dY) } : {}), ...(ctrlCR && estado.cambioRacional ? { cr: '1' } : {}) });
+  gravarRota('passo', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime, ...(temp ? { du: c.duracao } : {}), e: String(estado.etapa), ...(opcoes.dYcurto !== undefined && estado.dY !== undefined ? { dy: String(estado.dY) } : {}) });
 
   const sinal = def.sinais[estado.sinal];
   main.querySelector('#faixa-choque').innerHTML = faixaChoque(sinal.nome, `${NOME_REGIME[estado.regime]}${temp ? (c.duracao === 'curto' ? ', temporário (volta no curto prazo)' : ', temporário (volta no médio prazo)') : ''}`, sinal.gatilho && `**Gatilho:** ${ad(sinal.gatilho)}`);
@@ -489,7 +471,7 @@ function desenhar(main, dados, estado) {
   const marcos = [{ t: 0, rotulo: nomeInicio }, ...(curtoMudou ? [{ t: 1, rotulo: rx.curto }] : []), ...(tB > 1 ? [{ t: tB, rotulo: rx.medio }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
   const desl = curvasDeslocadas(cx);
   const sug = idX === 'diagnostico' ? { aba: desl.WS || desl.PS ? 'trabalho' : 'principal' } : SUGESTAO[idX] ?? { aba: 'principal' };
-  const refPi = estado.regime === 'flexivel' ? 'a meta' : estado.regime === 'uniao' ? 'a inflação da união' : 'π*';
+  const refPi = estado.regime === 'flexivel' ? 'a meta' : 'π*';
   const construir = () => [
     ['principal', 'AD-BT-ERU', `${figuraADBTERU(cx, vis, rx)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}${naVolta ? ', volta do choque temporário' : ''}. Curvas tracejadas: posição ${naVolta ? 'durante o choque' : 'original'}. Seta laranja: trajetória da economia.</figcaption>`],
     ['trabalho', 'Mercado de trabalho', `${figuraWSPS(cx, vis, rx)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption>`],

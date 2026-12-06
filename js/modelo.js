@@ -141,7 +141,7 @@ export function eruY(th, p) {
  * Juro nominal doméstico pela PDJ: i = i* + Δe^E/e + ρ, com i* = r* + π*. No fixo crível, Δe^E = 0. No flexível, no médio prazo Δe/e = π^T - π*, então i = r* + π^T + ρ (C&S 2006, cap. 10, seção 4.1).
  */
 export function juroNominal(p, regime = 'flexivel') {
-  return p.rstar + (regime === 'fixo' || regime === 'uniao' ? p.piStar : p.piT) + p.rho;
+  return p.rstar + (regime === 'fixo' ? p.piStar : p.piT) + p.rho;
 }
 
 /** Produto compatível com o mercado monetário no câmbio flexível (moeda exógena). */
@@ -250,8 +250,7 @@ export function aplicarChoque(p, { variacoes = {}, relativas = {} } = {}, sinal 
  * Ponto de curto prazo sobre a AD nova, conforme o regime (C&S 2006, cap. 11, seção 1.1). Fixo: θ só muda com mudança da paridade; o BC acomoda a demanda por moeda. Flexível: o produto é dado pelo mercado monetário com i = i* + ρ e o câmbio nominal salta até pôr esse produto sobre a AD nova.
  */
 export function pontoCurtoPrazo(A, p1, regime, extra = {}) {
-  // numa união monetária o câmbio com os parceiros é fixo por construção
-  if (regime === 'fixo' || regime === 'uniao') {
+  if (regime === 'fixo') {
     const th = A.theta * (1 + (extra.desvalorizacao ?? 0));
     return { theta: th, y: adY(th, p1) };
   }
@@ -274,11 +273,10 @@ function pesoAncora(expectativas) {
  * Simulação período a período a partir de A. t = 0: equilíbrio inicial; t = 1: impacto (curto prazo); t >= 2: salários e preços reagem ao hiato do período anterior. P relativo a P* sai da identidade θ = e P* / P (com P relativo normalizado em A).
  */
 export function simular(p0, p1, regime, extra = {}, T = 40) {
-  if (regime === 'mr') return simularMR(p0, p1, extra, T);
   const A = extra.inicio ?? equilibrioMedio(p0);
   const curto = pontoCurtoPrazo(A, p1, regime, extra);
-  const fixoOuUniao = regime === 'fixo' || regime === 'uniao';
-  const piRef0 = fixoOuUniao ? p0.piStar : p0.piT;
+  const fixo = regime === 'fixo';
+  const piRef0 = fixo ? p0.piStar : p0.piT;
   const chi = pesoAncora(extra.expectativas);
   const caminho = [];
   const reg = (t, th, y, pi, e, pp) => {
@@ -305,81 +303,16 @@ export function simular(p0, p1, regime, extra = {}, T = 40) {
   const piStar = p1.piStar;
   for (let t = 2; t <= T; t++) {
     const hiato = (wWS(y / p1.lambda, p1) - wPS(th, p1)) / p0.w0;
-    const piRef = fixoOuUniao ? piStar : p1.piT;
+    const piRef = fixo ? piStar : p1.piT;
     const piE = chi * piRef + (1 - chi) * pi;
-    const choqueInfl = t === 2 ? extra.eps ?? 0 : 0;
-    pi = piE + p1.kappa * hiato + choqueInfl;
-    const de = fixoOuUniao ? 0 : p1.piT - piStar;
+    pi = piE + p1.kappa * hiato;
+    const de = fixo ? 0 : p1.piT - piStar;
     th = th * (1 + piStar + de - pi);
     e = e * (1 + de);
-    // União monetária: o juro nominal é o da união (i* = r* + π*), então inflação doméstica acima da da união reduz o juro real doméstico e estimula a demanda (canal do juro real, C&S 2024, seção 14.3.3).
-    const pp = regime === 'uniao' ? { ...p1, rstar: p1.rstar + (extra.canalJuroReal ?? 1) * (piStar - pi) } : p1;
-    y = adY(th, pp);
+    y = adY(th, p1);
     reg(t, th, y, pi, e, p1);
   }
   return { A, curto, caminho };
-}
-
-/**
- * Câmbio flexível com banco central que segue meta de inflação, a regra monetária MR na economia aberta (C&S 2006, cap. 11, seção 7, Fig. 11.18).
- * Meta igual à inflação mundial. Impacto: o banco central ainda não reagiu, o juro é o mundial e o câmbio fica parado (ponto B, como no fixo).
- * Depois: a cada período, o banco central escolhe o prêmio de juro x_t = r_t - (r* + ρ) que leva o produto do período seguinte e a inflação que ele provoca para a MR em torno do novo equilíbrio de médio prazo.
- * Com expectativas cambiais inerciais (e^E_{t+1} = e_t), pela PDJ o câmbio aprecia x_t por período; com expectativas racionais, ele salta para o câmbio do novo equilíbrio e a economia vai direto para lá.
- */
-export function simularMR(p0, p1, extra = {}, T = 40) {
-  const A = extra.inicio ?? equilibrioMedio(p0);
-  const Bm = equilibrioMedio(p1);
-  const chi = pesoAncora(extra.expectativas);
-  const piRef = p1.piStar;
-  const caminho = [];
-  const reg = (t, th, y, pi, e, x) => caminho.push({ t, theta: th, y, E: y / p1.lambda, pi, w: wPS(th, p1), bt: saldo(y, th, p1), e, Prel: (e * A.theta) / th, juro: p1.rstar + p1.rho + x, premio: x });
-  reg(0, A.theta, A.y, p0.piStar, 1, 0);
-  if (extra.cambioRacional) {
-    // o mercado de câmbio calcula o câmbio real do novo equilíbrio e a economia vai direto para lá (C&S 2006, p. 406)
-    const eB = Bm.theta / A.theta;
-    for (let t = 1; t <= T; t++) reg(t, Bm.theta, Bm.y, piRef, eB, 0);
-    return { A, curto: { theta: Bm.theta, y: Bm.y }, caminho, inclinacaoMR: null };
-  }
-  const hiato = (y, th) => (wWS(y / p1.lambda, p1) - wPS(th, p1)) / p0.w0;
-  // inclinação da curva de Phillips em termos de produto, com θ dado: dπ/dy = κ b/(λ w0)
-  const alfa = (p1.kappa * p1.b) / (p1.lambda * p0.w0);
-  const peso = 1 / (alfa * alfa); // β = 1/α^2: MR com a mesma escala da PC
-  let th = A.theta;
-  let y = adY(th, p1);
-  let pi = piRef;
-  let e = 1;
-  reg(1, th, y, pi, e, 0);
-  for (let t = 2; t <= T; t++) {
-    const piE = chi * piRef + (1 - chi) * pi;
-    const piT = piE + p1.kappa * hiato(y, th); // inflação deste período, já determinada pelo hiato do anterior
-    // escolha do prêmio x que vale neste período: afeta câmbio e demanda agora e a inflação do período seguinte
-    const resultado = (x) => {
-      const thN = th * (1 + piRef - x - piT);
-      const yN = adY(thN, { ...p1, rstar: p1.rstar + x });
-      const piSeg = chi * piRef + (1 - chi) * piT + p1.kappa * hiato(yN, thN);
-      return { thN, yN, piSeg };
-    };
-    const perda = (x) => {
-      const r = resultado(x);
-      return (r.yN - Bm.y) ** 2 + peso * (r.piSeg - piRef) ** 2;
-    };
-    let lo = -0.15;
-    let hi = 0.15;
-    for (let k = 0; k < 80; k++) {
-      const m1 = lo + (hi - lo) / 3;
-      const m2 = hi - (hi - lo) / 3;
-      if (perda(m1) < perda(m2)) hi = m2;
-      else lo = m1;
-    }
-    const x = (lo + hi) / 2;
-    const r = resultado(x);
-    pi = piT;
-    th = r.thN;
-    y = r.yN;
-    e = e * (1 - x);
-    reg(t, th, y, pi, e, x);
-  }
-  return { A, curto: { theta: A.theta, y: adY(A.theta, p1) }, caminho, inclinacaoMR: -1 / (alfa * peso * alfa) };
 }
 
 // ---------------------------------------------------------------------------------------
@@ -417,11 +350,10 @@ export function posicaoBT(pt, p, tol = 1e-6) {
 
 /**
  * Resolve um choque definido nos dados.
- * def.modelo: { tipo, variacoes, relativas, desvalorizacao, eps, dYcurto }
+ * def.modelo: { tipo, variacoes, relativas, desvalorizacao, dYcurto }
  *   tipo 'parametro' (padrão): muda parâmetros (curvas se deslocam);
  *   tipo 'peg': mudança da paridade no câmbio fixo;
- *   tipo 'inflacao': choque inflacionário temporário (ε no primeiro reajuste).
- * opcoes: { escala, parametros (sobrescreve a base), expectativas, dYcurto }
+ * opcoes: { escala, parametros (sobrescreve a base), expectativas, dYcurto, duracao }
  */
 export function resolverChoque(def, sinal, regime, opcoes = {}) {
   const s = sinal === '-' || sinal === -1 ? -1 : 1;
@@ -432,27 +364,17 @@ export function resolverChoque(def, sinal, regime, opcoes = {}) {
   const p0 = m.inicio ? aplicarChoque(base, m.inicio, s, 1) : base;
   const A = equilibrioMedio(p0);
   let p1 = aplicarChoque(p0, m, s, escala);
-  const extra = { expectativas: opcoes.expectativas ?? m.expectativas, canalJuroReal: opcoes.canalJuroReal ?? m.canalJuroReal, cambioRacional: !!opcoes.cambioRacional };
+  const extra = { expectativas: opcoes.expectativas ?? m.expectativas };
   if (m.tipo === 'peg') {
     if (regime !== 'fixo') return { indisponivel: 'peg-flexivel' };
     extra.desvalorizacao = s * escala * (m.desvalorizacao ?? 0.08);
   }
-  if (m.tipo === 'inflacao') extra.eps = s * escala * (m.eps ?? 0.03);
   if (m.tipo === 'combinacao-z') {
     // fiscal leva a AD a passar por Z; o câmbio (paridade ou moeda) leva a economia direto a Z (C&S 2006, cap. 10, seção 4; cap. 11, checklist 4)
     const Zp = equilibrioLongo(p0);
     p1 = Object.freeze({ ...p0, g: p0.g + aextraPara(Zp, p0) });
     if (regime === 'flexivel') extra.yCurto = Zp.y;
     else extra.desvalorizacao = Zp.theta / A.theta - 1;
-  }
-  if (m.tipo === 'acordo-desvalorizacao') {
-    // W: ponto da AD com comércio equilibrado; o acordo desloca a ERU até passar por W; o câmbio leva a economia a W (C&S 2006, p. 403; cap. 11, checklist 2)
-    const thW = bissecao((x) => adY(x, p0) - btY(x, p0), ...FAIXA_THETA);
-    const W = { theta: thW, y: adY(thW, p0) };
-    const zw = wPS(W.theta, p0) - p0.wbar * (p0.lambda / p0.lambda0) ** p0.lambdaWS - p0.b * (W.y / p0.lambda - p0.E0);
-    p1 = Object.freeze({ ...p0, zw });
-    if (regime === 'flexivel') extra.yCurto = W.y;
-    else extra.desvalorizacao = W.theta / A.theta - 1;
   }
   const dY = opcoes.dYcurto ?? m.dYcurto;
   if (regime === 'flexivel' && dY !== undefined) extra.yCurto = A.y + s * escala * dY;
@@ -467,7 +389,7 @@ export function resolverChoque(def, sinal, regime, opcoes = {}) {
   return c;
 }
 
-/** Quais choques admitem a versão temporária: os que deslocam curvas ou parâmetros (a paridade também), não os que já são episódicos, mudam a inflação de referência ou são montados a partir do equilíbrio. */
+/** Quais choques admitem a versão temporária: os que deslocam curvas ou parâmetros (a paridade também), não os que mudam a inflação de referência ou são montados a partir do equilíbrio. */
 export function choqueTemporavel(def) {
   const tipo = def.modelo?.tipo ?? 'parametro';
   // uma mudança na inflação de referência (π* ou π^T) não é um episódio que passa: muda o nível em que a inflação se estabiliza
@@ -487,7 +409,7 @@ function cenarioVolta(c, m, extra, quando, periodos) {
   const inicio = quando === 'curto' ? { theta: c.curto.theta, y: c.curto.y } : { theta: c.B.theta, y: c.B.y };
   let q0 = p1;
   let q1 = p0;
-  const ex = { expectativas: extra.expectativas, canalJuroReal: extra.canalJuroReal, cambioRacional: extra.cambioRacional, inicio };
+  const ex = { expectativas: extra.expectativas, inicio };
   const chavesMoeda = Object.keys(m.variacoes ?? {}).filter((k) => CHAVES_MOEDA.includes(k));
   if (quando === 'medio' && chavesMoeda.length) {
     q0 = { ...p1 };
@@ -529,9 +451,6 @@ function cenarioAberta(p0, p1, regime, extra, s, periodos, inicio) {
     const Lb = demandaMoeda(B.y, p1) * final.Prel;
     moeda.medio = sentido(Lb, L0, 1e-4);
     reservas.medio = sentido(Lb - credito, L0, 1e-4);
-  } else if (regime === 'mr') {
-    // com regra de juros, a moeda é endógena e fica fora do modelo
-    moeda.curto = moeda.medio = undefined;
   } else {
     moeda.curto = moeda.medio = sentido(p1.dM, p0.dM);
   }
@@ -1038,21 +957,15 @@ export function equilibrio3eq(p) {
  *     sobre a MR com a inflação π_{t+1} já determinada;
  *   zlb (padrão true): juro nominal não negativo;
  *   politica: 'mr' (padrão) ou 'juro-fixo' (sem banco central estabilizador: juro real parado em r_S inicial);
- *   resgateFiscal: a partir do período 1, a política fiscal desloca a IS para a direita o bastante para o banco central alcançar a MR mesmo com o juro no piso (C&S 2024, seção 3.3.3, ponto G);
  *   inicio: ponto de partida { y, pi } (padrão: equilíbrio de p0);
- *   percepcao: 'percebe' (padrão) ou 'nao-percebe' (o banco central continua usando o y_e antigo na MR e na previsão da curva de Phillips; C&S 2006, seção 11.7.1).
  */
 export function simular3eq(p0, p1, opcoes = {}, T = 30) {
-  const { temporario = false, defasagem: modoLag = true, zlb = true, politica = 'mr', resgateFiscal = false, percepcao = 'percebe' } = opcoes;
+  const { temporario = false, defasagem: modoLag = true, zlb = true, politica = 'mr' } = opcoes;
   const dupla = modoLag === 'dupla';
   const defasagem = modoLag !== false;
-  // o que o banco central acredita: y_e (e a meta de produto, que guarda a mesma distância de y_e)
-  const yeBC = percepcao === 'nao-percebe' ? p0.ye : p1.ye;
-  const pBC = { ...p1, ye: yeBC, yT: yeBC + (p1.yT - p1.ye) };
   const eq0 = equilibrio3eq(p0);
   const ini = { y: opcoes.inicio?.y ?? eq0.y, pi: opcoes.inicio?.pi ?? eq0.pi, r: opcoes.inicio?.r ?? eq0.r };
-  const extraFiscal = [];
-  const A = (t) => (temporario && t >= 1 ? p0.A : p1.A) + (extraFiscal[t] ?? 0);
+  const A = (t) => (temporario && t >= 1 ? p0.A : p1.A);
   const pts = [];
   let piAnt = ini.pi;
   let rAnt = ini.r;
@@ -1068,7 +981,7 @@ export function simular3eq(p0, p1, opcoes = {}, T = 30) {
       y = A(t) - p1.a * rAnt;
     } else {
       // sem defasagem: o banco central reage no mesmo período, já vendo o choque
-      r = politica === 'juro-fixo' ? p0.rS : (A(t) - produtoMR(piE, pBC, eps)) / p1.a;
+      r = politica === 'juro-fixo' ? p0.rS : (A(t) - produtoMR(piE, p1, eps)) / p1.a;
       if (zlb && r < -piE) {
         r = -piE;
         noPiso = true;
@@ -1083,34 +996,23 @@ export function simular3eq(p0, p1, opcoes = {}, T = 30) {
       const piProx = dupla ? inflacaoPC(y, piE1, p1) : null;
       if (politica === 'juro-fixo') r = p0.rS;
       else {
-        const yAlvo = produtoMR(dupla ? inflacaoEsperada(piProx, p1) : piE1, pBC);
+        const yAlvo = produtoMR(dupla ? inflacaoEsperada(piProx, p1) : piE1, p1);
         r = (A(t + 1) - yAlvo) / p1.a;
         if (zlb && r < -piE1) {
-          if (resgateFiscal) {
-            // a política fiscal desloca a IS do período seguinte até o produto desejado caber no juro mínimo
-            extraFiscal[t + 1] = yAlvo + p1.a * -piE1 - A(t + 1);
-            r = -piE1;
-          } else {
-            r = -piE1;
-            noPiso = true;
-          }
+          r = -piE1;
+          noPiso = true;
         }
       }
     }
     const piEseg = inflacaoEsperada(pi, p1);
-    pts.push({ t, y, pi, r, i: r + piEseg, piE, A: A(t), fiscal: extraFiscal[t] ?? 0, eps, rAnterior: defasagem ? rAnt : r, noPiso });
+    pts.push({ t, y, pi, r, i: r + piEseg, piE, A: A(t), eps, rAnterior: defasagem ? rAnt : r, noPiso });
     piso = piso || noPiso;
     piAnt = pi;
     rAnt = r;
     yAnt = y;
   }
   const Afinal = temporario ? p0.A : p1.A;
-  // no equilíbrio, a inflação para (y = y_e verdadeiro) e o banco central escolhe y pela MR com a curva de Phillips que ele prevê;
-  // se ele usa um y_e errado, a previsão erra sempre em α(y_e - y_e do banco) e a inflação fica longe da meta
-  const Z = equilibrio3eq({ ...p1, A: Afinal, rS: (Afinal - p1.ye) / p1.a, yT: pBC.yT });
-  const erroPrevisao = p1.alpha * (p1.ye - yeBC);
-  Z.pi -= erroPrevisao;
-  Z.i -= erroPrevisao;
+  const Z = equilibrio3eq({ ...p1, A: Afinal, rS: (Afinal - p1.ye) / p1.a });
   const ult = pts[pts.length - 1];
   const converge = Math.abs(ult.y - Z.y) < 1e-3 && Math.abs(ult.pi - Z.pi) < 1e-3;
   // armadilha da deflação: o piso do juro segura a política e a inflação cai sem parar
@@ -1144,12 +1046,10 @@ export function resolver3eq(def, sinal, opcoes = {}) {
     inicio = equilibrio3eq(p0);
   }
   const opSim = {
-    percepcao: opcoes.percepcao ?? 'percebe',
     temporario: !!m.temporario,
     defasagem: opcoes.defasagem ?? true,
     zlb: opcoes.zlb ?? true,
     politica: opcoes.politica ?? 'mr',
-    resgateFiscal: !!opcoes.resgateFiscal,
     inicio,
   };
   const sim = simular3eq(p0, p1, opSim, opcoes.T ?? 30);

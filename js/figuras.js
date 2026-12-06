@@ -124,8 +124,6 @@ export function figuraADBTERU(c, vis, rot = {}) {
     P.texto(P.px(c.A.y) + 8, P.py(c.A.theta) - 14, txt, { classe: 'nota forte', bruto: true });
   }
 
-  // regra monetária na economia aberta: com o juro acima do mundial, a economia fica numa AD mais à esquerda (C&S 2006, Fig. 11.18)
-  if (vis.ajuste && c.regime === 'mr' && Math.abs(c.caminho[2]?.premio ?? 0) > 1e-9) P.curva(amostra('AD', { ...c.p1, rstar: c.p1.rstar + c.caminho[2].premio }), { classe: 'c-ad', longo: true, rotulo: `AD${LINHA}(r_1)`, classeRotulo: 't-ad', dy: 28 });
   if (vis.ajuste) {
     const caminho = c.caminho.slice(1, horizonte(c) + 1).map((q) => [q.y, q.theta]);
     if (!temCurto) caminho.unshift([c.A.y, c.A.theta]);

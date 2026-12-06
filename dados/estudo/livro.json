@@ -536,14 +536,6 @@
             {
               "rotulo": "AD-BT-ERU: desvalorização",
               "rota": "#/passo?c=peg&s=pos&r=fixo"
-            },
-            {
-              "rotulo": "acordo salarial com desvalorização",
-              "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
-            },
-            {
-              "rotulo": "Resumo do cap. 11: uniões monetárias e o valor do câmbio",
-              "rota": "#/resumos?cap=2006-cap11&s=uniao"
             }
           ]
         },
@@ -602,14 +594,6 @@
           "resposta": "**(a) Fora da união:** a política fiscal pode deslocar a AD de volta. A política monetária, ou a desvalorização no fixo, e a depreciação automática no flexível sustentam o produto no curto prazo e aceleram o ajuste, mas não mudam o médio prazo. Com câmbio flexível, a depreciação já amortece o choque no curto prazo.\n\n**(b) Dentro da união:** não há política monetária nem câmbio próprios. Sobra a política fiscal, limitada pelas regras da união e pela dívida. Sem ela, o ajuste vem da inflação abaixo da média da união (desvalorização interna), que é lenta e passa por desemprego. O juro real piora o problema: com inflação mais baixa, o juro real do país fica acima do dos outros membros.",
           "site": [
             {
-              "rotulo": "AD-BT-ERU: queda de demanda numa união monetária",
-              "rota": "#/passo?c=uniao-monetaria&s=neg&r=uniao"
-            },
-            {
-              "rotulo": "com moeda própria",
-              "rota": "#/passo?c=uniao-monetaria&s=neg&r=flexivel"
-            },
-            {
               "rotulo": "queda da demanda privada no fixo",
               "rota": "#/passo?c=demanda-privada&s=neg&r=fixo"
             }
@@ -623,10 +607,6 @@
           "paginas": "pp. 386-390 e 402-403",
           "resposta": "Partindo de um médio prazo com déficit no câmbio fixo:\n\n- **(a)** O acordo desloca a WS para baixo e a ERU para a direita: um câmbio real mais competitivo passa a ser compatível com inflação constante. A desvalorização leva a economia de uma vez a esse câmbio real. Juntos, eles chegam rápido a um ponto sobre a nova ERU com mais emprego e saldo melhor, sem passar por recessão.\n- **(b)** Só o acordo: a economia fica abaixo da nova ERU, a inflação fica abaixo da mundial e o câmbio real deprecia aos poucos. Chega ao mesmo destino, mas devagar.\n- **(c)** Só a desvalorização: o ponto fica acima da ERU (que não mudou), a inflação passa da mundial e corrói a competitividade; a economia volta ao déficit inicial.\n- **(d)** Sem desvalorizar nem negociar: contração fiscal, do tamanho que leva a AD a passar por Z. A recessão põe a inflação abaixo da mundial, o câmbio real deprecia aos poucos e a economia sobe pela nova AD até Z, com um custo alto em desemprego no caminho.",
           "site": [
-            {
-              "rotulo": "AD-BT-ERU: acordo salarial com desvalorização",
-              "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
-            },
             {
               "rotulo": "fiscal e câmbio para chegar a Z",
               "rota": "#/passo?c=combinacao-z&s=pos&r=fixo"
@@ -716,42 +696,6 @@
           ]
         },
         {
-          "id": "c11-k8",
-          "tipo": "checklist",
-          "numero": "8",
-          "tema": "Ganhos de oferta ao entrar numa união monetária",
-          "paginas": "pp. 401-402",
-          "resposta": "No plano (y, θ):\n\n- **Mais concorrência no mercado de bens:** a margem cai, a PS sobe e a ERU vai para a direita. Motivo: sem custos de câmbio e com preços em moeda comum, fica mais fácil comparar preços e vender em outros países da união.\n- **Mais investimento:** sem incerteza cambial com os parceiros, o investimento sobe (a AD vai para a direita) e o capital é mais bem alocado.\n- **Produtividade maior:** a concorrência e o investimento estimulam a inovação; a PS sobe e a ERU vai para a direita.\n\nO médio prazo tem produto e emprego maiores; com a ERU andando, o câmbio real e o saldo dependem do tamanho dos deslocamentos de AD e ERU.",
-          "site": [
-            {
-              "rotulo": "AD-BT-ERU: PS sobe",
-              "rota": "#/passo?c=oferta-ps&s=pos&r=fixo"
-            },
-            {
-              "rotulo": "Resumo do cap. 11: uniões monetárias",
-              "rota": "#/resumos?cap=2006-cap11&s=uniao"
-            }
-          ]
-        },
-        {
-          "id": "c11-k9",
-          "tipo": "checklist",
-          "numero": "9",
-          "tema": "Valor do câmbio nominal conforme a sensibilidade do salário real e a propensão a importar",
-          "paginas": "pp. 401-403",
-          "resposta": "O câmbio nominal vale pelo que economiza quando é preciso mudar o câmbio real e salários e preços demoram a se ajustar.\n\n- **Salário real muito sensível ao desemprego (WS inclinada, ERU inclinada):** depois de um choque externo de comércio, o novo médio prazo fica perto do produto antigo, mas exige uma grande depreciação real. Sem câmbio, a economia cai primeiro a um ponto de produto bem menor e só chega ao novo médio prazo por uma longa desinflação. Com câmbio, chega de uma vez. O câmbio é **mais** valioso.\n- **Salário real pouco sensível (ERU plana):** o choque reduz o produto de médio prazo de qualquer forma, e a distância entre o ponto de impacto e o novo médio prazo é pequena. O câmbio ajuda menos.\n- **Propensão a importar maior:** a ERU fica mais plana, como no caso anterior, e uma desvalorização passa mais depressa aos preços ao consumidor e aos salários, o que corrói o ganho. O câmbio é **menos** valioso numa economia muito aberta.\n\nSem rigidez nominal alguma, o regime é irrelevante (Fig. 11.17).",
-          "site": [
-            {
-              "rotulo": "Resumo do cap. 11: uniões monetárias",
-              "rota": "#/resumos?cap=2006-cap11&s=uniao"
-            },
-            {
-              "rotulo": "AD-BT-ERU: inclinação da ERU",
-              "rota": "#/passo?c=estrutura-eru&s=pos&r=fixo"
-            }
-          ]
-        },
-        {
           "id": "c11-k10",
           "tipo": "checklist",
           "numero": "10",
@@ -766,10 +710,6 @@
             {
               "rotulo": "Resumo do cap. 5: soluções",
               "rota": "#/resumos?cap=2006-cap05&s=solucoes"
-            },
-            {
-              "rotulo": "Resumo do cap. 11: uniões monetárias",
-              "rota": "#/resumos?cap=2006-cap11&s=uniao"
             }
           ]
         },
@@ -784,10 +724,6 @@
             {
               "rotulo": "Resumo do cap. 9: regimes e trilema",
               "rota": "#/resumos?cap=2006-cap09&s=regimes-bp"
-            },
-            {
-              "rotulo": "AD-BT-ERU com meta de inflação",
-              "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
             }
           ]
         },
@@ -846,20 +782,6 @@
             {
               "rotulo": "WS desce",
               "rota": "#/passo?c=oferta-ws&s=pos&r=flexivel"
-            }
-          ]
-        },
-        {
-          "id": "c11-pc",
-          "tipo": "problema",
-          "numero": "C",
-          "tema": "Numa área monetária, um membro pode escolher qualquer desemprego?",
-          "paginas": "pp. 401-403",
-          "resposta": "Não. Sem câmbio próprio, a restrição externa continua valendo pelo câmbio real. Se o país levar o produto acima da sua ERU, a sua inflação passa da média da área, o câmbio real aprecia, a competitividade cai e aparece déficit comercial; a demanda externa cai e o produto acaba voltando. Enquanto isso, o juro real do país (juro nominal comum menos a sua inflação) fica menor que o dos outros e estimula ainda mais a demanda, o que pode prolongar o desequilíbrio. Para a área, isso significa inflações e saldos divergentes, pressão sobre o banco central comum e a necessidade de regras e de coordenação fiscal.",
-          "site": [
-            {
-              "rotulo": "AD-BT-ERU: boom de demanda numa união monetária",
-              "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
             }
           ]
         },

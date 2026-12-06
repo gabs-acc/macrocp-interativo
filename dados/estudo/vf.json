@@ -671,10 +671,6 @@
         {
           "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
-        },
-        {
-          "rotulo": "com resgate fiscal",
-          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos&f=1"
         }
       ],
       "refs": {
@@ -1165,26 +1161,6 @@
       }
     },
     {
-      "id": "a7-uniao",
-      "tema": "A7",
-      "afirmacao": "Numa união monetária, um país com inflação acima da média fica com juro real menor que os outros, o que reforça o boom que gerou a inflação.",
-      "veredito": true,
-      "justificativa": [
-        "O juro nominal é comum à união; o juro real de cada país é esse juro menos a sua inflação esperada.",
-        "Com inflação maior, o juro real do país fica menor e estimula ainda mais a demanda: o canal do juro real desestabiliza.",
-        "O canal do câmbio real age no sentido oposto (a inflação alta reduz a competitividade), mas mais devagar."
-      ],
-      "diagramas": [
-        {
-          "rotulo": "AD-BT-ERU: choque específico numa união monetária",
-          "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
-        }
-      ],
-      "refs": {
-        "cs2024": "seção 14.3.3 (pp. 661-666, Fig. 14.8)"
-      }
-    },
-    {
       "id": "a7-zonas",
       "tema": "A7",
       "afirmacao": "Com expectativas cambiais orientadas pela balança comercial, um médio prazo sobre a ERU com déficit comercial é estável.",
@@ -1202,26 +1178,6 @@
       ],
       "refs": {
         "cs2006": "cap. 10, seção 5.2 (Fig. 10.13)"
-      }
-    },
-    {
-      "id": "a7-mr",
-      "tema": "A7",
-      "afirmacao": "Com câmbio flexível, meta de inflação e expectativas cambiais inerciais, depois de um choque de demanda positivo o banco central sobe o juro acima do mundial e o câmbio aprecia ao longo do ajuste.",
-      "veredito": true,
-      "justificativa": [
-        "O produto acima do novo equilíbrio prenuncia inflação acima da meta; o banco central antecipa e sobe o juro real acima do mundial.",
-        "Com juro doméstico maior e expectativas inerciais, a PDJ exige que o câmbio aprecie a cada período.",
-        "A apreciação e o juro alto levam a economia pela MR até o novo médio prazo, e o juro volta ao mundial."
-      ],
-      "diagramas": [
-        {
-          "rotulo": "AD-BT-ERU com meta de inflação",
-          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
-        }
-      ],
-      "refs": {
-        "cs2006": "cap. 11, seção 7 (Fig. 11.18)"
       }
     }
   ]

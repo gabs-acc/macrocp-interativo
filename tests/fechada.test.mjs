@@ -106,12 +106,11 @@ test('razão de sacrifício com curva de Phillips linear: 1/α, sem depender de 
   }
 });
 
-test('armadilha da deflação: com o piso do juro, um choque grande de demanda leva a deflação crescente; política fiscal ou ancoragem evitam (C&S 2024, seção 3.3.3)', () => {
+test('armadilha da deflação: com o piso do juro, um choque grande de demanda leva a deflação crescente; a ancoragem das expectativas ou a ausência do piso evitam (C&S 2024, seção 3.3.3)', () => {
   const def = { modelo: { variacoes: { A: -5 } } };
   const c = resolver3eq(def, '+');
   assert.equal(c.armadilha, true);
   assert.ok(c.caminho[5].pi < c.caminho[2].pi);
-  assert.equal(resolver3eq(def, '+', { resgateFiscal: true }).converge, true);
   assert.equal(resolver3eq(def, '+', { chi: 1 }).converge, true);
   assert.equal(resolver3eq(def, '+', { zlb: false }).converge, true);
 });
@@ -119,14 +118,6 @@ test('armadilha da deflação: com o piso do juro, um choque grande de demanda l
 test('sem banco central estabilizador, a inflação sobe sem parar depois de um choque positivo permanente (C&S 2024, seção 2.3.1)', () => {
   const c = resolver3eq({ modelo: { variacoes: { A: 2 } } }, '+', { politica: 'juro-fixo' });
   for (let t = 1; t < 6; t++) assert.ok(c.caminho[t].pi > c.caminho[t - 1].pi);
-});
-
-test('banco central que não percebe o novo y_e: produto vai a y_e, inflação fica longe da meta pelo erro de previsão (C&S 2006, seção 11.7.1)', () => {
-  const c = resolver3eq({ modelo: { variacoes: { zw: -0.008 } } }, '+', { percepcao: 'nao-percebe' });
-  assert.ok(c.converge);
-  perto(c.Z.y, 102);
-  perto(c.caminho[30].pi, c.Z.pi, 1e-4);
-  assert.ok(c.Z.pi < c.p1.piT);
 });
 
 test('viés inflacionário: π = π^T + (y^T - y_e)/(αβ) com produto em y_e (C&S 2006, Fig. 5.13)', () => {
@@ -176,7 +167,7 @@ const ler = (caminho) => JSON.parse(readFileSync(new URL(caminho, raiz), 'utf8')
 const semMarcacao = (t, onde) => assert.ok(!t.includes('[[') && !t.includes(']]'), `${onde}: marcação sobrando`);
 const camposExtras = (def, s) => [def.sinais[s].intuicao, def.espelho, def.aviso, ...(def.sinais[s].naoMuda ?? []), ...(def.sinais[s].ressalvas ?? []), ...(def.sinais[s].pegadinhas ?? [])].filter(Boolean);
 
-const OPCOES_3EQ = [{}, { beta: 0.5 }, { beta: 2 }, { chi: 0.5 }, { chi: 1 }, { defasagem: false }, { defasagem: 'dupla' }, { politica: 'juro-fixo' }, { resgateFiscal: true }, { zlb: false }, { percepcao: 'nao-percebe' }];
+const OPCOES_3EQ = [{}, { beta: 0.5 }, { beta: 2 }, { chi: 0.5 }, { chi: 1 }, { defasagem: false }, { defasagem: 'dupla' }, { politica: 'juro-fixo' }, { zlb: false }];
 for (const id of ler('indice-3eq.json').grupos.flatMap((g) => g.choques)) {
   const def = ler(`fechada/${id}.json`);
   test(`IS-PC-MR ${id}: estrutura e referências`, () => {

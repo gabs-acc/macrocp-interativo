@@ -15,7 +15,7 @@
     "A4": "Oferta na economia aberta e ERU",
     "A5": "AD-BT-ERU: horizontes e inflação",
     "A6": "Choques no AD-BT-ERU",
-    "A7": "Políticas, salário real e uniões monetárias"
+    "A7": "Políticas e salário real"
   },
   "questoes": [
     {
@@ -983,10 +983,6 @@
         {
           "rotulo": "IS-PC-MR: armadilha da deflação",
           "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos"
-        },
-        {
-          "rotulo": "com resgate fiscal",
-          "rota": "#/passo?m=3eq&c=armadilha-deflacao&s=pos&f=1"
         }
       ],
       "refs": {

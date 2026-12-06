@@ -52,7 +52,7 @@ export async function render(main, params, dados) {
   const estado = {
     id: dados.choques.has(params.get('c')) ? params.get('c') : primeiro,
     sinal: params.get('s') === 'neg' ? '-' : '+',
-    regime: ['flexivel', 'uniao'].includes(params.get('r')) ? params.get('r') : 'fixo',
+    regime: params.get('r') === 'flexivel' ? params.get('r') : 'fixo',
     escala: 1,
     parametros: Object.fromEntries(PARAMS.map((p) => [p.k, PARAMETROS_ABERTA[p.k]])),
     chi: 1,
@@ -71,7 +71,7 @@ export async function render(main, params, dados) {
     <div class="controles">
       <div class="controle"><label for="lab-choque">Choque ou política</label><select id="lab-choque">${opcoesSelect(dados)}</select></div>
       <div class="controle"><span class="rotulo" id="lab-rot-regime">Regime cambial</span>
-        <div class="segmentado" role="group" aria-labelledby="lab-rot-regime"><button type="button" data-regime="fixo">Fixo</button><button type="button" data-regime="flexivel">Flexível</button><button type="button" data-regime="uniao" hidden>União monetária</button></div></div>
+        <div class="segmentado" role="group" aria-labelledby="lab-rot-regime"><button type="button" data-regime="fixo">Fixo</button><button type="button" data-regime="flexivel">Flexível</button></div></div>
     </div>
     <div class="grade-2">
       <section class="cartao" aria-labelledby="lab-t-choque">
@@ -181,7 +181,6 @@ export async function render(main, params, dados) {
     main.querySelectorAll('[data-regime]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.regime === estado.regime));
       b.disabled = !regimes.includes(b.dataset.regime);
-      if (b.dataset.regime === 'uniao') b.hidden = !regimes.includes('uniao');
     });
     gravarRota('laboratorio', { c: estado.id, s: estado.sinal === '-' ? 'neg' : 'pos', r: estado.regime });
     $('#lab-dy').disabled = !(estado.fixarCurto && estado.regime === 'flexivel');

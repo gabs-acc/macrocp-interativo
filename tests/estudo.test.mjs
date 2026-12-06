@@ -153,14 +153,15 @@ test('exercícios do livro: todas as questões de checklist e problemas dos caps
   const esperado = {
     9: { checklist: 14, problema: ['A', 'B', 'C', 'D', 'E'] },
     10: { checklist: 9, problema: ['A', 'B', 'C', 'D'] },
-    11: { checklist: 12, problema: ['A', 'B', 'C', 'D', 'E', 'F'] },
+    // fora as questões sobre as seções além da p. 401 (união monetária), que não fazem parte do conteúdo da PF
+    11: { checklist: [1, 2, 3, 4, 5, 6, 7, 10, 11, 12], problema: ['A', 'B', 'D', 'E', 'F'] },
   };
   assert.deepEqual(LV.capitulos.map((c) => c.capitulo), [9, 10, 11]);
   unicos([...D.livro], 'exercícios do livro');
   for (const c of LV.capitulos) {
     const e = esperado[c.capitulo];
     const numeros = (tipo) => c.itens.filter((x) => x.tipo === tipo).map((x) => x.numero);
-    assert.deepEqual(numeros('checklist'), Array.from({ length: e.checklist }, (_, k) => String(k + 1)), `cap. ${c.capitulo}: checklist`);
+    assert.deepEqual(numeros('checklist'), (Array.isArray(e.checklist) ? e.checklist : Array.from({ length: e.checklist }, (_, k) => k + 1)).map(String), `cap. ${c.capitulo}: checklist`);
     assert.deepEqual(numeros('problema'), e.problema, `cap. ${c.capitulo}: problemas`);
     for (const x of c.itens) {
       assert.equal(x.id, `c${c.capitulo}-${x.tipo === 'checklist' ? 'k' : 'p'}${x.numero.toLowerCase()}`);

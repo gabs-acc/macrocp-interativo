@@ -4,7 +4,7 @@
   "rotulo": "Cap. 11",
   "titulo": "Choques e respostas de política na economia aberta",
   "paginas2006": "pp. 377-414",
-  "cs2024": "cap. 11, seção 11.3 (pp. 515-524); cap. 12, seção 12.2.3 e Tabela 12.2 (pp. 569-578); cap. 13 (pp. 592-642); cap. 14, seção 14.3 (pp. 657-672)",
+  "cs2024": "cap. 11, seção 11.3 (pp. 515-524); cap. 12, seção 12.2.3 e Tabela 12.2 (pp. 569-578); cap. 13 (pp. 592-642)",
   "ideia": "O capítulo usa o AD-BT-ERU para analisar choques e políticas. Choques de demanda e política fiscal mudam o médio prazo (nova AD sobre a ERU); política monetária e mudança da paridade só andam ao longo da AD e não mudam o médio prazo; choques de oferta deslocam a ERU. O regime cambial muda o caminho: no fixo o ajuste vem por inflação diferente da mundial, devagar; no flexível vem pelo câmbio nominal, depressa. O saldo comercial do médio prazo diz para onde vai o longo prazo.",
   "secoes": [
     {
@@ -131,40 +131,6 @@
       ]
     },
     {
-      "id": "uniao",
-      "titulo": "Uniões monetárias",
-      "p2006": "seção 6, pp. 401-403 (Fig. 11.17)",
-      "p2024": "cap. 14, seção 14.3 (pp. 657-672, Fig. 14.8)",
-      "texto": "Entrar numa união monetária tira do país o câmbio como instrumento. Os ganhos são microeconômicos (menos custos de transação, mercados mais integrados e competitivos) e, às vezes, macroeconômicos (credibilidade importada). O custo aparece em choques específicos do país: sem câmbio, o ajuste vem pela inflação diferente da média da união, devagar, e o juro real pode ir no sentido errado (inflação maior reduz o juro real comum). O câmbio nominal é útil quando o choque pede um câmbio real diferente e salários e preços demoram a se ajustar: a desvalorização chega ao novo câmbio real depressa e com menos desemprego. Sem rigidez nominal, o regime é irrelevante; com rigidez e WS inclinada, perder o câmbio custa mais (Fig. 11.17). Diante de um choque externo de comércio duradouro, porém, a desvalorização só alivia por um tempo, porque põe a economia acima da ERU.",
-      "site": [
-        {
-          "rotulo": "AD-BT-ERU: choque específico numa união monetária",
-          "rota": "#/passo?c=uniao-monetaria&s=pos&r=uniao"
-        },
-        {
-          "rotulo": "acordo salarial com desvalorização",
-          "rota": "#/passo?c=acordo-desvalorizacao&s=pos&r=fixo"
-        }
-      ]
-    },
-    {
-      "id": "mr-aberta",
-      "titulo": "Regra monetária na economia aberta",
-      "p2006": "seção 7, pp. 403-407 (Fig. 11.18)",
-      "p2024": "cap. 11, seções 11.2.3 (pp. 507-512) e 11.3.1 (pp. 515-519)",
-      "texto": "Com câmbio flexível e meta de inflação, o banco central fixa o juro real pela MR, como na economia fechada. Depois de um choque de demanda positivo, ele sobe o juro acima do mundial; com expectativas cambiais inerciais, o câmbio aprecia um pouco a cada período, e a economia anda até o novo médio prazo sem os saltos do câmbio real que a meta monetária provoca (Fig. 11.18). Com expectativas cambiais racionais, o câmbio salta logo para o valor do novo equilíbrio e a inflação nem chega a subir. Mesmo sem saber o novo equilíbrio, o banco central consegue descobri-lo pelos dados de inflação (seção 7.1).",
-      "site": [
-        {
-          "rotulo": "AD-BT-ERU com meta de inflação",
-          "rota": "#/passo?c=demanda-mr&s=pos&r=mr"
-        },
-        {
-          "rotulo": "IS-PC-MR: banco central que não percebe o novo equilíbrio",
-          "rota": "#/passo?m=3eq&c=oferta-ws&s=pos&v=n"
-        }
-      ]
-    },
-    {
       "id": "apendice",
       "titulo": "Apêndice: curvas de Phillips na economia aberta",
       "p2006": "apêndices, pp. 411-414 (Fig. 11.19; PS com impostos na economia aberta)",
@@ -183,7 +149,6 @@
     "Figs. 11.7 a 11.9 (pp. 389-390): políticas de oferta.",
     "Figs. 11.12 a 11.14 (pp. 395-398): choques externos de comércio e de oferta.",
     "Figs. 11.15 e 11.16 (p. 400): salário real aberto e fechado.",
-    "Fig. 11.18 (p. 405): regra monetária na economia aberta.",
     "Fig. 11.10 (p. 392): choque negativo de demanda.",
     "Fig. 11.11 (p. 394): choque de oferta doméstico (fim de um acordo salarial)."
   ],
