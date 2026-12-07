@@ -464,7 +464,7 @@ function desenhar(main, dados, estado) {
 
   // figuras em abas sobre o diagrama preso; a série em destaque e a aba sugerida dependem da etapa
   const tB = tempoMedio(cx);
-  const momentos = { partida: [0, 0], diagnostico: [0, 0], curto: [1, 1], pressao: [1, 1], ajuste: [1, tB], medio: [tB, tB] };
+  const momentos = { partida: [0, 0], diagnostico: [0, 0], curto: [1, 2], pressao: [1, 2], ajuste: [1, tB], medio: [tB, tB] };
   const pontoAtual = estadoEtapa(idX, cx, rx).ponto;
   const nomeInicio = rx.inicio ?? 'A';
   const curtoMudou = cx.tabela.curto.y !== '=' || cx.tabela.curto.theta !== '=';

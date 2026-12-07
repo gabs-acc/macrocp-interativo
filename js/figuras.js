@@ -373,6 +373,6 @@ export function figuraSeriesADBTERU(c, vis, rot = {}, opcoes = {}) {
     ['theta', 'Câmbio real', 'θ', (x) => num(x, 3), 0.05],
     ['bt', 'Saldo comercial', 'BT', (x) => num(x, 2), 1],
   ];
-  const paineis = def.map(([chave, titulo, rotulo, fmt, minimo]) => ({ chave, titulo, rotulo, fmt, minimo, dados: pts.map((q) => [q.t, q[chave]]), niveis: niveis[chave], classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' }));
+  const paineis = def.map(([chave, titulo, rotulo, fmt, minimo]) => ({ chave, titulo, rotulo, fmt, minimo, dados: pts.map((q) => [q.t, q[chave]]), niveis: niveis[chave], patamar: chave !== 'pi', classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' }));
   return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T], tVisivel: Math.min(T, vis.tMax), ...opcoes });
 }

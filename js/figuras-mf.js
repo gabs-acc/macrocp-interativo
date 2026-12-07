@@ -240,7 +240,7 @@ export function figuraSeriesMF(c, vis, opcoes = {}) {
     const dados = pts.map((q, t) => [t, valorSerie(c, q, chave)]);
     const niveis = nomeados(c).map((n) => ({ v: valorSerie(c, n.q, chave), rotulo: `${meta.rotulo}_{${n.s}}`, t: n.t }));
     if (chave === 'bt') niveis.unshift({ v: 0, rotulo: '0' });
-    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt: (x) => (meta.pct ? pct(x) : num(x, meta.casas)), minimo: meta.minimo, dados, niveis };
+    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt: (x) => (meta.pct ? pct(x) : num(x, meta.casas)), minimo: meta.minimo, dados, niveis, salto: 1 };
   });
   return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T + 1], tVisivel: vis.tMax, ...opcoes });
 }

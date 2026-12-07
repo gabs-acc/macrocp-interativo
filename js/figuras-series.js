@@ -6,7 +6,38 @@ import { indices, semIndices, faixa, espalhar } from './diagramas.js';
 let contador = 0;
 
 /**
- * paineis: [{ chave, rotulo, titulo, dados: [[t, v]], niveis: [{ v, rotulo, t }], fmt, minimo, classe }]
+ * Traçado como no livro: patamar em A, salto vertical quando a variável reage e curva suave no ajuste. dados: [[t, v]]. Devolve trechos de pontos [x, v, t]: os pontos de um trecho são ligados por curva suave, e um trecho se liga ao seguinte por reta (patamar ou salto).
+ * salto: índice do salto quando ele é o mesmo em todas as variáveis (no Mundell-Fleming, o impacto); sem ele, vale a primeira mudança.
+ * patamar: o salto é no instante 1, o valor de impacto fica parado até o instante 2 e o ajuste vem depois (curto prazo do AD-BT-ERU, C&S 2006, Figs. 11.2 e 11.3).
+ */
+export function trajetoria(dados, { patamar = false, salto } = {}) {
+  const [t0, v0] = dados[0];
+  let k = patamar ? 1 : salto ?? dados.findIndex(([, v]) => Math.abs(v - v0) > 1e-9 * Math.max(1, Math.abs(v0)));
+  if (k < 0 || k >= dados.length) k = dados.length - 1;
+  const [tk, vk] = dados[k];
+  const atraso = patamar ? 1 : 0;
+  const ajuste = [[tk + atraso, vk, tk], ...dados.slice(k + 1).map(([t, v]) => [t + atraso, v, t])];
+  return [[[t0, v0, t0]], [[tk, v0, tk]], ...(patamar ? [[[tk, vk, tk]]] : []), ajuste];
+}
+
+/** Curva cúbica monótona pelos pontos [x, y] já em unidades do SVG: passa por todos sem criar picos ou vales entre eles (Fritsch-Carlson). */
+function suave(pts) {
+  const n = pts.length;
+  const d = pts.slice(1).map(([x, y], j) => (y - pts[j][1]) / (x - pts[j][0]));
+  const m = pts.map((_, j) => {
+    if (j === 0) return d[0];
+    if (j === n - 1) return d[n - 2];
+    return d[j - 1] * d[j] <= 0 ? 0 : (2 * d[j - 1] * d[j]) / (d[j - 1] + d[j]);
+  });
+  return pts.slice(1).map(([x, y], j) => {
+    const [xa, ya] = pts[j];
+    const h = (x - xa) / 3;
+    return `C${(xa + h).toFixed(1)},${(ya + m[j] * h).toFixed(1)} ${(x - h).toFixed(1)},${(y - m[j + 1] * h).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+}
+
+/**
+ * paineis: [{ chave, rotulo, titulo, dados: [[t, v]], patamar, salto, niveis: [{ v, rotulo, t }], fmt, minimo, classe }]
  * niveis: valores com nome, do mais ao menos prioritário (dois nomes no mesmo valor: vale o primeiro); t é o instante a partir do qual o nível aparece.
  * t: [tIni, tFim]; tVisivel: último instante desenhado; momento: [t1, t2] (faixa da etapa) ou null;
  * marcos: [{ t, rotulo }]; destaque: chave do painel em evidência.
@@ -60,16 +91,14 @@ export function seriesEmpilhadas({ titulo, paineis, t, tVisivel, momento, marcos
       partes.push(`<line class="marca-eixo" x1="${m.l - 5}" y1="${q.toFixed(1)}" x2="${m.l}" y2="${y.toFixed(1)}"/>`);
       partes.push(`<text class="valor-eixo" x="${m.l - 8}" y="${(q + 4).toFixed(1)}" text-anchor="end">${indices(niveis[j].rotulo)}</text>`);
     });
-    // degrau: cada valor vale até o instante seguinte
-    const vis = p.dados.filter(([tt]) => tt <= tVisivel);
-    if (vis.length) {
-      const d = [];
-      vis.forEach(([tt, v], j) => {
-        if (j > 0) d.push([tt, vis[j - 1][1]]);
-        d.push([tt, v]);
-      });
-      if (vis[vis.length - 1][0] >= p.dados[p.dados.length - 1][0]) d.push([t1, vis[vis.length - 1][1]]);
-      partes.push(`<path class="curva ${p.classe ?? 'c-serie'}" d="${d.map(([tt, v], j) => `${j ? 'L' : 'M'}${px(tt).toFixed(1)},${py(v).toFixed(1)}`).join(' ')}"/>`);
+    const trechos = trajetoria(p.dados, { patamar: p.patamar, salto: p.salto })
+      .map((trecho) => trecho.filter(([x, , tt]) => tt <= tVisivel && x <= t1).map(([x, v]) => [px(x), py(v)]))
+      .filter((trecho) => trecho.length);
+    if (trechos.length) {
+      const d = trechos.map((trecho, j) => `${j ? 'L' : 'M'}${trecho[0][0].toFixed(1)},${trecho[0][1].toFixed(1)} ${trecho.length > 1 ? suave(trecho) : ''}`);
+      // com a trajetória completa, o último valor segue até o fim do eixo
+      if (tVisivel >= p.dados[p.dados.length - 1][0]) d.push(`L${px(t1).toFixed(1)},${trechos.at(-1).at(-1)[1].toFixed(1)}`);
+      partes.push(`<path class="curva ${p.classe ?? 'c-serie'}" d="${d.join(' ')}"/>`);
     }
     partes.push(`</g>`);
   });
