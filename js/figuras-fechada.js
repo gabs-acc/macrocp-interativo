@@ -71,11 +71,11 @@ export function figuraISPCMR(c, vis) {
   if (vis.alvoC && pts[0]) {
     // juro escolhido no período 0 para levar a economia ao ponto C no período 1
     I.guia(xr[0], pts[0].r, xr[1], pts[0].r);
-    I.texto(I.margem.l - 6, I.py(pts[0].r) + 4, 'r_0', { classe: 'valor-eixo', ancora: 'end', bruto: true });
+    I.marcaY(pts[0].r, 'r_0');
   }
   if (vis.alvoD && pts[1]) {
     I.guia(xr[0], pts[1].r, xr[1], pts[1].r);
-    I.texto(I.margem.l - 6, I.py(pts[1].r) + 4, 'r_1', { classe: 'valor-eixo', ancora: 'end', bruto: true });
+    I.marcaY(pts[1].r, 'r_1');
   }
   if (nVis > 0) I.seta([noIS({ y: c.A.y, rAnterior: c.A.r }), ...mostrar.map(noIS)]);
   if (vis.final && c.converge && !(perto(c.Z.y, c.A.y) && perto(c.Z.r, c.A.r))) {
@@ -112,17 +112,21 @@ export function figuraISPCMR(c, vis) {
   if (vis.alvoC && pts[1]) P.curva(pc(pts[1].piE, p1.ye), { classe: 'c-pc', velha: vis.alvoD && !vis.C, rotulo: rotPC(pts[1].piE), classeRotulo: 't-pc', lado: 'fim', dx: 6, dy: dyPC() });
   if (vis.alvoD && pts[2]) P.curva(pc(pts[2].piE, p1.ye), { classe: 'c-pc', velha: vis.ajuste, rotulo: rotPC(pts[2].piE), classeRotulo: 't-pc', lado: 'fim', dx: 6, dy: dyPC() });
   P.guia(p0.ye, yrP[0], p0.ye, yrP[1]);
-  P.texto(P.px(p0.ye), P.altura - P.margem.b + 16, 'y_e', { classe: 'valor-eixo', ancora: 'middle', bruto: true });
+  P.marcaX(p0.ye, 'y_e');
   if (!perto(p1.ye, p0.ye) && vis.novas) {
     P.guia(p1.ye, yrP[0], p1.ye, yrP[1]);
-    P.texto(P.px(p1.ye), P.altura - P.margem.b + 16, "y_e'", { classe: 'valor-eixo', ancora: 'middle', bruto: true });
+    P.marcaX(p1.ye, "y_e'");
   }
   P.guia(xr[0], p0.piT, xr[1], p0.piT);
-  P.texto(P.margem.l - 6, P.py(p0.piT) + 4, 'π^T', { classe: 'valor-eixo', ancora: 'end', bruto: true });
+  P.marcaY(p0.piT, 'π^T');
   if (!perto(p1.piT, p0.piT) && vis.novas) {
     P.guia(xr[0], p1.piT, xr[1], p1.piT);
-    P.texto(P.margem.l - 6, P.py(p1.piT) + 4, "π^T'", { classe: 'valor-eixo', ancora: 'end', bruto: true });
+    P.marcaY(p1.piT, "π^T'");
   }
+  // valores dos períodos 0 e 1, com os mesmos nomes das séries no tempo
+  [vis.B, vis.alvoC].forEach((ver, k) => {
+    if (ver && pts[k]) P.projecao(pts[k].y, pts[k].pi, { rotX: `y_${k}`, rotY: `π_${k}` });
+  });
   P.ponto(c.A.y, c.A.pi, vis.final && perto(c.Z.y, c.A.y) && perto(c.Z.pi, c.A.pi) ? 'A = Z' : 'A', { pos: 'nw' });
   // alvos escolhidos pelo banco central (antes de a economia chegar lá)
   if (vis.alvoC && !vis.C && pts[1]) P.ponto(pts[1].y, pts[1].pi, 'C', { pos: 'ne' });
@@ -298,6 +302,29 @@ export function figuraCruz(c, vis) {
 }
 
 
+/** Nomes dos valores de cada série, como nos diagramas: primeiro os de equilíbrio, depois os dos períodos 0 e 1 e, se diferentes, os de Z. O juro nominal inicial e o final são os de Fisher. */
+function niveis3eq(c, chave) {
+  const { p0, p1, A, Z } = c;
+  const q = c.caminho;
+  const periodos = [0, 1].filter((k) => q[k]).map((k) => ({ v: q[k][chave], rotulo: `${chave === 'pi' ? 'π' : chave}_${k}`, t: k }));
+  const novo = (a, b) => (perto(a, b) ? '' : LINHA);
+  const fim = c.converge ? horizonte3eq(c) : Infinity;
+  const refs = {
+    y: [{ v: p0.ye, rotulo: 'y_e' }, { v: p1.ye, rotulo: `y_e${LINHA}`, t: 0 }],
+    pi: [{ v: p0.piT, rotulo: 'π^T' }, { v: p1.piT, rotulo: `π^T${LINHA}`, t: 0 }],
+    r: [{ v: p0.rS, rotulo: 'r_S' }],
+    i: [{ v: p0.rS + p0.piT, rotulo: 'r_S + π^T' }],
+  }[chave];
+  const valorA = chave === 'i' ? A.r + p0.piT : A[chave];
+  const lista = [...refs, { v: valorA, rotulo: `${chave === 'pi' ? 'π' : chave}_A` }, ...periodos];
+  if (c.converge) {
+    const rZ = `r_S${novo(Z.r, p0.rS)}`;
+    const final = { y: [Z.y, 'y_Z'], pi: [Z.pi, 'π_Z'], r: [Z.r, rZ], i: [Z.r + Z.pi, perto(Z.pi, p1.piT) ? `${rZ} + π^T${novo(p1.piT, p0.piT)}` : 'i_Z'] }[chave];
+    lista.push({ v: final[0], rotulo: final[1], t: fim });
+  }
+  return lista;
+}
+
 /** Séries do modelo IS-PC-MR empilhadas no mesmo eixo de tempo; o período -1 é o ponto A. opcoes: { momento, marcos, destaque }. */
 export function figuraSeries3eq(c, vis, opcoes = {}) {
   const pts = pontos3eq(c);
@@ -306,7 +333,7 @@ export function figuraSeries3eq(c, vis, opcoes = {}) {
     const meta = SERIES_3EQ[chave];
     const valorA = chave === 'i' ? c.A.r + c.p0.piT : c.A[chave];
     const dados = [[-1, valorA], ...pts.map((q) => [q.t, q[chave]])];
-    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt, minimo: meta.minimo, dados, ref: meta.ref(c), classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' };
+    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt, minimo: meta.minimo, dados, niveis: niveis3eq(c, chave), classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' };
   });
   return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [-1, T + 1], tVisivel: vis.tMax, ...opcoes });
 }

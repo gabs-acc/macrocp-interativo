@@ -417,7 +417,7 @@ function desenhar(main, dados, estado) {
   const construir = () => [
     ['principal', 'ISXM-LM', `${figuraISXMLM(c, vis)}<figcaption>${legenda(`Diagrama ISXM-LM, ${nomeRegime}. Reta horizontal: $i = i^* + \\rho$; reta vertical: produto com comércio equilibrado ($y_{BT}$). Curvas tracejadas: posição anterior. Seta laranja: trajetória da economia.`)}</figcaption>`],
     ['pdj', 'PDJ', `${figuraPDJ(c, vis)}<figcaption>${legenda(`PDJ no plano (e, i): $i = i^* + \\rho + (e^E - e)/e$. Acima da curva entra capital; abaixo, sai.${fixo ? ' Reta pontilhada: a paridade.' : ''}`)}</figcaption>`],
-    ['series', 'Séries no tempo', `${figuraSeriesMF(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A. As letras são os pontos do diagrama ISXM-LM, e a faixa laranja marca o momento desta etapa.</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeriesMF(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; as linhas tracejadas são os valores que ela assume, com os nomes usados nos diagramas (índice 0 em A; os demais, a letra do ponto). As letras são os pontos do diagrama ISXM-LM, e a faixa laranja marca o momento desta etapa.</figcaption>`],
   ];
   mostrarFiguras(main, estado, sug.aba, construir);
   ligarPlacar(main, estado, ALVOS_PLACAR_MF, sug.aba, construir);

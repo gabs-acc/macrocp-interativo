@@ -24,6 +24,35 @@ export function semIndices(s) {
   return String(s).replace(/[_^]\{([^}]*)\}/g, '$1').replace(/[_^]/g, '');
 }
 
+/**
+ * Afasta rótulos de um eixo que ficariam sobrepostos. itens: [{ p, tam }] (posição desejada e espaço ocupado, em unidades do viewBox). Devolve as posições na ordem recebida; cada grupo que colide fica centrado nas posições desejadas e dentro de [min, max].
+ */
+export function espalhar(itens, min, max) {
+  const ordem = itens.map((it, k) => ({ ...it, k })).sort((a, b) => a.p - b.p);
+  const arrumar = (g) => {
+    let acum = 0;
+    const desloc = g.itens.map((it, j) => (acum += j ? (g.itens[j - 1].tam + it.tam) / 2 : 0));
+    const centro = g.itens.reduce((s, it, j) => s + it.p - desloc[j], 0) / g.itens.length;
+    const inicio = Math.max(min, Math.min(max - acum, centro));
+    g.pos = desloc.map((d) => inicio + d);
+    return g;
+  };
+  const grupos = [];
+  for (const it of ordem) {
+    let g = arrumar({ itens: [it] });
+    while (grupos.length) {
+      const a = grupos[grupos.length - 1];
+      if (g.pos[0] - a.pos[a.pos.length - 1] >= (a.itens[a.itens.length - 1].tam + g.itens[0].tam) / 2) break;
+      grupos.pop();
+      g = arrumar({ itens: [...a.itens, ...g.itens] });
+    }
+    grupos.push(g);
+  }
+  const saida = [];
+  grupos.forEach((g) => g.itens.forEach((it, j) => (saida[it.k] = g.pos[j])));
+  return saida;
+}
+
 /** Plano cartesiano que acumula elementos e devolve o SVG como texto. */
 export class Plano {
   constructor({
@@ -40,6 +69,7 @@ export class Plano {
     this.id = `d${++contador}`;
     Object.assign(this, { largura, altura, margem, xDom: x, yDom: y, rotuloX, rotuloY, titulo, descricao });
     this.camadas = { fundo: [], curvas: [], setas: [], pontos: [], textos: [] };
+    this.marcas = { x: [], y: [] };
   }
   px(v) {
     const [a, b] = this.xDom;
@@ -97,9 +127,39 @@ export class Plano {
   projecao(x, y, { rotX = '', rotY = '' } = {}) {
     this.guia(x, this.yDom[0], x, y);
     this.guia(this.xDom[0], y, x, y);
-    if (rotX) this.texto(this.px(x), this.altura - this.margem.b + 16, rotX, { classe: 'valor-eixo', ancora: 'middle', bruto: true });
-    if (rotY) this.texto(this.margem.l - 6, this.py(y) + 4, rotY, { classe: 'valor-eixo', ancora: 'end', bruto: true });
+    return this.marcaX(x, rotX).marcaY(y, rotY);
+  }
+  /** Nome de um valor no eixo. Dois nomes no mesmo valor: vale o primeiro. Nomes próximos são afastados ao montar o SVG. */
+  marcaX(v, rotulo) {
+    return this.marca('x', this.px(v), rotulo);
+  }
+  marcaY(v, rotulo) {
+    return this.marca('y', this.py(v), rotulo);
+  }
+  marca(eixo, p, rotulo) {
+    if (rotulo && !this.marcas[eixo].some((m) => Math.abs(m.p - p) < 1)) {
+      const letras = semIndices(rotulo).length;
+      this.marcas[eixo].push({ p, rotulo, tam: eixo === 'y' ? 13 : 7 * letras + 5 });
+    }
     return this;
+  }
+  desenharMarcas() {
+    const x0 = this.margem.l;
+    const y0 = this.altura - this.margem.b;
+    const linha = (x1, y1, x2, y2) => this.camadas.fundo.push(`<line class="marca-eixo" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`);
+    const { x, y } = this.marcas;
+    espalhar(y, this.margem.t, y0).forEach((q, k) => {
+      const { p, rotulo } = y[k];
+      const solto = Math.abs(q - p) > 2;
+      if (solto) linha(x0 - 5, q, x0, p);
+      this.texto(x0 - (solto ? 7 : 6), q + 4, rotulo, { classe: 'valor-eixo', ancora: 'end', bruto: true });
+    });
+    espalhar(x, x0, this.largura - this.margem.r).forEach((q, k) => {
+      const { p, rotulo } = x[k];
+      if (Math.abs(q - p) > 2) linha(p, y0, q, y0 + 6);
+      this.texto(q, y0 + 17, rotulo, { classe: 'valor-eixo', ancora: 'middle', bruto: true });
+    });
+    this.marcas = { x: [], y: [] };
   }
   ponto(x, y, rotulo = '', { destaque = false, pos = 'ne' } = {}) {
     if (!this.dentro(x, y)) return this;
@@ -144,6 +204,7 @@ export class Plano {
     return this;
   }
   svg() {
+    this.desenharMarcas();
     const { largura: W, altura: H, margem: m } = this;
     const x0 = m.l;
     const y0 = H - m.b;

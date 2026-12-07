@@ -360,7 +360,7 @@ function desenhar(main, dados, estado) {
   const sug = etapa.id === 'equilibrio' && oferta ? { aba: 'trabalho' } : SUGESTAO_3EQ[etapa.id] ?? { aba: 'principal' };
   const construir = () => [
     ['principal', 'IS-PC-MR', `${figuraISPCMR(c, vis)}<figcaption>${legenda('Em cima, a IS no plano (y, r); embaixo, as curvas de Phillips e a MR no plano (y, π), com o mesmo eixo de produto. Os pontos B, C, D, ... são os períodos 0, 1, 2, ... Curvas tracejadas: posição anterior.')}</figcaption>`],
-    ['series', 'Séries no tempo', `${figuraSeries3eq(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>${legenda('Cada painel é uma variável, no mesmo eixo de tempo; tracejado: produto de equilíbrio, meta, $r_S$ e juro nominal inicial. O período -1 é o ponto A. As letras são os pontos do diagrama IS-PC-MR, e a faixa laranja marca o momento desta etapa.')}</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeries3eq(c, vis, { momento: momentos[etapa.id], marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>${legenda('Cada painel é uma variável, no mesmo eixo de tempo; as linhas tracejadas são os valores que ela assume, com os nomes usados no diagrama (índices 0 e 1 são os períodos; $r_S + \\pi^T$ é o juro nominal de equilíbrio). O período -1 é o ponto A. As letras são os pontos do diagrama IS-PC-MR, e a faixa laranja marca o momento desta etapa.')}</figcaption>`],
     ...(oferta ? [['trabalho', 'Mercado de trabalho', `${figuraWSPSfechada(c, vis)}<figcaption>${legenda('Mercado de trabalho: o novo equilíbrio define $y_e$ (C&S 2024, seção 2.2.1).')}</figcaption>`]] : []),
   ];
   mostrarFiguras(main, estado, sug.aba, construir);

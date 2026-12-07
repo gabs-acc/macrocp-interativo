@@ -43,7 +43,9 @@ export function etapasTemporario(quando) {
 export function rotulosVolta(c, rot) {
   const igualA = Math.abs(c.volta.curto.y - c.volta.B.y) < 1e-6 && Math.abs(c.volta.curto.theta - c.volta.B.theta) < 1e-9;
   const inicio = c.volta.quando === 'curto' ? rot.curto : rot.medio;
-  return { inicio, curto: igualA ? 'A' : 'E', medio: 'A', longo: 'A' };
+  // nomes dos valores nos eixos: os da ida no ponto de partida e os de A (índice 0) no fim
+  const sufixos = { ini: c.volta.quando !== 'curto' ? '1' : rot.curto === 'A' ? "A'" : rot.curto, curto: igualA ? '0' : 'E', medio: '0' };
+  return { inicio, curto: igualA ? 'A' : 'E', medio: 'A', longo: 'A', sufixos };
 }
 
 const verbo = (s, nome) => (s === '↑' ? `${nome} sobe` : s === '↓' ? `${nome} cai` : `${nome} não muda`);

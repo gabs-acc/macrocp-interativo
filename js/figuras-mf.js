@@ -52,6 +52,19 @@ export function trilha(c, ate = Infinity) {
   return corte;
 }
 
+/** Pontos com nome nos eixos (A tem índice 0; os demais, a própria letra) e o instante de cada um nas séries. */
+function nomeados(c) {
+  const { A, B, C, Z } = pontosMF(c);
+  return [A && { s: '0', q: A, t: 0, ver: 'novas' }, B && { s: 'B', q: B, t: 1, ver: 'impacto' }, C && { s: 'C', q: C, t: 2, ver: 'ajuste' }, { s: 'Z', q: Z, t: trilha(c).length - 1, ver: 'final' }].filter(Boolean);
+}
+
+/** Linhas até os eixos nos pontos já mostrados. */
+function projetar(P, c, vis, chaveX) {
+  for (const n of nomeados(c)) {
+    if (n.s === '0' || vis[n.ver]) P.projecao(n.q[chaveX], n.q.i, { rotX: `${chaveX}_{${n.s}}`, rotY: `i_{${n.s}}` });
+  }
+}
+
 /** Diagrama ISXM-LM com a reta vertical y_BT (C&S 2006, Figs. 9.9 a 9.14). */
 export function figuraISXMLM(c, vis, opcoes = {}) {
   const { A, B, C, Z } = pontosMF(c);
@@ -120,7 +133,7 @@ export function figuraISXMLM(c, vis, opcoes = {}) {
   }
 
   // pontos e trajetória
-  P.projecao(A.y, A.i, { rotX: 'y_0', rotY: 'i_0' });
+  projetar(P, c, vis, 'y');
   const zIgualA = mesmoPonto({ ...Z, e: A.e }, A);
   P.ponto(A.y, A.i, vis.final && zIgualA ? 'A = Z' : 'A', { pos: 'nw' });
   descr.push(`A: y = ${num(A.y, 1)}, i = ${pct(A.i)}.`);
@@ -140,8 +153,6 @@ export function figuraISXMLM(c, vis, opcoes = {}) {
   }
   if (vis.final) {
     if (!zIgualA) {
-      const longeX = Math.abs(P.px(Z.y) - P.px(A.y)) > 18;
-      P.projecao(Z.y, Z.i, { rotX: longeX ? 'y_Z' : '', rotY: Math.abs(P.py(Z.i) - P.py(A.i)) > 13 ? 'i_Z' : '' });
       P.ponto(Z.y, Z.i, 'Z', { destaque: true, pos: Z.y >= A.y ? 'ne' : 'nw' });
     }
     descr.push(`Z: y = ${num(Z.y, 1)}, i = ${pct(Z.i)}; y_BT(e_Z) = ${num(ybts[1], 1)}.`);
@@ -184,7 +195,7 @@ export function figuraPDJ(c, vis) {
     P.curva([[A.e, yr[0]], [A.e, yr[1]]], { classe: 'c-fixo', velha: !perto(Z.e, A.e) && vis.novas, rotulo: 'paridade', classeRotulo: 't-fixo', lado: 'inicio', dx: 4, dy: -24 });
     if (!perto(Z.e, A.e) && vis.novas) P.curva([[Z.e, yr[0]], [Z.e, yr[1]]], { classe: 'c-fixo', rotulo: 'nova paridade', classeRotulo: 't-fixo', lado: 'inicio', dx: 4, dy: -40 });
   }
-  P.projecao(A.e, A.i, { rotX: 'e_0', rotY: 'i_0' });
+  projetar(P, c, vis, 'e');
   P.ponto(A.e, A.i, vis.final && mesmoPonto(Z, A) ? 'A = Z' : 'A', { pos: 'ne' });
   const bVisivel = vis.impacto && B && !mesmoPonto(B, A);
   if (bVisivel) {
@@ -198,7 +209,6 @@ export function figuraPDJ(c, vis) {
     if (C && !mesmoPonto(C, B)) P.ponto(C.e, C.i, 'C', { pos: 'se' });
   }
   if (vis.final && !mesmoPonto(Z, A)) {
-    P.projecao(Z.e, Z.i, { rotX: Math.abs(P.px(Z.e) - P.px(A.e)) > 18 ? 'e_Z' : '', rotY: Math.abs(P.py(Z.i) - P.py(A.i)) > 13 ? 'i_Z' : '' });
     P.ponto(Z.e, Z.i, 'Z', { destaque: true, pos: 'ne' });
   }
   P.descricao = `Plano (e, i): a PDJ é decrescente; acima dela entra capital e a moeda tende a se apreciar, abaixo dela sai capital e a moeda tende a se depreciar. A: e = ${num(A.e, 3)}, i = ${pct(A.i)}. Z: e = ${num(Z.e, 3)}, i = ${pct(Z.i)}.`;
@@ -228,7 +238,9 @@ export function figuraSeriesMF(c, vis, opcoes = {}) {
   const paineis = chaves.map((chave) => {
     const meta = SERIES_MF[chave];
     const dados = pts.map((q, t) => [t, valorSerie(c, q, chave)]);
-    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt: (x) => (meta.pct ? pct(x) : num(x, meta.casas)), minimo: meta.minimo, dados, ref: dados[0][1] };
+    const niveis = nomeados(c).map((n) => ({ v: valorSerie(c, n.q, chave), rotulo: `${meta.rotulo}_{${n.s}}`, t: n.t }));
+    if (chave === 'bt') niveis.unshift({ v: 0, rotulo: '0' });
+    return { chave, titulo: meta.titulo, rotulo: meta.rotulo, fmt: (x) => (meta.pct ? pct(x) : num(x, meta.casas)), minimo: meta.minimo, dados, niveis };
   });
   return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T + 1], tVisivel: vis.tMax, ...opcoes });
 }

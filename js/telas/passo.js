@@ -471,11 +471,10 @@ function desenhar(main, dados, estado) {
   const marcos = [{ t: 0, rotulo: nomeInicio }, ...(curtoMudou ? [{ t: 1, rotulo: rx.curto }] : []), ...(tB > 1 ? [{ t: tB, rotulo: rx.medio }] : [])].map((m) => ({ ...m, atual: m.rotulo === pontoAtual }));
   const desl = curvasDeslocadas(cx);
   const sug = idX === 'diagnostico' ? { aba: desl.WS || desl.PS ? 'trabalho' : 'principal' } : SUGESTAO[idX] ?? { aba: 'principal' };
-  const refPi = estado.regime === 'flexivel' ? 'a meta' : 'π*';
   const construir = () => [
     ['principal', 'AD-BT-ERU', `${figuraADBTERU(cx, vis, rx)}<figcaption>Diagrama AD-BT-ERU, ${NOME_REGIME[estado.regime]}${naVolta ? ', volta do choque temporário' : ''}. Curvas tracejadas: posição ${naVolta ? 'durante o choque' : 'original'}. Seta laranja: trajetória da economia.</figcaption>`],
     ['trabalho', 'Mercado de trabalho', `${figuraWSPS(cx, vis, rx)}<figcaption>Mercado de trabalho: WS e PS(θ). O salário real efetivo fica sempre sobre a PS (C&S 2006, cap. 11, seção 1.1).</figcaption>`],
-    ['series', 'Séries no tempo', `${figuraSeriesADBTERU(cx, vis, { momento: momentos[idX] ?? null, marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo; tracejado: valor em A (na inflação, ${refPi}). As letras são os pontos do diagrama AD-BT-ERU, e a faixa laranja marca o momento desta etapa. As séries vão até o médio prazo; o ajuste de longo prazo até Z, pela riqueza externa, fica fora da simulação.</figcaption>`],
+    ['series', 'Séries no tempo', `${figuraSeriesADBTERU(cx, vis, rx, { momento: momentos[idX] ?? null, marcos, destaque: serieEmDestaque(estado, sug.serie) })}<figcaption>Cada painel é uma variável, no mesmo eixo de tempo. As linhas tracejadas são os valores que ela assume, com os nomes usados nos diagramas: índice 0 em A, a letra do ponto no curto prazo e 1 no médio prazo (na inflação, ${estado.regime === 'flexivel' ? 'a meta π^T' : 'π*'}). As letras são os pontos do diagrama AD-BT-ERU, e a faixa laranja marca o momento desta etapa. As séries vão até o médio prazo; o ajuste de longo prazo até Z, pela riqueza externa, fica fora da simulação.</figcaption>`],
   ];
   mostrarFiguras(main, estado, sug.aba, construir);
   ligarPlacar(main, estado, ALVOS_PLACAR, sug.aba, construir);

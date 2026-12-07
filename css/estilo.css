@@ -764,7 +764,6 @@ select {
 }
 .diag .serie-nome {
   font-size: 13px;
-  font-style: italic;
 }
 .diag .serie-painel.ativo .serie-nome {
   font-weight: 700;

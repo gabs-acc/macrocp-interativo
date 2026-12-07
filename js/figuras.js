@@ -1,7 +1,7 @@
 // Figuras da economia aberta: AD-BT-ERU, WS-PS e trajetórias no tempo. Os valores vêm de modelo.js; aqui só se escolhe o que mostrar em cada etapa.
 
 import { Plano, faixa } from './diagramas.js';
-import { amostrarCurva, adY, btY, eruY, wPS, wWS } from './modelo.js';
+import { amostrarCurva, adY, btY, eruY, wPS, wWS, saldo } from './modelo.js';
 import { num, pct } from './texto.js';
 import { seriesEmpilhadas } from './figuras-series.js';
 
@@ -50,6 +50,30 @@ export function horizonte(c) {
     if (Math.abs(pt.theta - alvo.theta) > 2e-4 || Math.abs(pt.pi - alvo.pi) > 2e-4) ultimo = k;
   });
   return Math.min(c.caminho.length - 1, Math.max(8, ultimo + 3));
+}
+
+/** Índices que dão nome aos valores nos eixos: 0 em A, a letra do ponto no curto prazo (A' quando a letra é A e algum valor muda) e 1 no médio prazo. Na volta de um choque temporário, rot.sufixos mantém os nomes da ida. */
+function sufixos(rot) {
+  const curto = rot.curto ?? 'C';
+  return rot.sufixos ?? { ini: '0', curto: curto === 'A' ? "A'" : curto, medio: '1' };
+}
+
+/** Valores com nome nos pontos de partida, de curto e de médio prazo, comuns aos diagramas e às séries. Vêm em ordem de prioridade: quando dois coincidem, vale o primeiro nome. */
+export function niveisADBTERU(c, rot = {}) {
+  const s = sufixos(rot);
+  const ponto = (quem, t, q, p) => ({ quem, s: s[quem], t, y: q.y, theta: q.theta, E: q.y / p.lambda, w: wPS(q.theta, p), bt: saldo(q.y, q.theta, p) });
+  const ini = ponto('ini', 0, c.A, c.p0);
+  const curto = c.curto ? ponto('curto', 1, c.curto, c.p1) : null;
+  const medio = ponto('medio', tempoMedio(c), c.B, c.p1);
+  // na volta, o médio prazo é o A original, que já é conhecido desde o começo
+  const lista = rot.sufixos ? [{ ...medio, t: 0 }, ini, curto] : [ini, curto, medio];
+  return lista.filter(Boolean);
+}
+
+/** Pontos de niveisADBTERU já mostrados no diagrama. */
+function niveisVisiveis(c, vis, rot) {
+  const ver = { ini: true, curto: vis.curto, medio: vis.medio || !!rot.sufixos };
+  return niveisADBTERU(c, rot).filter((n) => ver[n.quem]);
 }
 
 /**
@@ -103,8 +127,10 @@ export function figuraADBTERU(c, vis, rot = {}) {
     }
   }
 
+  // linhas até os eixos, com os mesmos nomes das séries no tempo
+  for (const n of niveisVisiveis(c, vis, rot)) P.projecao(n.y, n.theta, { rotX: `y_{${n.s}}`, rotY: `θ_{${n.s}}` });
+
   // ponto A
-  P.projecao(c.A.y, c.A.theta, { rotX: 'y_0', rotY: 'θ_0' });
   const zIgualA = c.Z && iguais(c.Z, c.A);
   const nomeA = rot.inicio ?? 'A';
   P.ponto(c.A.y, c.A.theta, vis.longo && zIgualA ? `${nomeA} = Z` : nomeA, { pos: 'se' });
@@ -130,10 +156,6 @@ export function figuraADBTERU(c, vis, rot = {}) {
     P.seta(caminho);
   }
   if (vis.medio && !iguais(c.B, c.A)) {
-    // rótulos dos eixos só quando não colidem com os de A
-    const longeX = Math.abs(P.px(c.B.y) - P.px(c.A.y)) > 18;
-    const longeY = Math.abs(P.py(c.B.theta) - P.py(c.A.theta)) > 13;
-    P.projecao(c.B.y, c.B.theta, { rotX: longeX ? 'y_1' : '', rotY: longeY ? 'θ_1' : '' });
     P.ponto(c.B.y, c.B.theta, rot.medio ?? 'B', { destaque: !vis.longo, pos: 'sw' });
     descr.push(`Médio prazo ${rot.medio ?? 'B'}: y = ${num(c.B.y, 1)}, θ = ${num(c.B.theta, 3)}.`);
   } else if (vis.medio) {
@@ -183,20 +205,19 @@ export function figuraWSPS(c, vis, rot = {}) {
   P.curva(ws(c.p0), { classe: 'c-ws', velha: desl.WS && vis.novas, rotulo: 'WS', classeRotulo: 't-ws' });
   if (desl.WS && vis.novas) P.curva(ws(c.p1), { classe: 'c-ws', rotulo: 'WS' + LINHA, classeRotulo: 't-ws' });
   const velhaPS = vis.novas && (desl.PS || (vis.curto && temCurto) || vis.medio);
-  P.curva(ps(c.A.theta, c.p0), { classe: 'c-ps', velha: velhaPS, rotulo: 'PS(θ_0)', classeRotulo: 't-ps' });
-  if (vis.novas && desl.PS) P.curva(ps(c.A.theta, c.p1), { classe: 'c-ps', velha: vis.curto && temCurto, rotulo: `PS${LINHA}(θ_0)`, classeRotulo: 't-ps', dy: -2 });
-  P.projecao(EA, wA, { rotX: 'E_0', rotY: 'w_0' });
+  P.curva(ps(c.A.theta, c.p0), { classe: 'c-ps', velha: velhaPS, rotulo: `PS(θ_{${sufixos(rot).ini}})`, classeRotulo: 't-ps' });
+  if (vis.novas && desl.PS) P.curva(ps(c.A.theta, c.p1), { classe: 'c-ps', velha: vis.curto && temCurto, rotulo: `PS${LINHA}(θ_{${sufixos(rot).ini}})`, classeRotulo: 't-ps', dy: -2 });
+  for (const n of niveisVisiveis(c, vis, rot)) P.projecao(n.E, n.w, { rotX: `E_{${n.s}}`, rotY: `w_{${n.s}}` });
   P.ponto(EA, wA, rot.inicio ?? 'A', { pos: 'se' });
   if (vis.curto && temCurto) {
-    if (Math.abs(c.curto.theta - c.A.theta) > 1e-9) P.curva(ps(c.curto.theta, c.p1), { classe: 'c-ps', velha: vis.medio, rotulo: `PS(θ ${rot.curto ?? ''})`, classeRotulo: 't-ps' });
+    if (Math.abs(c.curto.theta - c.A.theta) > 1e-9) P.curva(ps(c.curto.theta, c.p1), { classe: 'c-ps', velha: vis.medio, rotulo: `PS(θ_{${sufixos(rot).curto}})`, classeRotulo: 't-ps' });
     P.seta([[EA, wA], [Ec, wc]]);
-    P.ponto(Ec, wc, rot.curto ?? 'C', { destaque: !vis.ajuste, pos: 'ne' });
+    P.ponto(Ec, wc, sufixos(rot).curto === "A'" ? "A'" : rot.curto ?? 'C', { destaque: !vis.ajuste, pos: 'ne' });
   }
   if (vis.medio) {
-    P.curva(ps(c.B.theta, c.p1), { classe: 'c-ps', rotulo: `PS(θ ${rot.medio ?? 'B'})`, classeRotulo: 't-ps' });
+    P.curva(ps(c.B.theta, c.p1), { classe: 'c-ps', rotulo: `PS(θ_{${sufixos(rot).medio}})`, classeRotulo: 't-ps' });
     if (vis.curto && temCurto) P.seta([[Ec, wc], [EB, wB]]);
     else P.seta([[EA, wA], [EB, wB]]);
-    P.projecao(EB, wB, { rotX: 'E_1', rotY: 'w_1' });
     P.ponto(EB, wB, rot.medio ?? 'B', { destaque: true, pos: 'nw' });
   }
   P.descricao = `Emprego E no eixo horizontal e salário real de consumo no vertical. A: E = ${num(EA, 1)}, w = ${num(wA, 3)}. B: E = ${num(EB, 1)}, w = ${num(wB, 3)}.`;
@@ -326,21 +347,32 @@ export function tempoMedio(c) {
   return c.caminho[T].t;
 }
 
-/** Séries do AD-BT-ERU empilhadas no mesmo eixo de tempo. opcoes: { momento, marcos, destaque }. */
-export function figuraSeriesADBTERU(c, vis, opcoes = {}) {
+/** Séries do AD-BT-ERU empilhadas no mesmo eixo de tempo. rot: rótulos dos pontos, os mesmos do diagrama; opcoes: { momento, marcos, destaque }. */
+export function figuraSeriesADBTERU(c, vis, rot = {}, opcoes = {}) {
   const T = horizonte(c);
   const pts = c.caminho.slice(0, T + 1);
-  const refPi = c.regime === 'flexivel' ? c.p1.piT : c.p1.piStar;
+  const pontos = niveisADBTERU(c, rot);
+  // inflação de referência: π* no câmbio fixo e a meta no flexível; a linha marca o valor que difere do original (na volta, o original é p1)
+  const flex = c.regime === 'flexivel';
+  const nomePi = flex ? 'π^T' : 'π^*';
+  const refs = [c.p0, c.p1].map((p) => (flex ? p.piT : p.piStar));
+  if (rot.sufixos) refs.reverse();
+  const niveisPi = refs.map((v, k) => ({ v, rotulo: k ? `${nomePi}${LINHA}` : nomePi, t: rot.sufixos || !k ? 0 : 1 }));
+  const nomear = (chave, simbolo) => pontos.map((n) => ({ v: n[chave], rotulo: `${simbolo}_{${n.s}}`, t: n.t }));
+  const niveis = {
+    y: nomear('y', 'y'),
+    pi: niveisPi,
+    w: nomear('w', 'w'),
+    theta: nomear('theta', 'θ'),
+    bt: [{ v: 0, rotulo: '0' }, ...nomear('bt', 'BT')],
+  };
   const def = [
     ['y', 'Produto', 'y', (x) => num(x, 1), 4],
     ['pi', 'Inflação doméstica', 'π', (x) => pct(x), 0.01],
-    ['w', 'Salário real de consumo', 'W/P_c', (x) => num(x, 3), 0.02],
+    ['w', 'Salário real de consumo', 'w = W/P_c', (x) => num(x, 3), 0.02],
     ['theta', 'Câmbio real', 'θ', (x) => num(x, 3), 0.05],
     ['bt', 'Saldo comercial', 'BT', (x) => num(x, 2), 1],
   ];
-  const paineis = def.map(([chave, titulo, rotulo, fmt, minimo]) => {
-    const dados = pts.map((q) => [q.t, q[chave]]);
-    return { chave, titulo, rotulo, fmt, minimo, dados, ref: chave === 'pi' ? refPi : dados[0][1], classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' };
-  });
+  const paineis = def.map(([chave, titulo, rotulo, fmt, minimo]) => ({ chave, titulo, rotulo, fmt, minimo, dados: pts.map((q) => [q.t, q[chave]]), niveis: niveis[chave], classe: chave === 'pi' ? 'c-serie-2' : 'c-serie' }));
   return seriesEmpilhadas({ titulo: 'Séries no tempo', paineis, t: [0, T], tVisivel: Math.min(T, vis.tMax), ...opcoes });
 }
