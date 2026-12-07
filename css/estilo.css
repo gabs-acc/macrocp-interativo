@@ -763,7 +763,8 @@ select {
   stroke-width: 3.2;
 }
 .diag .serie-nome {
-  font-size: 13px;
+  font-size: 15px;
+  font-style: italic;
 }
 .diag .serie-painel.ativo .serie-nome {
   font-weight: 700;

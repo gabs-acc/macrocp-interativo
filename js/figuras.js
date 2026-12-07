@@ -369,7 +369,7 @@ export function figuraSeriesADBTERU(c, vis, rot = {}, opcoes = {}) {
   const def = [
     ['y', 'Produto', 'y', (x) => num(x, 1), 4],
     ['pi', 'Inflação doméstica', 'π', (x) => pct(x), 0.01],
-    ['w', 'Salário real de consumo', 'w = W/P_c', (x) => num(x, 3), 0.02],
+    ['w', 'Salário real de consumo', 'W/P_c', (x) => num(x, 3), 0.02],
     ['theta', 'Câmbio real', 'θ', (x) => num(x, 3), 0.05],
     ['bt', 'Saldo comercial', 'BT', (x) => num(x, 2), 1],
   ];

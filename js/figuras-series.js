@@ -16,7 +16,7 @@ export function seriesEmpilhadas({ titulo, paineis, t, tVisivel, momento, marcos
   const L = 560;
   const m = { l: 86, r: 18, t: 30, b: 30 };
   const hPainel = paineis.length > 4 ? 70 : 86;
-  const cabeca = 18; // linha com o nome da variável, sempre no mesmo lugar, acima de cada painel
+  const cabeca = 18; // linha com o símbolo da variável, sempre no mesmo lugar, acima de cada painel
   const gap = 6;
   const fundo = m.t + paineis.length * (cabeca + hPainel) + (paineis.length - 1) * gap;
   const H = fundo + m.b;
@@ -49,7 +49,7 @@ export function seriesEmpilhadas({ titulo, paineis, t, tVisivel, momento, marcos
     const ativo = p.chave === destaque;
     partes.push(`<g class="serie-painel${ativo ? ' ativo' : ''}" data-serie="${escapar(p.chave)}">`);
     partes.push(`<rect class="serie-fundo" x="${m.l}" y="${y0}" width="${L - m.l - m.r}" height="${hPainel}" rx="4"/>`);
-    partes.push(`<text class="serie-nome" x="8" y="${y0 - 5}">${escapar(p.titulo)}, ${indices(p.rotulo)}</text>`);
+    partes.push(`<text class="serie-nome" x="8" y="${y0 - 5}">${indices(p.rotulo)}</text>`);
     const niveis = [];
     for (const n of p.niveis) {
       if ((n.t ?? t0) <= tVisivel && !niveis.some((o) => Math.abs(py(o.v) - py(n.v)) < 1)) niveis.push(n);
