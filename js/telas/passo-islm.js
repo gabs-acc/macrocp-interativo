@@ -210,7 +210,7 @@ function desenhar(main, dados, estado) {
   ligarTrilha(ol, (k) => {
     estado.etapa = k;
     desenhar(main, dados, estado);
-    main.querySelector('#cartao').focus?.();
+    main.querySelector('#cartao').focus?.({ preventScroll: true });
   });
   main.querySelector('#placar').innerHTML = placarISLM(c, estado.etapa);
   const texto = textoEtapaISLM(def, estado.sinal, etapa.id, estado.regime, cond);

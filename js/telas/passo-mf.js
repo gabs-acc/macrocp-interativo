@@ -388,7 +388,7 @@ function desenhar(main, dados, estado) {
   ligarTrilha(ol, (k) => {
     estado.etapa = k;
     desenhar(main, dados, estado);
-    main.querySelector('#cartao').focus?.();
+    main.querySelector('#cartao').focus?.({ preventScroll: true });
   });
   main.querySelector('#placar').innerHTML = placarMF(c, estado.etapa);
   const legenda = (t) => md(t).replace(/^<p>|<\/p>$/g, '');

@@ -341,7 +341,7 @@ function renderVF(corpo, params, V, temas) {
     li.outerHTML = cartao(v);
     ligar();
     placar();
-    $(`#vf-${id}`).querySelector('.julgamento, .botoes-vf button')?.focus?.();
+    $(`#vf-${id}`).querySelector('.julgamento, .botoes-vf button')?.focus?.({ preventScroll: true });
   }
   function ligar() {
     corpo.querySelectorAll('[data-vf]').forEach((b) => {

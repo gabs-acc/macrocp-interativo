@@ -828,9 +828,6 @@ select {
     padding: 3px 10px;
   }
 }
-.etapa-cartao {
-  scroll-margin-top: 170px;
-}
 /* o cartão recebe foco por script, para leitores de tela; quem usa mouse não precisa do contorno */
 .etapa-cartao:focus:not(:focus-visible) {
   outline: none;
@@ -936,9 +933,6 @@ select {
   .coluna-figura {
     position: sticky;
     top: 160px;
-  }
-  .passo-grade {
-    scroll-margin-top: 150px;
   }
   .coluna-figura .figura svg {
     max-height: calc(100vh - 250px);

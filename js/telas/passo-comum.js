@@ -35,20 +35,10 @@ export function trilha(etapas, atual) {
 }
 
 /** Liga os botões da trilha. */
-/** Em tela larga, depois de trocar de etapa, rola até o diagrama e o texto quando eles estão longe da vista (abaixo de um terço da tela ou já acima do topo). */
-function levarAoPasso() {
-  if (!window.matchMedia?.('(min-width: 901px)').matches) return;
-  const grade = document.querySelector('.passo-grade');
-  if (!grade) return;
-  const topo = grade.getBoundingClientRect().top;
-  if (topo > window.innerHeight * 0.3 || topo < -grade.offsetHeight + 200) grade.scrollIntoView({ block: 'start' });
-}
-
 export function ligarTrilha(el, aoEscolher) {
   el.querySelectorAll('button[data-k]').forEach((b) =>
     b.addEventListener('click', () => {
       aoEscolher(parseInt(b.dataset.k, 10));
-      levarAoPasso();
     }),
   );
   // no celular a trilha rola na horizontal: centraliza a etapa atual
@@ -111,7 +101,7 @@ export function navegacao(etapas, k) {
     <button type="button" class="botao primario" data-nav="1" ${ultima ? 'disabled' : `title="Avançar para: ${escapar(etapas[k + 1].titulo)} (ou seta para a direita)"`}>Próxima</button>`;
 }
 
-/** Liga os botões de navegação, que ficam numa barra de posição fixa (presa no topo, junto do placar, no desktop; no rodapé, no celular). Depois de avançar, leva o início do cartão para a tela e mantém o foco no botão equivalente. */
+/** Liga os botões de navegação, que ficam numa barra de posição fixa (presa no topo, junto do placar, no desktop; no rodapé, no celular). Depois de trocar de etapa, a página fica onde está e o foco passa para o botão equivalente. */
 export function ligarNavegacao(main, etapas, estado, redesenhar) {
   const nav = main.querySelector('#nav-etapas');
   nav.innerHTML = navegacao(etapas, estado.etapa);
@@ -120,9 +110,6 @@ export function ligarNavegacao(main, etapas, estado, redesenhar) {
       const d = parseInt(b.dataset.nav, 10);
       estado.etapa += d;
       redesenhar();
-      const cartao = main.querySelector('#cartao');
-      if (cartao.getBoundingClientRect().top < 0) cartao.scrollIntoView({ block: 'start' });
-      else levarAoPasso();
       const novo = main.querySelector('#nav-etapas');
       const alvo = novo.querySelector(`[data-nav="${d}"]`);
       (alvo && !alvo.disabled ? alvo : novo.querySelector('[data-nav]:not([disabled])'))?.focus({ preventScroll: true });
@@ -176,8 +163,6 @@ export function ligarPlacar(main, estado, alvos, sugerida, construir) {
       estado.destaque = a.serie ? { etapa: estado.etapa, chave: a.serie } : null;
       estado.aba = a.aba;
       mostrarFiguras(main, estado, sugerida, construir);
-      const fig = main.querySelector('.coluna-figura');
-      if (fig.getBoundingClientRect().top < 0 || fig.getBoundingClientRect().top > window.innerHeight * 0.6) fig.scrollIntoView({ block: 'start' });
     }),
   );
 }
